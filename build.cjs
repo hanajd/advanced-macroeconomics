@@ -17,12 +17,12 @@ function validate(rows){
 }
 module.exports={validate}
 if(require.main===module){
- const data={questions:[1,2,3,4,5].flatMap(i=>content('ch'+i)).concat(content('practice')),cards:content('cards'),links:content('links'),lessons:content('lessons')}
- validate([...data.questions,...data.cards,...data.lessons])
+ const data={traps:content('traps'),coaching:content('coaching'),questions:[1,2,3,4,5].flatMap(i=>content('ch'+i)).concat(content('practice')),cards:content('cards'),links:content('links'),lessons:content('lessons')}
+ validate([...data.questions,...data.cards,...data.lessons,...Object.entries(data.coaching).flatMap(([id,v])=>Object.entries(v).map(([k,text])=>({id:id+k,text}))),...data.traps.flatMap(t=>['topic','ask','why','test','answer'].map(k=>({id:t.id+k,text:t[k]})))])
  if(process.exitCode)process.exit(1)
  const dist='node_modules/katex/dist/'
- const css=read(dist+'katex.min.css').replace(/url\((fonts\/[^)]+\.woff2)\) format\("woff2"\)[^;}]+/g,(_,file)=>'url(data:font/woff2;base64,'+fs.readFileSync(dist+file).toString('base64')+') format("woff2");')+'\n'+read('src/style.css')
+ const css=read(dist+'katex.min.css').replace(/url\((fonts\/[^)]+\.woff2)\) format\("woff2"\)[^;}]+/g,(_,file)=>'url(data:font/woff2;base64,'+fs.readFileSync(dist+file).toString('base64')+') format("woff2");')+'\n'+read('src/style.css')+'\n'+read('src/edition.css')
  if(css.includes('url(fonts/'))throw Error('unbundled fonts')
- const html=read('src/frame.html').replace('<!--style-->',()=>'<style>'+css+'</style>').replace('<!--app-->',()=>['<script>'+read(dist+'katex.min.js')+'</script>','<script>const DB='+JSON.stringify(data).replace(/</g,'\\u003c')+';\n'+['web','graphs','tax','app'].map(s=>read('src/'+s+'.js')).join('\n')+'</script>'].join('\n'))
+ const html=read('src/frame.html').replace('<!--style-->',()=>'<style>'+css+'</style>').replace('<!--app-->',()=>['<script>'+read(dist+'katex.min.js')+'</script>','<script>const DB='+JSON.stringify(data).replace(/</g,'\\u003c')+';\n'+['web','graphs','tax','solow','ramsey','dynamics','fourfive','labs','reader','app'].map(s=>read('src/'+s+'.js')).join('\n')+'</script>'].join('\n'))
  fs.writeFileSync('index.html',html)
 }

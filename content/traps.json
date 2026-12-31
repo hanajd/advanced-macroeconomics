@@ -1,0 +1,574 @@
+[
+  {
+    "id": "T01",
+    "topic": [
+      "资本弹性与交点",
+      "The exponent and the intersection"
+    ],
+    "ask": [
+      "索洛模型中 $f(k)=k^\\alpha$。固定 $s,n,g,\\delta$，将指数 $\\alpha$ 在区间 $(0,1)$ 内上调，会使所有正资本水平上的实际投资增加。",
+      "In the Solow model with $f(k)=k^\\alpha$, hold $s,n,g,\\delta$ fixed. Raising the exponent $\\alpha$ within $(0,1)$ increases actual investment at every positive capital stock."
+    ],
+    "truth": false,
+    "why": [
+      "对同一个 $k$ 求偏导，$\\partial(sk^\\alpha)/\\partial\\alpha=sk^\\alpha\\ln k$。取 $k=1/4$，把指数从 $1/2$ 提至 $3/4$，投资从 $s/2$ 降到 $s/(2\\sqrt2)$。曲线在 $k=1$ 相交，只有右侧上移。",
+      "At fixed $k$ the derivative is $\\partial(sk^\\alpha)/\\partial\\alpha=sk^\\alpha\\ln k$. At $k=1/4$, raising the exponent from $1/2$ to $3/4$ reduces investment from $s/2$ to $s/(2\\sqrt2)$. The curves cross at $k=1$ and only the part to the right moves up."
+    ],
+    "test": [
+      "若 $s/(n+g+\\delta)=1/2$，同样的指数变化使正稳态如何移动？若比值恰为 1 呢？",
+      "If $s/(n+g+\\delta)=1/2$, how does the positive steady state move under the same change? What if the ratio equals one?"
+    ],
+    "answer": [
+      "由 $k^*=[s/(n+g+\\delta)]^{1/(1-\\alpha)}$，幂次由 2 变为 4。比值为一半时，$k^*$ 从 $1/4$ 降至 $1/16$。比值为 1 时，两次都得到 $k^*=1$。",
+      "In $k^*=[s/(n+g+\\delta)]^{1/(1-\\alpha)}$ the exponent rises from two to four. With a ratio of one half, $k^*$ falls from $1/4$ to $1/16$. At a ratio of one, both choices give $k^*=1$."
+    ],
+    "ref": "1.3",
+    "card": "1-solow"
+  },
+  {
+    "id": "T02",
+    "topic": [
+      "储蓄与消费",
+      "Saving and consumption"
+    ],
+    "ask": [
+      "设 $f(k)=\\sqrt k$ 且 $n+g+\\delta=0.1$。只要新稳态产出更高，新稳态消费也会更高。",
+      "Let $f(k)=\\sqrt k$ and $n+g+\\delta=0.1$. A higher level of steady output always implies higher steady consumption."
+    ],
+    "truth": false,
+    "why": [
+      "正稳态满足 $s\\sqrt{k^*}=0.1k^*$，故 $y^*=10s$，$c^*=10s(1-s)$。将 $s$ 从 0.4 提至 0.7，产出从 4 增至 7，消费却从 2.4 降至 2.1。多出的产出不足以弥补留给消费的比例下降。",
+      "The positive steady state satisfies $s\\sqrt{k^*}=0.1k^*$, giving $y^*=10s$ and $c^*=10s(1-s)$. Raising $s$ from 0.4 to 0.7 increases output from 4 to 7 but lowers consumption from 2.4 to 2.1. The extra output cannot offset the smaller fraction consumed."
+    ],
+    "test": [
+      "从 $s=0.4$ 出发，另一个能维持原稳态消费的储蓄率是多少？哪个储蓄率使稳态消费最高？",
+      "Starting at $s=0.4$, which other saving rate preserves steady consumption? Which one maximizes it?"
+    ],
+    "answer": [
+      "解 $10s(1-s)=2.4$ 得 $s=0.4,0.6$。再令 $10(1-2s)=0$，因二阶导数为 $-20$，最大值在 $s=0.5$，此时 $c^*=2.5$。",
+      "Solving $10s(1-s)=2.4$ gives $s=0.4,0.6$. Set $10(1-2s)=0$. The second derivative is $-20$, so the maximum occurs at $s=0.5$, where $c^*=2.5$."
+    ],
+    "ref": "1.5",
+    "card": "1-golden"
+  },
+  {
+    "id": "T03",
+    "topic": [
+      "回报与净份额",
+      "Returns and the net share"
+    ],
+    "ask": [
+      "规模报酬不变，全部工资用于消费，资本总收入全部投资。若为 Cobb–Douglas 技术、$\\delta>0$ 且净产出为正，则在 $r>g_Y$ 的时段，资本净收入占净产出的份额下降。",
+      "With constant returns, all wages are consumed and all gross capital income is invested. Under Cobb–Douglas production with $\\delta>0$ and positive net output, the net capital share falls whenever $r>g_Y$."
+    ],
+    "truth": true,
+    "why": [
+      "由 $\\dot K=KF_K-\\delta K$ 得 $g_K=r$。因此 $z=K/Y$ 满足 $\\dot z/z=r-g_Y>0$。总资本份额为 $\\alpha$，净份额为 $\\eta_K=(\\alpha-\\delta z)/(1-\\delta z)$。其导数 $-\\delta(1-\\alpha)/(1-\\delta z)^2<0$，故资本产出比上升与净份额下降可以同时发生。",
+      "The law $\\dot K=KF_K-\\delta K$ gives $g_K=r$. Consequently $z=K/Y$ satisfies $\\dot z/z=r-g_Y>0$. The gross capital share is $\\alpha$ and the net share is $\\eta_K=(\\alpha-\\delta z)/(1-\\delta z)$. Its derivative is $-\\delta(1-\\alpha)/(1-\\delta z)^2<0$. Thus the capital-output ratio can rise while the net share falls."
+    ],
+    "test": [
+      "去掉折旧，再把工资中的一部分也用于储蓄。净份额和 $g_K=r$ 两个结论各自如何变化？",
+      "Remove depreciation and then save part of wages too. What changes for the net share and for the identity $g_K=r$?"
+    ],
+    "answer": [
+      "无折旧时净份额恒为 $\\alpha$。若再储蓄工资的比例 $p>0$，则 $\\dot K=KF_K+pwL$，故 $g_K=r+pwL/K$。正工资下，资本增速高于回报率。",
+      "Without depreciation the net share stays at $\\alpha$. If a fraction $p>0$ of wages is also saved, then $\\dot K=KF_K+pwL$, so $g_K=r+pwL/K$. Capital grows faster than its return when wages are positive."
+    ],
+    "ref": "1.10",
+    "card": "1-factor"
+  },
+  {
+    "id": "T04",
+    "topic": [
+      "同一误差进入两轴",
+      "One error on both axes"
+    ],
+    "ask": [
+      "设 $v_i-x_i^*=a+bx_i^*+\\varepsilon_i$，观测初值 $x_i=x_i^*+u_i$。三项 $x_i^*,u_i,\\varepsilon_i$ 两两不相关且方差有限，初值方差为正。若 $b=-1$，用 $v_i-x_i$ 对常数和 $x_i$ 回归，总体斜率仍为 $-1$。",
+      "Suppose $v_i-x_i^*=a+bx_i^*+\\varepsilon_i$ with observed initial income $x_i=x_i^*+u_i$. The three terms $x_i^*,u_i,\\varepsilon_i$ are pairwise uncorrelated with finite variances and positive initial variance. If $b=-1$, regressing $v_i-x_i$ on an intercept and $x_i$ still gives population slope $-1$."
+    ],
+    "truth": true,
+    "why": [
+      "代入真实初值，得 $v_i-x_i=a+bx_i+\\varepsilon_i-(1+b)u_i$。当 $b=-1$ 时，最后一项消失，剩余扰动与观测初值不相关。图上一个误差带来的位移是 $(u_i,-u_i)$，正好沿斜率为负一的直线。",
+      "Substituting for true initial income gives $v_i-x_i=a+bx_i+\\varepsilon_i-(1+b)u_i$. At $b=-1$ the last term vanishes and the remaining disturbance is uncorrelated with observed initial income. The displacement $(u_i,-u_i)$ lies along a line of slope minus one."
+    ],
+    "test": [
+      "若 $b=-0.4$，真实初值与初期误差方差相等，总体斜率是多少？",
+      "If $b=-0.4$ and the true initial value and its measurement error have equal variances, what is the population slope?"
+    ],
+    "answer": [
+      "观测初值的方差有一半来自误差。取两边与 $x_i$ 的协方差，再除以 $\\operatorname{Var}(x_i)$，得到 $b-(1+b)/2=-0.7$。",
+      "Error accounts for half the variance of the observed initial value. Take the covariance with $x_i$ and divide by $\\operatorname{Var}(x_i)$ to obtain $b-(1+b)/2=-0.7$."
+    ],
+    "ref": "1.16",
+    "card": "1-regression"
+  },
+  {
+    "id": "T05",
+    "topic": [
+      "财富税的计税基数",
+      "The wealth tax base"
+    ],
+    "ask": [
+      "连续时间下 $u'(C)=C^{-\\theta}$，$\\theta>0$，利率局部有界，选择为内点。只要提前公布一次性财富征收，征收当天消费就连续。",
+      "In continuous time let $u'(C)=C^{-\\theta}$ with $\\theta>0$, locally bounded interest rates and an interior optimum. Advance notice of a one-time wealth levy always makes consumption continuous on the collection date."
+    ],
+    "truth": false,
+    "why": [
+      "若征收本人财富的一半，多存 1 单位只能带过征收日半单位。跨过该时点的最优条件为 $C_-^{-\\theta}=\\tfrac12 C_+^{-\\theta}$，所以 $C_+/C_-=2^{-1/\\theta}<1$。公告消除了意外，却没有消除边际损失。",
+      "A levy on half of personal wealth leaves only half of each extra unit saved. The optimum across the date satisfies $C_-^{-\\theta}=\\tfrac12 C_+^{-\\theta}$, so $C_+/C_-=2^{-1/\\theta}<1$. Advance notice removes surprise but leaves the marginal loss intact."
+    ],
+    "test": [
+      "改征每户平均财富的一半，单户把平均数视为给定。若 $\\theta=2$，两种税制下的消费比各是多少？",
+      "Instead charge each household half of average wealth, taking the average as given. At $\\theta=2$, what is the consumption ratio under each scheme?"
+    ],
+    "answer": [
+      "按本人财富征收时为 $1/\\sqrt2$。按平均财富征收时，个人多存 1 单位可以全额带到征收日后，$u'(C_-)=u'(C_+)$，消费比为 1。税款金额相同也可能产生不同的边际激励。",
+      "The personal levy gives $1/\\sqrt2$. With the average levy, an extra unit saved survives in full, so $u'(C_-)=u'(C_+)$ and the ratio is one. Equal tax bills can imply different marginal incentives."
+    ],
+    "ref": "2.3",
+    "card": "2-jump"
+  },
+  {
+    "id": "T06",
+    "topic": [
+      "税率变动时的切线",
+      "Slopes on the tax date"
+    ],
+    "ask": [
+      "无折旧的 Ramsey 经济预告从 $t_1$ 起征收资本收益税 $0<\\tau<1$，收入全部按总额返还。若无其他冲击且消费为内点，则实施时 $\\dot k$ 连续，$\\dot c$ 可以跳变。",
+      "In a Ramsey economy without depreciation, a capital income tax beginning at $t_1$ is announced in advance at rate $0<\\tau<1$ with all proceeds rebated lump sum. With no other shocks and interior consumption, $\\dot k$ is continuous on implementation while $\\dot c$ can jump."
+    ],
+    "truth": true,
+    "why": [
+      "有限流量税在趋于零的时间内不没收离散财富，故 $c,k$ 连续。返还使资源式 $\\dot k=f(k)-(n+g)k-c$ 保持不变。Euler 方程中的私人回报却从 $f'(k)$ 降至 $(1-\\tau)f'(k)$，故 $\\dot c$ 的右极限减左极限为 $-\\tau f'(k)c/\\theta$。",
+      "A bounded flow tax removes no discrete wealth over a vanishing interval, so $c,k$ are continuous. Rebating the proceeds preserves $\\dot k=f(k)-(n+g)k-c$. The private return in the Euler equation falls from $f'(k)$ to $(1-\\tau)f'(k)$. The right limit of $\\dot c$ minus its left limit is $-\\tau f'(k)c/\\theta$."
+    ],
+    "test": [
+      "设 $\\tau=0.2$、$f'(k(t_1))=0.1$、$\\theta=2$。消费增长率的左右极限相差多少？这能否说明公告时消费也连续？",
+      "Let $\\tau=0.2$, $f'(k(t_1))=0.1$ and $\\theta=2$. How much does consumption growth change across implementation? Does this imply continuity at the announcement?"
+    ],
+    "answer": [
+      "增长率下降 $0.2\\times0.1/2=0.01$，即 1 个百分点。公告带来新信息，原消费计划需要重新选择。上述边际衔接只约束已知的实施日。",
+      "Growth falls by $0.2\\times0.1/2=0.01$, or one percentage point. The announcement brings new information and prompts replanning. The marginal matching argument applies to the anticipated implementation date only."
+    ],
+    "ref": "2.11",
+    "card": "2-jump"
+  },
+  {
+    "id": "T07",
+    "topic": [
+      "离散时间的稀释",
+      "Dilution in discrete time"
+    ],
+    "ask": [
+      "假设集约生产函数 $f$ 严格凹且存在内点黄金律。资本积累满足 $K_{t+1}=(1-\\delta)K_t+sY_t$，人口和技术的毛增长因子分别为 $1+n,1+g$。即使两者都按固定速率增长，离散时间的黄金律边际产出也包含交叉项 $ng$。",
+      "Assume a strictly concave intensive production function $f$ and an interior golden rule. Under $K_{t+1}=(1-\\delta)K_t+sY_t$, the gross growth factors of population and technology are $1+n,1+g$. Even when both grow at fixed rates, the discrete-time golden-rule marginal product includes the cross term $ng$."
+    ],
+    "truth": true,
+    "why": [
+      "保持 $k$ 不变需要总资本乘以 $(1+n)(1+g)$。减去保留下来的比例 $1-\\delta$，得持平投资系数 $n+g+ng+\\delta$。从 $f(k)$ 减去相应持平投资并对资本求导，最优条件就是 $f'(k_{\\mathrm{GR}})=n+g+ng+\\delta$。",
+      "Holding $k$ fixed requires multiplying aggregate capital by $(1+n)(1+g)$. Subtract the retained fraction $1-\\delta$ to get the break-even coefficient $n+g+ng+\\delta$. Deduct break-even investment from $f(k)$ and differentiate with respect to capital to obtain $f'(k_{\\mathrm{GR}})=n+g+ng+\\delta$."
+    ],
+    "test": [
+      "若 $n=0.1,g=0.2,\\delta=0.05$ 且 $f(k)=\\sqrt k$，漏掉交叉项会高估还是低估黄金律资本？",
+      "For $n=0.1,g=0.2,\\delta=0.05$ and $f(k)=\\sqrt k$, does dropping the cross term overstate or understate golden-rule capital?"
+    ],
+    "answer": [
+      "正确条件为 $1/(2\\sqrt k)=0.37$，解得 $k=1/0.74^2\\approx1.83$。漏项后得到 $1/0.70^2\\approx2.04$，高估了黄金律资本。",
+      "The correct equation is $1/(2\\sqrt k)=0.37$, giving $k=1/0.74^2\\approx1.83$. Omitting the cross term gives $1/0.70^2\\approx2.04$ and overstates golden-rule capital."
+    ],
+    "ref": "2.15",
+    "card": "2-discrete"
+  },
+  {
+    "id": "T08",
+    "topic": [
+      "强制储蓄的抵消",
+      "Offsetting mandatory saving"
+    ],
+    "ask": [
+      "两期 Diamond 模型取 $A=1$，效用为 $\\ln C_{1,t}+\\ln C_{2,t+1}/(1+\\rho)$。完全积累制按市场回报兑付。即使私人储蓄不得为负，提高缴费 $T$ 也总会被私人储蓄等额抵消。",
+      "In a two-period Diamond model take $A=1$ with utility $\\ln C_{1,t}+\\ln C_{2,t+1}/(1+\\rho)$. A funded pension pays the market return. Even if private saving must be nonnegative, an increase in contributions $T$ is always offset one for one."
+    ],
+    "truth": false,
+    "why": [
+      "退休收入取决于总储蓄 $S_t+T$。内点一阶条件给出 $S_t+T=w_t/(2+\\rho)$。私人储蓄非负还要求 $S_t+T\\ge T$。若 $w_t=3,\\rho=1,T=1.2$，目标总储蓄只有 1，抵消需要 $S_t=-0.2$，因而不可行。",
+      "Retirement income depends on total saving $S_t+T$. The interior condition gives $S_t+T=w_t/(2+\\rho)$. Nonnegative private saving also requires $S_t+T\\ge T$. For $w_t=3,\\rho=1,T=1.2$, desired total saving is only one. Full offset would require $S_t=-0.2$, which is infeasible."
+    ],
+    "test": [
+      "沿用上述工资和偏好，先将缴费从 0.4 提至 0.9，再提至 1.2。总储蓄分别是多少？",
+      "With those wages and preferences, raise the contribution from 0.4 to 0.9 and then to 1.2. What is total saving at each step?"
+    ],
+    "answer": [
+      "由严格凹性和下界，总储蓄为 $\\max\\{T,1\\}$，依次为 1、1、1.2。私人储蓄依次为 0.6、0.1、0。只有前一次调整完全抵消。",
+      "Strict concavity and the lower bound give total saving $\\max\\{T,1\\}$, hence 1, 1 and 1.2. Private saving is 0.6, 0.1 and 0. Only the first change is fully offset."
+    ],
+    "ref": "2.17",
+    "card": "2-diamond"
+  },
+  {
+    "id": "T09",
+    "topic": [
+      "零线与经济位置",
+      "Nullclines and the state"
+    ],
+    "ask": [
+      "双部门研发模型初始处于平衡增长路径，$\\beta+\\theta<1$，$n>0$。单独提高研发使用的资本份额 $a_K$，会使 $\\dot g_A=0$ 线向下移动。",
+      "Start on a balanced growth path in the two-sector R&D model with $\\beta+\\theta<1$ and $n>0$. Raising only the capital share used for research $a_K$ shifts the $\\dot g_A=0$ locus down."
+    ],
+    "truth": false,
+    "why": [
+      "冲击后的零线仍是 $g_K=[(1-\\theta)g_A-\\gamma n]/\\beta$，其中没有 $a_K$。当期存量连续，但 $g_A$ 乘以 $(a_K^+/a_K^-)^\\beta$，而 $g_K$ 乘以 $[(1-a_K^+)/(1-a_K^-)]^\\alpha$。若 $\\alpha>0$，经济的位置向右下跳。",
+      "The post-shock locus is still $g_K=[(1-\\theta)g_A-\\gamma n]/\\beta$, which contains no $a_K$. Stocks are continuous, yet $g_A$ is multiplied by $(a_K^+/a_K^-)^\\beta$ and $g_K$ by $[(1-a_K^+)/(1-a_K^-)]^\\alpha$. For $\\alpha>0$, the point representing the economy jumps down and to the right."
+    ],
+    "test": [
+      "改为只提高 $n$，并令 $\\gamma=0$。经济位置与两条零线怎样变动？",
+      "Instead raise only $n$ and set $\\gamma=0$. What happens to the point and to each nullcline?"
+    ],
+    "answer": [
+      "给定存量，两个增长率的水平式都不含 $n$，所以点不跳。$\\dot g_K=0$ 线为 $g_K=g_A+n$，随人口增速上移。因 $\\gamma=0$，另一条线保持原位。",
+      "At fixed stocks neither growth-rate formula contains $n$, so the point stays put. The $\\dot g_K=0$ locus is $g_K=g_A+n$ and moves up with population growth. Since $\\gamma=0$, the other locus stays put."
+    ],
+    "ref": "3.3",
+    "card": "3-growthphase"
+  },
+  {
+    "id": "T10",
+    "topic": [
+      "重合零线与共同增速",
+      "Coincident nullclines"
+    ],
+    "ask": [
+      "双部门研发模型中 $\\beta+\\theta=1$、$n=0$、$\\beta>0$、$0<\\alpha<1$。即使两条增长率零线重合，给定正的生产参数、严格介于零和一之间的部门份额和劳动总量后，正的共同增长率仍唯一。",
+      "In the two-sector R&D model let $\\beta+\\theta=1$, $n=0$, $\\beta>0$ and $0<\\alpha<1$. Even when the growth-rate nullclines coincide, fixed positive productivity parameters, interior sector shares and a given labor force select a unique positive common growth rate."
+    ],
+    "truth": true,
+    "why": [
+      "由积累式，$g_K=c_KL^{1-\\alpha}(A/K)^{1-\\alpha}$，$g_A=c_AL^\\gamma(A/K)^{-\\beta}$，其中 $c_K=s(1-a_K)^\\alpha(1-a_L)^{1-\\alpha}$，$c_A=Ba_K^\\beta a_L^\\gamma$。随 $A/K$ 从零增至无穷，前式从零升至无穷，后式从无穷降至零。两式只能相等一次。",
+      "The accumulation laws imply $g_K=c_KL^{1-\\alpha}(A/K)^{1-\\alpha}$ and $g_A=c_AL^\\gamma(A/K)^{-\\beta}$, where $c_K=s(1-a_K)^\\alpha(1-a_L)^{1-\\alpha}$ and $c_A=Ba_K^\\beta a_L^\\gamma$. As $A/K$ ranges from zero to infinity, the former rises from zero to infinity and the latter falls from infinity to zero. They coincide exactly once."
+    ],
+    "test": [
+      "若 $c_KL^{1-\\alpha}=2$、$c_AL^\\gamma=8$、$\\alpha=\\beta=1/2$，从 $A/K=1$ 出发，该比值如何调整？",
+      "Let $c_KL^{1-\\alpha}=2$, $c_AL^\\gamma=8$ and $\\alpha=\\beta=1/2$. Starting from $A/K=1$, which way does the ratio move?"
+    ],
+    "answer": [
+      "起初 $g_A-g_K=8-2=6>0$，故 $A/K$ 上升。解 $2\\sqrt{A/K}=8/\\sqrt{A/K}$ 得 $A/K=4$，此时两者增速均为 4。超过该比值时增长率之差反号。",
+      "Initially $g_A-g_K=8-2=6>0$, so $A/K$ rises. Solving $2\\sqrt{A/K}=8/\\sqrt{A/K}$ gives $A/K=4$ and a common growth rate of four. Above this ratio the growth differential changes sign."
+    ],
+    "ref": "3.5",
+    "card": "3-twosector"
+  },
+  {
+    "id": "T11",
+    "topic": [
+      "相图方向与切线斜率",
+      "Direction and tangent slope"
+    ],
+    "ask": [
+      "以知识增速 $g_A$ 为横轴、资本增速 $g_K$ 为纵轴。在 $\\beta+\\theta=1$、$n>0$ 的研发模型中，若两条零线平行且带内两个增长率都上升，则带内每条轨迹的切线斜率处处为 1。",
+      "Plot knowledge growth $g_A$ horizontally and capital growth $g_K$ vertically. In the R&D model with $\\beta+\\theta=1$ and $n>0$, parallel nullclines and two rising growth rates between them imply that every trajectory inside the strip has slope one throughout."
+    ],
+    "truth": false,
+    "why": [
+      "运动方程为 $\\dot g_A=g_A[\\beta g_K+\\gamma n-(1-\\theta)g_A]$ 和 $\\dot g_K=(1-\\alpha)g_K(g_A+n-g_K)$。取 $(\\alpha,\\beta,\\theta,\\gamma,n)=(0.5,0.4,0.6,0.4,2)$。在 $(g_A,g_K)=(1,1)$ 处，$\\dot g_A=1(0.4+0.8-0.4)=0.8$，$\\dot g_K=0.5(1+2-1)=1$。两者均正，斜率却是 $\\dot g_K/\\dot g_A=1.25$。方向只能确定斜率的符号。",
+      "The laws of motion are $\\dot g_A=g_A[\\beta g_K+\\gamma n-(1-\\theta)g_A]$ and $\\dot g_K=(1-\\alpha)g_K(g_A+n-g_K)$. Take $(\\alpha,\\beta,\\theta,\\gamma,n)=(0.5,0.4,0.6,0.4,2)$. At $(g_A,g_K)=(1,1)$ the laws give $\\dot g_A=1(0.4+0.8-0.4)=0.8$ and $\\dot g_K=0.5(1+2-1)=1$. Both derivatives are positive, yet the slope is $\\dot g_K/\\dot g_A=1.25$. The direction alone determines only its sign."
+    ],
+    "test": [
+      "同一组参数下，若起点是 $(g_A,g_K)=(0.15,3)$，最初朝哪走？穿过上边界时切线怎样？",
+      "Under the same parameters, start at $(g_A,g_K)=(0.15,3)$. Which way does the point move initially? What is the tangent at the upper boundary?"
+    ],
+    "answer": [
+      "上界为 $g_K=g_A+2$，起点在上方。代入得 $\\dot g_A=0.291$、$\\dot g_K=-1.275$，先向右下。到达上界时 $\\dot g_K=0$ 而 $\\dot g_A>0$，切线水平，随后进入两个增长率都上升的区域。",
+      "The upper boundary is $g_K=g_A+2$ and the starting point lies above it. Substitution gives $\\dot g_A=0.291$ and $\\dot g_K=-1.275$, so the point moves down and right. At the boundary $\\dot g_K=0$ while $\\dot g_A>0$. The tangent is horizontal and the point then enters the strip."
+    ],
+    "ref": "3.6",
+    "card": "3-growthphase"
+  },
+  {
+    "id": "T12",
+    "topic": [
+      "私人边际产出",
+      "Private marginal product"
+    ],
+    "ask": [
+      "干中学模型中 $Y_i=K_i^\\alpha(AL_i)^{1-\\alpha}$、$A=BK$、$0<\\alpha<1$，无折旧。企业把技术视为给定。由于总产出满足 $Y=(BL)^{1-\\alpha}K$，竞争利率就等于 $(BL)^{1-\\alpha}$。",
+      "In a learning-by-doing model let $Y_i=K_i^\\alpha(AL_i)^{1-\\alpha}$, $A=BK$ and $0<\\alpha<1$ with no depreciation. Firms take technology as given. Since aggregate output is $Y=(BL)^{1-\\alpha}K$, the competitive interest rate equals $(BL)^{1-\\alpha}$."
+    ],
+    "truth": false,
+    "why": [
+      "企业先固定 $A$ 对自身资本求导，得到 $\\alpha K_i^{\\alpha-1}(AL_i)^{1-\\alpha}$。再代入 $K_i/L_i=K/L$ 和 $A=BK$，得 $r=\\alpha(BL)^{1-\\alpha}$。直接对总量式求导计入了技术外部性，所得是社会回报。",
+      "A firm holds $A$ fixed and differentiates with respect to its own capital, obtaining $\\alpha K_i^{\\alpha-1}(AL_i)^{1-\\alpha}$. Substitute $K_i/L_i=K/L$ and $A=BK$ to get $r=\\alpha(BL)^{1-\\alpha}$. Differentiating the aggregate relation directly includes the technology externality and gives the social return."
+    ],
+    "test": [
+      "取 $(BL)^{1-\\alpha}=0.12$、$\\alpha=1/2$、$\\rho=0.02$、$\\theta=2$。内点均衡和规划者的消费年增速相差多少？",
+      "Let $(BL)^{1-\\alpha}=0.12$, $\\alpha=1/2$, $\\rho=0.02$ and $\\theta=2$. How far apart are annual consumption growth rates in the interior competitive and planner solutions?"
+    ],
+    "answer": [
+      "私人回报为 0.06，社会回报为 0.12。分别代入 Euler 方程，得到 $(0.06-0.02)/2=0.02$ 和 $(0.12-0.02)/2=0.05$，相差 3 个百分点。",
+      "The private return is 0.06 and the social return is 0.12. Substitution in the Euler equations gives $(0.06-0.02)/2=0.02$ and $(0.12-0.02)/2=0.05$, a difference of three percentage points."
+    ],
+    "ref": "3.12",
+    "card": "3-learning"
+  },
+  {
+    "id": "T13",
+    "topic": [
+      "两种资本的相对偏差",
+      "Relative capital gaps"
+    ],
+    "ask": [
+      "产出为 $y=k^\\alpha h^\\beta$，两种资本由同一产出按各自固定比例积累，折旧率相同，且 $\\alpha,\\beta>0$、$\\alpha+\\beta<1$。把各自存量除以其正稳态值，记 $x=k/k^*,z=h/h^*$，则 $x-z$ 以常数速率 $n+g+\\delta>0$ 指数衰减。",
+      "Output is $y=k^\\alpha h^\\beta$. Both capital stocks accumulate from fixed shares of this output and depreciate at the same rate, with $\\alpha,\\beta>0$ and $\\alpha+\\beta<1$. Normalize by the positive steady state as $x=k/k^*,z=h/h^*$. Then $x-z$ decays exponentially at the constant rate $n+g+\\delta>0$."
+    ],
+    "truth": true,
+    "why": [
+      "利用两条稳态条件，得 $\\dot x=(n+g+\\delta)(x^\\alpha z^\\beta-x)$ 和 $\\dot z=(n+g+\\delta)(x^\\alpha z^\\beta-z)$。相减后共同产出项消掉，故 $x(t)-z(t)=[x(0)-z(0)]e^{-(n+g+\\delta)t}$。",
+      "The steady-state conditions give $\\dot x=(n+g+\\delta)(x^\\alpha z^\\beta-x)$ and $\\dot z=(n+g+\\delta)(x^\\alpha z^\\beta-z)$. Subtraction eliminates the common output term, yielding $x(t)-z(t)=[x(0)-z(0)]e^{-(n+g+\\delta)t}$."
+    ],
+    "test": [
+      "若初始 $x=z=1/2$，上述差值一直为零。经济是否已经达到稳态？",
+      "If initially $x=z=1/2$, the difference remains zero. Is the economy already at its steady state?"
+    ],
+    "answer": [
+      "还没有。由于 $(1/2)^{\\alpha+\\beta}>1/2$，两个导数都为正。相对偏差之差为零只说明两者在同一比例上，沿对角线的运动还要另查。",
+      "No. Since $(1/2)^{\\alpha+\\beta}>1/2$, both derivatives are positive. A zero gap only places the two normalized stocks at the same proportion. Motion along the diagonal still has to be checked."
+    ],
+    "ref": "4.5",
+    "card": "4-positive"
+  },
+  {
+    "id": "T14",
+    "topic": [
+      "储蓄冲击的先后次序",
+      "Timing after a saving shock"
+    ],
+    "ask": [
+      "在独立教育部门模型中，教育产出取决于两种资本和有效劳动，部门分配比例固定，经济原处于正稳态。只永久提高物质资本储蓄率 $s$，两种标准化存量 $k,h$ 的右导数会在冲击时同时变为正。",
+      "A separate education sector uses both capital stocks and effective labor with fixed sectoral allocations. The economy begins at a positive steady state. A permanent increase in physical saving $s$ alone makes the right derivatives of both normalized stocks $k,h$ immediately positive."
+    ],
+    "truth": false,
+    "why": [
+      "存量连续，新储蓄率使 $\\dot k(0^+)=(s^+-s^-)Y(0)/(A(0)L(0))>0$。教育方程 $\\dot h=Ba_K^\\gamma a_H^\\phi k^\\gamma h^\\phi-(n+g+\\delta_H)h$ 没有 $s$，所以 $\\dot h(0^+)=0$。",
+      "Stocks are continuous and higher saving gives $\\dot k(0^+)=(s^+-s^-)Y(0)/(A(0)L(0))>0$. The education law $\\dot h=Ba_K^\\gamma a_H^\\phi k^\\gamma h^\\phi-(n+g+\\delta_H)h$ contains no $s$, so $\\dot h(0^+)=0$."
+    ],
+    "test": [
+      "如果 $\\gamma>0$，怎样判断 $h$ 随后向上还是向下弯？",
+      "If $\\gamma>0$, how can we tell whether $h$ bends upward or downward next?"
+    ],
+    "answer": [
+      "对教育方程按时间求导。在冲击右侧，含 $\\dot h$ 的项都消失，留下 $\\ddot h(0^+)=Ba_K^\\gamma a_H^\\phi\\gamma k^{\\gamma-1}h^\\phi\\dot k(0^+)>0$。人力资本从水平切线开始向上弯。",
+      "Differentiate the education law in time. Just after the shock all terms involving $\\dot h$ vanish, leaving $\\ddot h(0^+)=Ba_K^\\gamma a_H^\\phi\\gamma k^{\\gamma-1}h^\\phi\\dot k(0^+)>0$. Human capital starts with a horizontal tangent and bends upward."
+    ],
+    "ref": "4.8",
+    "card": "4-positive"
+  },
+  {
+    "id": "T15",
+    "topic": [
+      "遗漏的基础设施",
+      "Omitted infrastructure"
+    ],
+    "ask": [
+      "设 $y_i=a+b(SI_i^A+SI_i^B)+e_i$。各变量二阶矩有限，$\\operatorname{Var}(SI^A)>0$，且 $SI^A$ 与 $SI^B,e$ 分别不相关。仅用常数和 $SI^A$ 回归，仍能得到总体斜率 $b$。",
+      "Suppose $y_i=a+b(SI_i^A+SI_i^B)+e_i$. All second moments are finite, $\\operatorname{Var}(SI^A)>0$, and $SI^A$ is uncorrelated with each of $SI^B,e$. Regressing on an intercept and $SI^A$ alone still gives population slope $b$."
+    ],
+    "truth": true,
+    "why": [
+      "取与可观测部分的协方差。遗漏部分及误差均不贡献协方差，故 $\\operatorname{Cov}(SI^A,y)=b\\operatorname{Var}(SI^A)$。除以解释变量方差即可。这一步只确定总体线性投影，不足以保证有限样本无偏。",
+      "Take covariance with the observed component. The omitted component and error contribute nothing, so $\\operatorname{Cov}(SI^A,y)=b\\operatorname{Var}(SI^A)$. Divide by the regressor variance. This identifies the population linear projection but does not guarantee finite-sample unbiasedness."
+    ],
+    "test": [
+      "若改为 $\\operatorname{Cov}(SI^A,SI^B)=0.5$、$\\operatorname{Var}(SI^A)=2$、$b=-0.8$，并保持 $SI^A$ 与误差不相关，观测斜率是多少？",
+      "Instead let $\\operatorname{Cov}(SI^A,SI^B)=0.5$, $\\operatorname{Var}(SI^A)=2$ and $b=-0.8$, keeping $SI^A$ uncorrelated with the error. What is the population slope on the observed part?"
+    ],
+    "answer": [
+      "遗漏变量项为 $b\\operatorname{Cov}(SI^A,SI^B)/\\operatorname{Var}(SI^A)=-0.2$，故斜率为 $-1$。两部分正相关而真实效应为负时，估计会更负。",
+      "The omitted-variable term is $b\\operatorname{Cov}(SI^A,SI^B)/\\operatorname{Var}(SI^A)=-0.2$, so the slope is $-1$. Positive correlation between components makes a negative effect look more negative."
+    ],
+    "ref": "4.10",
+    "card": "4-ols"
+  },
+  {
+    "id": "T16",
+    "topic": [
+      "追赶与截面离散",
+      "Catch-up and dispersion"
+    ],
+    "ask": [
+      "令 $\\Delta y_i=y_i(t)-y_i(0)$ 为一国对数收入的变化。各国满足 $\\Delta y_i=\\alpha+\\beta y_i(0)+e_i$，其中 $e_i$ 与初值不相关，各项方差有限且初值方差为正。只要 $-1<\\beta<0$，终期对数收入的截面方差就一定更小。",
+      "Let $\\Delta y_i=y_i(t)-y_i(0)$ be the change in a country’s log income. Countries satisfy $\\Delta y_i=\\alpha+\\beta y_i(0)+e_i$, where $e_i$ is uncorrelated with initial income, variances are finite and initial variance is positive. Whenever $-1<\\beta<0$, the cross-sectional variance of final log income must be smaller."
+    ],
+    "truth": false,
+    "why": [
+      "把初值加回，得到 $y_i(t)=\\alpha+(1+\\beta)y_i(0)+e_i$。若 $\\beta=-0.5$，初值和扰动的方差均为 1，终期方差为 $0.5^2+1=1.25$。初始差距的影响变弱，新增冲击仍可能扩大横截面差异。",
+      "Adding back initial income gives $y_i(t)=\\alpha+(1+\\beta)y_i(0)+e_i$. With $\\beta=-0.5$ and both initial and shock variances equal to one, final variance is $0.5^2+1=1.25$. Initial differences matter less, yet new shocks can widen the cross section."
+    ],
+    "test": [
+      "沿用这个斜率和初值方差。要使方差严格下降，扰动方差最多能有多大？",
+      "Keep this slope and initial variance. What bound on shock variance ensures a strict decline in dispersion?"
+    ],
+    "answer": [
+      "必须有 $0.25+\\operatorname{Var}(e_i)<1$，即 $\\operatorname{Var}(e_i)<0.75$。临界值 0.75 是上确界，达到该值时方差持平。",
+      "We need $0.25+\\operatorname{Var}(e_i)<1$, equivalently $\\operatorname{Var}(e_i)<0.75$. The cutoff 0.75 is a supremum. At equality the variance stays unchanged."
+    ],
+    "ref": "4.12",
+    "card": "4-convergence"
+  },
+  {
+    "id": "T17",
+    "topic": [
+      "对数预测与水平预测",
+      "Forecasting logs and levels"
+    ],
+    "ask": [
+      "技术满足 $\\ln A_t=\\bar A+gt+\\widetilde A_t$，其中 $\\widetilde A_t=\\rho_A\\widetilde A_{t-1}+\\varepsilon_{A,t}$，未来创新的条件均值为零。只要期望存在，就有 $E_0[A_1]=\\exp(E_0[\\ln A_1])$。",
+      "Technology satisfies $\\ln A_t=\\bar A+gt+\\widetilde A_t$, with $\\widetilde A_t=\\rho_A\\widetilde A_{t-1}+\\varepsilon_{A,t}$ and innovations of conditional mean zero. Whenever expectations exist, $E_0[A_1]=\\exp(E_0[\\ln A_1])$."
+    ],
+    "truth": false,
+    "why": [
+      "令 $m=\\bar A+g+\\rho_A(\\ln A_0-\\bar A)$。若 $\\varepsilon_{A,1}$ 条件等概率地取 $\\ln 2$ 和 $-\\ln 2$，则 $E_0[\\ln A_1]=m$，但 $E_0[A_1]=e^m(2+1/2)/2=1.25e^m$。高低两支在对数上对称，在水平上并不对称。",
+      "Write $m=\\bar A+g+\\rho_A(\\ln A_0-\\bar A)$. If $\\varepsilon_{A,1}$ takes $\\ln 2$ and $-\\ln 2$ with equal conditional probabilities, then $E_0[\\ln A_1]=m$, yet $E_0[A_1]=e^m(2+1/2)/2=1.25e^m$. Symmetric log innovations have asymmetric effects on levels."
+    ],
+    "test": [
+      "若 $\\rho_A=0$ 而上述创新仍在，等式能成立吗？什么条件下可以取等？",
+      "Does setting $\\rho_A=0$ restore equality if the same innovation remains? When can equality hold?"
+    ],
+    "answer": [
+      "此时 $m=\\bar A+g$，但两支加权后仍多出系数 1.25。由指数函数严格凸，只有给定第 0 期信息后 $\\ln A_1$ 几乎必然为一个已知值时，才有等号。",
+      "Now $m=\\bar A+g$, but averaging across the two outcomes still gives the factor 1.25. Strict convexity of the exponential yields equality only if $\\ln A_1$ is almost surely known given date-zero information."
+    ],
+    "ref": "5.3",
+    "card": "5-ar"
+  },
+  {
+    "id": "T18",
+    "topic": [
+      "利率风险与收入时点",
+      "Interest risk and income timing"
+    ],
+    "ask": [
+      "个人在利率实现前选 $C_1$，效用为 $\\ln C_1+E[\\ln C_2]$。收入只有第一期的 $Y_1>0$，且 $1+r>0$、$E|\\ln(1+r)|<\\infty$。把确定利率换成同均值的随机利率，不改变最优 $C_1$。",
+      "Before the interest rate is known, choose $C_1$ to maximize $\\ln C_1+E[\\ln C_2]$. Income consists only of $Y_1>0$ at date one, with $1+r>0$ and $E|\\ln(1+r)|<\\infty$. Replacing a certain rate by a random rate of the same mean leaves optimal $C_1$ unchanged."
+    ],
+    "truth": true,
+    "why": [
+      "由 $C_2=(1+r)(Y_1-C_1)$，目标分解为 $\\ln C_1+\\ln(Y_1-C_1)+E[\\ln(1+r)]$。最后一项与决策无关。前两项严格凹，一阶条件 $1/C_1=1/(Y_1-C_1)$ 给出 $C_1=Y_1/2$。利率风险仍会改变期望效用。",
+      "From $C_2=(1+r)(Y_1-C_1)$ the objective becomes $\\ln C_1+\\ln(Y_1-C_1)+E[\\ln(1+r)]$. Its last term is independent of the decision. The first two terms are strictly concave and $1/C_1=1/(Y_1-C_1)$ gives $C_1=Y_1/2$. Interest rate risk can still change expected utility."
+    ],
+    "test": [
+      "改成收入只有第二期的 $Y_2=2$。毛回报等概率取 $1/2$ 和 $3/2$。与毛回报恒为 1 相比，最优借款增加还是减少？",
+      "Now income consists only of $Y_2=2$ at date two. The gross return equals $1/2$ or $3/2$ with equal probability. Relative to a constant gross return of one, does optimal borrowing rise or fall?"
+    ],
+    "answer": [
+      "确定时 $C_1=1$。在该点，预期边际还款成本为 $\\tfrac12[(1/2)/(3/2)+(3/2)/(1/2)]=5/3$，高于当前边际效用 1。目标严格凹且该点可行，故新最优 $C_1$ 小于 1，借款减少。",
+      "Under certainty $C_1=1$. At that point expected marginal repayment cost is $\\tfrac12[(1/2)/(3/2)+(3/2)/(1/2)]=5/3$, exceeding current marginal utility of one. Strict concavity and feasibility at that point imply optimal $C_1$ below one, so borrowing falls."
+    ],
+    "ref": "5.6",
+    "card": "5-risk"
+  },
+  {
+    "id": "T19",
+    "topic": [
+      "未来技术与 Euler 方程",
+      "Future technology in the Euler equation"
+    ],
+    "ask": [
+      "竞争定价、完全折旧、无政府购买，正的当期技术在决策前可见，$Y_t=K_t^\\alpha(A_t\\ell_t N_t)^{1-\\alpha}$。若采用固定储蓄份额 $K_{t+1}=sY_t$、$0<s<1$，人口按 $e^n$ 增长，则 $(1+r_{t+1})/c_{t+1}$ 在第 $t$ 期即可确定，即使下期技术仍随机。",
+      "With competitive pricing, positive current technology observed before decisions, full depreciation and no government purchases, let $Y_t=K_t^\\alpha(A_t\\ell_t N_t)^{1-\\alpha}$. Under fixed saving $K_{t+1}=sY_t$ with $0<s<1$ and population growth factor $e^n$, the ratio $(1+r_{t+1})/c_{t+1}$ is known at date $t$ even if next period’s technology is random."
+    ],
+    "truth": true,
+    "why": [
+      "完全折旧给出 $1+r_{t+1}=\\alpha Y_{t+1}/K_{t+1}$。人均消费为 $c_{t+1}=(1-s)Y_{t+1}/N_{t+1}$。相除时每种状态的产出都消去，结果为 $\\alpha e^n N_t/[(1-s)sY_t]$，无需先预测下期产出。",
+      "Full depreciation gives $1+r_{t+1}=\\alpha Y_{t+1}/K_{t+1}$. Consumption per person is $c_{t+1}=(1-s)Y_{t+1}/N_{t+1}$. Taking their ratio cancels output in every state, leaving $\\alpha e^n N_t/[(1-s)sY_t]$. No forecast of next period’s output is required."
+    ],
+    "test": [
+      "若 $0<\\delta<1$，仍将产出的固定份额 $s$ 用于总投资，原先的消去步骤还成立吗？",
+      "If $0<\\delta<1$ and a fixed share $s$ of output still goes to gross investment, does the same cancellation work?"
+    ],
+    "answer": [
+      "此时 $K_{t+1}=(1-\\delta)K_t+sY_t$。总回报多了 $1-\\delta$，相除后便多出 $(1-\\delta)N_{t+1}/[(1-s)Y_{t+1}]$。若下期产出仍不确定，该项便不能在今天确定。",
+      "Now $K_{t+1}=(1-\\delta)K_t+sY_t$. The gross return includes the additional term $1-\\delta$, producing $(1-\\delta)N_{t+1}/[(1-s)Y_{t+1}]$ in the ratio. If next period’s output is uncertain, this term is unknown today."
+    ],
+    "ref": "5.12",
+    "card": "5-full"
+  },
+  {
+    "id": "T20",
+    "topic": [
+      "一阶条件与猜解",
+      "First-order conditions and guesses"
+    ],
+    "ask": [
+      "给定 $A,K_0>0$，规划者最大化 $\\sum_{t\\ge0}\\beta^t\\ln C_t$，且 $C_t+K_{t+1}=AK_t^\\alpha$，$0<\\alpha,\\beta<1$。只要猜测 $V(K)=a+d\\ln K$ 且 $d>0$，用一阶条件求出的内点政策就是最优政策。",
+      "Given $A,K_0>0$, a planner maximizes $\\sum_{t\\ge0}\\beta^t\\ln C_t$ subject to $C_t+K_{t+1}=AK_t^\\alpha$ with $0<\\alpha,\\beta<1$. For any guess $V(K)=a+d\\ln K$ with $d>0$, the interior policy given by the first-order condition is the optimal policy."
+    ],
+    "truth": false,
+    "why": [
+      "给定候选续值，一阶条件只给出 $K'/Y=\\beta d/(1+\\beta d)$。将该政策代回 Bellman 右边，$\\ln K$ 的系数变成 $\\alpha(1+\\beta d)$。若 $\\alpha=1/2,\\beta=0.8,d=1$，更新系数为 0.9，与猜测不符。由 $1/C_t=\\beta\\alpha AK_{t+1}^{\\alpha-1}/C_{t+1}$ 可直接检验，固定储蓄份额必须等于 $\\alpha\\beta=0.4$，而原猜测给出 $4/9$。",
+      "For the proposed continuation value the first-order condition gives only $K'/Y=\\beta d/(1+\\beta d)$. Substituting that policy into the Bellman right-hand side changes the coefficient of $\\ln K$ to $\\alpha(1+\\beta d)$. With $\\alpha=1/2,\\beta=0.8,d=1$ the updated coefficient is 0.9, contradicting the guess. The Euler equation $1/C_t=\\beta\\alpha AK_{t+1}^{\\alpha-1}/C_{t+1}$ requires any constant saving share to be $\\alpha\\beta=0.4$, whereas the proposed guess gives $4/9$."
+    ],
+    "test": [
+      "沿用这组 $\\alpha,\\beta$。修正系数后储蓄份额是多少？如何用横截项再核对？",
+      "Keep these values of $\\alpha,\\beta$. What is the saving share after correcting the coefficient? How can the transversality term verify it?"
+    ],
+    "answer": [
+      "解 $d=\\alpha(1+\\beta d)$ 得 $d=5/6$，故 $K'/Y=0.4$。于是 $\\beta^T K_{T+1}/C_T=0.8^T(0.4/0.6)\\to0$。",
+      "Solving $d=\\alpha(1+\\beta d)$ gives $d=5/6$ and hence $K'/Y=0.4$. Then $\\beta^T K_{T+1}/C_T=0.8^T(0.4/0.6)\\to0$."
+    ],
+    "ref": "B1",
+    "card": "5-bellman"
+  },
+  {
+    "id": "T21",
+    "topic": [
+      "借贷约束与 Euler 条件",
+      "A borrowing limit and the Euler condition"
+    ],
+    "ask": [
+      "设 $y_0,y_1,R>0$、$0<\\beta<1$，且 $c_0=y_0-a,c_1=y_1+Ra$，$0\\le a<y_0$，效用为 $\\ln c_0+\\beta\\ln c_1$。只要两期消费都为正，最优解就满足 $1/c_0=\\beta R/c_1$。",
+      "Suppose $y_0,y_1,R>0$, $0<\\beta<1$ and $c_0=y_0-a,c_1=y_1+Ra$ with $0\\le a<y_0$ and utility $\\ln c_0+\\beta\\ln c_1$. Positive consumption in both periods suffices for the optimum to satisfy $1/c_0=\\beta R/c_1$."
+    ],
+    "truth": false,
+    "why": [
+      "目标对储蓄的导数为 $-1/c_0+\\beta R/c_1$ 且严格递减。取 $y_0=2,y_1=3,R=1.1,\\beta=0.9$，在 $a=0$ 处右导数为 $-1/2+0.99/3=-0.17$。最优储蓄为零，两期消费都为正，但 $1/c_0>\\beta R/c_1$。",
+      "The derivative with respect to saving is $-1/c_0+\\beta R/c_1$ and strictly decreasing. Take $y_0=2,y_1=3,R=1.1,\\beta=0.9$. At $a=0$ the right derivative is $-1/2+0.99/3=-0.17$. Optimal saving is zero and consumption is positive in both periods, yet $1/c_0>\\beta R/c_1$."
+    ],
+    "test": [
+      "保持其余参数不变，分别把 $y_1$ 改为 1.98 和 1。Euler 等号能否反推出储蓄严格为正？",
+      "Holding other parameters fixed, change $y_1$ first to 1.98 and then to 1. Does Euler equality imply strictly positive saving?"
+    ],
+    "answer": [
+      "当 $y_1=1.98=\\beta R y_0$ 时，右导数在零处恰为零，最优仍为 $a^*=0$。当 $y_1=1$ 时，内点解为 $a^*=(1.98-1)/2.09\\approx0.469$。两种情形都满足等号，因此不能反推内点。",
+      "At $y_1=1.98=\\beta R y_0$ the right derivative at zero vanishes and $a^*=0$ remains optimal. At $y_1=1$ the interior solution is $a^*=(1.98-1)/2.09\\approx0.469$. Both cases satisfy equality, so it does not imply an interior solution."
+    ],
+    "ref": "B2",
+    "card": "5-bellman"
+  },
+  {
+    "id": "T22",
+    "topic": [
+      "工时的未来回报",
+      "Future returns to hours"
+    ],
+    "ask": [
+      "工资为正常数，初始技能为正，$c_t=wh_t\\ell_t$，$h_{t+1}=(1-\\delta)h_t+B\\ell_t^\\alpha$。当期效用为 $\\ln c_t+b\\ln(1-\\ell_t)$，$B,b>0$，$0<\\alpha,\\beta,\\delta<1$，$\\beta$ 为贴现因子。内点稳态工时严格高于只看当期的最优工时。",
+      "For a constant positive wage and positive initial skill let $c_t=wh_t\\ell_t$ and $h_{t+1}=(1-\\delta)h_t+B\\ell_t^\\alpha$. Period utility is $\\ln c_t+b\\ln(1-\\ell_t)$ with $B,b>0$ and $0<\\alpha,\\beta,\\delta<1$, where $\\beta$ is the discount factor. Interior steady-state hours strictly exceed the static optimum."
+    ],
+    "truth": true,
+    "why": [
+      "静态解满足 $b\\ell/(1-\\ell)=1$。动态模型在稳态有 $hV'(h)=1/[1-\\beta(1-\\delta)]$ 和 $B\\ell^\\alpha=\\delta h$。代入工时条件，得 $b\\ell/(1-\\ell)=1+\\beta\\alpha\\delta/[1-\\beta(1-\\delta)]>1$。左边严格递增，因而工时增加。",
+      "Static hours solve $b\\ell/(1-\\ell)=1$. In steady state the dynamic model gives $hV'(h)=1/[1-\\beta(1-\\delta)]$ and $B\\ell^\\alpha=\\delta h$. Substitution into the hours condition gives $b\\ell/(1-\\ell)=1+\\beta\\alpha\\delta/[1-\\beta(1-\\delta)]>1$. The left side is strictly increasing, implying higher hours."
+    ],
+    "test": [
+      "固定其他参数，若 $B$ 翻倍，新稳态工时和技能各变化多少？",
+      "Holding other parameters fixed, how do steady-state hours and skill change when $B$ doubles?"
+    ],
+    "answer": [
+      "上式中的 $B$ 已消去，故工时不变。由 $h^*=B(\\ell^*)^\\alpha/\\delta$，技能恰好翻倍。技能水平的变化与工时激励的变化可以不同。",
+      "Since $B$ cancels in the hours equation, hours are unchanged. By $h^*=B(\\ell^*)^\\alpha/\\delta$, skill exactly doubles. A change in the level of skill need not change the incentive to work."
+    ],
+    "ref": "B4",
+    "card": "5-bellman"
+  }
+]

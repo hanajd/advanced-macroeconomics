@@ -1,7 +1,9 @@
 const blue='#244ebc',teal='#007969',copper='#b35323',gray='#536781',grid='#c2cfe0'
 const round=x=>Math.round(x*100)/100
 const dot=(x,y,c=blue,r=3.8)=>'<circle cx="'+round(x)+'" cy="'+round(y)+'" r="'+r+'" fill="'+c+'"/>'
-const label=(x,y,s,c=gray,anchor='middle',size=14)=>'<text x="'+round(x)+'" y="'+round(y)+'" font-size="'+size+'" text-anchor="'+anchor+'" fill="'+c+'">'+s+'</text>'
+const cleanMath=s=>String(s).replace(/([gġaLβ])_(A|K|L)\b/g,(_,v,k)=>v+({A:'ₐ',K:'ₖ',L:'ₗ'})[k])
+const mathText=s=>String(s).replace(/([gġaLβ])_(A|K|L)\b/g,'$1<sub>$2</sub>')
+const label=(x,y,s,c=gray,anchor='middle',size=14)=>'<text x="'+round(x)+'" y="'+round(y)+'" font-size="'+size+'" text-anchor="'+anchor+'" fill="'+c+'"> '+cleanMath(s)+'</text>'
 const path=(a,c=blue,w=2.4,dash='')=>'<path fill="none" d="M'+a.map(p=>p.map(round).join(' ')).join(' L')+'" stroke="'+c+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'
 const lin=(x,y,a,b,c=grid,dash='',w=1.3)=>path([[x,y],[a,b]],c,w,dash)
 const curve=(f,lo=0,hi=1,n=100)=>Array.from({length:n+1},(_,i)=>f(lo+i*(hi-lo)/n))
@@ -10,7 +12,7 @@ const arrow=(x,y,dx,dy,c=gray)=>{
  return lin(x,y,a,b,c,'',1.7)+path([[a-6*u-3*v,b-6*v+3*u],[a,b],[a-6*u+3*v,b-6*v-3*u]],c,1.7)
 }
 const svg=(inside,title,w=412,h=246)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(title)+'">'+inside+'</svg>'
-const plot=(inside,cap,w,h)=>'<figure class="solutionPlot">'+svg(inside,cap,w,h)+'<figcaption>'+cap+'</figcaption></figure>'
+const plot=(inside,cap,w,h)=>'<figure class="solutionPlot">'+svg(inside,cap,w,h)+'<figcaption>'+mathText(cap)+'</figcaption></figure>'
 const ax=(x,y)=>arrow(35,214,354,0)+arrow(35,214,0,-190)+label(397,232,x)+label(28,17,y,gray,'start')
 function solow(s){
  const r=(1-s)/.85,steady=r*Math.sqrt(s/.15),v=t=>100*r*Math.sqrt((s-(s-.15)*Math.exp(-.04*t))/.15)
@@ -28,36 +30,9 @@ function solow(s){
  }else if(s>.15)d+=Z('，无法恢复到 100',' · no recovery')
  return svg(g,Z('储蓄率调整后的消费','Consumption following a change in saving'),412,204)+'<div class="muted">'+Z('当期 ','Impact ')+v(0).toFixed(1)+'　'+d+'</div>'
 }
-function rdPlot(mode=0,start=1){
- const b=mode===0?.4:.5,theta=mode===0?.6:.8,n=2,gamma=.4,alpha=.5
- const x=t=>37+27*t,y=t=>292-27*t
- let g=arrow(37,292,298,0)+arrow(37,292,0,-270)+label(348,298,'gₐ')+label(57,18,'gₖ')
- for(let j=2;j<=10;j+=2)g+=label(x(j),311,j)+label(25,y(j)+4,j,gray,'end')+lin(x(j),y(0),x(j),y(10),grid,'2 5',.7)+lin(x(0),y(j),x(10),y(j),grid,'2 5',.7)
- const low=t=>((1-theta)*t-gamma*n)/b
- g+=lin(x(0),y(2),x(8),y(10),blue,'',2)+lin(x(gamma*n/(1-theta)),y(0),x(10),y(low(10)),teal,'',2)
- g+=label(x(3.1),y(8.55),'ġₖ = 0',blue)+label(x(9.6),y(mode?1:5.15),'ġₐ = 0',teal,'end')
- for(const [a,k] of [[.85,5.8],[3.6,3.7],[7.4,mode?.42:2.7],[6.7,7.5],[8.3,mode?4:7.2]]){
-  const dy=k>a+n?13:-13,dx=k>low(a)?13:-13
-  g+=arrow(x(a),y(k),dx,dy)
- }
- function diff(a,k){return [a*(b*k+(theta-1)*a+gamma*n),(1-alpha)*k*(a+n-k)]}
- function run(k){
-  let a=.15,points=[]
-  for(let i=0;i<4700&&a<=10&&k<=10;i++){
-   if(i%3===0)points.push([x(a),y(k)])
-   const dt=.012/(1+a+k),[da,dk]=diff(a,k),[u,v]=diff(a+dt*da/2,k+dt*dk/2)
-   a+=dt*u;k+=dt*v
-  }
-  return points
- }
- const points=run([.02,.8,1.8][start])
- const j=Math.floor(points.length*.7),a=points[j],b1=points[j+4],scale=14/Math.hypot(b1[0]-a[0],b1[1]-a[1])
- g+=path(points,copper,2.65)+dot(...points[0],copper)+arrow(...a,(b1[0]-a[0])*scale,(b1[1]-a[1])*scale,copper)
- return plot(g,(mode?'β + θ > 1. ':'β + θ = 1. ')+Z('蓝线为资本增速零变动线，绿线为知识增速零变动线。橙线按原方程数值积分。','Blue holds capital growth constant, green holds knowledge growth constant. Orange is a numerical trajectory.')+ ' α = 0.5, γ = 0.4, n = 2, β = '+b+', θ = '+theta+'.',360,322)
-}
-function graphs(id){
+function oldGraphs(id){
  let g=''
- const square=id==='2.15'||id==='3.7'
+ const square=id==='2.15'
  const x=t=>35+(square?173:340)*t,y=t=>214-173*t
  const same=(a,b)=>arrow(35,214,183,0)+arrow(35,214,0,-190)+label(218,232,a)+label(28,17,b,gray,'start')
  const f=(fn,c=blue,lo=0,hi=1,d='')=>path(curve(t=>[x(t),y(fn(t))],lo,hi),c,2.4,d)
@@ -76,14 +51,6 @@ function graphs(id){
   return plot(g,Z('横纵轴以同一单位计量。沿蓝色映射竖直读下一期，再水平回到 45° 线。','Move vertically to the blue transition map, then horizontally to the identity line.'),240,245)
  }
  if(id==='3.4')return plot(ax('t','ln (Y/L)')+f(t=>.08+.59*t,gray,0,1,'5 5')+f(t=>.08+.59*t+.26*(1-Math.exp(-6*Math.max(0,t-.22))))+label(x(.22),234,'t₀')+lin(x(.22),y(0),x(.22),y(.21),grid,'3 3'),Z('示意图。储蓄率上升时产出连续，长期趋势线平行上移。','Schematic. A rise in saving leaves output continuous and shifts the eventual trend up in parallel.'))
- if(id==='3.6')return rdPlot(1)+rdPlot(0)
- if(id==='3.7')return plot(same('gₐ','gₖ')+f(t=>t,teal)+arrow(65,85,26,23)+arrow(174,154,-27,-24)+label(111,96,'gₖ = gₐ',teal),Z('两条零线重合。给定参数后，实际增长率还要满足资本与知识的技术关系。','Both nullclines coincide. Feasible growth rates must also satisfy the technology restriction.'),240,245)
- if(id==='4.5'||id==='4.8'){
-  const first=id==='4.5'
-  g=ax(first?'k':'h',first?'h':'k')+f(t=>t*t/.57,first?blue:teal,0,Math.sqrt(.57))+f(t=>first?Math.sqrt(.57*t):t,first?teal:blue)+dot(x(.57),y(.57),copper)+label(295,38,first?'k̇ = 0':'ḣ = 0',first?blue:teal,'start')+label(366,first?105:76,first?'ḣ = 0':'k̇ = 0',first?teal:blue,'end')
-  g+=arrow(105,73,20,15)+arrow(285,167,-20,-15)+arrow(115,175,14,-12)+arrow(316,62,-11,12)
-  return plot(g,Z('蓝线为物质资本零线，绿线为人力资本零线。各自按正稳态缩放，两线在正象限仅交一次。','Blue is the physical-capital nullcline and green the human-capital nullcline. Axes are rescaled by steady levels. There is one positive intersection.'))
- }
  if(id==='5.8'||id==='5.9'){
   const tech=id==='5.8',A=.25,phi=.6,gamma=A/(1+A-phi)
   const C=tech?gamma:A/(1+A)-1
@@ -93,4 +60,11 @@ function graphs(id){
   return plot(ax('j','Δ')+lin(x(0),fy(0),x(1),fy(0),grid,'3 4')+seq(K,blue)+seq(j=>K(j)*A+(tech?phi**j:0),teal)+seq(j=>tech||j===0?C:C+1,copper)+label(193,19,'K',blue)+label(235,19,'Y',teal)+label(279,19,'C',copper)+label(34,232,'0')+label(373,232,'10'),Z('一次单位创新的偏离量，A = ρ = 0.25。','Deviations after a unit innovation, A = ρ = 0.25. ')+(tech?'φ = 0.6.':''))
  }
  return ''
+}
+
+function graphs(id){
+ if(id[0]==='1')return oldGraphs(id)+extraOne(id)
+ if(id[0]==='3')return extraThree(id)+oldGraphs(id)
+ if(['4','5','B'].includes(id[0]))return extraFourFive(id)+oldGraphs(id)
+ return oldGraphs(id)+extraTwo(id)
 }

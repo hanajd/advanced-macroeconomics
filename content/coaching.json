@@ -1,0 +1,1024 @@
+{
+  "1.1": {
+    "a": [
+      "先对整个乘积取自然对数，利用正值条件拆开对数，再分别对时间求导。",
+      "Take the natural log of the entire product. Positivity lets you split the log before differentiating each term over time."
+    ],
+    "b": [
+      "想想把分母移回等式另一侧后，哪两个量的乘积等于分子。再把上一问的增长关系解回去。",
+      "Move the denominator across the equality. Which product gives the numerator? Solve the preceding growth relation for the desired rate."
+    ],
+    "c": [
+      "取对数后圈出所有常数。检查哪些项整体不随时间变，哪些只是乘在时变量前面的常数。",
+      "Circle the constants after taking logs. Which terms are entirely time invariant, and which constants multiply a time-varying quantity?"
+    ]
+  },
+  "1.2": {
+    "a": [
+      "先在时间轴上标两个转折点，区分瞬间变化与逐渐恢复。题面有没有规定恢复段一定是直线？",
+      "Mark both turning dates and distinguish an abrupt change from gradual recovery. Does the question require the recovery segment to be linear?"
+    ],
+    "b": [
+      "把第一张图看作 $\\ln X$ 的斜率。恢复段与原趋势之间少了多少面积？在 $t_2$ 之后，这个差额还会改变吗？",
+      "Read the first graph as the slope of $\\ln X$. How much area is lost during recovery relative to the original trend? Can that gap change after $t_2$?"
+    ]
+  },
+  "1.3": {
+    "a": [
+      "在同一资本水平上，把报废掉的资本单列出来。降低折旧率会影响哪条线的斜率？",
+      "At a fixed capital intensity, separate out the capital that wears out. Which schedule’s slope depends on depreciation?"
+    ],
+    "b": [
+      "从有效劳动的分母入手。技术进步更快时，要保持原来的资本密度不变，需要补充多少投资？",
+      "Start with the effective-labor denominator. How much investment is needed to keep capital intensity fixed when technology grows faster?"
+    ],
+    "c": [
+      "固定 $k$，对 $sk^\\alpha$ 中的指数求偏导。检查出现的对数项在哪里变号，再定位原稳态。",
+      "Hold $k$ fixed and differentiate $sk^\\alpha$ in the exponent. Locate the sign change in the resulting log term and then place the old steady state."
+    ],
+    "d": [
+      "沿用原有效劳动单位，在同一横坐标上逐点比较储蓄额，再检查持平投资的三个来源有没有变化。",
+      "Keep the original effective-labor units. Compare saving at each horizontal coordinate and check all three components of break-even investment."
+    ]
+  },
+  "1.4": {
+    "a": [
+      "先写单位有效劳动资本的分子与分母。劳动人数变化的瞬间，哪些量来不及调整？",
+      "Separate numerator and denominator in capital per effective worker. Which quantities are fixed at the instant employment changes?"
+    ],
+    "b": [
+      "用冲击后的资本密度定位经济。比较该点实际投资和持平投资，再通过生产函数判断产出运动方向。",
+      "Locate the economy at its post-shock capital intensity. Compare actual with break-even investment there and use production to infer the direction of output."
+    ],
+    "c": [
+      "把劳动人数的一次变化和此后的人口增速分开。重新列稳态条件，找出真正进入方程的人口变量。",
+      "Separate the one-time change in employment from subsequent population growth. Rewrite the steady-state condition and identify which demographic variable enters."
+    ]
+  },
+  "1.5": {
+    "a": [
+      "先令 $\\dot k=0$，只在正半轴约去资本的共同幂次。把所得资本依次代回生产函数与消费式。",
+      "Set $\\dot k=0$ and cancel the common power of capital only on the positive half-line. Substitute the resulting stock into production and consumption in turn."
+    ],
+    "b": [
+      "把储蓄改写为维持给定资本所需的投资，得到只含资本的消费函数。驻点还要用曲率核实。",
+      "Replace saving with the investment needed to maintain capital. Optimize the resulting consumption function in capital and check curvature at the stationary point."
+    ],
+    "c": [
+      "同一个黄金律资本既要满足消费最大化，又要能由储蓄维持。并列这两条等式，消去共同的资本幂次。",
+      "Golden-rule capital must maximize consumption and be maintained by saving. Write both equalities and eliminate the common power of capital."
+    ]
+  },
+  "1.6": {
+    "a": [
+      "人口增速改变时，先区分人口水平和斜率。把旧稳态代进新的资本运动方程，确定曲线从哪里起步。",
+      "Distinguish the population level from its slope when growth changes. Evaluate the new capital law at the old steady state to establish how the path begins."
+    ],
+    "b": [
+      "总产出由人口与人均产出两部分组成。把增速拆开，分别检查冲击当期和过渡结束时两项的贡献。",
+      "Decompose total output into population and output per worker. Compare their growth contributions on impact and at the end of the transition."
+    ]
+  },
+  "1.8": {
+    "a": [
+      "把投资份额的百分点变化换成相对原值的比例变化。用初始点的稳态弹性估算时，检查两者单位是否一致。",
+      "Convert the percentage-point change in the investment share into a change relative to its initial value. Match units before using the initial steady-state elasticity."
+    ],
+    "b": [
+      "储蓄率变动会同时影响产出水平和留给消费的比例。先对两项的乘积取对数，再加总各自的变化。",
+      "Saving affects both output and the fraction left for consumption. Take logs of their product before combining the two effects."
+    ],
+    "c": [
+      "先固定当期存量算出消费起点。求追平时间 $T$ 时，想想 $e^{-\\lambda T}$ 应对应哪两个稳态缺口之比。",
+      "Hold impact stocks fixed to find initial consumption. For the catch-up time $T$, which ratio of gaps from the new steady state should equal $e^{-\\lambda T}$?"
+    ]
+  },
+  "1.9": {
+    "a": [
+      "把生产函数写成有效劳动乘以集约产出。固定技术和资本后，劳动还会通过资本密度影响第二个因子。",
+      "Write production as effective labor times intensive output. With technology and capital fixed, labor also changes the second factor through capital intensity."
+    ],
+    "b": [
+      "先对总生产函数应用一次齐次函数的欧拉定理，再检查题目中的资本报酬已经扣除了哪笔成本。",
+      "Apply Euler’s theorem for homogeneous functions to aggregate production. Which cost has already been deducted from the stated capital return?"
+    ],
+    "c": [
+      "将两个要素价格和收入份额都写成技术与资本密度的函数。沿平衡增长路径，逐项判断哪些还随时间变动。",
+      "Write factor prices and income shares in terms of technology and capital intensity. Identify which terms still vary on a balanced path."
+    ],
+    "d": [
+      "先判断 $\\dot k$ 的符号。对两个价格公式求导，用凹性判方向。准备除以 $r$ 时还需要什么符号条件？",
+      "First sign $\\dot k$. Differentiate both price formulas and use concavity. What sign condition is needed before dividing by $r$?"
+    ]
+  },
+  "1.10": {
+    "a": [
+      "先把总量比值改写成单位有效劳动的比值。对数求导后，哪一项的符号需要劳动收入份额为正来保证？",
+      "Express the aggregate ratio in effective-labor units. After log differentiation, which sign requires a positive labor income share?"
+    ],
+    "b": [
+      "从总产出中扣掉劳动报酬，找出实际投资的来源。用边际产出递减判断资本增速偏离持平增速时能否持续。",
+      "Subtract labor income from output to identify actual investment. Use diminishing marginal product to check whether excess capital growth can persist."
+    ],
+    "c": [
+      "先由储蓄规则联系 $g_K$ 与 $r$。即使今天回报超过产出增速，资本继续深化后这个差距还能否维持？",
+      "Use the saving rule to connect $g_K$ and $r$. Even if the return exceeds output growth now, can the gap persist as capital deepens?"
+    ],
+    "d": [
+      "把净资本收入和净产出都除以总产出。利用总资本份额恒定，单独对资本产出比求导，留意折旧为零的情形。",
+      "Divide net capital income and net output by gross output. Use the constant gross capital share, differentiate in the capital-output ratio and check zero depreciation."
+    ]
+  },
+  "1.11": {
+    "a": [
+      "把净份额写成 $K/Y$ 与 $F_K$ 的函数。两者都随资本变，试用替代弹性消去生产函数的二阶导数。",
+      "Write the net share as a function of $K/Y$ and $F_K$. Both vary with capital. Use substitution elasticity to eliminate the second derivative of production."
+    ],
+    "b": [
+      "题目给的是净回报。先还原资本边际产出，核对净产出分母为正，再解上一问的严格不等式。",
+      "The given return is net. Recover the marginal product, check that net output is positive and solve the strict inequality from the previous part."
+    ]
+  },
+  "1.14": {
+    "a": [
+      "将资本还原为标准化资本乘以有效劳动。比较技术项两边的指数，确认运动方程中不再显含时间。",
+      "Restore capital as normalized capital times effective labor. Compare technology exponents on both sides to check that time drops out of the transformed law."
+    ],
+    "b": [
+      "先对 $\\bar J=J/A$ 用商法则，检查分母增长带来的扣减。最后从标准化变量恢复原存量时，逐层补回趋势。",
+      "Apply the quotient rule to $\\bar J=J/A$ and track dilution from the denominator. Undo each normalization when recovering the trend of the original stock."
+    ],
+    "c": [
+      "固定同一日期的技术和人口路径，先求标准化稳态产出。取对数后，找出乘在储蓄率对数前的系数。",
+      "Hold technology and population fixed at a common date. Find normalized steady output and read off the coefficient on log saving after taking logs."
+    ],
+    "d": [
+      "在正稳态附近对标准化资本的净积累函数作一阶展开。检查衰减速度和局部斜率的符号关系。",
+      "Expand net accumulation of normalized capital around the positive steady state. Check the sign relating the decay rate to the local slope."
+    ],
+    "e": [
+      "比较前要先说明两种模型匹配什么增长率。若长期人均产出增速相同，标准模型的技术参数应怎样选？",
+      "Specify which growth rates are being matched. How should technical progress in the standard model be chosen to match long-run output growth per worker?"
+    ]
+  },
+  "1.15": {
+    "a": [
+      "先对人均生产函数作增长核算，再代入平衡增长条件。将贡献换成比例时，检查被除的增长率是否为零。",
+      "Do the growth accounting in per-worker units before imposing balanced growth. Check for zero growth before converting contributions to shares."
+    ],
+    "b": [
+      "追踪技术进步多创造的产出如何转化为投资。思考核算中列为资本深化的部分，是由什么机制持续推动的。",
+      "Trace how extra output from technical progress becomes investment. What mechanism sustains the part recorded as capital deepening?"
+    ]
+  },
+  "1.16": {
+    "a": [
+      "初始测量误差在等式两边都出现。把真实初值换回观测初值，合并误差的系数后再代入 $b=-1$。",
+      "Initial measurement error enters both sides. Replace true initial income with its observed counterpart, collect the error terms and then set $b=-1$."
+    ],
+    "b": [
+      "只在期末收入中加入误差项。把总体斜率写成协方差与方差之比，检查哪一个协方差会受到影响。",
+      "Add noise only to terminal income. Write the population slope as covariance divided by variance and check which covariance term may change."
+    ]
+  },
+  "2.1": {
+    "a": [
+      "给定产量后，用 $k$ 表示两种投入。将产量从成本中提出，再检查单位成本导数的分子能否多次变号。",
+      "Express both inputs in terms of $k$ at given output. Factor output out of costs and check whether the numerator of the unit-cost derivative can change sign repeatedly."
+    ],
+    "b": [
+      "先算合并投入后的资本密度。若每家企业都用了同一个比例，求和后这个比例怎样变化？",
+      "Compute capital intensity after pooling inputs. If every firm used the same proportions, what happens to that ratio when inputs are summed?"
+    ]
+  },
+  "2.2": {
+    "a": [
+      "先用 $W-P_1C_1$ 表示第二期可支配财富。求导时，今天多买一单位会挤掉多少第二期消费？",
+      "Write $W-P_1C_1$ for the wealth left for period two. When differentiating, how much future consumption does an extra unit today displace?"
+    ],
+    "b": [
+      "从边际效用比恢复消费数量比，取对数后分别圈出相对价格项与只随时间偏好变动的项。",
+      "Recover the quantity ratio from the ratio of marginal utilities. Take logs and separate the relative price term from the term driven only by time preference."
+    ]
+  },
+  "2.3": {
+    "a": [
+      "让家庭在征收前少消费一单位。沿着这笔新增储蓄跨过征收日，算出它能换来多少征收后的消费。",
+      "Let the household consume one unit less just before confiscation. Trace that marginal saving across the date and calculate how much later consumption it buys."
+    ],
+    "b": [
+      "仍然追踪单户新增的一单位储蓄。计算征收额的边际变化时，严格使用题目中家庭对平均财富的看法。",
+      "Trace an extra unit saved by one household again. When differentiating its tax bill, use the specified treatment of average wealth by that household."
+    ]
+  },
+  "2.6": {
+    "a": [
+      "把资本不变时允许的消费写成产出减去持平投资。固定横坐标，直接比较变化前后的稀释项。",
+      "Write feasible consumption at stationary capital as output less break-even investment. Compare dilution at the same horizontal coordinate before and after the change."
+    ],
+    "b": [
+      "令单位有效劳动消费的增速为零，先问所需的边际产出怎样变，再用边际产出递减定位竖线。",
+      "Set consumption growth in effective-labor units to zero. Find the required change in marginal product and locate the vertical line using diminishing returns."
+    ],
+    "c": [
+      "固定冲击时的 $k$。设局部稳定支斜率为 $m$，从新稳态沿稳定支退回原资本时，高度变化能否抵消稳态消费的变化？",
+      "Hold impact $k$ fixed. Let $m$ be the local stable slope. Can the height change along the new branch back to initial capital offset the change in steady consumption?"
+    ],
+    "d": [
+      "先判断 $k$ 在冲击日能否跳跃，由此确定 $f'(k)$ 当期怎样变，再比较利率和技术增速的变化。",
+      "Can $k$ jump on impact? Infer what happens to $f'(k)$ immediately and compare changes in the interest rate and technical progress."
+    ],
+    "e": [
+      "在新稳态用消费 Euler 条件替换利率。把利率变化与直接减去技术增速的变化合在一起，再按曲率分类。",
+      "Replace the steady interest rate using the consumption Euler condition. Combine its response with the direct subtraction of growth and classify by curvature."
+    ],
+    "f": [
+      "稳态储蓄要弥补有效劳动增长。对储蓄率求全导数时，同时保留增长率的直接效应与稳态资本调整的效应。",
+      "Steady saving must cover effective-labor growth. Retain both the direct growth term and the induced change in steady capital in the total derivative."
+    ],
+    "g": [
+      "将幂函数的边际产出和平均产出写在一起。用稳态 Euler 条件消去共同的幂次，再对所得比值求导。",
+      "Write marginal and average products side by side. Use the steady Euler condition to eliminate their common power and differentiate the resulting ratio."
+    ]
+  },
+  "2.7": {
+    "a": [
+      "找出曲率参数在两条零线中的具体位置，分别检查技术进步为正和为零时，参数变动的作用是否相同。",
+      "Locate curvature in the two nullcline equations. Compare its role when technical progress is positive and when it is zero."
+    ],
+    "b": [
+      "题面只说生产函数下移。比较按比例缩小和整条曲线平移两种情形，它们对边际产出的影响是否相同？",
+      "The question specifies a downward shift in production. Compare a proportional reduction with a parallel shift. Do they affect marginal product equally?"
+    ],
+    "c": [
+      "把折旧在实物资源和家庭净回报中的作用分别写出。比较稳态消费时，别忘了资本本身也会调整。",
+      "Track depreciation separately in resources and the household’s net return. Allow steady capital itself to adjust when comparing consumption."
+    ]
+  },
+  "2.9": {
+    "a": [
+      "在正消费的稳态，先找能使消费增速为零的资本。检查指数为负时怎样把资本单独移到一边。",
+      "At a positive-consumption steady state, first find the capital stock giving zero consumption growth. Take care when isolating a variable with a negative exponent."
+    ],
+    "b": [
+      "把上一问的资本放回资源式，扣掉维持单位有效劳动资本所需的投资，再用稳态边际产出化简。",
+      "Insert steady capital into the resource equation, deduct break-even investment and use the steady marginal product to simplify."
+    ],
+    "c": [
+      "先用生产函数消去 $y$，再对两个比率取对数导数。比较消费和资本增速时，留意共同的产出资本比。",
+      "Eliminate $y$ using production and log-differentiate both ratios. Look for the common output-capital ratio when comparing consumption and capital growth."
+    ],
+    "d": [
+      "由 $\\dot x=0$ 确定比率，再解 $z$ 的线性方程。还原产出时，检查幂变换能否保留偏差的等比衰减。",
+      "Use $\\dot x=0$ to identify the ratio, then solve the linear equation for $z$. Does the power transformation back to output preserve exponential decay of the gap?"
+    ],
+    "e": [
+      "将两个比率还原为资本和消费，对所得路径求导。分开核对资源与 Euler 方程，以免仅验证了比率恒等式。",
+      "Recover capital and consumption from the ratios and differentiate the paths. Check the resource and Euler equations separately so the verification goes beyond ratio identities."
+    ]
+  },
+  "2.10": {
+    "a": [
+      "分别从家庭和整个经济的角度记账。总额返还会不会改变多存一单位所得的净收益？会不会消耗产品？",
+      "Keep separate accounts for the household and the economy. Does a lump-sum rebate alter the payoff to extra saving? Does it absorb goods?"
+    ],
+    "b": [
+      "在横坐标 $k_O^*$ 上找新鞍路径。若沿这条路径向新稳态移动，起点的 $\\dot k$ 应是什么符号？",
+      "Find the new saddle path at $k_O^*$. To move toward the new steady state along it, what sign must $\\dot k$ have at the starting point?"
+    ],
+    "c": [
+      "先排出新旧稳态资本和黄金律资本的次序。只需判断两个稳态之间可供消费的净产出如何随资本变化。",
+      "Order the two steady capital stocks and golden-rule capital. Determine how net output available for consumption varies between the two steady states."
+    ],
+    "d": [
+      "用持平投资改写储蓄率，再对稳态资本求导。比较跨国投资时，先说明谁征税、投资者收到哪一种回报。",
+      "Rewrite the saving rate using break-even investment and differentiate with respect to steady capital. For foreign investment specify who levies the tax and which return investors receive."
+    ],
+    "e": [
+      "从相同初始资本比较两条可行路径。若要到达消费更高的稳态，需要在哪些时期承担额外积累的代价？",
+      "Compare feasible paths from the same initial capital. In which periods would extra accumulation have to be financed to reach a steady state with higher consumption?"
+    ],
+    "f": [
+      "在资源式中写出政府实际买走的产品。比较新鞍路径和原消费高度时，要同时计入资源变化与稳态位置变化。",
+      "Enter the goods actually purchased by government in the resource equation. To compare impact consumption with its old level, account for both resource use and the moving steady state."
+    ]
+  },
+  "2.11": {
+    "a": [
+      "先分开写税后回报 $(1-\\tau)f'(k)$ 和全社会的资源式。总额返还分别影响哪一项？据此画零线与稳定支。",
+      "Write the after-tax return $(1-\\tau)f'(k)$ separately from aggregate resources. How does lump-sum rebating enter each? Use this to draw the loci and stable branch."
+    ],
+    "b": [
+      "把消费从 $t_1$ 前挪到 $t_1$ 后。缩短这段间隔时，有限的税率变化能否让累计毛回报与一保持距离？",
+      "Move consumption from just before $t_1$ to just after $t_1$. As this interval shrinks, can a finite tax change keep the cumulative gross return away from one?"
+    ],
+    "c": [
+      "公告后、实施前，家庭实际面对哪个税率？用它画出方向场，再把实施时必须接上的稳定支叠在同一图上。",
+      "Which tax rate actually applies between announcement and implementation? Draw that vector field and overlay the stable branch that the path must reach at implementation."
+    ],
+    "d": [
+      "初始资本已定。让 $c(0^+)$ 分别高于和低于原稳态消费，沿实施前的箭头走，排除接不上新稳定支的一侧。",
+      "Initial capital is fixed. Try $c(0^+)$ above and below old steady consumption, follow the pre-tax arrows and rule out the side that cannot meet the new stable branch."
+    ],
+    "e": [
+      "先在时间轴上标出公告与实施两个时点。分段读出两种变量的导数符号，再分别判断各点的水平和斜率是否连续。",
+      "Mark announcement and implementation separately. Read the sign of each derivative in every interval, then check continuity of levels and slopes at each date."
+    ]
+  },
+  "2.12": {
+    "a": [
+      "从 $t_1$ 撤税后的长期条件倒推。要找资本的谷底，沿税期轨迹判断 $\\dot k$ 在哪里变号。",
+      "Work backward from the long-run condition after repeal at $t_1$. To locate the trough in capital, follow the taxed path and find where $\\dot k$ changes sign."
+    ],
+    "b": [
+      "先在 $t_2$ 接上长期稳定支，倒推到 $t_1$ 后换回等待期方程。哪些日期有新消息，哪些只是执行原计划？",
+      "Join the long-run stable branch at $t_2$, work back to $t_1$ and switch to the waiting-period laws. Which dates bring news and which merely implement the plan?"
+    ]
+  },
+  "2.13": {
+    "a": [
+      "比较黄金律条件和消费不再增长的条件。用净产出曲线的凹性排出两处资本的大小，再选初始点所在的鞍路径分支。",
+      "Compare the golden-rule condition with zero consumption growth. Use concavity of net output to order the capital stocks and choose the appropriate saddle-path branch."
+    ],
+    "b": [
+      "先验算零线交点的消费是否可行。再用 $h(k)=\\bar G$ 找维持购买的边界，分别用可行性和横截条件筛选终点。",
+      "Check consumption feasibility at the nullcline intersection. Find the boundaries for sustaining purchases using $h(k)=\\bar G$ and test candidate endpoints for feasibility and transversality."
+    ]
+  },
+  "2.14": {
+    "a": [
+      "先写下一期总资本由哪一代的储蓄形成。保持当期每名青年的储蓄不变，看看要除以下一期多少劳动者。",
+      "Identify the cohort financing next period’s stock. Hold saving per young worker fixed and check how many next-period workers share it."
+    ],
+    "b": [
+      "资本密度给定时，用劳动边际产品表示工资。再追踪生产率变化怎样经工资和青年储蓄进入资本映射。",
+      "At given capital intensity, express wages as the marginal product of labor. Trace productivity through wages and young workers’ saving into the capital map."
+    ],
+    "c": [
+      "$\\alpha$ 同时进入工资系数和资本幂次。固定 $k_t$ 和计量单位，对映射取对数后再对份额求偏导。",
+      "The share $\\alpha$ enters both the wage coefficient and the power of capital. Hold $k_t$ and its units fixed, then differentiate the log map with respect to the share."
+    ]
+  },
+  "2.15": {
+    "a": [
+      "将总资本递推式两边都除以下一期有效劳动。把两个毛增长因子完整相乘，检查有没有遗漏交叉项。",
+      "Divide both sides of aggregate accumulation by next period’s effective labor. Multiply the two gross growth factors and check for a missing cross term."
+    ],
+    "b": [
+      "在同一图上画映射和四十五度线。凹性帮助判断交点数，单调性还要用来排除一步越过稳态。",
+      "Plot the map and the identity line. Use concavity to count intersections and monotonicity to rule out crossing the steady state in one step."
+    ],
+    "c": [
+      "用不动点条件把稳态消费中的储蓄率消去，再问多保持一单位资本需要牺牲多少当期产品。",
+      "Eliminate the saving rate from steady consumption using the fixed point. How much output must be set aside to maintain one more unit of capital?"
+    ],
+    "d": [
+      "代入幂函数后，先用正稳态条件化简映射在交点的斜率。区分每期剩余偏差的比例和连续复利口径的速度。",
+      "Insert the power function and simplify the slope at the positive fixed point. Distinguish the fraction of the gap left per period from a continuously compounded speed."
+    ]
+  },
+  "2.16": {
+    "a": [
+      "先把下一期净回报当作给定，求年轻人愿意存下的工资比例。再将净回报换回下一期资本的函数。",
+      "Take next period’s net return as given and derive the share of wages saved. Then express that return as a function of next period’s capital."
+    ],
+    "b": [
+      "取 $\\theta=1$，检查储蓄率中回报项的指数。比较两模型时，怎样将工资的储蓄比例换成产出的储蓄比例？",
+      "Set $\\theta=1$ and inspect the exponent on the return in the saving rate. How do you convert a wage saving share to an output saving share for the comparison?"
+    ]
+  },
+  "2.17": {
+    "a": [
+      "先把养老金按退休时的总回报折现，再由私人储蓄求资本映射。比较各代福利时，分别追踪缴费、工资和退休回报。",
+      "Discount pension benefits by the gross return at retirement, then derive the capital map from private saving. For each cohort track contributions, wages and retirement returns separately."
+    ],
+    "b": [
+      "把个人与政府持有的资产合在一起写两期预算。若要抵消强制缴费，私人储蓄是否还有足够的调整空间？",
+      "Combine privately and publicly held assets in both budgets. Does private saving have enough room to adjust if the worker wants to offset mandatory contributions?"
+    ]
+  },
+  "2.18": {
+    "a": [
+      "先问当期老人还能向青年承诺什么未来交付。再把青年储存的一单位分别记为当期成本和下期收益。",
+      "Ask what the current old can promise to deliver to the young in the future. Record each stored unit as a cost today and a benefit next period."
+    ],
+    "b": [
+      "计算人均值时按两代人数加权。检验帕累托改进时，试将部分储存转给当期老人，并单独核对初始老人。",
+      "Weight consumption by cohort sizes. To test for a Pareto improvement, try redirecting some storage to current retirees and check the initial old separately."
+    ]
+  },
+  "2.19": {
+    "a": [
+      "先固定青年用于养老的总支出，比较两种资产下一期能换回的商品。确定资产组合后再优化总支出。",
+      "Fix total retirement investment and compare the goods each asset delivers next period. Choose the portfolio first and then optimize total spending."
+    ],
+    "b": [
+      "从零储存出发，把每名青年买币的商品量换成货币需求。令总需求等于固定货币量，再核对个人是否愿意持有。",
+      "Start with zero storage. Convert each young worker’s goods expenditure into money demand. Equate total demand to the fixed stock and verify willingness to hold it."
+    ],
+    "c": [
+      "检查假设的价格路径下两种资产的回报。由逐期货币出清倒算人均购币量，并检查它是否超出养老支出。",
+      "Check asset returns under the proposed price path. Use money clearing to infer individual purchases each period and verify that they fit the retirement budget."
+    ],
+    "d": [
+      "设想今天买入货币的人明天要把它卖给谁。在有限期情形从最后一代的用途开始，逐期往前推。",
+      "Who would buy tomorrow from someone acquiring money today? In the finite economy, start with possible uses for the last generation and reason backward."
+    ]
+  },
+  "2.20": {
+    "a": [
+      "将储存项从现值预算中提出，用它的系数判断个人选择。若价格首次偏离，先扣掉当期老人已确定的商品需求。",
+      "Collect storage in the present-value budget and use its coefficient to infer individual choices. At the first price deviation, deduct the old cohort’s predetermined demand."
+    ],
+    "b": [
+      "用同一组日期价格给每期资源约束加权求和。逐项配对储存支出和次期收益，特别检查最后一代的预算。",
+      "Weight each period’s resources by the same dated prices and sum. Pair storage costs with subsequent receipts and check the final generation’s budget carefully."
+    ],
+    "c": [
+      "把直接转移给当期老人和储存到下一期并列。考虑哪种期限允许转移一直兑现，以及现值求和何时有效。",
+      "Compare a direct transfer to current retirees with storage for tomorrow. Which horizon permits the transfers to continue, and when is summing present values legitimate?"
+    ]
+  },
+  "2.21": {
+    "a": [
+      "以青年售出的商品量为决策变量，先写两期消费，再从一阶条件中分离回报的幂次。检查该幂次的符号。",
+      "Choose the goods sold by a young person. Write both consumptions, isolate the power of the return in the first-order condition and check the sign of that exponent."
+    ],
+    "b": [
+      "先算第零代用币能买回多少商品，再令它等于第一代的出售量。用上一问的单调性比较 $P_0/P_1$ 与 $P_1/P_2$。",
+      "Compute what the date-zero cohort can buy with money and equate it to sales by the date-one cohort. Use the preceding monotonicity to compare $P_0/P_1$ and $P_1/P_2$."
+    ],
+    "c": [
+      "把上一问的市场出清关系逐期推进。若回报有正极限，代回递推式检验，再用货币总量恢复价格。",
+      "Iterate market clearing. Test any positive limiting return in the recursion and use the fixed money supply to recover prices."
+    ],
+    "d": [
+      "先判断每次能成功出清时回报向哪边走。用初始回报给交易量构造逐期界，再与青年禀赋比较。",
+      "Determine how the return moves after each successful clearing step. Use the initial return to bound successive trades and compare them with the youth endowment."
+    ]
+  },
+  "3.1": {
+    "a": [
+      "先把知识积累式除以知识存量。平衡增长要求这个比值恒定，对它作对数微分后再还原技术水平。",
+      "Divide knowledge accumulation by the stock. Balanced growth makes this ratio constant. Log-differentiate it, then recover the technology level."
+    ],
+    "b": [
+      "把上一问的技术水平代回产出，只保留随研发份额变化的因子。多分一名工人做研发会影响哪两项？",
+      "Insert the previous technology level into output and retain the factors varying with the research share. Which two terms change when a worker enters research?"
+    ]
+  },
+  "3.3": {
+    "a": [
+      "把增长率本身和增长率的导数分两列。人口增速改变时，检查每一列的式子里有没有直接出现 $n$。",
+      "List the growth rates and their derivatives in separate columns. When population growth changes, check where $n$ appears directly in each column."
+    ],
+    "b": [
+      "固定冲击时的存量，分别比较生产与研发使用的资本。再看分配比例取对数求时间导数后是否还留在零线中。",
+      "Hold impact stocks fixed and compare capital in production and research. Do the allocation shares survive log differentiation in the nullcline equations?"
+    ],
+    "c": [
+      "保持技术单位和 $B$ 不变，先写新旧 $g_A$ 之比。指数提高的效果与底数有关，零线斜率则要另算。",
+      "Fix technology units and $B$ and form the new-to-old ratio of $g_A$. The effect of an exponent depends on its base. Compute the nullcline slope separately."
+    ]
+  },
+  "3.4": {
+    "a": [
+      "先让存量都停在冲击前的一瞬，判断储蓄率直接进入哪一个增速。再检查两条零线的方程是否含有它。",
+      "Freeze all stocks at their pre-shock values and identify which growth rate contains saving directly. Then check whether saving enters either nullcline."
+    ],
+    "b": [
+      "先看过渡路径可否越过 $g_K=g_A+n$。再检查 $\\dot g_A=0$ 时轨迹只能向哪边穿过这条零线，最后将增速还原成斜率。",
+      "Can the path cross $g_K=g_A+n$? Next, on the locus $\\dot g_A=0$, determine the permitted crossing direction. Then translate the growth rates into the log-output slope."
+    ],
+    "c": [
+      "在同一日期比较两条平衡路径，固定人口。先算资本相对知识的变化，再查额外资本会不会反过来改变知识水平。",
+      "Compare the balanced paths at the same date and population. Find the change in capital relative to knowledge, then trace how extra capital feeds back into knowledge."
+    ]
+  },
+  "3.5": {
+    "a": [
+      "用 $\\beta+\\theta=1$ 改写技术指数，把两种增长率都表示成 $A/K$ 的幂函数，令它们相等后合并指数。",
+      "Use $\\beta+\\theta=1$ to rewrite the technology exponent. Express both growth rates as powers of $A/K$, equate them and collect the exponents."
+    ],
+    "b": [
+      "任选一条增长率方程代回上问的比值。合并同底数的幂后，再用另一条增长率方程交叉检查。",
+      "Substitute the ratio into either growth equation. Collect powers with the same base, then use the other growth equation as a cross-check."
+    ],
+    "c": [
+      "在共同增长率中展开两个系数，找出储蓄率出现在哪一项。对数求导时，记得使用这项外面的幂次。",
+      "Expand both coefficients in common growth and locate the saving rate. Remember the outer exponent on its term when taking a log derivative."
+    ],
+    "d": [
+      "只留下对数增长率中与资本分配有关的两项。把它们共同的正系数提出，检查哪个参数真正改变边际取舍。",
+      "Keep the two terms of log growth that depend on capital allocation. Factor out their common positive multiplier to see which parameters change the marginal trade-off."
+    ]
+  },
+  "3.6": {
+    "a": [
+      "先对 $g_A,g_K$ 本身作对数微分。横轴固定为 $g_A$，比较两线在同一横坐标上的高度，检查下界是否进入正象限。",
+      "Log-differentiate $g_A,g_K$ themselves. With $g_A$ horizontal, compare the heights at a common coordinate. Check whether the lower boundary enters the positive quadrant."
+    ],
+    "b": [
+      "先在带的两侧检验向量是否指向内部。若轨迹永远留在带外，能否让一个增长率有界，另一个却以正的最低速度增长？",
+      "Test whether vectors at both boundaries point inward. If a path stayed outside forever, could one growth rate stay bounded while the other grew at a rate bounded away from zero?"
+    ],
+    "c": [
+      "将 $\\beta+\\theta=1$ 代入两线的高度差。逐项检查上一问用到的严格不等式，哪些只靠 $n>0$ 就能保留？",
+      "Substitute $\\beta+\\theta=1$ into the vertical gap. Which strict inequalities from the previous proof survive on the strength of $n>0$ alone?"
+    ]
+  },
+  "3.7": {
+    "a": [
+      "把每条积累式除以对应存量，代入相同的产出函数。核对两式的存量比方向和指数是否搭配。",
+      "Divide each law by its own stock and insert the same production function. Check the orientation of each stock ratio against its exponent."
+    ],
+    "b": [
+      "分别对两种增长率取对数再求时间导数。在正象限把各自的导数置零，并用线外一点判断箭头。",
+      "Log-differentiate both growth rates over time. Set their derivatives to zero in the positive quadrant and use an off-locus point to orient the arrows."
+    ],
+    "c": [
+      "零线位置还不足以确定速度。用两条积累式消掉 $Y$，积分后检查初始存量对 $A/K$ 的影响能否消失。",
+      "The nullclines alone do not pin down growth. Eliminate $Y$ from the accumulation laws and integrate. Can the initial stocks’ effect on $A/K$ disappear?"
+    ],
+    "d": [
+      "对共同增速作对数微分。解释弹性时，从新增资本带来的生产出发，追踪生产如何形成更多知识。",
+      "Log-differentiate the common growth rate. To explain the elasticity, trace how output generated by extra capital gives rise to additional knowledge."
+    ]
+  },
+  "3.9": {
+    "a": [
+      "先由限价算单个品种的利润，再用利润增速和利率计算专利现值。将其与发明成本比较，检查自由进入的角点。",
+      "Use the price cap to compute profit per variety and discount the growing profit stream. Compare patent value with invention cost and check the free-entry corner."
+    ],
+    "b": [
+      "分别问发明人从一个新品种赚到多少，以及社会未来多得到多少消费。在研发人数为零附近比较边际福利。",
+      "Compare the inventor’s earnings from an extra variety with the future consumption it creates for society. Evaluate marginal welfare near zero research employment."
+    ]
+  },
+  "3.10": {
+    "a": [
+      "研发人数固定时先解知识的时间路径。把对数消费拆成常数项和时间项，分别计算两项的贴现积分。",
+      "Solve for knowledge over time at fixed research employment. Split log consumption into a constant and a trend and integrate their discounted values separately."
+    ],
+    "b": [
+      "先对研发人数求导，比较当期少生产的损失和以后增长的收益。若驻点不可行，用零点处的单侧导数判断。",
+      "Differentiate in research employment to compare current production losses with future growth benefits. If the stationary point is infeasible, check the one-sided derivative at zero."
+    ]
+  },
+  "3.11": {
+    "a": [
+      "固定研发占比，对总产出取对数微分，转成人均量时再扣除人口增速。核对家庭最优条件中的人口权重。",
+      "At fixed research share, log-differentiate total output and deduct population growth for per-person quantities. Check the population weights in household optimality."
+    ],
+    "b": [
+      "先把生产劳动平均分给各品种。价格与销量都在变，折现前要算出单项利润增速，并核对 $r-g_\\pi$ 的符号。",
+      "Divide production labor evenly across varieties. Both prices and sales vary. Compute the growth rate of profit per patent and check the sign of $r-g_\\pi$ before discounting."
+    ],
+    "c": [
+      "把研发人数换成总人口乘固定份额。令知识增速的对数导数为零，再代回水平式求题目要求的组合。",
+      "Replace research labor by a fixed fraction of population. Set the log derivative of knowledge growth to zero and return to the level equation for the requested product."
+    ],
+    "d": [
+      "先算一名研发工人创造新专利的速度，再折算每项专利的工资成本。与利润现值相等后，利用上一问消去存量。",
+      "Compute the rate at which a researcher creates patents and convert it into wage cost per patent. Equate that cost to discounted profits and use the preceding stock relation."
+    ],
+    "e": [
+      "把份额表达式的分子分母同除以人口增速，再逐个改变参数。跨模型比较时，固定人口模型的研发人数要另求。",
+      "Divide numerator and denominator of the share by population growth before varying each parameter. Derive research employment separately for the fixed-population comparison."
+    ]
+  },
+  "3.12": {
+    "a": [
+      "企业求偏导时先固定 $A$。用相同的要素价格联系各企业投入比例，最后才代入 $A=BK$。",
+      "Hold $A$ fixed for the firm’s derivatives. Use common factor prices to relate input proportions across firms, then impose $A=BK$."
+    ],
+    "b": [
+      "由私人回报写出消费路径，再将它代入资本积累式。解出齐次项后，用可行性和横截条件分别排除多余路径。",
+      "Derive consumption from the private return and insert its path into capital accumulation. Use feasibility and transversality to rule out unwanted homogeneous terms."
+    ],
+    "c": [
+      "从上一问的消费增速出发，分清哪些参数先改变私人资本回报，哪个参数直接改变家庭推迟消费的意愿。",
+      "Start from consumption growth. Separate parameters affecting the private return to capital from the one directly changing willingness to defer consumption."
+    ],
+    "d": [
+      "将全社会的知识关系先代入总生产函数再求导。与企业保持知识不变时的偏导对比，找出两种增长率差异的来源。",
+      "Substitute aggregate knowledge into total production before differentiating. Compare this derivative with the firm’s fixed-knowledge derivative to locate the growth wedge."
+    ]
+  },
+  "3.13": {
+    "a": [
+      "把资本的两种边际产出都换成消费品计价。哪一项要乘 $P_K$？令边际产值相等后再取对数微分。",
+      "Value both marginal products in consumption goods. Which requires multiplication by $P_K$? Equate the value marginal products and log-differentiate."
+    ],
+    "b": [
+      "分别写出家庭 Euler 条件和消费品生产函数对两个增速的约束。把资本利得项替换后再联立求解。",
+      "Write separate restrictions on the two growth rates from the household Euler equation and consumption production. Substitute for capital gains and solve jointly."
+    ],
+    "c": [
+      "按题目给定的税基，把税率作用到完整的投资回报。价格增速也依赖消费增长，先解开反馈再求导。",
+      "Apply the tax to the complete investment return specified in the question. Since price growth also depends on consumption growth, solve that feedback before differentiating."
+    ]
+  },
+  "3.14": {
+    "a": [
+      "把 $A_N(t)$ 与 $A_N(t-\\tau)$ 之比写成增长率积分的指数。比较人均产出时先保留生产用工份额。",
+      "Express the ratio of $A_N(t)$ to $A_N(t-\\tau)$ as the exponential of integrated growth. Retain the production labor share when comparing output per worker."
+    ],
+    "b": [
+      "先求滞后技术的增长率，比较两地单位有效劳动资本的运动方程。最后还原人均产出，检查哪些因子能约去。",
+      "Find the growth rate of lagged technology and compare the two laws of capital per effective worker. Restore output per worker and check which factors cancel."
+    ]
+  },
+  "4.1": {
+    "a": [
+      "按年龄写出当前各批人口的权重，分别计算劳动人口和总人口。多读一年既改变效率，也改变工作人口占比。",
+      "Weight current cohorts by age and count workers separately from the total population. An extra school year changes both efficiency and the working share."
+    ],
+    "b": [
+      "把内点条件改写成关于剩余工龄 $T-E^*$ 的积分。固定工龄改变人口增速，再问需要怎样调整积分上限。",
+      "Rewrite the interior condition as an integral over working life $T-E^*$. Vary population growth at fixed working life and ask how the upper limit must adjust."
+    ]
+  },
+  "4.2": {
+    "a": [
+      "从毕业时点 $E$ 起把工资逐期折现到出生时点。先合并指数，检查 $r=g$ 时还能否直接沿用一般积分公式。",
+      "Discount wages from graduation at $E$ onward back to birth. Combine exponents and check whether the general integral still applies when $r=g$."
+    ],
+    "b": [
+      "教育年数既在工资系数里，也在积分下限里。对现值求导时，分别写出工资提高和推迟工作带来的两项变化。",
+      "Schooling appears in the wage factor and the lower limit of integration. Differentiate present value, separating higher wages from delayed entry into work."
+    ],
+    "c": [
+      "用距离毕业的时间作积分变量，让寿命与教育年数通过工作年限进入。再比较利率和工资增长率在指数中的符号。",
+      "Use time since graduation as the integration variable so lifetime and schooling enter through working years. Compare the signs of interest and wage growth in the exponent."
+    ]
+  },
+  "4.3": {
+    "a": [
+      "将 $Q_i$ 代回每工人产出。固定其他外生因素，多一年教育引起的第一轮收入变化还会通过哪个变量反馈回来？",
+      "Substitute $Q_i$ into output per worker. Holding other exogenous factors fixed, which variable feeds the first round of income gains from extra schooling back into income?"
+    ],
+    "b": [
+      "给两国分别写出对数形式，将所有收入项移到同一边再相减。检查观测值能否把剩余部分再分成两项。",
+      "Write each country’s log equation, collect all income terms on one side and subtract. Can the observed data split the residual further?"
+    ]
+  },
+  "4.4": {
+    "a": [
+      "求资本偏导前，把教育调整后的劳动投入整体括起来。求导时固定这项，留意资本指数的变化。",
+      "Group education-adjusted labor into a single factor. Hold it fixed when taking the capital derivative and track the new exponent on capital."
+    ],
+    "b": [
+      "将边际产出与世界收益率相等，先整理为资本相对有效劳动的比率，最后再还原资本总量。",
+      "Equate the marginal product to the world return. Solve first for the ratio of capital to effective labor, then recover aggregate capital."
+    ],
+    "c": [
+      "资本可以响应教育变化。先把资本需求代回产出函数，保留世界收益率和劳动人数不变，再取对数求导。",
+      "Capital responds to schooling. Substitute capital demand into production and differentiate log output, holding the world return and employment fixed."
+    ],
+    "d": [
+      "将教育的总效应拆成直接提高劳动效率和通过资本需求间接提高产出两部分，辨认固定资本时保留哪一项。",
+      "Separate the direct efficiency gain from the indirect gain through capital demand. Which term survives when capital is held fixed?"
+    ]
+  },
+  "4.5": {
+    "a": [
+      "把两种总资本都写成相应密度乘以有效劳动。合并三个因子的有效劳动幂次，核对总指数。",
+      "Write each aggregate stock as its intensity times effective labor. Collect the powers of effective labor from all three factors and check the total exponent."
+    ],
+    "b": [
+      "对 $K/(AL)$ 求导先扣除分母增长。把零线解成 $h$ 关于 $k$ 的函数，再用幂次与一的大小关系判断曲率。",
+      "Account for denominator growth when differentiating $K/(AL)$. Express the locus as $h$ in terms of $k$, then compare the exponent with one to infer curvature."
+    ],
+    "c": [
+      "仍以物质资本为横轴。把人力资本的净投资写在等式一边，约掉共同幂次后，再在线外取一点判断方向。",
+      "Keep physical capital horizontal. Collect net investment in human capital, cancel common powers and test the direction of motion at a point off the locus."
+    ],
+    "d": [
+      "把 $k,h$ 各除以自身稳态，比较两个比值。较大者超过一、较小者低于一时，各能否继续远离一？",
+      "Normalize $k,h$ by their respective steady stocks and compare the ratios. Can the larger ratio above one or the smaller ratio below one move farther from one?"
+    ]
+  },
+  "4.6": {
+    "a": [
+      "两条稳态式都含产出。先把两种资本表示成产出的倍数，再代入生产函数解出产出，最后回代。",
+      "Both steady-state equations contain output. Express each stock as a multiple of output, solve for output using production and then substitute back."
+    ],
+    "b": [
+      "在同一日期对两国稳态产出作比，先让共同参数约去。两种投资率同时翻倍时，注意合并它们各自的指数。",
+      "Divide the steady outputs at a common date and cancel shared parameters. Combine the exponents on both investment rates when each doubles."
+    ],
+    "c": [
+      "回到 $H/L$ 的稳态表达式。上一问的收入比只反映了投资基数，还需检查投向技能的比例。",
+      "Return to the steady expression for $H/L$. The previous income ratio captures the investment base. Check the share of that base invested in skills as well."
+    ]
+  },
+  "4.7": {
+    "a": [
+      "把 $Ae^{\\phi E}$ 看成每名工人的效率。求这个乘积的增速，再按新的有效劳动单位检验资本是否收敛。",
+      "Treat $Ae^{\\phi E}$ as efficiency per worker. Find its growth rate and test capital convergence in the new effective-labor units."
+    ],
+    "b": [
+      "从效率增长率中挑出只由教育年数变化带来的部分。统一为年增长率后，再与题给的总体增长率作比。",
+      "Isolate the part of efficiency growth due to increasing schooling. Express both quantities as annual rates before dividing by the given overall growth rate."
+    ],
+    "c": [
+      "对恒定的教育年数增量积分，画出平均受教育年数的长期轨迹。它能否一直满足寿命和就业的限制？",
+      "Integrate the constant increase in schooling and sketch its long-run path. Can it continue to satisfy limits imposed by lifespan and employment?"
+    ]
+  },
+  "4.8": {
+    "a": [
+      "先分清两个部门各自拿到的投入份额。按有效劳动标准化时，把共同的稀释项和各自的折旧分别列出。",
+      "Identify each sector’s input shares. When normalizing by effective labor, keep common dilution separate from the two depreciation rates."
+    ],
+    "b": [
+      "这次以 $h$ 为横轴，两条零线都要解出 $k$。从教育部门方程消去幂次时，检查是否把整个系数都开了方。",
+      "Here $h$ is horizontal, so solve both loci for $k$. When inverting the power in the education equation, check that the root applies to the full coefficient."
+    ],
+    "c": [
+      "用两线的相对高度检验交点。把两种资本相对稳态的对数偏离放进矩形，试着选择宽高比使四边都向内。",
+      "Compare relative heights to test for intersections. Enclose log deviations from steady state in a rectangle and choose its aspect ratio so all four sides point inward."
+    ],
+    "d": [
+      "把旧稳态代入提高 $s$ 后的两条积累式，先找初始切线。检验两条边界能否越过，再画出人均产出的水平与斜率。",
+      "Evaluate both laws at the old steady state after raising $s$ to find the initial tangent. Test whether either boundary can be crossed, then sketch the level and slope of output per person."
+    ]
+  },
+  "4.9": {
+    "a": [
+      "先只看人力资本部门。用新增人力资本除以已有存量，检查是否还需要知道物质资本的路径。",
+      "Start with the human capital sector alone. Divide its accumulation by the existing stock. Does this require the path of physical capital?"
+    ],
+    "b": [
+      "对 $g_K$ 的表达式作对数微分，用上一问替换 $g_H$。看看能否只用一种增速判断它在正根两边的运动方向。",
+      "Log-differentiate the expression for $g_K$ and replace $g_H$ using the previous result. Can one rate alone determine motion on both sides of the positive root?"
+    ]
+  },
+  "4.10": {
+    "a": [
+      "把完整的社会基础设施拆成可见和不可见两项。仅保留能进入实际回归的解释变量，再把剩下的项合并。",
+      "Split infrastructure into observed and unobserved parts. Keep only the explanatory variable available for the regression and collect the remaining terms."
+    ],
+    "b": [
+      "先展开 $\\operatorname{Cov}(SI^A,y)$。讨论有限样本无偏时，再检查不相关条件能否约束误差的条件均值。",
+      "Expand $\\operatorname{Cov}(SI^A,y)$. For finite-sample unbiasedness, ask whether orthogonality restricts the conditional mean of the error."
+    ]
+  },
+  "4.11": {
+    "a": [
+      "先展开总体回归斜率。若收入也会改变制度，或两者受同一因素影响，误差与解释变量的协方差该如何判断？",
+      "Expand the population regression slope. What can be said about regressor-error covariance if income changes institutions or a common factor affects both?"
+    ],
+    "b": [
+      "把单工具变量估计写成两个协方差之比。逐项检查题面的前提能否保证分母非零，并排除其他影响收入的通道。",
+      "Write the single-instrument estimate as a covariance ratio. Does the premise ensure a nonzero denominator and rule out other channels to income?"
+    ],
+    "c": [
+      "试构造一个与已纳入变量高度相关的遗漏因素。缩小二者关系中的噪声时，分别追踪拟合度和斜率误差。",
+      "Construct an omitted factor strongly related to the included regressor. Shrink the noise in their relationship and track goodness of fit and slope error separately."
+    ]
+  },
+  "4.12": {
+    "a": [
+      "先解收入偏离目标的方程，再减去初值读出增长回归斜率。比较截面方差时，别漏掉终期另加的扰动。",
+      "Solve for the gap from target and subtract initial income to read off the growth slope. Include the extra terminal disturbance when comparing cross-sectional variances."
+    ],
+    "b": [
+      "把初值拆成 $a+bX_i$ 与暂时偏离。先看哪一部分驱动增长，再比较单变量回归与控制目标差异后的系数。",
+      "Split initial income into $a+bX_i$ and a temporary gap. Identify which part drives growth, then compare slopes with and without controls for differing targets."
+    ]
+  },
+  "5.2": {
+    "a": [
+      "先用同一季度的雇员报酬和国民收入构造占比，再取谷季减峰季。检查最后报告的是百分点还是百分比变化。",
+      "Construct the compensation share using same-quarter national income, then subtract the peak from the trough. Check whether the change is in percentage points or percent."
+    ],
+    "b": [
+      "月度参与率先取季均值。分开计算原样本与扩展样本，问新增一次衰退对均值和下降次数各有多大影响。",
+      "Average monthly participation within each quarter. Compare the original and extended samples. How much does the extra recession change the mean and the decline count?"
+    ],
+    "c": [
+      "赤字是流量。先把月度余额转换成季度赤字，核对正负号和金额单位，再把年率 GDP 调成同一季度口径。",
+      "A deficit is a flow. Convert monthly balances into a quarterly deficit, checking signs and currency units. Put annualized GDP on the same quarterly basis."
+    ],
+    "d": [
+      "先核对哪些峰谷在股价数据覆盖期内。指数取对数变化后，还要扣掉这几季按趋势本会发生的增长。",
+      "Check which peak-trough pairs the stock series covers. After taking the log change, remove the trend growth that would have accumulated over those quarters."
+    ],
+    "e": [
+      "先在同一季度按 Baa 减 Aaa 的顺序求信用利差，再取谷季减峰季。统计下降时，要看利差本身的变动。",
+      "Compute the Baa minus Aaa spread within each quarter before subtracting the peak from the trough. Count declines in the spread itself."
+    ],
+    "f": [
+      "把长短两端的收益率按季度对齐，再核对两者的报价口径。若某一端缺数，这轮衰退还能否进入分母？",
+      "Align long and short yields by quarter and check their quotation conventions. If one end is missing, can that recession enter the denominator?"
+    ],
+    "g": [
+      "先检查汇率指数的起止日期和货币权重。若改用覆盖时间不同的指数，趋势窗口与可用衰退次数都要重算。",
+      "Check the exchange-rate index’s dates and currency weights. A replacement series with different coverage needs a new trend window and episode count."
+    ]
+  },
+  "5.3": {
+    "a": [
+      "先从 $\\ln A_0$ 中扣掉趋势截距。每次递推只更新偏离项，按每个创新距今多少期核对 $\\rho_A$ 的幂次。",
+      "Subtract the trend intercept from $\\ln A_0$. Update only the gap at each step, checking the power of $\\rho_A$ against the age of each innovation."
+    ],
+    "b": [
+      "用第零期的信息把展开式分成已知量和未来创新。逐项取条件期望，注意保留初始偏离的持续效应。",
+      "Use date-zero information to separate known terms from future innovations. Take conditional expectations term by term, retaining persistence of the initial deviation."
+    ]
+  },
+  "5.4": {
+    "a": [
+      "将 $c=w\\ell$ 代入效用，把消费的对数拆开。再检查对工时求导时，工资出现在哪一项。",
+      "Substitute $c=w\\ell$ into utility and split log consumption. Track the wage term when differentiating with respect to hours."
+    ],
+    "b": [
+      "分别写出两期劳动的一阶条件，留意第二期工资和效用各自的折现。两式相除后对相对闲暇取对数。",
+      "Write the two labor conditions, discounting future wages and utility separately. Divide the conditions and take logs of relative leisure."
+    ]
+  },
+  "5.5": {
+    "a": [
+      "先固定两期工时，把每个可行方案中的两期消费也按工资倍数放大。比较这种对应下各方案的效用增量。",
+      "Hold both hours choices fixed and scale both consumptions in each feasible plan by the wage multiplier. Compare utility gains across the corresponding plans."
+    ],
+    "b": [
+      "分别考察跨期挪动消费和把整个预算除以工资。初始财富在边际条件与标准化预算中的作用有什么区别？",
+      "Consider shifting consumption across dates and then dividing the entire budget by wages. How does initial wealth enter the marginal condition versus the normalized budget?"
+    ]
+  },
+  "5.6": {
+    "a": [
+      "把第二期消费的乘积放进对数中拆开。先看随机部分是否包含今天的选择，再区分最优消费和期望效用的变化。",
+      "Split the product inside log second-period consumption. Does the random term contain today’s choice? Distinguish changes in optimal consumption from changes in expected utility."
+    ],
+    "b": [
+      "先查原选择能否使 $Y_2-(1+r)C_1$ 几乎处处为正。若可行，对边际还款成本关于利率求二阶导数。",
+      "Check whether the original choice keeps $Y_2-(1+r)C_1$ positive almost surely. If so, take the second derivative of marginal repayment cost with respect to the interest rate."
+    ]
+  },
+  "5.7": {
+    "a": [
+      "让每名成员今天多工作一点，把新增工资全部储蓄。下期换成每人能少工作的时间时，要同时换算人数和工资。",
+      "Have each member work a little more today and save the proceeds. Convert them into fewer hours per person tomorrow, adjusting for both membership and wages."
+    ],
+    "b": [
+      "用两期的劳动条件分别替换 $1/c_t$ 和 $1/c_{t+1}$。哪一期工资能直接从当前条件期望中提出？",
+      "Use the labor conditions to replace $1/c_t$ and $1/c_{t+1}$ separately. Which wage can be pulled outside today’s conditional expectation?"
+    ]
+  },
+  "5.8": {
+    "a": [
+      "新增一单位储蓄既保留本金又带来下期产出。将这笔总回报与效用贴现相乘，再代入线性的边际效用。",
+      "Extra saving preserves principal and generates future output. Multiply the gross return by the utility discount factor before inserting linear marginal utility."
+    ],
+    "b": [
+      "在资本递推式中先代入产出，再减去猜测的消费。按常数、资本、当期技术冲击三类收集系数。",
+      "Insert output into capital accumulation before subtracting conjectured consumption. Collect the constant, current capital and current technology shock separately."
+    ],
+    "c": [
+      "先写 $E_tC_{t+1}$，分清已知的下期资本与随机的下期技术。匹配系数时保留所有根，再检验终值条件。",
+      "Write $E_tC_{t+1}$, distinguishing known next capital from random next technology. Keep all roots in coefficient matching and test the terminal condition."
+    ],
+    "d": [
+      "对比只在本期创新上不同的两条路径。先递推冲击的剩余影响，再逐期累加未被消费吸收的部分。",
+      "Compare paths that differ only in the current innovation. Propagate its remaining effect, then accumulate the portion that consumption does not absorb each period."
+    ]
+  },
+  "5.9": {
+    "a": [
+      "对含 $C_t+\\nu_t$ 的效用求导。取条件期望时，区分已经观察到的冲击与尚未实现的下期冲击。",
+      "Differentiate utility containing $C_t+\\nu_t$. In the expectation, distinguish the observed shock from next period’s unrealized shock."
+    ],
+    "b": [
+      "把消费猜测代入资源式。检查偏好冲击有没有直接改变本期生产，这决定了它进入下期资本的途径。",
+      "Substitute the consumption rule into resources. Does the taste shock change current production directly? This determines how it enters next capital."
+    ],
+    "c": [
+      "在边际效用中把消费对冲击的反应和偏好本身的变化合并。匹配系数后，逐个检验候选路径的贴现终值。",
+      "Combine the consumption response and the direct taste shift in marginal utility. After matching coefficients, check the discounted terminal value for each candidate."
+    ],
+    "d": [
+      "冲击到达时先圈出已经确定的资本。把本期消费调整换算成下期资本变化，再由下一期起追踪产出和消费。",
+      "Identify capital already fixed when the shock arrives. Convert the current consumption adjustment into next capital and trace output and consumption from that date onward."
+    ]
+  },
+  "5.10": {
+    "a": [
+      "按生产与资源、要素定价、家庭最优三组列式。写家庭条件前，检查怎样将 $C/(AL)$ 换回 $C/N$。",
+      "Group the equations into production and resources, factor pricing and household optimality. Before using household conditions, convert $C/(AL)$ back to $C/N$."
+    ],
+    "b": [
+      "由净利率还原资本边际产品，先求资本与季度产出之比。再分解投资用途，最后仅对产出流量作年化处理。",
+      "Recover the marginal product from the net interest rate and find capital relative to quarterly output. Split investment by use and annualize only the output flow."
+    ]
+  },
+  "5.11": {
+    "a": [
+      "先圈出今天已知的量。将资源式代入续值后，$\\ln K_{t+1}$ 与 $\\ln A_{t+1}$ 中哪一项还含明天的创新？",
+      "Identify what is known today. After inserting resources into continuation value, which of $\\ln K_{t+1}$ and $\\ln A_{t+1}$ still contains tomorrow’s innovation?"
+    ],
+    "b": [
+      "固定工时，多消费一单位挤掉多少下期资本？对 $\\ln(Y_t-C_t)$ 用链式法则，再将等式两边同乘产出。",
+      "Hold hours fixed. How much next-period capital does one extra unit of consumption displace? Apply the chain rule to $\\ln(Y_t-C_t)$ and multiply both sides by output."
+    ],
+    "c": [
+      "固定消费，沿工时、产出、下期资本逐层求导。与上一问比较，能否用消费边际效用换掉含 $\\beta_K$ 的公共因子？",
+      "Hold consumption fixed and trace the derivative through hours, output and next capital. Can marginal utility of consumption replace the common factor involving $\\beta_K$?"
+    ],
+    "d": [
+      "先把消费和下期资本的对数都拆成份额项与产出项。合并完 $\\ln Y_t$ 的系数，再展开生产函数，少漏一项。",
+      "Split both log consumption and log next capital into a share term and a log output term. Collect the coefficient on $\\ln Y_t$ before expanding production."
+    ],
+    "e": [
+      "令每个带撇号的系数与原猜测相等。先解不含另一未知数的方程，再追踪 $\\rho_A$ 通过哪一项传入。",
+      "Equate each primed coefficient to its conjectured value. Solve the equation with only one unknown first, then trace which term carries $\\rho_A$."
+    ],
+    "f": [
+      "代回后，用下期包络条件独立写一次消费 Euler 方程。看哪些随机量能逐状态约去，再核对期内劳动条件。",
+      "After substitution, rederive the consumption Euler equation using next period’s envelope condition. Cancel common terms state by state and check the intratemporal labor choice."
+    ]
+  },
+  "5.13": {
+    "a": [
+      "固定未来资产，把当前多工作一点换成更多当期消费。用工资把消费收益和放弃闲暇的成本转成相同单位。",
+      "Hold future assets fixed and turn a little more work into current consumption. Use wages to compare the consumption benefit with lost leisure in common units."
+    ],
+    "b": [
+      "检查闲暇效用的改变是否进入消费边际效用。将总回报与下期人均消费写成含同一期产出的形式，再试常数份额。",
+      "Check whether changed leisure utility enters marginal utility of consumption. Express gross return and next consumption using the same output date, then test a constant saving share."
+    ],
+    "c": [
+      "把工资与消费的表达式代进期内条件。约去共同项后，用剩余函数的单调性和端点极限判断内点解是否唯一。",
+      "Substitute wages and consumption into the intratemporal condition. After cancellation, use monotonicity and endpoint limits to test uniqueness of the interior solution."
+    ]
+  },
+  "5.14": {
+    "a": [
+      "对生产函数取对数再代入滞后产出。扣掉 $(n+g)t$ 时，上一期的趋势少了哪一段？据此求去趋势递推的不动点。",
+      "Take logs of production and insert lagged output. When subtracting $(n+g)t$, how much smaller is the previous trend? Use the difference to find the detrended fixed point."
+    ],
+    "b": [
+      "将实际路径和上一问的趋势路径按相同的时点排成两行。逐项相减，检查哪些偏离通过上期资本积累传来。",
+      "Write actual and trend recursions on two lines with dates aligned. Subtract term by term and track which deviations arrive through earlier capital accumulation."
+    ]
+  },
+  "5.15": {
+    "a": [
+      "先求水平偏导，再乘 $K_t/K_{t+1}$。给边际产出标上生产发生的日期，最后才代入平衡增长条件。",
+      "Differentiate in levels, then multiply by $K_t/K_{t+1}$. Date the marginal product by when production occurs before imposing balanced growth."
+    ],
+    "b": [
+      "各项弹性都以 $K_{t+1}$ 为分母。先用边际产出还原稳态产出资本比，再从资源约束独立核对消费系数。",
+      "Each elasticity uses $K_{t+1}$ in the denominator. Recover the steady output-capital ratio from marginal product and verify the consumption coefficient independently from resources."
+    ],
+    "c": [
+      "给每个状态变量单列一行，分别记录它直接进入资本式、通过劳动进入产出、通过消费进入储蓄的三项影响。",
+      "Give each state a separate row. Record its direct effect on capital, its output effect through labor and its saving effect through consumption."
+    ]
+  },
+  "5.16": {
+    "a": [
+      "先按季度对齐货币和实际产出，再取对数差分。计算累计系数的标准误时，需要哪些不同滞后项之间的协方差？",
+      "Align money and real output by quarter before taking log differences. Which covariances across lag coefficients are needed for the standard error of their sum?"
+    ],
+    "b": [
+      "更换货币口径时先保持估计窗口与滞后数相同。检查新序列的定义是否在样本中途改变，并考虑分段复核。",
+      "Hold the estimation window and lag count fixed when changing the monetary aggregate. Check for definition changes within the sample and consider a subsample comparison."
+    ],
+    "c": [
+      "先由最远一期滞后倒推首个完整观测。要区分增加滞后的效果和换样本的效果，两式应在哪些季度重复估计？",
+      "Use the longest lag to find the first complete observation. Over which common quarters should both models be reestimated to separate lag effects from sample changes?"
+    ]
+  },
+  "B1": {
+    "a": [
+      "在相邻两期的资源约束上圈出 $K_{t+1}$。求导前先核对两项乘子的折现时点，为什么它们相差一期？",
+      "Circle $K_{t+1}$ in adjacent resource constraints. Before differentiating, check the discount dates on the two multipliers. Why are they one period apart?"
+    ],
+    "b": [
+      "用资源式消去消费，以次期资本为控制。试写 $V(K)=a+d\\ln K$，把求出的政策代回后逐项比较系数。",
+      "Eliminate consumption and choose next capital. Try $V(K)=a+d\\ln K$, substitute the resulting policy and compare coefficients term by term."
+    ],
+    "c": [
+      "把下一期包络条件代回本期最优条件，与序列法对照。稳态看策略的不动点，横截条件则沿整条策略路径检查。",
+      "Insert tomorrow’s envelope into today’s optimality condition and compare with the sequence method. Use the policy fixed point for steady state and the full policy path for transversality."
+    ]
+  },
+  "B4": {
+    "a": [
+      "列出当期开始时继承的量。给定工时后，检查消费和下期技能还能不能独立选择，再写续值的自变量。",
+      "List quantities inherited at the start of the period. Once hours are set, can consumption and future skills still be chosen independently? Identify the continuation state."
+    ],
+    "b": [
+      "对工时求导时要追踪新增技能的未来价值。再对当前技能求包络导数，区分当期工资收入与留存技能两条渠道。",
+      "For the hours derivative, track the future value of newly acquired skills. For the skill envelope, separate current earnings from the value of retained skills."
+    ],
+    "c": [
+      "先用稳态包络条件求 $hV'(h)$，再用技能不变条件替代新增技能。与静态工时比较时，找出额外的边际收益。",
+      "Use the steady-state envelope to find $hV'(h)$ and stationarity to replace new learning. Identify the extra marginal benefit when comparing with static hours."
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+const storageKey='macro.review.1'
+const port={
+ load(){try{return JSON.parse(localStorage.getItem(storageKey))||{}}catch(e){return {}}},
+ save(data){try{localStorage.setItem(storageKey,JSON.stringify(data));return true}catch(e){return false}},
+ start(last){return location.hash.slice(1)||last},
+ go(id){if(location.hash.slice(1)!==id)location.hash=id;else render(id)},
+ listen(){window.addEventListener('hashchange',()=>render(location.hash.slice(1)||'home'))},
+ settings(){return '<div class="line">'+act('offline',Z('下载离线版 HTML','Offline HTML'))+act('backup',Z('导出记录','Back up'))+act('restore',Z('导入记录','Import'))+'</div>'},
+ sheet(solved){return Z(solved?'导出解析':'导出试题',solved?'Save solutions':'Save paper')},
+ export(solved){
+  const title=Z(solved?'高宏 · 作答与解析':'高宏 · 练习卷',solved?'Worked solutions':'Practice paper')
+  const body=sheetBody(solved)
+  download(solved?'macro-solutions.html':'macro-paper.html','<!doctype html><html lang="'+document.documentElement.lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><style>'+document.querySelector('style').textContent+'</style><body class="print"><main><h1>'+title+'</h1>'+body+'</main></body></html>','text/html')
+ },
+ extra(op){
+  if(op==='backup')download('macro-progress.json',JSON.stringify(S),'application/json')
+  if(op==='offline'){
+   const doc=document.documentElement.cloneNode(true)
+   for(const el of doc.querySelectorAll('#mast,#main,#side,#dock,#dialog,#toast')){el.innerHTML='';el.removeAttribute('open');el.removeAttribute('class')}
+   doc.removeAttribute('style');doc.lang='zh-CN';doc.querySelector('title').textContent='高级宏观经济学 · 期末复习手册'
+   download('macro-study.html','<!doctype html>'+doc.outerHTML,'text/html')
+  }
+  if(op==='restore'){
+   const el=document.createElement('input');el.type='file';el.accept='.json'
+   el.onchange=async()=>{
+    try{
+     const data=JSON.parse(await el.files[0].text())
+     if(!Array.isArray(data.stars)||!Array.isArray(data.paper)||!data.status)throw Error()
+     const r=normal(data)
+     for(const key of ['stars','paper'])S[key]=Array.from(new Set(S[key].concat(r[key])))
+     S.status=Object.assign({},r.status,S.status);persist();dlg.close();render(cur);toast(Z('已合并记录','Records merged'))
+    }catch(e){toast(Z('无法读取记录文件','Invalid progress file'))}
+   };el.click()
+  }
+ }
+}
+function download(name,val,type){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([val],{type:type+';charset=utf-8'}))
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}

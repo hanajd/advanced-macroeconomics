@@ -1,0 +1,78 @@
+[
+ {
+  "id": "B1",
+  "title": [
+   "两条路线求同一储蓄策略",
+   "Two routes to the saving rule"
+  ],
+  "q": [
+   "无限期规划者选择 $C_t>0,K_{t+1}>0$，最大化 $\\sum_{t=0}^\\infty \\beta^t\\ln C_t$。已知 $K_0>0$，$C_t+K_{t+1}=AK_t^\\alpha$，$A>0$，$0<\\alpha,\\beta<1$。\n\n(a) 用序列法推 Euler 方程。\n\n(b) 用 Bellman 方程求价值函数与策略。\n\n(c) 核对两条路线，给出稳态并验证横截条件。",
+   "A planner with $K_0>0$ chooses positive consumption and capital to maximize $\\sum_{t=0}^\\infty \\beta^t\\ln C_t$ subject to $C_t+K_{t+1}=AK_t^\\alpha$, $A>0$ and $0<\\alpha,\\beta<1$.\n\n(a) Derive Euler by sequential optimization.\n\n(b) Find the value and policy functions by recursion.\n\n(c) Reconcile the two routes, find the steady state and verify transversality."
+  ],
+  "hint": [
+   "对 $K_{t+1}$ 求导时同时看今天和明天。递推法中猜 $V(K)=a+d\\ln K$，先匹配斜率，再算常数。",
+   "Differentiating in $K_{t+1}$ affects two dates. In recursion try $V(K)=a+d\\ln K$. Match the slope before the intercept."
+  ],
+  "a": [
+   "(a) 在每期效用上加 $\\lambda_t(AK_t^\\alpha-C_t-K_{t+1})$ 后折现。消费给出 $\\lambda_t=1/C_t$。资本的一阶条件为 $-\\beta^t\\lambda_t+\\beta^{t+1}\\lambda_{t+1}\\alpha AK_{t+1}^{\\alpha-1}=0$，故\n$$1/C_t=\\beta\\alpha AK_{t+1}^{\\alpha-1}/C_{t+1}.$$\n\n(b) $$V(K)=\\max_{0<K'<AK^\\alpha}\\{\\ln(AK^\\alpha-K')+\\beta V(K')\\}.$$\n代入猜测，目标对 $K'$ 严格凹（$d>0$），两端趋负无穷。一阶条件 $1/C=\\beta d/K'$，故 $K'/Y=\\beta d/(1+\\beta d)$。比较 $\\ln K$ 系数得 $d=\\alpha(1+\\beta d)=\\alpha/(1-\\alpha\\beta)$。所以\n$$K'=\\alpha\\beta AK^\\alpha,\\qquad C=(1-\\alpha\\beta)AK^\\alpha.$$\n$$a=\\frac{\\ln[(1-\\alpha\\beta)A]+\\beta d\\ln(\\alpha\\beta A)}{1-\\beta}.$$\n\n(c) 包络式 $V'(K)=\\alpha AK^{\\alpha-1}/C$ 代回 $1/C=\\beta V'(K')$ 正是 (a)。令 $K'=K$ 得 $K^*=(\\alpha\\beta A)^{1/(1-\\alpha)}$，对数资本偏差每期乘 $\\alpha$。横截项 $\\beta^T K_{T+1}/C_T=\\beta^T\\alpha\\beta/(1-\\alpha\\beta)\\to0$。资源可行、偏好严格凹且技术凹，配合该终端界，候选最优。",
+   "(a) Add $\\lambda_t(AK_t^\\alpha-C_t-K_{t+1})$ to each payoff before discounting. Consumption gives $\\lambda_t=1/C_t$. Capital gives $-\\beta^t\\lambda_t+\\beta^{t+1}\\lambda_{t+1}\\alpha AK_{t+1}^{\\alpha-1}=0$. Hence\n$$1/C_t=\\beta\\alpha AK_{t+1}^{\\alpha-1}/C_{t+1}.$$\n\n(b) $$V(K)=\\max_{0<K'<AK^\\alpha}\\{\\ln(AK^\\alpha-K')+\\beta V(K')\\}.$$\nFor $d>0$ the candidate objective is strictly concave in $K'$ and tends to minus infinity at either endpoint. Its FOC $1/C=\\beta d/K'$ implies $K'/Y=\\beta d/(1+\\beta d)$. Matching $\\ln K$ yields $d=\\alpha(1+\\beta d)=\\alpha/(1-\\alpha\\beta)$. Thus\n$$K'=\\alpha\\beta AK^\\alpha,\\qquad C=(1-\\alpha\\beta)AK^\\alpha.$$\n$$a=\\frac{\\ln[(1-\\alpha\\beta)A]+\\beta d\\ln(\\alpha\\beta A)}{1-\\beta}.$$\n\n(c) Substitute the envelope $V'(K)=\\alpha AK^{\\alpha-1}/C$ into $1/C=\\beta V'(K')$ to recover (a). Setting $K'=K$ gives $K^*=(\\alpha\\beta A)^{1/(1-\\alpha)}$. Log capital deviations contract by $\\alpha$. The terminal term $\\beta^T K_{T+1}/C_T=\\beta^T\\alpha\\beta/(1-\\alpha\\beta)\\to0$. Feasibility, strict concavity of utility, concave technology and this terminal bound establish optimality."
+  ]
+ },
+ {
+  "id": "B2",
+  "title": [
+   "借贷约束何时生效",
+   "When a borrowing constraint binds"
+  ],
+  "q": [
+   "两期收入 $y_0,y_1>0$，第一期可储蓄 $0\\le a<y_0$，总回报 $R>0$。效用为 $\\ln c_0+\\beta\\ln c_1$，$0<\\beta<1$。用倒推求最优储蓄。写出 Euler 不等式，并在 $y_0=2,y_1=3,R=1.1,\\beta=0.9$ 时检验。",
+   "Income is $y_0,y_1>0$. Saving $0\\le a<y_0$ earns gross return $R>0$. With $\\ln c_0+\\beta\\ln c_1$, $0<\\beta<1$, solve backward. Give the Euler inequality and evaluate it for $y_0=2,y_1=3,R=1.1,\\beta=0.9$."
+  ],
+  "hint": [
+   "最后一期花光资源。回到第一期，先检查零储蓄处向右多存一单位的净收益。",
+   "Exhaust terminal resources. Back at date zero, evaluate the right marginal gain from saving at zero."
+  ],
+  "a": [
+   "末期 $V_1(a)=\\ln(y_1+Ra)$，$V_1'(a)=R/(y_1+Ra)$。首期问题是\n$$V_0(y_0)=\\max_{0\\le a<y_0}\\{\\ln(y_0-a)+\\beta V_1(a)\\}.$$\n目标二阶导为 $-1/(y_0-a)^2-\\beta R^2/(y_1+Ra)^2<0$。内点满足 $\\beta R(y_0-a)=y_1+Ra$，故\n$$a^*=\\max\\left\\{0,\\frac{\\beta R y_0-y_1}{R(1+\\beta)}\\right\\}.$$\n因 $a^*<y_0$，唯一可能取等的边界是零。于是 $1/c_0\\ge\\beta R/c_1$，且 $a^*(1/c_0-\\beta R/c_1)=0$。代入后 $\\beta R y_0=1.98<3$，故 $a^*=0$，$1/2>0.99/3$。若强行取等号会得到负储蓄。",
+   "At the final date $V_1(a)=\\ln(y_1+Ra)$ and $V_1'(a)=R/(y_1+Ra)$. At date zero solve\n$$V_0(y_0)=\\max_{0\\le a<y_0}\\{\\ln(y_0-a)+\\beta V_1(a)\\}.$$\nThe second derivative is $-1/(y_0-a)^2-\\beta R^2/(y_1+Ra)^2<0$. At an interior optimum $\\beta R(y_0-a)=y_1+Ra$, so\n$$a^*=\\max\\left\\{0,\\frac{\\beta R y_0-y_1}{R(1+\\beta)}\\right\\}.$$\nSince $a^*<y_0$, the only possibly binding bound is zero. Thus $1/c_0\\ge\\beta R/c_1$ and $a^*(1/c_0-\\beta R/c_1)=0$. Here $\\beta R y_0=1.98<3$, so $a^*=0$ and $1/2>0.99/3$. Imposing equality would require borrowing."
+  ]
+ },
+ {
+  "id": "B3",
+  "title": [
+   "知识外部性与私人回报",
+   "Knowledge spillovers and private returns"
+  ],
+  "q": [
+   "连续时间，人口为 1，无折旧。家庭生产 $y=k^\\alpha\\bar k^{1-\\alpha}$，$0<\\alpha<1$，视人均资本 $\\bar k$ 为给定，$\\dot k=y-c$。效用 $\\int_0^\\infty e^{-\\rho t}\\ln c(t)\\,dt$，$0<\\rho<\\alpha$，$k(0)>0$。求对称竞争路径和规划者路径的增长率与消费资本比。解释差异并检验横截条件。",
+   "In continuous time with unit population and no depreciation, each household produces $y=k^\\alpha\\bar k^{1-\\alpha}$, $0<\\alpha<1$, taking average capital $\\bar k$ as given. Wealth obeys $\\dot k=y-c$. Preferences are $\\int_0^\\infty e^{-\\rho t}\\ln c(t)\\,dt$, $0<\\rho<\\alpha$, with $k(0)>0$. Find growth and consumption-capital ratios in symmetric equilibrium and under planning. Explain the gap and check transversality."
+  ],
+  "hint": [
+   "私人问题先求偏导再代入对称性。规划者先把外部性内部化再求导。",
+   "For private incentives impose symmetry after differentiation. For planning internalize the spillover before differentiating."
+  ],
+  "a": [
+   "私人当前值 Hamiltonian 为 $\\ln c+\\lambda(k^\\alpha\\bar k^{1-\\alpha}-c)$，因此 $\\lambda=1/c$，$\\dot\\lambda/\\lambda=\\rho-\\alpha k^{\\alpha-1}\\bar k^{1-\\alpha}$。代入 $\\bar k=k$ 得消费增长率 $\\alpha-\\rho$。\n\n此时 $\\dot k=k-c$。若消费按 $g_c<1$ 增长，直接用积分因子解得\n$$e^{-t}k(t)=k(0)-\\frac{c(0)}{1-g_c}(1-e^{-(1-g_c)t}).$$\n右侧极限若负，资本终会为负。若正，$e^{-\\rho t}k(t)/c(t)$ 按指数 $1-\\rho-g_c=1-\\alpha>0$ 发散。故极限为零，$c/k=1-\\alpha+\\rho$，$g_k=g_c$。\n\n规划者面对 $y=k$，总边际回报为 1。HJB 为 $\\rho V=\\max_c\\{\\ln c+V'(k)(k-c)\\}$。令 $V=a+d\\ln k$ 则 $c=k/d$，匹配 $\\ln k$ 得 $\\rho d=1$，故 $c/k=\\rho$，$g_k=g_c=1-\\rho$。两条路径的横截项都是常数乘 $e^{-\\rho t}$，趋零。竞争增长率少 $1-\\alpha$，恰为漏计的边际外部收益。",
+   "The household’s current-value Hamiltonian is $\\ln c+\\lambda(k^\\alpha\\bar k^{1-\\alpha}-c)$, so $\\lambda=1/c$ and $\\dot\\lambda/\\lambda=\\rho-\\alpha k^{\\alpha-1}\\bar k^{1-\\alpha}$. Setting $\\bar k=k$ gives consumption growth $\\alpha-\\rho$.\n\nNow $\\dot k=k-c$. For consumption growing at $g_c<1$, an integrating factor gives\n$$e^{-t}k(t)=k(0)-\\frac{c(0)}{1-g_c}(1-e^{-(1-g_c)t}).$$\nA negative limit violates feasibility. With a positive limit $e^{-\\rho t}k(t)/c(t)$ diverges at rate $1-\\rho-g_c=1-\\alpha>0$. Hence the limit is zero, $c/k=1-\\alpha+\\rho$ and $g_k=g_c$.\n\nThe planner faces $y=k$, with marginal return one. The HJB is $\\rho V=\\max_c\\{\\ln c+V'(k)(k-c)\\}$. Try $V=a+d\\ln k$. Then $c=k/d$ and $\\rho d=1$ by matching log capital. Hence $c/k=\\rho$ and $g_k=g_c=1-\\rho$. Both terminal terms are constant multiples of $e^{-\\rho t}$ and vanish. The growth shortfall $1-\\alpha$ is the omitted marginal spillover."
+  ]
+ },
+ {
+  "id": "B4",
+  "title": [
+   "工时与人力资本的包络条件",
+   "Hours and the value of human capital"
+  ],
+  "q": [
+   "每期有 1 单位时间，工时 $0<\\ell_t<1$，无金融储蓄。当前消费 $c_t=w h_t\\ell_t$，下期技能 $h_{t+1}=(1-\\delta)h_t+B\\ell_t^\\alpha$。给定 $h_0,w,B>0$、$0<\\alpha,\\delta,\\beta<1$、$b>0$，最大化 $\\sum_{t\\ge0}\\beta^t[\\ln c_t+b\\ln(1-\\ell_t)]$。\n\n(a) 给出状态、控制和 Bellman 方程。\n\n(b) 推导一阶条件和包络条件。\n\n(c) 求内点稳态，和只看当期的工时比较。",
+   "With a unit time endowment and no financial saving, choose hours $0<\\ell_t<1$. Consumption is $c_t=w h_t\\ell_t$ and next skill is $h_{t+1}=(1-\\delta)h_t+B\\ell_t^\\alpha$. Given $h_0,w,B>0$, $0<\\alpha,\\delta,\\beta<1$ and $b>0$, maximize $\\sum_{t\\ge0}\\beta^t[\\ln c_t+b\\ln(1-\\ell_t)]$.\n\n(a) Identify state and control and write the Bellman equation.\n\n(b) Derive the first-order and envelope conditions.\n\n(c) Find an interior steady state and compare hours with a static choice."
+  ],
+  "hint": [
+   "多工作一小时既增加当期工资，也改变下期技能。包络求导要保留已有技能对两个时期的贡献。",
+   "An hour produces income and future skills. In the envelope, inherited skill affects both dates."
+  ],
+  "a": [
+   "(a) 唯一预定状态为 $h$，唯一独立控制为 $\\ell$。令 $h'=(1-\\delta)h+B\\ell^\\alpha$，则\n$$V(h)=\\max_{0<\\ell<1}\\{\\ln(wh\\ell)+b\\ln(1-\\ell)+\\beta V(h')\\}.$$\n\n(b) 两端效用趋向负无穷。收益对 $(h,\\ell)$ 凹，转移凹且对技能递增，续值递增且凹。内点工时的一阶条件与包络式分别是\n$$\\frac b{1-\\ell}=\\frac1\\ell+\\beta V'(h')\\alpha B\\ell^{\\alpha-1},$$\n$$V'(h)=\\frac1h+\\beta(1-\\delta)V'(h').$$\n\n(c) 稳态 $B\\ell^\\alpha=\\delta h$，且 $hV'(h)=1/[1-\\beta(1-\\delta)]$。将第一式乘 $\\ell$ 后代入得\n$$\\frac{b\\ell}{1-\\ell}=1+\\frac{\\beta\\alpha\\delta}{1-\\beta(1-\\delta)}.$$\n$$\\ell^*=\\frac{1-\\beta(1-\\delta)+\\beta\\alpha\\delta}{(1+b)[1-\\beta(1-\\delta)]+\\beta\\alpha\\delta},\\qquad h^*=\\frac{B(\\ell^*)^\\alpha}{\\delta}.$$\n左边严格递增，右边大于 1，故唯一稳态工时大于静态解 $1/(1+b)$。稳态的 $\\beta^T V'(h^*)h^*$ 趋零。",
+   "(a) Skill $h$ is the sole state and hours $\\ell$ the only independent control. Put $h'=(1-\\delta)h+B\\ell^\\alpha$. Then\n$$V(h)=\\max_{0<\\ell<1}\\{\\ln(wh\\ell)+b\\ln(1-\\ell)+\\beta V(h')\\}.$$\n\n(b) Utility tends to minus infinity at both endpoints. The payoff is concave in $(h,\\ell)$, the transition is concave and increasing in skill, and the continuation is increasing and concave. The interior FOC and envelope are\n$$\\frac b{1-\\ell}=\\frac1\\ell+\\beta V'(h')\\alpha B\\ell^{\\alpha-1},$$\n$$V'(h)=\\frac1h+\\beta(1-\\delta)V'(h').$$\n\n(c) At a steady state $B\\ell^\\alpha=\\delta h$ and $hV'(h)=1/[1-\\beta(1-\\delta)]$. Multiply the FOC by hours and substitute to obtain\n$$\\frac{b\\ell}{1-\\ell}=1+\\frac{\\beta\\alpha\\delta}{1-\\beta(1-\\delta)}.$$\n$$\\ell^*=\\frac{1-\\beta(1-\\delta)+\\beta\\alpha\\delta}{(1+b)[1-\\beta(1-\\delta)]+\\beta\\alpha\\delta},\\qquad h^*=\\frac{B(\\ell^*)^\\alpha}{\\delta}.$$\nThe left side increases strictly and the right side exceeds one, so unique steady hours exceed the static choice $1/(1+b)$. At the steady state $\\beta^T V'(h^*)h^*$ vanishes."
+  ]
+ }
+]

@@ -1,0 +1,230 @@
+[
+ {
+  "id": "4.1",
+  "title": [
+   "每人产出与教育黄金律",
+   "The golden rule of schooling"
+  ],
+  "q": [
+   "设 $Y=K^\\alpha[Ae^{\\phi E}L]^{1-\\alpha}$，$0<\\alpha<1,\\ \\phi>0$。资本满足 $\\dot K=sY-\\delta K$，技术和劳动分别满足 $\\dot A=gA,\\ \\dot L=nL$，$s,n+g+\\delta>0$。\n\n每人寿命为 $T$，先读书 $E$ 年再工作到寿终，$0\\le E\\le T$。出生人数按 $n$ 增长，总人口为 $N$。\n\n(a) 找到使平衡增长路径上 $Y/N$ 最大的教育年数。何时选零？能否选 $T$？\n\n(b) 若为内点，分别考察 (i) 寿命延长和 (ii) 人口增速降低。",
+   "Let $Y=K^\\alpha[Ae^{\\phi E}L]^{1-\\alpha}$ with $0<\\alpha<1,\\ \\phi>0$. Capital follows $\\dot K=sY-\\delta K$, technology and employment satisfy $\\dot A=gA,\\ \\dot L=nL$, and $s,n+g+\\delta>0$.\n\nEach person lives for $T$ years, spends the first $E$ years in school and then works until death, with $0\\le E\\le T$. Births grow at $n$ and total population is $N$.\n\n(a) Characterize schooling that maximizes $Y/N$ on a balanced growth path. When is zero optimal? Can the optimum be $T$?\n\n(b) At an interior optimum consider (i) a longer life and (ii) slower population growth."
+  ],
+  "hint": [
+   "多读一年书有两种作用。每个劳动者效率更高，人口中工作的比例更低。将劳动者人均产出乘就业比例才能比较社会人均产出。",
+   "An extra year in school raises skills per worker but reduces the population share working. Multiply output per worker by the employment share to compare output per person."
+  ],
+  "a": [
+   "(a) 以 $k=K/(Ae^{\\phi E}L)$ 计量资本，$\\dot k=sk^\\alpha-(n+g+\\delta)k$，故 $k^*=[s/(n+g+\\delta)]^{1/(1-\\alpha)}$ 与教育年数无关。年龄为 $u$ 的人口相对当期出生人数的权重为 $e^{-nu}$。于是\n\n$$\\left(\\frac YN\\right)^*=A(t)(k^*)^\\alpha e^{\\phi E}\\frac{\\int_E^T e^{-nu}\\,du}{\\int_0^T e^{-nu}\\,du}.$$\n\n固定日期，略去与教育无关的正因子，求导并将年龄改写为毕业后年数。\n\n$$\\frac{d}{dE}\\left(e^{\\phi E}\\int_E^T e^{-nu}du\\right)=e^{(\\phi-n)E}\\left[\\phi\\int_0^{T-E} e^{-nu}du-1\\right].$$\n\n中括号严格递减，故 $\\phi\\int_0^T e^{-nu}du\\le1$ 时最优为零，否则唯一内点满足 $\\phi\\int_0^{T-E^*}e^{-nu}du=1$。$E=T$ 无人工作且产出为零，劣于 $E=0$。\n\n内点处 $n\\ne0$ 时有 $E^*=T+\\ln(1-n/\\phi)/n$。$n=0$ 时直接由积分得 $E^*=T-1/\\phi$。\n\n(b)(i) 一阶条件决定最优工作年数 $T-E^*$，故寿命每延长一年，教育增加一年。\n\n(ii) 对给定工作期，降低 $n$ 使积分变大，因为其对人口增速的偏导为 $-\\int_0^{T-E^*}u e^{-nu}du<0$。为恢复等式需缩短工作期，故教育增加。",
+   "(a) Measure capital by $k=K/(Ae^{\\phi E}L)$. Then $\\dot k=sk^\\alpha-(n+g+\\delta)k$, so $k^*=[s/(n+g+\\delta)]^{1/(1-\\alpha)}$ is independent of schooling. The cohort aged $u$ has weight $e^{-nu}$ relative to current births. Hence\n\n$$\\left(\\frac YN\\right)^*=A(t)(k^*)^\\alpha e^{\\phi E}\\frac{\\int_E^T e^{-nu}\\,du}{\\int_0^T e^{-nu}\\,du}.$$\n\nAt a fixed date, drop positive factors independent of schooling. Differentiate and change the integration variable to years since graduation.\n\n$$\\frac{d}{dE}\\left(e^{\\phi E}\\int_E^T e^{-nu}du\\right)=e^{(\\phi-n)E}\\left[\\phi\\int_0^{T-E} e^{-nu}du-1\\right].$$\n\nThe bracket decreases strictly. If $\\phi\\int_0^T e^{-nu}du\\le1$ the optimum is zero. Otherwise the unique interior optimum solves $\\phi\\int_0^{T-E^*}e^{-nu}du=1$. At $E=T$ nobody works and output is zero, worse than at $E=0$.\n\nAt an interior optimum with $n\\ne0$, $E^*=T+\\ln(1-n/\\phi)/n$. For $n=0$ direct integration gives $E^*=T-1/\\phi$.\n\n(b)(i) The first-order condition pins down working life $T-E^*$, so one additional year of life adds one year of schooling.\n\n(ii) Holding working life fixed, a lower $n$ raises the integral because its partial derivative is $-\\int_0^{T-E^*}u e^{-nu}du<0$. A shorter working life restores equality, so schooling rises."
+  ]
+ },
+ {
+  "id": "4.2",
+  "title": [
+   "教育投资与工资现值",
+   "Schooling and the present value of earnings"
+  ],
+  "q": [
+   "劳动者在时点 0 出生，前 $E$ 年读书，随后工作至寿命终点 $T$。工作期工资为 $be^{gt}e^{\\phi E}$，$b,\\phi>0$，利率恒为 $r$。\n\n(a) 求终身工资现值。\n\n(b) 假设内点，求最优年数 $E^*$ 满足的一阶条件。\n\n(c) 分别分析 (i) $T$、(ii) $r$、(iii) $g$ 提高的影响。",
+   "Born at time zero, a worker spends $E$ years in school and then works until death at $T$. The wage during employment is $be^{gt}e^{\\phi E}$, with $b,\\phi>0$ and constant interest rate $r$.\n\n(a) Compute the present value of lifetime earnings.\n\n(b) Derive the interior first-order condition for $E^*$.\n\n(c) Consider separate increases in (i) $T$, (ii) $r$, and (iii) $g$."
+  ],
+  "hint": [
+   "教育年限既在指数中，又在积分下限。对下限求导得到推迟工作损失的工资，对指数求导得到今后每年的工资增益。",
+   "Schooling enters both the exponent and the lower integration limit. Differentiating the limit gives forgone earnings, while differentiating the exponent captures the higher wage on all future work."
+  ],
+  "a": [
+   "(a) 先乘贴现因子 $e^{-rt}$，再对工作期积分。\n\n$$V(E)=be^{\\phi E}\\int_E^T e^{-(r-g)t}dt=be^{\\phi E}\\begin{cases}\\dfrac{e^{-(r-g)E}-e^{-(r-g)T}}{r-g},&r\\ne g,\\\\ T-E,&r=g.\\end{cases}$$\n\n(b) 乘积法则给出 $V'(E)=\\phi V(E)-be^{\\phi E}e^{-(r-g)E}$。除以后一个正因子并令导数为零得\n\n$$\\phi\\int_0^{T-E^*}e^{-(r-g)u}du=1.$$\n\n左侧随受教育年数递减。若 $\\phi\\int_0^T e^{-(r-g)u}du>1$，唯一内点是最大值，否则选零。内点显式解为\n\n$$E^*=\\begin{cases}T+\\dfrac{\\ln[1-(r-g)/\\phi]}{r-g},&r\\ne g,\\\\T-1/\\phi,&r=g.\\end{cases}$$\n\n(c)(i) 一阶条件只确定工作期，故 $\\partial E^*/\\partial T=1$。\n\n(ii) 固定工作期时积分对 $r$ 的导数是 $-\\int_0^{T-E^*}u e^{-(r-g)u}du<0$。利率上升使远期工资价值下降，需要更长工作期，教育减少。\n\n(iii) 提高 $g$ 恰好反向改变净贴现率，远期工资更有价值，教育增加。",
+   "(a) Multiply by $e^{-rt}$ and integrate over the working years.\n\n$$V(E)=be^{\\phi E}\\int_E^T e^{-(r-g)t}dt=be^{\\phi E}\\begin{cases}\\dfrac{e^{-(r-g)E}-e^{-(r-g)T}}{r-g},&r\\ne g,\\\\ T-E,&r=g.\\end{cases}$$\n\n(b) The product rule gives $V'(E)=\\phi V(E)-be^{\\phi E}e^{-(r-g)E}$. Divide by the positive second term and impose stationarity.\n\n$$\\phi\\int_0^{T-E^*}e^{-(r-g)u}du=1.$$\n\nThe left side falls with schooling. If $\\phi\\int_0^T e^{-(r-g)u}du>1$, the unique interior point is the maximum. Otherwise choose zero. The interior solution is\n\n$$E^*=\\begin{cases}T+\\dfrac{\\ln[1-(r-g)/\\phi]}{r-g},&r\\ne g,\\\\T-1/\\phi,&r=g.\\end{cases}$$\n\n(c)(i) The first-order condition fixes working life, so $\\partial E^*/\\partial T=1$.\n\n(ii) At fixed working life the derivative of the integral with respect to $r$ is $-\\int_0^{T-E^*}u e^{-(r-g)u}du<0$. Higher interest discounts future earnings more, lengthens work and shortens schooling.\n\n(iii) A rise in $g$ lowers the net discount rate, making later wages more valuable and raising schooling."
+  ]
+ },
+ {
+  "id": "4.3",
+  "title": [
+   "收入对教育质量的反馈",
+   "Income feedback into school quality"
+  ],
+  "q": [
+   "国家 $i$ 满足 $Y_i=A_iQ_ie^{\\phi E_i}L_i$，教育质量 $Q_i=B_i(Y_i/L_i)^\\gamma$，$B_i>0,\\ 0<\\gamma<1$。已知两国的 $Y,L,E$ 和参数 $\\phi,\\gamma$。\n\n(a) 为什么只把对数劳动生产率差距中的 $\\phi(E_2-E_1)$ 归因于教育会漏算一部分作用？\n\n(b) 如何改进分解？",
+   "In country $i$, $Y_i=A_iQ_ie^{\\phi E_i}L_i$ and education quality $Q_i=B_i(Y_i/L_i)^\\gamma$, with $B_i>0,\\ 0<\\gamma<1$. Data on $Y,L,E$ and values of $\\phi,\\gamma$ are available.\n\n(a) Why does assigning only $\\phi(E_2-E_1)$ of the log productivity gap to schooling miss part of the effect?\n\n(b) Give an improved decomposition."
+  ],
+  "hint": [
+   "先代入教育质量函数，使内生收入出现在等式两边，再把它移到一边。这样能保留教育引起的所有后续反馈。",
+   "Substitute the quality equation and collect income terms on one side. This captures all later rounds of feedback initiated by schooling."
+  ],
+  "a": [
+   "(a) 以每工人产出取对数得\n\n$$\\ln(Y_i/L_i)=\\ln A_i+\\ln B_i+\\phi E_i+\\gamma\\ln(Y_i/L_i).$$\n\n固定 $A_i,B_i$ 时，增加教育使收入提高，继而改善教育质量，并使收入进一步上升。直接项只计第一轮，低估教育贡献的绝对值。\n\n(b) 移项后以第二国减第一国。\n\n$$\\ln\\frac{Y_2/L_2}{Y_1/L_1}=\\frac{\\phi(E_2-E_1)}{1-\\gamma}+\\frac{\\ln(A_2/A_1)+\\ln(B_2/B_1)}{1-\\gamma}.$$\n\n第一项就是含反馈的教育年限贡献。乘数 $1/(1-\\gamma)=1+\\gamma+\\gamma^2+\\cdots$ 收敛，余项可直接用观测差距减第一项求得。",
+   "(a) Taking logs of output per worker yields\n\n$$\\ln(Y_i/L_i)=\\ln A_i+\\ln B_i+\\phi E_i+\\gamma\\ln(Y_i/L_i).$$\n\nAt fixed $A_i,B_i$, extra schooling raises income, improving quality and raising income again. The direct effect includes only the first round and understates the magnitude of the schooling contribution.\n\n(b) Collect income terms and subtract country 1 from country 2.\n\n$$\\ln\\frac{Y_2/L_2}{Y_1/L_1}=\\frac{\\phi(E_2-E_1)}{1-\\gamma}+\\frac{\\ln(A_2/A_1)+\\ln(B_2/B_1)}{1-\\gamma}.$$\n\nThe first term measures schooling including feedback. The multiplier $1/(1-\\gamma)=1+\\gamma+\\gamma^2+\\cdots$ converges. Subtract the first term from the observed gap to recover the residual."
+  ]
+ },
+ {
+  "id": "4.4",
+  "title": [
+   "资本流动与教育回报",
+   "Capital mobility and returns to schooling"
+  ],
+  "q": [
+   "给定 $Y=K^\\alpha(e^{\\phi E}L)^{1-\\alpha}$，$0<\\alpha<1$，$E$ 为受教育年数。资本完全流动，边际产出总等于世界收益率 $r^*>0$。\n\n(a) 求资本边际产出。\n\n(b) 解资本需求。\n\n(c) 允许资本调整，求 $d\\ln Y/dE$。\n\n(d) 与资本固定时比较并解释。",
+   "Let $Y=K^\\alpha(e^{\\phi E}L)^{1-\\alpha}$, with $0<\\alpha<1$ and years of schooling $E$. Perfectly mobile capital earns its marginal product, equal to the world return $r^*>0$.\n\n(a) Find the marginal product of capital.\n\n(b) Solve for capital demand.\n\n(c) Find $d\\ln Y/dE$ allowing capital adjustment.\n\n(d) Compare with fixed capital and explain."
+  ],
+  "hint": [
+   "先在给定教育下对资本求偏导，再用世界利率约束确定资本如何随教育变化，最后对产出求全导数。",
+   "Differentiate in capital holding schooling fixed. Use the world return to determine the capital response, then differentiate output along that response."
+  ],
+  "a": [
+   "(a) $MP_K=\\alpha K^{\\alpha-1}(e^{\\phi E}L)^{1-\\alpha}$。\n\n(b) 令 $MP_K=r^*$，得 $(K/(e^{\\phi E}L))^{1-\\alpha}=\\alpha/r^*$，所以\n\n$$K=(\\alpha/r^*)^{1/(1-\\alpha)}e^{\\phi E}L.$$\n\n(c) 代回生产函数得到 $Y=(\\alpha/r^*)^{\\alpha/(1-\\alpha)}e^{\\phi E}L$。固定 $L,r^*$，有 $d\\ln Y/dE=\\phi$。\n\n(d) 给定资本时，直接效应为 $(1-\\alpha)\\phi$。教育提高有效劳动，资本边际产出随之提高，引来资本直至收益率恢复。由 (b) 得 $d\\ln K/dE=\\phi$，间接效应 $\\alpha\\phi$ 恰好补足差额。",
+   "(a) $MP_K=\\alpha K^{\\alpha-1}(e^{\\phi E}L)^{1-\\alpha}$.\n\n(b) Set $MP_K=r^*$. This gives $(K/(e^{\\phi E}L))^{1-\\alpha}=\\alpha/r^*$ and thus\n\n$$K=(\\alpha/r^*)^{1/(1-\\alpha)}e^{\\phi E}L.$$\n\n(c) Substitution yields $Y=(\\alpha/r^*)^{\\alpha/(1-\\alpha)}e^{\\phi E}L$. Holding $L,r^*$ fixed, $d\\ln Y/dE=\\phi$.\n\n(d) At fixed capital the direct effect is $(1-\\alpha)\\phi$. More effective labor raises capital productivity, attracting capital until the world return is restored. From (b), $d\\ln K/dE=\\phi$. The indirect effect $\\alpha\\phi$ exactly fills the gap."
+  ]
+ },
+ {
+  "id": "4.5",
+  "title": [
+   "双资本积累与全局收敛",
+   "Two capital stocks and global convergence"
+  ],
+  "q": [
+   "设 $Y=K^\\alpha H^\\beta(AL)^{1-\\alpha-\\beta}$，$\\alpha,\\beta>0$，$\\alpha+\\beta<1$。各存量初值为正，$0<s_k,s_h<1$，$n+g+\\delta>0$。\n\n$$\\dot K=s_kY-\\delta K,\\quad \\dot H=s_hY-\\delta H,\\quad \\dot L=nL,\\quad \\dot A=gA.$$\n\n记 $k=K/(AL),\\ h=H/(AL),\\ y=Y/(AL)$。\n\n(a) 写出集约形式产出。\n\n(b) 求 $\\dot k$ 并画出 $\\dot k=0$ 线。\n\n(c) 求 $\\dot h$ 并在同一 $(k,h)$ 图画出 $\\dot h=0$ 线。\n\n(d) 经济是否收敛到平衡增长路径？说明理由及每工人产出的长期行为。",
+   "Let $Y=K^\\alpha H^\\beta(AL)^{1-\\alpha-\\beta}$, with $\\alpha,\\beta>0$, $\\alpha+\\beta<1$, positive initial stocks, $0<s_k,s_h<1$ and $n+g+\\delta>0$.\n\n$$\\dot K=s_kY-\\delta K,\\quad \\dot H=s_hY-\\delta H,\\quad \\dot L=nL,\\quad \\dot A=gA.$$\n\nWrite $k=K/(AL),\\ h=H/(AL),\\ y=Y/(AL)$.\n\n(a) Derive intensive output.\n\n(b) Derive $\\dot k$ and draw the $\\dot k=0$ locus.\n\n(c) Derive $\\dot h$ and in the same $(k,h)$ plane draw the $\\dot h=0$ locus.\n\n(d) Does the economy converge to balanced growth? Explain and describe long-run output per worker."
+  ],
+  "hint": [
+   "用两个零线的幂次找交点。要证明全局收敛，可以把两种资本除以各自稳态值，观察偏离稳态较远的那个比率。",
+   "Compare the powers of the nullclines to locate their intersection. For global convergence divide both stocks by their steady levels and track the ratio farther from one."
+  ],
+  "a": [
+   "(a) 代入 $K=kAL,H=hAL$，消去共同因子 $AL$，得 $y=k^\\alpha h^\\beta$。\n\n(b) 分母增长率为 $n+g$，所以 $\\dot k=\\dot K/(AL)-(n+g)k$。在正象限\n\n$$\\dot k=s_k k^\\alpha h^\\beta-(n+g+\\delta)k,\\quad \\dot k=0\\iff h=\\left(\\frac{n+g+\\delta}{s_k}\\right)^{1/\\beta}k^{(1-\\alpha)/\\beta}.$$\n\n横轴为 $k$。指数大于 1，曲线严格凸，线上方 $\\dot k>0$ 向右，下方向左。\n\n(c) 同理 $\\dot h=\\dot H/(AL)-(n+g)h$，所以\n\n$$\\dot h=s_h k^\\alpha h^\\beta-(n+g+\\delta)h,\\quad \\dot h=0\\iff h=\\left(\\frac{s_h}{n+g+\\delta}\\right)^{1/(1-\\beta)}k^{\\alpha/(1-\\beta)}.$$\n\n指数介于 0 和 1，曲线为凹。上方 $\\dot h<0$ 向下，下方向上。\n\n(d) 两幂函数的比值从零严格增到无穷，正交点唯一。令 $x=k/k^*,z=h/h^*$，用稳态方程约去系数可得\n\n$$\\dot x=(n+g+\\delta)(x^\\alpha z^\\beta-x),\\qquad \\dot z=(n+g+\\delta)(x^\\alpha z^\\beta-z).$$\n\n若 $M=\\max(x,z)>1$，取最大值的分量导数至多为 $(n+g+\\delta)(M^{\\alpha+\\beta}-M)<0$。若 $m=\\min(x,z)<1$，取最小值的分量导数至少为 $(n+g+\\delta)(m^{\\alpha+\\beta}-m)>0$。\n\n故两个比率被夹在 $\\min(1,x,z)$ 和 $\\max(1,x,z)$ 之间，下界不降、上界不升。若有一界停在远离 1 处，导数界将迫使它继续向 1 移动，矛盾。于是 $k,h$ 全局收敛，$Y/L=Ak^\\alpha h^\\beta$ 在平衡路径上按 $g$ 增长。",
+   "(a) Substitute $K=kAL,H=hAL$ and cancel the common factor $AL$ to get $y=k^\\alpha h^\\beta$.\n\n(b) The denominator grows at $n+g$, so $\\dot k=\\dot K/(AL)-(n+g)k$. In the open positive quadrant,\n\n$$\\dot k=s_k k^\\alpha h^\\beta-(n+g+\\delta)k,\\quad \\dot k=0\\iff h=\\left(\\frac{n+g+\\delta}{s_k}\\right)^{1/\\beta}k^{(1-\\alpha)/\\beta}.$$\n\nWith $k$ horizontal, the exponent exceeds one, giving a convex curve. Above it $\\dot k>0$ points right. Below it motion is left.\n\n(c) Likewise $\\dot h=\\dot H/(AL)-(n+g)h$, implying\n\n$$\\dot h=s_h k^\\alpha h^\\beta-(n+g+\\delta)h,\\quad \\dot h=0\\iff h=\\left(\\frac{s_h}{n+g+\\delta}\\right)^{1/(1-\\beta)}k^{\\alpha/(1-\\beta)}.$$\n\nThe exponent lies between zero and one, giving a concave curve. Above it $\\dot h<0$ points down. Below it motion is up.\n\n(d) The ratio of the two powers rises strictly from zero to infinity, giving one positive intersection. Set $x=k/k^*,z=h/h^*$. Use the steady equations to cancel coefficients.\n\n$$\\dot x=(n+g+\\delta)(x^\\alpha z^\\beta-x),\\qquad \\dot z=(n+g+\\delta)(x^\\alpha z^\\beta-z).$$\n\nIf $M=\\max(x,z)>1$, any maximizing component has derivative at most $(n+g+\\delta)(M^{\\alpha+\\beta}-M)<0$. If $m=\\min(x,z)<1$, any minimizing component has derivative at least $(n+g+\\delta)(m^{\\alpha+\\beta}-m)>0$.\n\nBoth ratios are trapped between $\\min(1,x,z)$ and $\\max(1,x,z)$, a nondecreasing lower bound and a nonincreasing upper bound. Either bound staying away from one would face an inward speed bounded away from zero. Thus $k,h$ converge globally and $Y/L=Ak^\\alpha h^\\beta$ grows at $g$ on the balanced path."
+  ]
+ },
+ {
+  "id": "4.6",
+  "title": [
+   "两种储蓄率翻倍的放大效应",
+   "Doubling both investment rates"
+  ],
+  "q": [
+   "设 $Y=K^\\alpha H^\\beta(AL)^{1-\\alpha-\\beta}$，$\\alpha,\\beta>0$，$\\alpha+\\beta<1$。各存量初值为正，$0<s_k,s_h<1$，$n+g+\\delta>0$。\n\n$$\\dot K=s_kY-\\delta K,\\quad \\dot H=s_hY-\\delta H,\\quad \\dot L=nL,\\quad \\dot A=gA.$$\n\n记 $k=K/(AL),\\ h=H/(AL),\\ y=Y/(AL)$。\n\n(a) 求平衡增长路径上的 $k^*,h^*$。\n\n(b) 若 $\\alpha=1/3,\\beta=1/2$，甲国两种投资率均为乙国的两倍，其他条件相同，求两国平衡路径上每工人收入之比（甲比乙）。\n\n(c) 求每工人技能 $H/L$ 之比。",
+   "Let $Y=K^\\alpha H^\\beta(AL)^{1-\\alpha-\\beta}$, with $\\alpha,\\beta>0$, $\\alpha+\\beta<1$, positive initial stocks, $0<s_k,s_h<1$ and $n+g+\\delta>0$.\n\n$$\\dot K=s_kY-\\delta K,\\quad \\dot H=s_hY-\\delta H,\\quad \\dot L=nL,\\quad \\dot A=gA.$$\n\nWrite $k=K/(AL),\\ h=H/(AL),\\ y=Y/(AL)$.\n\n(a) Find $k^*,h^*$ on the balanced growth path.\n\n(b) With $\\alpha=1/3,\\beta=1/2$, country A has twice both investment rates of otherwise identical country B. Find their ratio of balanced output per worker.\n\n(c) Find the ratio of skills per worker $H/L$."
+  ],
+  "hint": [
+   "两种存量的稳态条件都与同一个产出相连。先用稳态产出表示两种资本，代回生产函数就只剩一个未知数。",
+   "Both steady stocks depend on the same output. Write them in terms of steady output and substitute into production, leaving one unknown."
+  ],
+  "a": [
+   "(a) 由两个存量的有效劳动单位净积累为零得\n\n$$k^*=\\frac{s_k y^*}{n+g+\\delta},\\qquad h^*=\\frac{s_h y^*}{n+g+\\delta}.$$\n\n代入 $y^*=(k^*)^\\alpha(h^*)^\\beta$，消去右边的产出幂次。\n\n$$(y^*)^{1-\\alpha-\\beta}=\\frac{s_k^\\alpha s_h^\\beta}{(n+g+\\delta)^{\\alpha+\\beta}}.$$\n\n将正根代回第一步并合并指数。\n\n$$k^*=\\left(\\frac{s_k^{1-\\beta}s_h^\\beta}{n+g+\\delta}\\right)^{1/(1-\\alpha-\\beta)},\\qquad h^*=\\left(\\frac{s_k^\\alpha s_h^{1-\\alpha}}{n+g+\\delta}\\right)^{1/(1-\\alpha-\\beta)}.$$\n\n(b) 同一日期两国技术相同，$Y/L=Ay$。两种投资率各翻倍给出\n\n$$\\frac{(Y/L)^*_A}{(Y/L)^*_B}=2^{(\\alpha+\\beta)/(1-\\alpha-\\beta)}=2^{(5/6)/(1/6)}=32.$$\n\n(c) $H/L=Ah$ 且 $h^*$ 正比于 $s_h y^*$，所以技能比为 $2\\times32=64$。额外的一倍来自人力资本投资率本身。",
+   "(a) Zero net accumulation per effective worker implies\n\n$$k^*=\\frac{s_k y^*}{n+g+\\delta},\\qquad h^*=\\frac{s_h y^*}{n+g+\\delta}.$$\n\nSubstitute into $y^*=(k^*)^\\alpha(h^*)^\\beta$ and divide by the output powers on the right.\n\n$$(y^*)^{1-\\alpha-\\beta}=\\frac{s_k^\\alpha s_h^\\beta}{(n+g+\\delta)^{\\alpha+\\beta}}.$$\n\nTake the positive root and substitute back into the first step.\n\n$$k^*=\\left(\\frac{s_k^{1-\\beta}s_h^\\beta}{n+g+\\delta}\\right)^{1/(1-\\alpha-\\beta)},\\qquad h^*=\\left(\\frac{s_k^\\alpha s_h^{1-\\alpha}}{n+g+\\delta}\\right)^{1/(1-\\alpha-\\beta)}.$$\n\n(b) Technology is common at the same date and $Y/L=Ay$. Doubling both investment rates gives\n\n$$\\frac{(Y/L)^*_A}{(Y/L)^*_B}=2^{(\\alpha+\\beta)/(1-\\alpha-\\beta)}=2^{(5/6)/(1/6)}=32.$$\n\n(c) Since $H/L=Ah$ and $h^*$ scales with $s_h y^*$, the skills ratio is $2\\times32=64$. The extra factor of two comes from the investment share itself."
+  ]
+ },
+ {
+  "id": "4.7",
+  "title": [
+   "受教育年数增加对增长的贡献",
+   "How rising schooling contributes to growth"
+  ],
+  "q": [
+   "设 $Y=K^\\alpha[Ae^{\\phi E}L]^{1-\\alpha}$，$0<\\alpha<1,\\ \\phi>0$。资本满足 $\\dot K=sY-\\delta K$，技术和劳动分别满足 $\\dot A=gA,\\ \\dot L=nL$，$s,n+g+\\delta>0$。\n\n现设 $\\dot E=m>0$，就业人数仍按固定速率增长。\n\n(a) 求每工人产出的长期增长率。\n\n(b) 取美国历史近似值 $\\phi=0.1,\\ m=1/15$，每工人产出年增长约 $2\\%$。其中多少比例可以归于教育年数增加？\n\n(c) 该假设能否一直维持？",
+   "Let $Y=K^\\alpha[Ae^{\\phi E}L]^{1-\\alpha}$ with $0<\\alpha<1,\\ \\phi>0$. Capital follows $\\dot K=sY-\\delta K$, technology and employment satisfy $\\dot A=gA,\\ \\dot L=nL$, and $s,n+g+\\delta>0$.\n\nNow $\\dot E=m>0$ and employment growth remains fixed.\n\n(a) Find long-run output growth per worker.\n\n(b) Using historical U.S. approximations $\\phi=0.1,\\ m=1/15$ and annual growth of output per worker near $2\\%$, what fraction comes from rising schooling?\n\n(c) Can the assumption hold forever?"
+  ],
+  "hint": [
+   "给定的是教育年数的绝对增量。要对指数形式的人力资本取对数求导，再把它纳入有效劳动的增长率。",
+   "Schooling increases in absolute years. Log-differentiate the exponential skill term and include it in effective labor growth."
+  ],
+  "a": [
+   "(a) $d\\ln(Ae^{\\phi E})/dt=g+\\phi m$。令 $k=K/(Ae^{\\phi E}L)$，则\n\n$$\\dot k=sk^\\alpha-(n+g+\\phi m+\\delta)k.$$\n\n除以 $k$ 后右侧随资本严格递减，由正变负，故正初值收敛到 $[s/(n+g+\\phi m+\\delta)]^{1/(1-\\alpha)}$。由 $Y/L=Ae^{\\phi E}k^\\alpha$，长期增速为 $g+\\phi m$。\n\n(b) 教育贡献 $\\phi m=0.1/15\\approx0.00667$，即每年约 0.67 个百分点。除以总体增速 $0.02$ 得约三分之一。\n\n(c) $E(t)=E(0)+mt$ 将无界上升。若寿命有限且还须工作，受教育年数必有上限，故该增长机制只能描述有限时期。",
+   "(a) We have $d\\ln(Ae^{\\phi E})/dt=g+\\phi m$. For $k=K/(Ae^{\\phi E}L)$,\n\n$$\\dot k=sk^\\alpha-(n+g+\\phi m+\\delta)k.$$\n\nAfter division by $k$ the right side declines strictly through zero. Positive initial values converge to $[s/(n+g+\\phi m+\\delta)]^{1/(1-\\alpha)}$. Since $Y/L=Ae^{\\phi E}k^\\alpha$, long-run growth is $g+\\phi m$.\n\n(b) Schooling contributes $\\phi m=0.1/15\\approx0.00667$, about 0.67 percentage points per year. Dividing by total growth $0.02$ gives about one third.\n\n(c) The path $E(t)=E(0)+mt$ is unbounded. Finite lifetimes with positive working years cap schooling, so this mechanism can describe only a finite period."
+  ]
+ },
+ {
+  "id": "4.8",
+  "title": [
+   "独立教育部门的相图与储蓄冲击",
+   "An education sector and a saving shock"
+  ],
+  "q": [
+   "教育部门使用物质资本、人力资本的份额分别为 $a_K,a_H$。给定正初值及如下方程。\n\n$$Y=[(1-a_K)K]^\\alpha[(1-a_H)H]^{1-\\alpha},\\quad \\dot K=sY-\\delta_K K,$$\n\n$$\\dot H=B(a_K K)^\\gamma(a_H H)^\\phi(AL)^{1-\\gamma-\\phi}-\\delta_H H,\\quad \\dot L=nL,\\quad \\dot A=gA.$$\n\n设 $0<\\alpha,a_K,a_H<1$，$s,B,\\gamma,\\phi>0$，$\\gamma+\\phi<1$，$n+g+\\delta_K,n+g+\\delta_H>0$。\n\n(a) 求 $k=K/(AL),\\ h=H/(AL)$ 的动态。\n\n(b) 横轴为 $h$、纵轴为 $k$，求两条零线并作图。\n\n(c) 判断正平衡增长路径的存在性、唯一性、稳定性，求人均产出和两种人均资本的增速。\n\n(d) 从平衡增长出发永久提高 $s$，人均产出路径如何变动？",
+   "Education uses shares $a_K,a_H$ of physical and human capital. Initial stocks are positive. The economy follows\n\n$$Y=[(1-a_K)K]^\\alpha[(1-a_H)H]^{1-\\alpha},\\quad \\dot K=sY-\\delta_K K,$$\n\n$$\\dot H=B(a_K K)^\\gamma(a_H H)^\\phi(AL)^{1-\\gamma-\\phi}-\\delta_H H,\\quad \\dot L=nL,\\quad \\dot A=gA.$$\n\nAssume $0<\\alpha,a_K,a_H<1$, $s,B,\\gamma,\\phi>0$, $\\gamma+\\phi<1$ and $n+g+\\delta_K,n+g+\\delta_H>0$.\n\n(a) Derive dynamics for $k=K/(AL),\\ h=H/(AL)$.\n\n(b) With $h$ horizontal and $k$ vertical, derive and draw both nullclines.\n\n(c) Assess existence, uniqueness and stability of positive balanced growth and find growth per person of output and both capitals.\n\n(d) Starting on that path, permanently raise $s$. Describe output per person over time."
+  ],
+  "hint": [
+   "本题坐标轴与双资本 Solow 图相反。先令两个增长率分别为零求纵坐标，再用对数偏离的矩形边界证明正稳态的吸引性。",
+   "The axes reverse the two-capital Solow diagram. Solve each zero-growth equation for the vertical coordinate and use rectangles in log deviations to prove attraction to the positive steady state."
+  ],
+  "a": [
+   "(a) 两个分母都按 $n+g$ 增长。积累方程先除以 $AL$ 再扣除稀释项，得\n\n$$\\dot k=s(1-a_K)^\\alpha(1-a_H)^{1-\\alpha}k^\\alpha h^{1-\\alpha}-(n+g+\\delta_K)k$$\n\n$$\\dot h=Ba_K^\\gamma a_H^\\phi k^\\gamma h^\\phi-(n+g+\\delta_H)h.$$\n\n(b) 在正象限消去存量的共同因子，得\n\n$$\\dot k=0\\iff k=\\left[\\frac{s(1-a_K)^\\alpha(1-a_H)^{1-\\alpha}}{n+g+\\delta_K}\\right]^{1/(1-\\alpha)}h.$$\n\n直线下方 $\\dot k>0$ 向上，上方向下。由第二式 $k^\\gamma=[(n+g+\\delta_H)/(Ba_K^\\gamma a_H^\\phi)]h^{1-\\phi}$ 得\n\n$$\\dot h=0\\iff k=\\left[\\frac{n+g+\\delta_H}{Ba_K^\\gamma a_H^\\phi}\\right]^{1/\\gamma}h^{(1-\\phi)/\\gamma}.$$\n\n指数大于 1，曲线严格凸。上方 $\\dot h>0$ 向右，下方向左。注意整个系数都要开 $\\gamma$ 次方根。\n\n(c) 两线高度之比严格单调且跨过 1，故有唯一正交点。令 $x=\\ln(k/k^*)$，$z=\\ln(h/h^*)$，由正稳态条件得\n\n$$\\dot x=(n+g+\\delta_K)[e^{(1-\\alpha)(z-x)}-1]$$\n\n$$\\dot z=(n+g+\\delta_H)[e^{\\gamma x-(1-\\phi)z}-1].$$\n\n取 $\\gamma/(1-\\phi)<\\eta<1$。在矩形 $|x|\\le M,|z|\\le\\eta M$ 上，若 $x=M$，则 $z-x\\le-(1-\\eta)M<0$。若 $z=\\eta M$，则 $\\gamma x-(1-\\phi)z\\le[\\gamma-(1-\\phi)\\eta]M<0$。另两边符号相反，向量均指向内部。\n\n故 $\\max(|x|,|z|/\\eta)$ 下降，且远离零时下降速度有正下界，必趋于零。正稳态全局稳定。由于 $K/L=Ak,H/L=Ah$，而最终品对两种资本规模报酬不变，三个人均量均按 $g$ 增长。\n\n(d) 储蓄率提高使直线变陡，凸曲线不动，交点向右上移。当期存量不跳，$\\dot k>0,\\dot h=0$。随即进入直线下方且凸曲线上方的区域，向右上运动。\n\n在直线上仅向右走，在凸曲线上仅向上走，都指回该区域，故两存量单调收敛。人均产出连续，过渡期增长率 $g+\\alpha\\dot k/k+(1-\\alpha)\\dot h/h$ 高于 $g$，最后回到原增速，留下更高的水平。",
+   "(a) Both denominators grow at $n+g$. Divide the accumulation equations by $AL$ and subtract dilution.\n\n$$\\dot k=s(1-a_K)^\\alpha(1-a_H)^{1-\\alpha}k^\\alpha h^{1-\\alpha}-(n+g+\\delta_K)k$$\n\n$$\\dot h=Ba_K^\\gamma a_H^\\phi k^\\gamma h^\\phi-(n+g+\\delta_H)h.$$\n\n(b) Cancel common stock factors in the positive quadrant.\n\n$$\\dot k=0\\iff k=\\left[\\frac{s(1-a_K)^\\alpha(1-a_H)^{1-\\alpha}}{n+g+\\delta_K}\\right]^{1/(1-\\alpha)}h.$$\n\nBelow the line $\\dot k>0$ points up, and above it motion is down. From $k^\\gamma=[(n+g+\\delta_H)/(Ba_K^\\gamma a_H^\\phi)]h^{1-\\phi}$ we obtain\n\n$$\\dot h=0\\iff k=\\left[\\frac{n+g+\\delta_H}{Ba_K^\\gamma a_H^\\phi}\\right]^{1/\\gamma}h^{(1-\\phi)/\\gamma}.$$\n\nThe exponent exceeds one, so the curve is strictly convex. Above it $\\dot h>0$ points right and below it motion is left. Take the $\\gamma$th root of the entire coefficient.\n\n(c) The ratio of the heights is strictly monotone and crosses one, giving one positive intersection. Put $x=\\ln(k/k^*)$, $z=\\ln(h/h^*)$. The steady equations imply\n\n$$\\dot x=(n+g+\\delta_K)[e^{(1-\\alpha)(z-x)}-1]$$\n\n$$\\dot z=(n+g+\\delta_H)[e^{\\gamma x-(1-\\phi)z}-1].$$\n\nChoose $\\gamma/(1-\\phi)<\\eta<1$. On the rectangle $|x|\\le M,|z|\\le\\eta M$, at $x=M$ we have $z-x\\le-(1-\\eta)M<0$. At $z=\\eta M$ we have $\\gamma x-(1-\\phi)z\\le[\\gamma-(1-\\phi)\\eta]M<0$. Signs reverse on the opposite edges, so every edge points inward.\n\nThus $\\max(|x|,|z|/\\eta)$ falls at a speed bounded away from zero whenever the maximum stays away from zero. It must vanish, proving global stability. Since $K/L=Ak,H/L=Ah$ and final production has constant returns in both stocks together, all three per-person quantities grow at $g$.\n\n(d) Higher saving steepens the line, leaving the convex curve fixed, so the intersection moves northeast. Stocks do not jump and initially $\\dot k>0,\\dot h=0$. The path enters the region below the line and above the convex curve, moving northeast.\n\nOn the line motion is rightward, on the convex curve upward, both pointing back into that region. Thus both stocks converge monotonically. Output per person is continuous, its growth $g+\\alpha\\dot k/k+(1-\\alpha)\\dot h/h$ exceeds $g$ in transition and eventually returns to the original rate at a higher level."
+  ]
+ },
+ {
+  "id": "4.9",
+  "title": [
+   "联合递增报酬为何仍有平衡增长",
+   "Balanced growth despite joint increasing returns"
+  ],
+  "q": [
+   "设 $Y=K^\\alpha[(1-a_H)H]^\\beta$，$\\dot H=Ba_HH$，$\\dot K=sY$。给定 $0<\\alpha,\\beta,a_H<1$，$\\alpha+\\beta>1$，$K(0),H(0),s,B>0$。\n\n(a) 求人力资本增速。\n\n(b) 是否收敛至平衡增长路径？若是，求物质资本与产出的平衡增速。",
+   "Let $Y=K^\\alpha[(1-a_H)H]^\\beta$, $\\dot H=Ba_HH$ and $\\dot K=sY$. Assume $0<\\alpha,\\beta,a_H<1$, $\\alpha+\\beta>1$ and $K(0),H(0),s,B>0$.\n\n(a) Find human capital growth.\n\n(b) Does the economy converge to balanced growth? If so, find balanced growth of physical capital and output."
+  ],
+  "hint": [
+   "人力资本的增速由自身方程直接决定，物质资本对其没有反馈。只需把物质资本增长率化成一维微分方程。",
+   "Human capital growth is fixed by its own law, with no feedback from physical capital. Reduce physical capital growth to a scalar differential equation."
+  ],
+  "a": [
+   "(a) $g_H=\\dot H/H=Ba_H$，因此 $H(t)=H(0)e^{Ba_Ht}$。\n\n(b) 由 $g_K=s(1-a_H)^\\beta K^{\\alpha-1}H^\\beta$ 取对数微分得\n\n$$\\dot g_K=g_K[\\beta Ba_H-(1-\\alpha)g_K].$$\n\n低于正根时上升，高于时下降，故任意正初值都收敛到 $g_K^*=\\beta Ba_H/(1-\\alpha)$。又 $g_Y=\\alpha g_K+\\beta g_H$，所以\n\n$$g_Y^*=g_K^*=\\frac{\\beta Ba_H}{1-\\alpha}>g_H.$$\n\n还可用 $K/H^{\\beta/(1-\\alpha)}=[s(1-a_H)^\\beta/g_K]^{1/(1-\\alpha)}$ 验证相对趋势的水平收敛。联合递增报酬使物质资本增速超过人力资本增速，物质资本自身仍有边际报酬递减。",
+   "(a) $g_H=\\dot H/H=Ba_H$, so $H(t)=H(0)e^{Ba_Ht}$.\n\n(b) Log differentiation of $g_K=s(1-a_H)^\\beta K^{\\alpha-1}H^\\beta$ gives\n\n$$\\dot g_K=g_K[\\beta Ba_H-(1-\\alpha)g_K].$$\n\nThe rate rises below the positive root and falls above it, so every positive initial rate converges to $g_K^*=\\beta Ba_H/(1-\\alpha)$. Since $g_Y=\\alpha g_K+\\beta g_H$,\n\n$$g_Y^*=g_K^*=\\frac{\\beta Ba_H}{1-\\alpha}>g_H.$$\n\nThe identity $K/H^{\\beta/(1-\\alpha)}=[s(1-a_H)^\\beta/g_K]^{1/(1-\\alpha)}$ verifies level convergence relative to trend. Joint increasing returns make physical capital grow faster than human capital, while returns to physical capital alone still diminish."
+  ]
+ },
+ {
+  "id": "4.10",
+  "title": [
+   "只观测到部分社会基础设施",
+   "Observing part of social infrastructure"
+  ],
+  "q": [
+   "人均对数收入满足 $y_i=a+bSI_i+e_i$，$SI_i=SI_i^A+SI_i^B$。两部分都与 $e_i$ 不相关，只有 $SI_i^A$ 可观测。\n\n(a) 分离可观测项与剩余项。\n\n(b) 用常数和可观测部分进行 OLS 回归，考察两部分 (i) 不相关和 (ii) 正相关时对 $b$ 的估计是否无偏。",
+   "Log income per person follows $y_i=a+bSI_i+e_i$, with $SI_i=SI_i^A+SI_i^B$. Both components are uncorrelated with $e_i$, but only $SI_i^A$ is observed.\n\n(a) Separate observed and remaining terms.\n\n(b) Regress income by OLS on a constant and the observable component. Is the estimate of $b$ unbiased when the two components are (i) uncorrelated or (ii) positively correlated?"
+  ],
+  "hint": [
+   "未观测部分进入复合误差。先算总体线性投影，再判断题设的矩条件是否足够推出有限样本无偏。",
+   "The unobserved component enters the composite error. Compute the population projection, then check whether the supplied moments guarantee finite-sample unbiasedness."
+  ],
+  "a": [
+   "(a) 直接展开得 $y_i=a+bSI_i^A+(bSI_i^B+e_i)$。\n\n(b) 假设各变量有有限二阶矩且 $\\operatorname{Var}(SI^A)>0$。带截距的总体斜率为\n\n$$\\beta_{\\mathrm{OLS}}=\\frac{\\operatorname{Cov}(SI^A,y)}{\\operatorname{Var}(SI^A)}=b+b\\frac{\\operatorname{Cov}(SI^A,SI^B)}{\\operatorname{Var}(SI^A)}.$$\n\n(i) 若两者不相关，总体斜率为 $b$，独立同分布抽样下样本斜率一致。要保证有限样本无偏，常用的充分条件是 $E[bSI^B+e\\mid SI^A]$ 为常数，由截距吸收。不相关本身无法保证该条件。\n\n例如独立抽两个均匀分布在 $[0,1]$ 的 $SI^A$，取 $b=1,e=0,SI^B=(SI^A)^3-0.9SI^A+1$。协方差为 $1/5-1/8-0.9/12=0$，但两点斜率的期望为 $1+2/3+1/4-0.9=1+1/60$。\n\n(ii) 正相关时额外项与 $b$ 同号，故正效应被高估，负效应被估得更负。若 $b=0$ 则总体偏差为零。",
+   "(a) Expanding yields $y_i=a+bSI_i^A+(bSI_i^B+e_i)$.\n\n(b) Assume finite second moments and $\\operatorname{Var}(SI^A)>0$. The population slope with an intercept is\n\n$$\\beta_{\\mathrm{OLS}}=\\frac{\\operatorname{Cov}(SI^A,y)}{\\operatorname{Var}(SI^A)}=b+b\\frac{\\operatorname{Cov}(SI^A,SI^B)}{\\operatorname{Var}(SI^A)}.$$\n\n(i) With zero correlation, the population slope is $b$ and the sample slope is consistent under independent identical sampling. A sufficient condition for finite-sample unbiasedness is a constant $E[bSI^B+e\\mid SI^A]$, absorbed by the intercept. Lack of correlation alone does not guarantee this condition.\n\nFor example, draw two independent uniform values on $[0,1]$ for $SI^A$ and set $b=1,e=0,SI^B=(SI^A)^3-0.9SI^A+1$. The covariance is $1/5-1/8-0.9/12=0$, but the expected two-point slope is $1+2/3+1/4-0.9=1+1/60$.\n\n(ii) Positive correlation adds a term with the sign of $b$, overstating positive effects and making negative ones more negative. If $b=0$ the population discrepancy vanishes."
+  ]
+ },
+ {
+  "id": "4.11",
+  "title": [
+   "社会基础设施回归能否识别因果关系",
+   "Can a cross-country regression identify causality?"
+  ],
+  "q": [
+   "对人均产出和社会基础设施的跨国回归，逐条判断并给出理由。\n\n(a) 采用 OLS 就能识别社会基础设施的因果效应。\n\n(b) 工具变量只要不受社会基础设施的影响，就能识别该效应。\n\n(c) 高 $R^2$ 表明没有遗漏重要因素，估计系数因而接近真实效应。",
+   "Assess each claim about a cross-country regression of output per person on social infrastructure and justify your answer.\n\n(a) Estimation by OLS identifies the causal effect of social infrastructure.\n\n(b) Instruments unaffected by social infrastructure suffice to identify the effect.\n\n(c) A high $R^2$ rules out important omissions, making the estimated slope close to the true effect."
+  ],
+  "hint": [
+   "每个说法都要回到估计量识别结构参数所需的矩条件。高拟合度能否约束遗漏变量偏差，可用一个精确反例检验。",
+   "Check the moment conditions needed to identify a structural parameter. A counterexample tests whether high fit can constrain omitted-variable bias."
+  ],
+  "a": [
+   "(a) 错。若 $y=a+bSI+e$，则总体斜率为 $b+\\operatorname{Cov}(SI,e)/\\operatorname{Var}(SI)$。收入提高可能反过来改善制度，地理因素也可能同时影响二者，协方差未必为零。\n\n(b) 错。单工具时\n\n$$\\frac{\\operatorname{Cov}(Z,y)}{\\operatorname{Cov}(Z,SI)}=b+\\frac{\\operatorname{Cov}(Z,e)}{\\operatorname{Cov}(Z,SI)}.$$\n\n必须有相关性 $\\operatorname{Cov}(Z,SI)\\ne0$，且工具外生并满足排除限制，确保 $\\operatorname{Cov}(Z,e)=0$。即使制度无法改变地理条件，地理仍可能直接影响生产率。\n\n(c) 错。设真实关系 $y=SI+9Z$，且 $Z=SI+u$ 是两个变量的统计关联，$u$ 与 $SI$ 不相关。遗漏 $Z$ 时，回归变成 $y=10SI+9u$。当 $\\operatorname{Var}(u)$ 趋于零，$R^2$ 趋于 1，斜率仍为 10，远离固定其他因素时的直接效应 1。",
+   "(a) False. In $y=a+bSI+e$, the population slope is $b+\\operatorname{Cov}(SI,e)/\\operatorname{Var}(SI)$. Income may itself improve institutions and geography may affect both, so the covariance need not vanish.\n\n(b) False. With one instrument,\n\n$$\\frac{\\operatorname{Cov}(Z,y)}{\\operatorname{Cov}(Z,SI)}=b+\\frac{\\operatorname{Cov}(Z,e)}{\\operatorname{Cov}(Z,SI)}.$$\n\nRelevance requires $\\operatorname{Cov}(Z,SI)\\ne0$. Exogeneity and exclusion must ensure $\\operatorname{Cov}(Z,e)=0$. Even if institutions cannot change geography, geography can affect productivity directly.\n\n(c) False. Suppose structurally $y=SI+9Z$ and statistically $Z=SI+u$ with $u$ uncorrelated with $SI$. Omitting $Z$ gives $y=10SI+9u$. As $\\operatorname{Var}(u)$ tends to zero, $R^2$ approaches one but the slope stays at 10, far from the direct effect of one holding other factors fixed."
+  ]
+ },
+ {
+  "id": "4.12",
+  "title": [
+   "无条件收敛与条件收敛回归",
+   "Unconditional and conditional convergence"
+  ],
+  "q": [
+   "令 $y_i(t)$ 为国家 $i$ 的每工人对数产出，$t>0$，$\\Delta y_i=y_i(t)-y_i(0)$。\n\n(a) 各国有共同目标 $y^*$，$\\dot y_i=-\\lambda(y_i-y^*)$。(i) 求解。(ii) 终期解加一个均值零且与初值不相关的扰动，在 $\\Delta y_i=\\alpha+\\beta y_i(0)+\\varepsilon_i$ 中如何从 $\\beta$ 估计 $\\lambda$？(iii) 若 $\\beta<0$，截面方差必下降吗？若 $\\beta>0$，必上升吗？\n\n(b) 改为 $y_i^*=a+bX_i$，$\\dot y_i=-\\lambda(y_i-y_i^*)$。(i) 求解。(ii) 令 $y_i(0)=y_i^*+u_i$，终期附加均值零的 $e_i$，且 $X_i,u_i,e_i$ 两两不相关。沿用单变量回归会把收敛速度估高还是估低？(iii) 若加入 $X_i$，其系数为 $\\gamma$，如何由回归估计 $b$？",
+   "Let $y_i(t)$ be log output per worker in country $i$, with $t>0$ and $\\Delta y_i=y_i(t)-y_i(0)$.\n\n(a) Countries share target $y^*$ and $\\dot y_i=-\\lambda(y_i-y^*)$. (i) Solve the equation. (ii) Add a mean-zero terminal shock uncorrelated with initial income. In $\\Delta y_i=\\alpha+\\beta y_i(0)+\\varepsilon_i$, how can $\\beta$ estimate $\\lambda$? (iii) Must dispersion fall when $\\beta<0$? Must it rise when $\\beta>0$?\n\n(b) Now $y_i^*=a+bX_i$ and $\\dot y_i=-\\lambda(y_i-y_i^*)$. (i) Solve. (ii) Let $y_i(0)=y_i^*+u_i$ and add a zero-mean terminal shock $e_i$, with $X_i,u_i,e_i$ pairwise uncorrelated. Does the simple regression overstate or understate convergence? (iii) If $X_i$ enters with coefficient $\\gamma$, how can the regression estimate $b$?"
+  ],
+  "hint": [
+   "从终期水平到增长量要减掉初值。各国稳态不同的时候，初值中只有偏离本国稳态的成分触发追赶，单变量回归却把全部初值方差放入分母。",
+   "Subtract initial income to convert levels to changes. With different steady states, only deviations from a country's own target trigger catch-up, while the simple regression uses the entire initial variance in its denominator."
+  ],
+  "a": [
+   "(a)(i) $d[e^{\\lambda t}(y_i(t)-y^*)]/dt=0$，故\n\n$$y_i(t)=e^{-\\lambda t}y_i(0)+(1-e^{-\\lambda t})y^*.$$\n\n(ii) 加上扰动后减去初值，得 $\\Delta y_i=(1-e^{-\\lambda t})y^*+(e^{-\\lambda t}-1)y_i(0)+e_i$。取与初值的协方差并除以初值方差，扰动项消失。\n\n$$\\beta=e^{-\\lambda t}-1,\\qquad \\widehat\\lambda=-\\frac{\\ln(1+\\widehat\\beta)}{t}.$$\n\n换算要求 $\\widehat\\beta>-1$。此处被解释变量为整个区间的对数变化。\n\n(iii) 由正交性得\n\n$$\\operatorname{Var}(y_i(t))=(1+\\beta)^2\\operatorname{Var}(y_i(0))+\\operatorname{Var}(e_i).$$\n\n即使 $-1<\\beta<0$，冲击也能抵消初始差距的缩小。例如 $\\beta=-0.5$ 且两方差均为 1 时，终期方差为 1.25。若 $\\beta>0$ 且初值方差为正，第一项已超过初值方差，故必上升。\n\n(b)(i) 每国对应各自的常数目标，故\n\n$$y_i(t)=e^{-\\lambda t}y_i(0)+(1-e^{-\\lambda t})(a+bX_i).$$\n\n(ii) 由初值条件 $\\Delta y_i=(e^{-\\lambda t}-1)u_i+e_i$。分子只有偏离目标部分的方差，分母还包括目标差异。\n\n$$\\beta_{\\mathrm{omit}}=(e^{-\\lambda t}-1)\\frac{\\operatorname{Var}(u_i)}{b^2\\operatorname{Var}(X_i)+\\operatorname{Var}(u_i)}.$$\n\n若 $\\lambda>0$ 且 $b^2\\operatorname{Var}(X_i)>0$，系数更接近零。换算函数严格递减，故低估收敛速度。若目标无截面差异且初值方差为正，仍估对。\n\n(iii) 保留初值和目标两项，直接展开得\n\n$$\\Delta y_i=(1-e^{-\\lambda t})a+(e^{-\\lambda t}-1)y_i(0)+(1-e^{-\\lambda t})bX_i+e_i.$$\n\n若两解释变量不完全共线，$\\beta=e^{-\\lambda t}-1,\\ \\gamma=-\\beta b$。故 $\\beta\\ne0$ 时用 $\\widehat b=-\\widehat\\gamma/\\widehat\\beta$。若初值完全由目标决定，两个斜率无法分别识别。",
+   "(a)(i) Since $d[e^{\\lambda t}(y_i(t)-y^*)]/dt=0$,\n\n$$y_i(t)=e^{-\\lambda t}y_i(0)+(1-e^{-\\lambda t})y^*.$$\n\n(ii) Add the shock and subtract initial income to obtain $\\Delta y_i=(1-e^{-\\lambda t})y^*+(e^{-\\lambda t}-1)y_i(0)+e_i$. Take covariance with initial income and divide by its variance. The shock drops out.\n\n$$\\beta=e^{-\\lambda t}-1,\\qquad \\widehat\\lambda=-\\frac{\\ln(1+\\widehat\\beta)}{t}.$$\n\nThe conversion needs $\\widehat\\beta>-1$. The dependent variable is the log change over the entire interval.\n\n(iii) Orthogonality gives\n\n$$\\operatorname{Var}(y_i(t))=(1+\\beta)^2\\operatorname{Var}(y_i(0))+\\operatorname{Var}(e_i).$$\n\nEven with $-1<\\beta<0$, shocks can offset narrowing initial gaps. For $\\beta=-0.5$ and both variances equal to one, final variance is 1.25. If $\\beta>0$ and initial variance is positive, the first term already exceeds initial variance, so dispersion must rise.\n\n(b)(i) Each country has its own constant target, yielding\n\n$$y_i(t)=e^{-\\lambda t}y_i(0)+(1-e^{-\\lambda t})(a+bX_i).$$\n\n(ii) The initial condition gives $\\Delta y_i=(e^{-\\lambda t}-1)u_i+e_i$. Only deviations from the target contribute to the numerator. The denominator includes variation in the targets too.\n\n$$\\beta_{\\mathrm{omit}}=(e^{-\\lambda t}-1)\\frac{\\operatorname{Var}(u_i)}{b^2\\operatorname{Var}(X_i)+\\operatorname{Var}(u_i)}.$$\n\nIf $\\lambda>0$ and $b^2\\operatorname{Var}(X_i)>0$, the slope moves toward zero. The conversion is decreasing, so the speed is understated. Identical targets and positive initial variance restore the correct speed.\n\n(iii) Retaining initial income and the target gives\n\n$$\\Delta y_i=(1-e^{-\\lambda t})a+(e^{-\\lambda t}-1)y_i(0)+(1-e^{-\\lambda t})bX_i+e_i.$$\n\nWithout perfect collinearity, $\\beta=e^{-\\lambda t}-1,\\ \\gamma=-\\beta b$. For $\\beta\\ne0$ use $\\widehat b=-\\widehat\\gamma/\\widehat\\beta$. If the initial level is determined entirely by the target, the two slopes cannot be separately identified."
+  ]
+ }
+]

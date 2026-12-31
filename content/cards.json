@@ -1,0 +1,752 @@
+[
+ {
+  "id": "1-growth",
+  "title": [
+   "连续时间增长率",
+   "Growth rates in continuous time"
+  ],
+  "text": [
+   "对任意正变量 $X(t)$，其瞬时增长率为 $g_X=\\dot X/X=\\mathrm{d}\\ln X/\\mathrm{d}t$。累积对数变化为 $\\ln[X(t)/X(0)]=\\int_0^t g_X(u)\\,\\mathrm{d}u$。当水平发生离散跳跃时，以跳跃前后的比值表示变化，导数公式用于跳跃之间。",
+   "For a positive variable $X(t)$, the instantaneous growth rate is $g_X=\\dot X/X=\\mathrm{d}\\ln X/\\mathrm{d}t$. The cumulative log change is $\\ln[X(t)/X(0)]=\\int_0^t g_X(u)\\,\\mathrm{d}u$ over an interval without jumps. At a discrete jump, compare the levels immediately before and after the jump by taking their ratio."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "1-solow",
+  "title": [
+   "单位有效劳动与索洛积累",
+   "Effective labor and capital accumulation"
+  ],
+  "text": [
+   "设 $Y=F(K,AL)$，其中 $A$ 为劳动效率，$L$ 为劳动量，$F$ 具有规模报酬不变性质。记 $k=K/(AL)$、$y=Y/(AL)$、$c=C/(AL)$，令 $f(k)=F(k,1)$，则 $y=f(k)$。若 $\\dot A/A=g$、$\\dot L/L=n$，储蓄率为 $0<s<1$，折旧率为 $\\delta\\geq0$，则 $\\dot K=sY-\\delta K$ 给出\n\n$$\\dot k=sf(k)-(n+g+\\delta)k,$$\n\n$$c=(1-s)f(k).$$\n\n$sf(k)$ 为实际总投资，$(n+g+\\delta)k$ 为维持 $k$ 不变的持平投资，两者均按单位有效劳动计。",
+   "Let $Y=F(K,AL)$, where $A$ is labor efficiency, $L$ is labor, and $F$ has constant returns to scale. Write $k=K/(AL)$, $y=Y/(AL)$, $c=C/(AL)$, and $f(k)=F(k,1)$, so that $y=f(k)$. Suppose $\\dot A/A=g$, $\\dot L/L=n$, the saving rate is $0<s<1$, and the depreciation rate is $\\delta\\geq0$. The accumulation equation $\\dot K=sY-\\delta K$ gives\n\n$$\\dot k=sf(k)-(n+g+\\delta)k,$$\n\n$$c=(1-s)f(k).$$\n\nBoth investment terms are measured per unit of effective labor. Actual gross investment is $sf(k)$. Break-even investment, $(n+g+\\delta)k$, is what it takes to keep $k$ constant."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "1-bgp",
+  "title": [
+   "正稳态、平衡增长与方向场",
+   "The positive steady state and balanced growth"
+  ],
+  "text": [
+   "假定 $n+g+\\delta>0$，$f(0)=0$，$f'>0$、$f''<0$，且 $f'(0^+)=+\\infty$、$f'(+\\infty)=0$。$f(k)/k$ 由正无穷严格降至零，故 $sf(k^*)=(n+g+\\delta)k^*$ 有唯一正解。$0<k<k^*$ 时 $\\dot k>0$，$k>k^*$ 时 $\\dot k<0$，故任意 $k(0)>0$ 单调趋向 $k^*$。$k=k^*$ 时，$K,Y,C$ 均按 $n+g$ 增长，人均量按 $g$ 增长。这条总量按恒定速率增长的轨迹称为平衡增长路径（BGP）。",
+   "Assume $n+g+\\delta>0$, $f(0)=0$, $f'>0$, $f''<0$, $f'(0^+)=+\\infty$, and $f'(+\\infty)=0$. Then $f(k)/k$ decreases strictly from infinity to zero, so $sf(k^*)=(n+g+\\delta)k^*$ has a unique positive solution. For $0<k<k^*$, $\\dot k>0$, and for $k>k^*$, $\\dot k<0$. Thus $k$ converges monotonically to $k^*$ from any $k(0)>0$. When $k=k^*$, $K,Y,C$ all grow at rate $n+g$, and their per-worker counterparts grow at rate $g$. This trajectory is a balanced growth path (BGP)."
+  ],
+  "kind": [
+   "定理",
+   "Theorem"
+  ]
+ },
+ {
+  "id": "1-golden",
+  "title": [
+   "资本的黄金律水平",
+   "The golden-rule capital stock"
+  ],
+  "text": [
+   "在可持续稳态上，$c^*=f(k^*)-(n+g+\\delta)k^*$。在正稳态定理的假设下，唯一使可持续消费最大的资本水平 $k_{\\mathrm{GR}}$ 满足 $f'(k_{\\mathrm{GR}})=n+g+\\delta$。竞争定价下，这等价于净资本回报 $r=n+g$。",
+   "Sustainable steady-state consumption is $c^*=f(k^*)-(n+g+\\delta)k^*$. Under the assumptions of the positive steady-state theorem, the unique capital stock $k_{\\mathrm{GR}}$ that maximizes sustainable consumption satisfies $f'(k_{\\mathrm{GR}})=n+g+\\delta$. Under competitive factor pricing, this is equivalent to a net return on capital of $r=n+g$."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "1-factor",
+  "title": [
+   "要素报酬与总、净份额",
+   "Factor payments and gross and net income shares"
+  ],
+  "text": [
+   "令 $B=AL$。对 $F(K,B)=Bf(K/B)$ 求偏导得 $F_K=f'(k)$、$F_B=f(k)-kf'(k)$。实际工资 $w=AF_B$，净资本回报 $r=F_K-\\delta$，欧拉定理给出 $Y=KF_K+Lw$。资本产出弹性 $\\alpha_K(k)=kf'(k)/f(k)$ 在竞争定价下也是资本总收入份额。令 $z=K/Y$，只要净产出为正，资本净收入份额为\n\n$$\\eta_K=\\frac{K(F_K-\\delta)}{Y-\\delta K}=\\frac{(F_K-\\delta)z}{1-\\delta z}.$$\n\n若工资为正，则 $0<\\alpha_K(k)<1$，故 $\\mathrm{d}\\ln z/\\mathrm{d}\\ln k=1-\\alpha_K(k)>0$。",
+   "Let $B=AL$. Differentiating $F(K,B)=Bf(K/B)$ gives $F_K=f'(k)$ and $F_B=f(k)-kf'(k)$. The real wage is $w=AF_B$, and the net return to capital is $r=F_K-\\delta$. Euler's theorem gives $Y=KF_K+Lw$. Under competitive pricing, the output elasticity of capital $\\alpha_K(k)=kf'(k)/f(k)$ is also capital's share of gross income. Let $z=K/Y$. If net output is positive, the net capital income share is\n\n$$\\eta_K=\\frac{K(F_K-\\delta)}{Y-\\delta K}=\\frac{(F_K-\\delta)z}{1-\\delta z}.$$\n\nIf the wage is positive, $0<\\alpha_K(k)<1$, and $\\mathrm{d}\\ln z/\\mathrm{d}\\ln k=1-\\alpha_K(k)>0$."
+  ],
+  "kind": [
+   "引理",
+   "Lemma"
+  ]
+ },
+ {
+  "id": "1-sigma",
+  "title": [
+   "总生产函数的替代弹性",
+   "Elasticity of substitution in gross production"
+  ],
+  "text": [
+   "在规模报酬不变、内点且可微的生产技术下，资本与有效劳动的替代弹性定义为\n\n$$\\sigma=\\frac{\\mathrm{d}\\ln k}{\\mathrm{d}\\ln(F_B/F_K)},\\qquad B=AL.$$\n\n此式沿生产函数的要素比例变化求导。利用 $F_B=f-kf'$、$F_K=f'$，可得 $\\mathrm{d}\\ln F_K/\\mathrm{d}\\ln k=-(1-\\alpha_K)/\\sigma$。结合资本产出比的弹性，有 $\\mathrm{d}\\ln F_K/\\mathrm{d}\\ln z=-1/\\sigma$。",
+   "Under a differentiable constant-returns technology with positive inputs, the elasticity of substitution between capital and effective labor is\n\n$$\\sigma=\\frac{\\mathrm{d}\\ln k}{\\mathrm{d}\\ln(F_B/F_K)},\\qquad B=AL.$$\n\nThe derivatives follow changes in the factor ratio. From $F_B=f-kf'$ and $F_K=f'$, it follows that $\\mathrm{d}\\ln F_K/\\mathrm{d}\\ln k=-(1-\\alpha_K)/\\sigma$. Combining this with the elasticity of the capital-output ratio gives $\\mathrm{d}\\ln F_K/\\mathrm{d}\\ln z=-1/\\sigma$."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "1-elastic",
+  "title": [
+   "稳态产出的弹性",
+   "Elasticities of steady-state output"
+  ],
+  "text": [
+   "对 $sf(k^*)=(n+g+\\delta)k^*$ 作隐函数求导，且保持其余参数不变，得到\n\n$$\\frac{\\partial\\ln y^*}{\\partial\\ln s} =\\frac{\\alpha_K(k^*)}{1-\\alpha_K(k^*)},$$\n\n$$\\frac{\\partial\\ln y^*}{\\partial n} =-\\frac{\\alpha_K(k^*)}{1-\\alpha_K(k^*)}\\frac{1}{n+g+\\delta}.$$\n\n第二式是对 $n$ 的半弹性。当 $n>0$ 时，乘 $n$ 得关于 $n$ 的弹性。比较有限变动时，可在同一个评价点用半弹性乘参数变化，或在有足够信息时积分局部关系。",
+   "Implicit differentiation of $sf(k^*)=(n+g+\\delta)k^*$, holding the other parameters fixed, gives\n\n$$\\frac{\\partial\\ln y^*}{\\partial\\ln s} =\\frac{\\alpha_K(k^*)}{1-\\alpha_K(k^*)},$$\n\n$$\\frac{\\partial\\ln y^*}{\\partial n} =-\\frac{\\alpha_K(k^*)}{1-\\alpha_K(k^*)}\\frac{1}{n+g+\\delta}.$$\n\nThe second expression is the semi-elasticity with respect to $n$. If $n>0$, multiply by $n$ to get the elasticity. To approximate a finite change, multiply the semi-elasticity at a chosen evaluation point by the change in the parameter. If the local relationship is known throughout the interval, integrate it to obtain the exact change."
+  ],
+  "kind": [
+   "命题",
+   "Proposition"
+  ]
+ },
+ {
+  "id": "1-conv",
+  "title": [
+   "局部收敛与变量变换",
+   "Local convergence under a change of variables"
+  ],
+  "text": [
+   "设 $\\dot k=H(k)$、$H(k^*)=0$、$H'(k^*)<0$。在 $k^*$ 附近有 $k(t)-k^*\\simeq[k(0)-k^*]e^{-\\lambda t}$，其中 $\\lambda=-H'(k^*)$。在索洛模型中，\n\n$$\\lambda=(n+g+\\delta)-sf'(k^*)=[1-\\alpha_K(k^*)](n+g+\\delta).$$\n\n若 $y=f(k)$ 且 $f'(k^*)\\ne0$，则 $y-y^*\\simeq f'(k^*)(k-k^*)$，产出也以同一速率在局部收敛。教材式（1.29）至（1.32）依次使用线性化、定义 $\\lambda$、求解一阶方程及用稳态条件化简 $\\lambda$。",
+   "Suppose $\\dot k=H(k)$, $H(k^*)=0$, and $H'(k^*)<0$. Near $k^*$, $k(t)-k^*\\simeq[k(0)-k^*]e^{-\\lambda t}$, where $\\lambda=-H'(k^*)$. For the Solow model,\n\n$$\\lambda=(n+g+\\delta)-sf'(k^*)=[1-\\alpha_K(k^*)](n+g+\\delta).$$\n\nIf $y=f(k)$ and $f'(k^*)\\ne0$, then $y-y^*\\simeq f'(k^*)(k-k^*)$, so output converges locally at the same rate. Textbook equations (1.29)–(1.32) linearize the equation of motion, define $\\lambda$, solve the first-order equation, and use the steady-state condition to simplify $\\lambda$."
+  ],
+  "kind": [
+   "引理",
+   "Lemma"
+  ]
+ },
+ {
+  "id": "1-embodied",
+  "title": [
+   "资本增强型与体现型技术进步",
+   "Capital-augmenting and embodied technological progress"
+  ],
+  "text": [
+   "资本增强型技术可在当期生产中提高全部既有资本的服务效率，例如 $Y=(AK)^\\alpha L^{1-\\alpha}$。体现型技术通过新投资进入资本存量，例如 $Y=J^\\alpha L^{1-\\alpha}$、$\\dot J=sAY-\\delta J$，其中 $J$ 是有效资本。两种模型可先求候选平衡增长率，再用相应趋势量去除状态变量的趋势。",
+   "Capital-augmenting technology improves the productive services of all existing capital, as in $Y=(AK)^\\alpha L^{1-\\alpha}$. Embodied technology enters the capital stock through new investment, as in $Y=J^\\alpha L^{1-\\alpha}$ and $\\dot J=sAY-\\delta J$, where $J$ is effective capital. For either model, first find the candidate balanced-growth rates and then use the corresponding trends to normalize the state variables."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "1-account",
+  "title": [
+   "增长核算与索洛余项",
+   "Growth accounting and the Solow residual"
+  ],
+  "text": [
+   "对 $Y=F(K,AL)$ 取增长率并利用规模报酬不变，有\n\n$$g_{Y/L}=\\alpha_K g_{K/L}+(1-\\alpha_K)g.$$\n\n以总产出增长减去资本与劳动数量的增长贡献，得到索洛余项 $g_Y-\\alpha_K g_K-(1-\\alpha_K)n=(1-\\alpha_K)g$。在此模型中，劳动效率增长率是 $g$，余项是它对产出增长的直接核算贡献。",
+   "Taking growth rates of $Y=F(K,AL)$ and using constant returns to scale gives\n\n$$g_{Y/L}=\\alpha_K g_{K/L}+(1-\\alpha_K)g.$$\n\nSubtracting the contributions of measured capital and labor growth from total output growth gives the Solow residual $g_Y-\\alpha_K g_K-(1-\\alpha_K)n=(1-\\alpha_K)g$. Here $g$ is the rate of growth of labor efficiency, and the residual is its direct accounting contribution to output growth."
+  ],
+  "kind": [
+   "命题",
+   "Proposition"
+  ]
+ },
+ {
+  "id": "1-regression",
+  "title": [
+   "收敛回归与初始收入测量误差",
+   "Convergence regressions with mismeasured initial income"
+  ],
+  "text": [
+   "令 $x_i^*$ 为经济体 $i$ 的真实初期对数人均收入，$x_i=x_i^*+u_i$ 为观测值，$v_i$ 为真实期末对数人均收入。教材式（1.39）和（1.40）的模型为\n\n$$v_i-x_i^*=a+b x_i^*+\\varepsilon_i,\\qquad x_i=x_i^*+u_i.$$\n\n假定 $x_i^*,u_i,\\varepsilon_i$ 两两不相关。用 $v_i-x_i$ 对常数与 $x_i$ 回归，实际误差项为 $\\varepsilon_i-(1+b)u_i$。因此初期误差同时进入回归两端。仅凭两两不相关可推导总体斜率。若要求有限样本的条件无偏性，则须检查条件均值。",
+   "Let $x_i^*$ be economy $i$'s true initial log income per person, $x_i=x_i^*+u_i$ its observed value, and $v_i$ its true final log income per person. Textbook equations (1.39) and (1.40) specify\n\n$$v_i-x_i^*=a+b x_i^*+\\varepsilon_i,\\qquad x_i=x_i^*+u_i.$$\n\nAssume $x_i^*,u_i,\\varepsilon_i$ are pairwise uncorrelated. In a regression of $v_i-x_i$ on an intercept and $x_i$, the composite error is $\\varepsilon_i-(1+b)u_i$. The initial measurement error thus enters both sides of the regression. Pairwise zero correlations suffice to derive the population slope. Finite-sample conditional unbiasedness depends on the conditional mean of the error."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "1-resources",
+  "title": [
+   "自然资源、土地与增长基准",
+   "Natural resources, land, and the growth benchmark"
+  ],
+  "text": [
+   "设 $Y=K^\\alpha R^\\beta T^\\gamma(AL)^{1-\\alpha-\\beta-\\gamma}$，$\\dot K=sY-\\delta K$，$R$ 是资源使用流量，$T$ 是土地投入，各指数为正且 $\\alpha+\\beta+\\gamma<1$。正平衡增长路径上，$\\dot K/K=sY/K-\\delta$ 恒定，故 $g_Y=g_K$。若 $g_R=-b$、$g_T=0$，则教材式（1.47）及（1.48）分别为\n\n$$g_Y=\\alpha g_K-\\beta b+(1-\\alpha-\\beta-\\gamma)(n+g),$$\n\n$$g_Y^{\\mathrm{BGP}}=\\frac{(1-\\alpha-\\beta-\\gamma)(n+g)-\\beta b}{1-\\alpha}.$$\n\n将 $g_R,g_T$ 改为 $n$，可构造人均资源使用量和人均土地投入恒定的比较基准。",
+   "Let $Y=K^\\alpha R^\\beta T^\\gamma(AL)^{1-\\alpha-\\beta-\\gamma}$ and $\\dot K=sY-\\delta K$. Here $R$ is the flow of resource use, $T$ is the land input, the exponents are positive, and $\\alpha+\\beta+\\gamma<1$. On a positive BGP, $\\dot K/K=sY/K-\\delta$ is constant, so $g_Y=g_K$. With $g_R=-b$ and $g_T=0$, textbook equations (1.47) and (1.48) are\n\n$$g_Y=\\alpha g_K-\\beta b+(1-\\alpha-\\beta-\\gamma)(n+g),$$\n\n$$g_Y^{\\mathrm{BGP}}=\\frac{(1-\\alpha-\\beta-\\gamma)(n+g)-\\beta b}{1-\\alpha}.$$\n\nSetting both $g_R$ and $g_T$ equal to $n$ defines a comparison economy with constant resource use and land input per worker."
+  ],
+  "kind": [
+   "命题",
+   "Proposition"
+  ]
+ },
+ {
+  "id": "2-firm",
+  "title": [
+   "规模报酬不变与厂商聚合",
+   "Constant returns to scale and aggregation"
+  ],
+  "text": [
+   "令 $X=AL$ 为有效劳动，$k=K/X$，则 $F(K,X)=Xf(k)$。竞争性单位要素价格为 $r_K=f'(k)$ 和 $w=f(k)-kf'(k)$。正价格下的内点成本最小化条件是 $r_K/w=f'(k)/[f(k)-kf'(k)]$。当所有厂商使用相同的 $k$ 时，总产出可按同一生产函数对加总后的投入求值。由单位成本的一阶条件可见，最优 $k$ 与生产规模无关，详见 2.1。",
+   "Let $X=AL$ denote effective labor and $k=K/X$. Then $F(K,X)=Xf(k)$. Competitive factor prices per unit are $r_K=f'(k)$ and $w=f(k)-kf'(k)$. At an interior cost minimum with positive prices, $r_K/w=f'(k)/[f(k)-kf'(k)]$. When all firms use the same $k$, aggregate output equals the production function evaluated at aggregate inputs. The unit-cost condition makes the optimal $k$ independent of the scale of production. See 2.1."
+  ],
+  "kind": [
+   "引理",
+   "Lemma"
+  ]
+ },
+ {
+  "id": "2-pref",
+  "title": [
+   "CRRA 偏好与跨期替代弹性",
+   "CRRA utility and the elasticity of intertemporal substitution"
+  ],
+  "text": [
+   "瞬时效用取 $u(C)=C^{1-\\theta}/(1-\\theta)$（$\\theta\\ne1$）或 $\\ln C$（$\\theta=1$），其中 $\\theta>0$。两种写法均满足 $u'(C)=C^{-\\theta}$，相对风险厌恶系数为 $-Cu''(C)/u'(C)=\\theta$。两期效用为 $u(C_1)+u(C_2)/(1+\\rho)$。消费比对相对价格的负对数斜率定义为跨期替代弹性。在此偏好下，它等于 $1/\\theta$，详见 2.2。",
+   "Instantaneous utility is $u(C)=C^{1-\\theta}/(1-\\theta)$ for $\\theta\\ne1$ and $\\ln C$ for $\\theta=1$, where $\\theta>0$. In both cases $u'(C)=C^{-\\theta}$ and the coefficient of relative risk aversion is $-Cu''(C)/u'(C)=\\theta$. Two-period utility is $u(C_1)+u(C_2)/(1+\\rho)$. The elasticity of intertemporal substitution is the negative log slope of the consumption ratio with respect to the relative price. For CRRA utility it equals $1/\\theta$. See 2.2."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "2-budget",
+  "title": [
+   "无限期家庭的预算与 Euler 方程",
+   "Lifetime budget and Euler equation"
+  ],
+  "text": [
+   "人口 $L(t)=L_0e^{nt}$，家庭数 $H$ 固定。单户效用为 $\\int_0^\\infty e^{-\\rho t}u(C(t))L(t)/H\\,dt$，其中 $C$ 为人均消费。令 $R(t)=\\int_0^t r(s)\\,ds$，单户终身财富现值 $\\mathcal W$ 等于初始资产和劳动收入现值之和。有限正财富下的内点最优满足\n\n$$\\int_0^\\infty e^{-R(t)}C(t)\\frac{L(t)}{H}\\,dt=\\mathcal W,$$\n\n$$e^{-\\rho t} C(t)^{-\\theta}=\\lambda e^{-R(t)},\\qquad \\frac{\\dot C}{C}=\\frac{r(t)-\\rho}{\\theta}.$$\n\n一阶条件中的 $L(t)/H$ 抵消，预算中的人口权重仍然保留。积分 Euler 方程确定相对消费，现值预算确定初值。",
+   "Population is $L(t)=L_0e^{nt}$, with a fixed number $H$ of households. A household's utility is $\\int_0^\\infty e^{-\\rho t}u(C(t))L(t)/H\\,dt$, where $C$ denotes consumption per person. Write $R(t)=\\int_0^t r(s)\\,ds$. The present value of household lifetime wealth $\\mathcal W$ is initial assets plus the present value of labor income. With finite positive wealth, an interior optimum satisfies\n\n$$\\int_0^\\infty e^{-R(t)}C(t)\\frac{L(t)}{H}\\,dt=\\mathcal W,$$\n\n$$e^{-\\rho t} C(t)^{-\\theta}=\\lambda e^{-R(t)},\\qquad \\frac{\\dot C}{C}=\\frac{r(t)-\\rho}{\\theta}.$$\n\nThe factor $L(t)/H$ cancels from the first-order condition and remains in the budget. Integrating the Euler equation determines relative consumption across dates. The budget determines its initial level."
+  ],
+  "kind": [
+   "命题",
+   "Proposition"
+  ]
+ },
+ {
+  "id": "2-jump",
+  "title": [
+   "政策时点的边际衔接",
+   "Consumption at a policy change"
+  ],
+  "text": [
+   "若实施日已知，资产在该时点按 $a^+=\\Phi(a^-)$ 变换，则可作跨时点边际调配的家庭满足\n\n$$u'(C^-)=\\Phi'(a^-)\\,u'(C^+).$$\n\n预定的有限流量政策没有瞬时资产乘数，故 $C$ 连续，消费增长率可以改变。突发公告会改变未来预算和最优计划，因此公告日消费可跳。物质资本在无存量毁损的流量政策下连续。若 $c=C/A$，还需核对 $A$ 的水平是否连续。",
+   "Suppose an anticipated policy maps assets across the implementation date according to $a^+=\\Phi(a^-)$. A household that can reallocate resources at the margin across the date satisfies\n\n$$u'(C^-)=\\Phi'(a^-)\\,u'(C^+).$$\n\nA scheduled change in a finite flow has a unit instantaneous asset multiplier. Consumption is continuous, while its growth rate can change. An unexpected announcement changes future resources and the optimal plan, so consumption can jump at the announcement. Physical capital remains continuous under a flow policy without destruction of the capital stock. With $c=C/A$, continuity also depends on the level of $A$."
+  ],
+  "kind": [
+   "引理",
+   "Lemma"
+  ]
+ },
+ {
+  "id": "2-rck",
+  "title": [
+   "RCK 模型的相图与平衡增长",
+   "The RCK phase diagram and balanced growth"
+  ],
+  "text": [
+   "令 $D=n+g$、$B=\\rho+\\theta g$、$\\beta=B-D>0$，取 $A(t)=A_0e^{gt}$。以有效劳动计，$k=K/(AL)$、$c=C/A$、$y=f(k)$。折旧率为 $\\delta$，单位有效劳动政府购买为 $G$，家庭获得净回报 $r_{\\mathrm h}$。运动方程是\n\n$$\\dot k=f(k)-(D+\\delta)k-c-G,$$\n\n$$\\frac{\\dot c}{c}=\\frac{r_{\\mathrm h}-B}{\\theta}.$$\n\n无资本税时 $r_{\\mathrm h}=f'(k)-\\delta$。正消费区的 $\\dot c=0$ 曲线由 $r_{\\mathrm h}=B$ 确定，$\\dot k=0$ 曲线由 $c=f(k)-(D+\\delta)k-G$ 确定。稳态两式同时成立，原量按其各自的平衡增长率增长。零购买时的黄金律资本满足 $f'(k_{\\mathrm{GR}})=D+\\delta$。由于 $\\beta>0$ 和 $f''<0$，无税稳态 $k^*$ 小于 $k_{\\mathrm{GR}}$。本章 RCK 习题采用零折旧、零政府购买的基准，除非另有指定。",
+   "Let $D=n+g$, $B=\\rho+\\theta g$, and $\\beta=B-D>0$, with $A(t)=A_0e^{gt}$. Per unit of effective labor, $k=K/(AL)$, $c=C/A$, and $y=f(k)$. Write $\\delta$ for depreciation, $G$ for government purchases per unit of effective labor, and $r_{\\mathrm h}$ for the net return received by households. The equations of motion are\n\n$$\\dot k=f(k)-(D+\\delta)k-c-G,$$\n\n$$\\frac{\\dot c}{c}=\\frac{r_{\\mathrm h}-B}{\\theta}.$$\n\nWithout capital taxation, $r_{\\mathrm h}=f'(k)-\\delta$. At positive consumption the $\\dot c=0$ locus satisfies $r_{\\mathrm h}=B$, and the $\\dot k=0$ locus is $c=f(k)-(D+\\delta)k-G$. Both conditions hold at the steady state, where unscaled quantities follow their respective balanced growth rates. With zero purchases, golden-rule capital satisfies $f'(k_{\\mathrm{GR}})=D+\\delta$. Since $\\beta>0$ and $f''<0$, the untaxed steady-state capital $k^*$ is below $k_{\\mathrm{GR}}$. The RCK exercises use zero depreciation and government purchases unless specified."
+  ],
+  "kind": [
+   "命题",
+   "Proposition"
+  ]
+ },
+ {
+  "id": "2-saddle",
+  "title": [
+   "鞍路径、收敛速度与终端条件",
+   "The saddle path, convergence, and the terminal condition"
+  ],
+  "text": [
+   "无税、常量 $G$ 下的正稳态，按 $(k,c)$ 排列的 Jacobian 矩阵为\n\n$$J=\\begin{pmatrix} \\beta&-1\\\\ c^* f''(k^*)/\\theta&0 \\end{pmatrix}.$$\n\n行列式为负，故稳定根 $\\mu_-<0$ 与不稳定根 $\\mu_+>0$ 各一个。局部鞍路径斜率为 $m=\\beta-\\mu_-$，沿稳定支的局部衰减率为 $-\\mu_-$。$k(0)$ 已定，$c(0)$ 由可行性和终端条件选取。无税规划者问题的横截条件是\n\n$$\\lim_{t\\to\\infty}e^{-\\beta t}u'(c(t))k(t)=0.$$\n\n在凹生产和凹效用下，满足状态方程、内点 Euler 条件及横截条件的可行路径为最优，应用见 2.13。",
+   "With no tax, constant $G$, and a positive steady state, the Jacobian in the order $(k,c)$ is\n\n$$J=\\begin{pmatrix} \\beta&-1\\\\ c^* f''(k^*)/\\theta&0 \\end{pmatrix}.$$\n\nThe negative determinant yields one stable root $\\mu_-<0$ and one unstable root $\\mu_+>0$. The local saddle-path slope is $m=\\beta-\\mu_-$, and the local decay rate along it is $-\\mu_-$. Given $k(0)$, feasibility and the terminal condition select $c(0)$. The transversality condition of the untaxed planner's problem is\n\n$$\\lim_{t\\to\\infty}e^{-\\beta t}u'(c(t))k(t)=0.$$\n\nWith concave production and utility, a feasible path that satisfies the state equation, the interior Euler equation, and this condition is optimal. See 2.13."
+  ],
+  "kind": [
+   "定理",
+   "Theorem"
+  ]
+ },
+ {
+  "id": "2-diamond",
+  "title": [
+   "Diamond 两期家庭与资本映射",
+   "Diamond households and the capital map"
+  ],
+  "text": [
+   "$L_t$ 是第 $t$ 期出生人数，$L_{t+1}/L_t=1+n$，$A_{t+1}/A_t=1+g$。年轻时工作，按单位有效劳动得工资 $w_t=f(k_t)-k_tf'(k_t)$，个人工资为 $A_tw_t$。老年消费为 $R_{t+1}S_t$，其中 $S_t$ 是年轻时的储蓄，毛回报 $R_{t+1}=1-\\delta+f'(k_{t+1})$。若最优储蓄比例为 $s(R)$，则\n\n$$k_{t+1}=\\frac{s(R_{t+1})\\,w_t}{(1+n)(1+g)}.$$\n\n这来自 $K_{t+1}=L_tS_t$。对数偏好给出 $s=1/(2+\\rho)$，所以映射为显式函数。一般 CRRA 偏好下，回报依赖下一期资本，映射通常为隐式关系。",
+   "$L_t$ is the number born at $t$, with $L_{t+1}/L_t=1+n$ and $A_{t+1}/A_t=1+g$. A young worker earns $A_tw_t$, where $w_t=f(k_t)-k_tf'(k_t)$ is the wage per unit of effective labor. Old-age consumption is $R_{t+1}S_t$, where $S_t$ is saving when young and $R_{t+1}=1-\\delta+f'(k_{t+1})$ is the gross return. If $s(R)$ is the optimal fraction of wages saved, then\n\n$$k_{t+1}=\\frac{s(R_{t+1})\\,w_t}{(1+n)(1+g)}.$$\n\nThis follows from $K_{t+1}=L_tS_t$. With log utility, $s=1/(2+\\rho)$ and the map is explicit. With general CRRA preferences, the return depends on next period's capital and the map is typically implicit."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "2-discrete",
+  "title": [
+   "离散资本稀释与黄金律",
+   "Discrete capital dilution and the golden rule"
+  ],
+  "text": [
+   "令 $M=(1+n)(1+g)$。按有效劳动计的离散 Solow 资本映射为\n\n$$k_{t+1}=\\frac{(1-\\delta)k_t+sf(k_t)}{M}.$$\n\n正稳态资源条件给出 $c^*=f(k^*)-[M-1+\\delta]k^*$，故黄金律满足 $f'(k_{\\mathrm{GR}})=M-1+\\delta$。离散模型的局部乘数为资本映射在稳态处的导数。若乘数为 $0<q<1$，每期消除的偏差比例为 $1-q$，对数衰减率为 $-\\ln q$。",
+   "Let $M=(1+n)(1+g)$. The discrete-time Solow capital map per unit of effective labor is\n\n$$k_{t+1}=\\frac{(1-\\delta)k_t+sf(k_t)}{M}.$$\n\nAt a positive steady state, $c^*=f(k^*)-[M-1+\\delta]k^*$, so the golden rule satisfies $f'(k_{\\mathrm{GR}})=M-1+\\delta$. The local multiplier is the derivative of the capital map at the steady state. For a multiplier $0<q<1$, a fraction $1-q$ of the deviation is eliminated each period and the log decay rate is $-\\ln q$."
+  ],
+  "kind": [
+   "命题",
+   "Proposition"
+  ]
+ },
+ {
+  "id": "2-efficiency",
+  "title": [
+   "动态效率与代际转移",
+   "Dynamic efficiency and intergenerational transfers"
+  ],
+  "text": [
+   "动态效率要求不存在使每代都弱受益且至少一代严格受益的可行跨期重配。在 Diamond 的平衡增长比较中，资本黄金律要求资本的毛回报等于有效劳动的毛增长率。初始稳态若 $g=0$ 且 $r^*<n$，资本过度积累。现收现付的每份缴费下一期支付 $1+n$ 倍，完全积累的每份缴费下一期支付资本毛回报 $1+r_{t+1}$ 倍。政策对过渡世代的福利还取决于工资和退休时回报，详见 2.17。",
+   "Dynamic efficiency rules out a feasible reallocation across dates that weakly benefits every generation and strictly benefits at least one. In the balanced-growth comparison of the Diamond model, golden-rule capital equates the gross return on capital to the gross growth factor of effective labor. With $g=0$, an initial steady state with $r^*<n$ has excessive capital accumulation. A pay-as-you-go pension pays $1+n$ next period per unit contributed. A fully funded pension pays $1+r_{t+1}$. Welfare along the transition also depends on wages and retirement returns. See 2.17."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "2-money",
+  "title": [
+   "储存回报、货币回报与市场出清",
+   "Storage, money returns, and market clearing"
+  ],
+  "text": [
+   "禀赋模型中，每单位商品储存一期得到 $x$ 单位。若商品名义价格为 $P_t$，持币一期的商品毛回报为 $R_t=P_t/P_{t+1}$。第 $t$ 代年轻时花 $q_t$ 单位商品购币并储存 $S_t$，消费为 $(A-q_t-S_t,\\,xS_t+R_tq_t)$。储存和购币均可自由调整时，年轻人只持有较高回报的资产，相同回报允许混合。固定名义货币存量 $\\mathcal M$ 由年轻人接手，故 $L_tP_tq_t=\\mathcal M$。无限期环境允许有价值的货币，有限期环境的终端条件排除该配置，详见 2.19。",
+   "One unit of the good stored yields $x$ units in the next period. If $P_t$ is the nominal price of the good, the gross real return on money is $R_t=P_t/P_{t+1}$. A young agent who spends $q_t$ units of the good on money and stores $S_t$ consumes $(A-q_t-S_t,\\,xS_t+R_tq_t)$. When both positions can adjust freely, agents hold the asset with the higher return. Equal returns allow a mix. The young absorb the fixed nominal money stock $\\mathcal M$, so $L_tP_tq_t=\\mathcal M$. Valued money can arise over an infinite horizon. The terminal condition rules it out in the finite-horizon economy. See 2.19."
+  ],
+  "kind": [
+   "引理",
+   "Lemma"
+  ]
+ },
+ {
+  "id": "3-nocapital",
+  "title": [
+   "无资本的知识生产",
+   "Knowledge production without capital"
+  ],
+  "text": [
+   "令 $g_X=\\dot X/X$ 表示正变量 $X$ 的瞬时增长率。劳动总量 $L$ 按外生速率 $n$ 增长，固定比例 $a_L\\in(0,1)$ 用于研发。第 3.2 节的模型为\n\n$$Y=A(1-a_L)L,\\qquad \\dot A=B(a_L L)^\\gamma A^\\theta, \\qquad B,\\gamma>0,$$\n\n$$g_A=B(a_L L)^\\gamma A^{\\theta-1},\\qquad \\dot g_A=g_A[\\gamma n+(\\theta-1)g_A].$$\n\n若 $\\theta<1$ 且 $n>0$，正增长率收敛至 $g_A^*=\\gamma n/(1-\\theta)$。$a_L$ 影响给定日期的知识水平，也直接改变生产部门可用的劳动。",
+   "For a positive variable $X$, write $g_X=\\dot X/X$ for its instantaneous growth rate. Labor $L$ grows exogenously at rate $n$, and a fixed fraction $a_L\\in(0,1)$ works in R&D. The model of Section 3.2 is\n\n$$Y=A(1-a_L)L,\\qquad \\dot A=B(a_L L)^\\gamma A^\\theta, \\qquad B,\\gamma>0,$$\n\n$$g_A=B(a_L L)^\\gamma A^{\\theta-1},\\qquad \\dot g_A=g_A[\\gamma n+(\\theta-1)g_A].$$\n\nWhen $\\theta<1$ and $n>0$, the knowledge growth rate converges to $g_A^*=\\gamma n/(1-\\theta)$ from any positive initial value. The research share $a_L$ affects the level of knowledge at a given date and the labor available for goods production."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "3-ode",
+  "title": [
+   "幂函数积累与有限时间爆炸",
+   "Power-law accumulation and finite-time blowup"
+  ],
+  "text": [
+   "若 $\\dot X=uX^\\theta$，$u>0$、$X(0)>0$ 且 $\\theta>1$，则\n\n$$X(t)=\\bigl[X(0)^{1-\\theta}-(\\theta-1)ut\\bigr]^{-1/(\\theta-1)}, \\quad 0\\le t<\\frac{X(0)^{1-\\theta}}{(\\theta-1)u}.$$\n\n在右端点 $X$ 趋于无穷大。比较两个这样的经济体时，需限定在解共同存在的区间。",
+   "If $\\dot X=uX^\\theta$, $u>0$, $X(0)>0$, and $\\theta>1$, then\n\n$$X(t)=\\bigl[X(0)^{1-\\theta}-(\\theta-1)ut\\bigr]^{-1/(\\theta-1)}, \\quad 0\\le t<\\frac{X(0)^{1-\\theta}}{(\\theta-1)u}.$$\n\nThe stock diverges at the upper endpoint. Comparisons between two such economies apply on the common interval of existence."
+  ],
+  "kind": [
+   "引理",
+   "Lemma"
+  ]
+ },
+ {
+  "id": "3-twosector",
+  "title": [
+   "含资本的研发模型",
+   "The research model with capital"
+  ],
+  "text": [
+   "第 3.3 节的模型有严格正的初始存量，$0\\le\\alpha<1$，$\\beta,\\gamma,B>0$。资本与劳动的研发份额为 $a_K,a_L\\in(0,1)$，且 $0<s<1$。运动方程如下。\n\n$$Y=[(1-a_K)K]^\\alpha[A(1-a_L)L]^{1-\\alpha},\\qquad \\dot K=sY,\\qquad \\dot L=nL,$$\n\n$$\\dot A=B(a_K K)^\\beta(a_LL)^\\gamma A^\\theta,$$\n\n$$g_K=s(1-a_K)^\\alpha(1-a_L)^{1-\\alpha}(AL/K)^{1-\\alpha}, $$\n\n$$g_A=B(a_KK)^\\beta(a_LL)^\\gamma A^{\\theta-1}.$$",
+   "The model of Section 3.3 starts with strictly positive stocks. Assume $0\\le\\alpha<1$, $\\beta,\\gamma,B>0$, research shares $a_K,a_L\\in(0,1)$, and a saving rate $0<s<1$. The model is\n\n$$Y=[(1-a_K)K]^\\alpha[A(1-a_L)L]^{1-\\alpha},\\qquad \\dot K=sY,\\qquad \\dot L=nL,$$\n\n$$\\dot A=B(a_K K)^\\beta(a_LL)^\\gamma A^\\theta,$$\n\n$$g_K=s(1-a_K)^\\alpha(1-a_L)^{1-\\alpha}(AL/K)^{1-\\alpha}, $$\n\n$$g_A=B(a_KK)^\\beta(a_LL)^\\gamma A^{\\theta-1}.$$"
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "3-growthphase",
+  "title": [
+   "增长率相图与平衡增长",
+   "Growth-rate phase diagram and balanced growth"
+  ],
+  "text": [
+   "对增长率的水平式取对数并对时间微分，得\n\n$$\\dot g_K=(1-\\alpha)g_K(g_A+n-g_K),$$\n\n$$\\dot g_A=g_A[\\beta g_K+\\gamma n+(\\theta-1)g_A].$$\n\n在 $g_A$ 横轴、$g_K$ 纵轴上，两条零变动线分别为 $g_K=g_A+n$ 和 $g_K=((1-\\theta)g_A-\\gamma n)/\\beta$。第一条线上方 $\\dot g_K<0$，下方 $\\dot g_K>0$。第二条线上方 $\\dot g_A>0$，下方 $\\dot g_A<0$。当 $\\beta+\\theta<1$、$n>0$ 时，正象限轨道收敛至两线交点\n\n$$g_A^*=\\frac{(\\beta+\\gamma)n}{1-\\beta-\\theta}, \\qquad g_K^*=g_A^*+n.$$\n\n证明可令 $x=g_A/g_A^*$、$z=g_K/g_K^*$。若 $\\max(x,z)>1$，达到最大值的分量严格下降。若 $\\min(x,z)<1$，达到最小值的分量严格上升。比较式中的净恢复项分别为 $\\gamma n$ 和 $n$，故外侧上下界持续向 $1$ 收缩。",
+   "Taking logarithms of the growth rates and differentiating with respect to time gives\n\n$$\\dot g_K=(1-\\alpha)g_K(g_A+n-g_K),$$\n\n$$\\dot g_A=g_A[\\beta g_K+\\gamma n+(\\theta-1)g_A].$$\n\nWith $g_A$ on the horizontal axis and $g_K$ on the vertical axis, the nullclines are $g_K=g_A+n$ and $g_K=((1-\\theta)g_A-\\gamma n)/\\beta$. Above the first line, $\\dot g_K<0$, and below it, $\\dot g_K>0$. Above the second line, $\\dot g_A>0$, and below it, $\\dot g_A<0$. For $\\beta+\\theta<1$ and $n>0$, trajectories in the positive quadrant converge to the intersection\n\n$$g_A^*=\\frac{(\\beta+\\gamma)n}{1-\\beta-\\theta}, \\qquad g_K^*=g_A^*+n.$$\n\nFor a proof, set $x=g_A/g_A^*$ and $z=g_K/g_K^*$. If $\\max(x,z)>1$, any component attaining the maximum falls strictly. If $\\min(x,z)<1$, any component attaining the minimum rises strictly. The restoring terms in the comparison inequalities are proportional to $\\gamma n$ and $n$, respectively. The upper and lower bounds therefore contract toward $1$."
+  ],
+  "kind": [
+   "命题",
+   "Proposition"
+  ]
+ },
+ {
+  "id": "3-ces",
+  "title": [
+   "中间品、专利价值与自由进入",
+   "Intermediate goods, patent value, and free entry"
+  ],
+  "text": [
+   "第 3.5 节的品种扩张模型中，$Y=(\\int_0^A \\ell(i)^\\phi\\,di)^{1/\\phi}$，$0<\\phi<1$。单位中间品用一单位劳动生产。所有品种价格相同意味着 $\\ell(i)=L_Y/A$，故\n\n$$Y=A^{(1-\\phi)/\\phi} L_Y, \\qquad L_Y=L-L_A.$$\n\n恒定需求弹性为 $1/(1-\\phi)$，无管制垄断价为 $p=w/\\phi$。单位专利利润为 $\\pi=(p-w)L_Y/A$。若 $r$ 与 $g_\\pi$ 恒定且 $r>g_\\pi$，永久专利价值为 $R=\\pi/(r-g_\\pi)$。若研发技术为 $\\dot A=B L_A A^\\xi$，则新专利成本为 $w/(BA^\\xi)$。正研发要求两者相等，零研发要求专利价值至多等于成本。基准设 $\\xi=1$、$L$ 固定，最终品全部用于消费。",
+   "In the variety-expansion model of Section 3.5, $Y=(\\int_0^A \\ell(i)^\\phi\\,di)^{1/\\phi}$, where $0<\\phi<1$. One unit of labor produces one unit of any intermediate good. Equal prices across varieties imply $\\ell(i)=L_Y/A$, giving\n\n$$Y=A^{(1-\\phi)/\\phi} L_Y, \\qquad L_Y=L-L_A.$$\n\nThe elasticity of demand is $1/(1-\\phi)$ and the unregulated monopoly price is $p=w/\\phi$. Profit per patent is $\\pi=(p-w)L_Y/A$. With constant $r,g_\\pi$ and $r>g_\\pi$, a perpetual patent has value $R=\\pi/(r-g_\\pi)$. If $\\dot A=B L_A A^\\xi$, the cost of an invention is $w/(BA^\\xi)$. Positive research requires equality of patent value and cost. With no research, patent value must be at most cost. In the baseline $\\xi=1$, population $L$ is fixed, and final output is entirely consumed."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "3-euler",
+  "title": [
+   "消费欧拉方程与横截条件",
+   "The consumption Euler equation and transversality"
+  ],
+  "text": [
+   "在无约束的内点最优解中，贴现率为 $\\rho>0$、效用曲率为 $\\theta>0$ 的 CRRA 家庭满足\n\n$$g_C=(r-\\rho)/\\theta .$$\n\n对数效用取 $\\theta=1$。若资产头寸为 $W(t)$、利率恒定且现值预算取等号，则 $\\lim_{t\\to\\infty}e^{-rt}W(t)=0$。当正资产与消费以同一常数速度增长时，这要求 $r>g_C$。",
+   "At an unconstrained interior optimum, a CRRA household with discount rate $\\rho>0$ and curvature $\\theta>0$ satisfies\n\n$$g_C=(r-\\rho)/\\theta .$$\n\nLog utility corresponds to $\\theta=1$. If $W(t)$ is asset wealth, the interest rate is constant, and the present-value budget constraint binds, then $\\lim_{t\\to\\infty}e^{-rt}W(t)=0$. If positive asset wealth and consumption grow at the same constant rate, this condition requires $r>g_C$."
+  ],
+  "kind": [
+   "命题",
+   "Proposition"
+  ]
+ },
+ {
+  "id": "3-planner",
+  "title": [
+   "对数效用下的研发配置",
+   "The planner's research allocation under log utility"
+  ],
+  "text": [
+   "在基准品种扩张模型中，固定研发用工 $L_A$ 给出\n\n$$C(t)=\\frac{L-L_A}{L}A(0)^{(1-\\phi)/\\phi} e^{\\frac{1-\\phi}{\\phi} B L_A t}, \\quad U=\\int_0^\\infty e^{-\\rho t}\\ln C(t)\\,dt .$$\n\n这就是教材式 (3.47) 的目标。教材式 (3.48) 与 (3.49) 分别给出其积分形式与最优研发用工\n\n$$U=\\frac{1}{\\rho}\\left[\\ln\\frac{L-L_A}{L}+\\frac{1-\\phi}{\\phi}\\ln A(0) +\\frac{\\frac{1-\\phi}{\\phi} B L_A}{\\rho}\\right], \\qquad L_A^{\\mathrm{opt}}=\\max\\{0,L-\\frac{\\rho\\phi}{(1-\\phi)B}\\}.$$\n\n两式的推导见 3.10。",
+   "In the baseline variety-expansion model, a constant research workforce $L_A$ gives\n\n$$C(t)=\\frac{L-L_A}{L}A(0)^{(1-\\phi)/\\phi} e^{\\frac{1-\\phi}{\\phi} B L_A t}, \\quad U=\\int_0^\\infty e^{-\\rho t}\\ln C(t)\\,dt .$$\n\nThis is the objective in textbook equation (3.47). Equations (3.48) and (3.49) give the integral and the optimal allocation below.\n\n$$U=\\frac{1}{\\rho}\\left[\\ln\\frac{L-L_A}{L}+\\frac{1-\\phi}{\\phi}\\ln A(0) +\\frac{\\frac{1-\\phi}{\\phi} B L_A}{\\rho}\\right], \\qquad L_A^{\\mathrm{opt}}=\\max\\{0,L-\\frac{\\rho\\phi}{(1-\\phi)B}\\}.$$\n\nSee 3.10 for the derivation."
+  ],
+  "kind": [
+   "命题",
+   "Proposition"
+  ]
+ },
+ {
+  "id": "3-learning",
+  "title": [
+   "干中学与资本外部性",
+   "Learning by doing and the capital externality"
+  ],
+  "text": [
+   "干中学指生产或投资伴随知识积累。教材式 (3.22) 为 $Y=K^\\alpha(AL)^{1-\\alpha}$，式 (3.23) 至 (3.25) 采用 $A=BK$，从而得到总量线性生产函数 $Y=B^{1-\\alpha}L^{1-\\alpha}K$。若单个企业视总体知识为给定，计算私人资本边际产出时须固定 $A$。社会边际产出还计入资本对知识的贡献。",
+   "Learning by doing describes the accumulation of knowledge as a by-product of production or investment. Textbook equation (3.22) specifies $Y=K^\\alpha(AL)^{1-\\alpha}$. Equations (3.23)–(3.25) set $A=BK$, yielding the aggregate linear technology $Y=B^{1-\\alpha}L^{1-\\alpha}K$. If an individual firm takes aggregate knowledge as given, its private marginal product of capital holds $A$ fixed. The social marginal product also includes the effect of capital on knowledge."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "3-capprice",
+  "title": [
+   "资本品的消费品计价回报",
+   "The return to capital measured in consumption goods"
+  ],
+  "text": [
+   "资本品相对价格为 $P_K$，一单位资本在资本品部门每单位时间生产 $B$ 单位新资本。资本收益以消费品为单位时，瞬时收益率是生产收益 $B$ 加相对价格增速 $\\dot P_K/P_K$。资本自由流动时，两部门使用同一单位资本取得的当期产值相等。",
+   "Let $P_K$ denote the relative price of capital goods. If one unit of capital in the investment sector produces $B$ units of new capital per unit of time, its instantaneous return in consumption units is the production return $B$ plus the relative price growth rate $\\dot P_K/P_K$. Free mobility of capital equalizes the value of the contemporaneous marginal product in the two sectors."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "3-lag",
+  "title": [
+   "技术时滞与稳态产出比",
+   "A technology lag and the steady-state output ratio"
+  ],
+  "text": [
+   "若技术领先地区 $A_N(t)=A_N(0)e^{gt}$，落后地区 $A_S(t)=A_N(t-\\tau)$，则 $A_N/A_S=e^{g\\tau}$，两个地区的技术增长率同为 $g$。若两地有相同的有效劳动单位生产函数及相同的 $s,n,g,\\delta$，则 Solow 方程 $\\dot k=sf(k)-(n+g+\\delta)k$ 相同。两地在各自平衡增长路径上的每工人产出比为技术水平之比。",
+   "If technology in the leading region is $A_N(t)=A_N(0)e^{gt}$ and technology in the following region is $A_S(t)=A_N(t-\\tau)$, then $A_N/A_S=e^{g\\tau}$, and technology grows at rate $g$ in both regions. Identical intensive production functions and common $s,n,g,\\delta$ give the same Solow equation $\\dot k=sf(k)-(n+g+\\delta)k$. Along the two balanced growth paths, the ratio of output per worker equals the ratio of technology levels."
+  ],
+  "kind": [
+   "命题",
+   "Proposition"
+  ]
+ },
+ {
+  "id": "3-ci",
+  "title": [
+   "置信区间与经济量级",
+   "Confidence intervals and economic magnitude"
+  ],
+  "text": [
+   "在正态近似下，估计值 $\\hat\\epsilon$ 的约 $95\\%$ 置信区间为 $\\hat\\epsilon\\pm1.96\\,\\mathrm{SE}(\\hat\\epsilon)$。判断效应是否在经济上足够小，应检查区间能否排除具有经济意义的大效应。对零的显著性检验回答的是效应能否与零区分。",
+   "Under a normal approximation, an approximate $95\\%$ confidence interval for an elasticity estimate $\\hat\\epsilon$ is $\\hat\\epsilon\\pm1.96\\,\\mathrm{SE}(\\hat\\epsilon)$. Assessing whether an effect is economically small requires asking whether the interval excludes economically large effects. A significance test against zero addresses whether the effect is distinguishable from zero."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "4-school",
+  "title": [
+   "教育、有效劳动与平衡增长",
+   "Schooling, effective labor, and balanced growth"
+  ],
+  "text": [
+   "第 4.1 节设 $Y=K^\\alpha[AG(E)L]^{1-\\alpha}$，$0<\\alpha<1$。$L$ 为就业人数，$E$ 为每位工人的受教育年数，$G(E)=e^{\\phi E}$，$\\phi>0$。其余方程为 $\\dot K=sY-\\delta K$、$\\dot A=gA$、$\\dot L=nL$。若 $E$ 固定，令 $k=K/[AG(E)L]$，则\n\n$$\\dot k=sk^\\alpha-(n+g+\\delta)k,\\qquad \\left(\\frac YL\\right)^*=A(t)G(E) \\left[\\frac{s}{n+g+\\delta}\\right]^{\\alpha/(1-\\alpha)} .$$\n\n若每人寿命为 $T$，先读书 $E$ 年再工作，且出生流量按 $n$ 增长，则就业占总人口 $N$ 的比例为\n\n$$\\frac{L}{N}=\\frac{\\int_E^T e^{-nu}\\,du}{\\int_0^T e^{-nu}\\,du}.$$\n\n该积分式在 $n=0$ 时仍成立，此时就业比例为 $(T-E)/T$。每人产出 $Y/N$ 还取决于这一比例。",
+   "Section 4.1 uses $Y=K^\\alpha[AG(E)L]^{1-\\alpha}$ with $0<\\alpha<1$. Employment is $L$, years of schooling per worker are $E$, and $G(E)=e^{\\phi E}$ with $\\phi>0$. The other equations are $\\dot K=sY-\\delta K$, $\\dot A=gA$, and $\\dot L=nL$. For constant $E$, let $k=K/[AG(E)L]$. Then\n\n$$\\dot k=sk^\\alpha-(n+g+\\delta)k,\\qquad \\left(\\frac YL\\right)^*=A(t)G(E) \\left[\\frac{s}{n+g+\\delta}\\right]^{\\alpha/(1-\\alpha)} .$$\n\nIf each person lives for $T$ years, spends the first $E$ years in school, and the flow of births grows at rate $n$, the fraction of the population $N$ in employment is\n\n$$\\frac{L}{N}=\\frac{\\int_E^T e^{-nu}\\,du}{\\int_0^T e^{-nu}\\,du}.$$\n\nThe integral formula also covers $n=0$, when $L/N=(T-E)/T$. Output per person $Y/N$ depends on this employment fraction."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "4-schoolopt",
+  "title": [
+   "教育年限的边际收益与工作期",
+   "The marginal return to schooling and the working life"
+  ],
+  "text": [
+   "定义 $I(x,d)=\\int_0^x e^{-du}\\,du$。若目标随 $E$ 的变化正比于 $e^{\\phi E}\\int_E^T e^{-du}\\,du$，则边际目标的符号等于 $\\phi I(T-E,d)-1$ 的符号。因 $I$ 关于 $x$ 严格递增，内点最优要求 $\\phi I(T-E,d)=1$，且解唯一。$I(x,0)=x$，$d\\ne0$ 时 $I(x,d)=(1-e^{-dx})/d$。这同时适用于 4.1 的就业比率问题和 4.2 的工资现值问题。",
+   "Define $I(x,d)=\\int_0^x e^{-du}\\,du$. If the objective is proportional to $e^{\\phi E}\\int_E^T e^{-du}\\,du$, its derivative has the sign of $\\phi I(T-E,d)-1$. Because $I$ is strictly increasing in $x$, an interior optimum satisfies $\\phi I(T-E,d)=1$ and is unique. We have $I(x,0)=x$, and $I(x,d)=(1-e^{-dx})/d$ for $d\\ne0$. The lemma applies to the employment-share problem in 4.1 and the earnings problem in 4.2."
+  ],
+  "kind": [
+   "引理",
+   "Lemma"
+  ]
+ },
+ {
+  "id": "4-decomp",
+  "title": [
+   "收入分解中的间接效应",
+   "Indirect effects in income decompositions"
+  ],
+  "text": [
+   "设产出对数 $z$ 由教育的直接效应 $\\phi E$、其他外生决定因素 $u$ 与随收入变化的反馈 $\\gamma z$ 构成，即 $z=\\phi E+u+\\gamma z$。若 $0\\le\\gamma<1$，在固定 $u$ 下，教育对均衡对数收入的影响为 $\\phi/(1-\\gamma)$。做分解时需要说明固定的是其他外生因素，还是可能随教育内生变化的投入。",
+   "Suppose log output $z$ comprises the direct schooling effect $\\phi E$, other exogenous determinants $u$, and feedback $\\gamma z$, so that $z=\\phi E+u+\\gamma z$. If $0\\le\\gamma<1$, the effect of schooling on equilibrium log income, holding $u$ fixed, is $\\phi/(1-\\gamma)$. An income decomposition should specify whether it holds other exogenous factors fixed or holds fixed inputs that may respond endogenously to schooling."
+  ],
+  "kind": [
+   "命题",
+   "Proposition"
+  ]
+ },
+ {
+  "id": "4-mobility",
+  "title": [
+   "开放经济的资本强度条件",
+   "Capital intensity in an open economy"
+  ],
+  "text": [
+   "在没有折旧或已用总回报口径时，完美资本流动使 $MP_K=r^*$，其中 $r^*$ 为世界要求的边际资本回报。以有效劳动 $e^{\\phi E}L$ 为基数的 Cobb–Douglas 生产函数满足\n\n$$MP_K=\\alpha\\left[\\frac{K}{e^{\\phi E}L}\\right]^{\\alpha-1}.$$\n\n于是教育水平改变有效劳动，并引发资本流入或流出，使资本强度回到由 $r^*$ 决定的水平。",
+   "With no depreciation, or with the required return measured before depreciation, perfect capital mobility implies $MP_K=r^*$, where $r^*$ is the world required marginal return to capital. A Cobb–Douglas production function with effective labor $e^{\\phi E}L$ gives\n\n$$MP_K=\\alpha\\left[\\frac{K}{e^{\\phi E}L}\\right]^{\\alpha-1}.$$\n\nSchooling changes effective labor and induces capital flows that restore the capital intensity implied by $r^*$."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "4-positive",
+  "title": [
+   "双资本积累的正稳态与收敛",
+   "Positive steady state and convergence with two capital stocks"
+  ],
+  "text": [
+   "考虑 $\\dot k=u k^{1-a}h^b-d_K k$、$\\dot h=v k^c h^{1-d}-d_H h$。设 $u,v,d_K,d_H,a,b,c,d>0$ 且 $ad>bc$。正稳态的对数满足\n\n$$a\\ln k^*-b\\ln h^*=\\ln(u/d_K),\\qquad -c\\ln k^*+d\\ln h^*=\\ln(v/d_H).$$\n\n系数矩阵可逆，因此正稳态唯一。令 $x=\\ln(k/k^*)$、$z=\\ln(h/h^*)$。其动态为\n$\\dot x=d_K(e^{-ax+bz}-1)$、$\\dot z=d_H(e^{cx-dz}-1)$。任选 $c/d<\\eta<a/b$。对任意 $M>0$，在 $|x|\\le M$、$|z|\\le\\eta M$ 的矩形边界，每个到达边界的分量都严格指向内部。严格性来自 $a-b\\eta>0$ 与 $d\\eta-c>0$。只要 $M$ 与零保持正距离，向内速度就有正下界，因此这些矩形持续收缩至原点。由严格正初始值出发，两资本都收敛到正稳态。",
+   "Consider $\\dot k=u k^{1-a}h^b-d_K k$ and $\\dot h=v k^c h^{1-d}-d_H h$. Assume $u,v,d_K,d_H,a,b,c,d>0$ and $ad>bc$. At a positive steady state,\n\n$$a\\ln k^*-b\\ln h^*=\\ln(u/d_K),\\qquad -c\\ln k^*+d\\ln h^*=\\ln(v/d_H).$$\n\nThe coefficient matrix is invertible, so the positive steady state is unique. Set $x=\\ln(k/k^*)$ and $z=\\ln(h/h^*)$. The dynamics become\n$\\dot x=d_K(e^{-ax+bz}-1)$ and $\\dot z=d_H(e^{cx-dz}-1)$. Choose any $c/d<\\eta<a/b$. For each $M>0$, on the boundary of the rectangle $|x|\\le M$, $|z|\\le\\eta M$, every component on its boundary points strictly inward. This follows from $a-b\\eta>0$ and $d\\eta-c>0$. While $M$ stays bounded away from zero, the inward speed is bounded below by a positive constant. The rectangles therefore contract to the origin. From strictly positive initial stocks, both capital stocks converge to the positive steady state."
+  ],
+  "kind": [
+   "定理",
+   "Theorem"
+  ]
+ },
+ {
+  "id": "4-exp-growth",
+  "title": [
+   "外生人力资本增长与资本增长率",
+   "Exogenous human-capital growth and physical-capital growth"
+  ],
+  "text": [
+   "若 $\\dot K=sK^\\alpha H^\\beta$ 乘以正常数，且 $H$ 按常数速率 $g_H$ 增长，则 $g_K=\\dot K/K$ 满足\n\n$$\\dot g_K=g_K[\\beta g_H-(1-\\alpha)g_K].$$\n\n在 $0<\\alpha<1$、$\\beta g_H>0$ 下，任何正增长率都趋于 $\\beta g_H/(1-\\alpha)$。即使 $\\alpha+\\beta>1$，只要人力资本增长率给定且物质资本自身报酬递减，这个增长率仍然稳定。",
+   "If $\\dot K$ is a positive constant times $sK^\\alpha H^\\beta$ and $H$ grows at constant rate $g_H$, then $g_K=\\dot K/K$ satisfies\n\n$$\\dot g_K=g_K[\\beta g_H-(1-\\alpha)g_K].$$\n\nFor $0<\\alpha<1$ and $\\beta g_H>0$, any positive initial growth rate converges to $\\beta g_H/(1-\\alpha)$. This rate is stable even when $\\alpha+\\beta>1$, provided the growth rate of human capital is given and returns to physical capital alone are diminishing."
+  ],
+  "kind": [
+   "命题",
+   "Proposition"
+  ]
+ },
+ {
+  "id": "4-ols",
+  "title": [
+   "线性投影、遗漏变量与工具变量",
+   "Linear projection, omitted variables, and instruments"
+  ],
+  "text": [
+   "含截距的单变量总体回归 $y$ 对 $x$ 的斜率为 $\\mathrm{Cov}(x,y)/\\mathrm{Var}(x)$。若真实方程为 $y=a+bx+cz+e$ 且 $\\mathrm{Cov}(x,e)=0$，省略 $z$ 后的总体斜率是\n\n$$b+c\\,\\frac{\\mathrm{Cov}(x,z)}{\\mathrm{Var}(x)} .$$\n\n当 $\\mathrm{Var}(x)>0$ 时，总体斜率等于 $b$ 还需 $c\\,\\mathrm{Cov}(x,z)=0$。通常要在给定样本解释变量的条件下证明有限样本无偏，还需条件均值限制。用工具变量识别单个内生变量的结构效应时，需要工具与内生变量相关、与结构扰动正交，并满足排除限制。",
+   "With an intercept, the population slope from a regression of $y$ on $x$ is $\\mathrm{Cov}(x,y)/\\mathrm{Var}(x)$. If the structural equation is $y=a+bx+cz+e$ and $\\mathrm{Cov}(x,e)=0$, omitting $z$ gives the population slope\n\n$$b+c\\,\\frac{\\mathrm{Cov}(x,z)}{\\mathrm{Var}(x)} .$$\n\nWith $\\mathrm{Var}(x)>0$, the slope equals $b$ if and only if $c\\,\\mathrm{Cov}(x,z)=0$. Finite-sample unbiasedness conditional on the sample regressors generally requires a conditional mean restriction. To identify the structural effect of a single endogenous variable, an instrument must be relevant, orthogonal to the structural error, and satisfy the exclusion restriction."
+  ],
+  "kind": [
+   "引理",
+   "Lemma"
+  ]
+ },
+ {
+  "id": "4-convergence",
+  "title": [
+   "增长回归与截面离散程度",
+   "Growth regressions and cross-sectional dispersion"
+  ],
+  "text": [
+   "若 $y_i$ 为每工人产出的对数，趋近本国稳态 $y_i^*$ 的方程为 $\\dot y_i=-\\lambda(y_i-y_i^*)$，则\n\n$$y_i(t)=e^{-\\lambda t}y_i(0)+(1-e^{-\\lambda t})y_i^* .$$\n\n$\\beta$ 收敛指较低初始收入与随后较快增长相关，$\\sigma$ 收敛指收入的截面离散程度下降。跨国冲击或稳态水平差异可能令二者给出不同结论。",
+   "If $y_i$ is log output per worker and $\\dot y_i=-\\lambda(y_i-y_i^*)$ describes adjustment toward the country's own steady state $y_i^*$, then\n\n$$y_i(t)=e^{-\\lambda t}y_i(0)+(1-e^{-\\lambda t})y_i^* .$$\n\nBeta convergence means that lower initial income is associated with faster subsequent growth. Sigma convergence means that the cross-sectional dispersion of income falls. Cross-country shocks and differences in steady-state levels can separate the two."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "5-data",
+  "title": [
+   "峰谷变化与趋势调整",
+   "Peak-to-trough changes and trend adjustment"
+  ],
+  "text": [
+   "设峰值和谷值所在季度分别为 $p$ 和 $v$。正值水平变量 $X$ 的峰谷变化率是\n$100(X_v/X_p-1)\\%$。对比平时增长时，以样本首尾的平均季度对数增速\n$\\bar d=(\\ln X_T-\\ln X_0)/T$ 为基准，计算\n$100[\\ln(X_v/X_p)-(v-p)\\bar d]$ 个对数百分点。\n利率、比例等已用百分数表示的变量可直接相减，单位为百分点。平均变化和下降次数均按两端数据齐全的衰退计算。",
+   "Let $p$ and $v$ denote the peak and trough quarters. The percentage change in a positive level series $X$ is $100(X_v/X_p-1)\\%$. To compare this change with normal growth, take $\\bar d=(\\ln X_T-\\ln X_0)/T$ as the average quarterly log growth rate and compute $100[\\ln(X_v/X_p)-(v-p)\\bar d]$ in log percentage points. For rates and ratios already expressed in percent, simple differences are measured in percentage points. Average changes and counts use only episodes with observations at both endpoints."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "5-ar",
+  "title": [
+   "对数趋势与一阶自回归",
+   "Log trend and first-order autoregression"
+  ],
+  "text": [
+   "设 $\\ln A_t=\\bar A+gt+\\widetilde A_t$，其中 $\\widetilde A_t=\\phi\\widetilde A_{t-1}+\\varepsilon_t$，\n$|\\phi|<1$，且 $\\mathbb E_{t-1}\\varepsilon_t=0$。递推给出\n$\\mathbb E_t\\widetilde A_{t+j}=\\phi^j\\widetilde A_t$。\n单位创新对 $j$ 期后偏差的影响为 $\\phi^j$，累计影响为 $1/(1-\\phi)$。",
+   "Let $\\ln A_t=\\bar A+gt+\\widetilde A_t$, where\n$\\widetilde A_t=\\phi\\widetilde A_{t-1}+\\varepsilon_t$, $|\\phi|<1$, and\n$\\mathbb E_{t-1}\\varepsilon_t=0$. Iteration yields\n$\\mathbb E_t\\widetilde A_{t+j}=\\phi^j\\widetilde A_t$.\nA unit innovation has an effect of $\\phi^j$ after $j$ periods and a cumulative effect of $1/(1-\\phi)$."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "5-foc",
+  "title": [
+   "消费、闲暇与资产的最优条件",
+   "Optimal consumption, leisure, and saving"
+  ],
+  "text": [
+   "设家庭效用按 $\\beta=e^{-\\rho}$ 贴现，$c_t=C_t/N_t$ 是人均消费，\n$q_t=1-\\ell_t$ 是人均闲暇，$w_t$ 是实际工资，$1+r_{t+1}$ 是当期储蓄到下一期的总回报。\n内点解满足\n\n$$u_c(c_t,q_t)=\\beta\\,\\mathbb E_t[(1+r_{t+1})u_c(c_{t+1},q_{t+1})],$$\n\n$$u_q(c_t,q_t)=w_tu_c(c_t,q_t).$$\n\n第一式平衡跨期边际效用，第二式平衡当期少工作一单位的闲暇收益与工资损失。\n对 $u=\\ln c+b\\ln q$，两项边际效用分别为 $1/c$ 和 $b/q$。若回报与边际效用均随机，须取二者乘积的条件期望。",
+   "Let $\\beta=e^{-\\rho}$ be the household discount factor, $c_t=C_t/N_t$ consumption per person, $q_t=1-\\ell_t$ leisure per person, $w_t$ the real wage, and $1+r_{t+1}$ the gross return on saving from $t$ to $t+1$.\nAn interior solution satisfies\n\n$$u_c(c_t,q_t)=\\beta\\,\\mathbb E_t[(1+r_{t+1})u_c(c_{t+1},q_{t+1})],$$\n\n$$u_q(c_t,q_t)=w_tu_c(c_t,q_t).$$\n\nThe first condition equates the marginal utility lost today to the discounted expected gain tomorrow. The second equates the marginal value of leisure to the utility value of the wage forgone.\nFor $u=\\ln c+b\\ln q$, the marginal utilities are $1/c$ and $b/q$. With a stochastic return and stochastic marginal utility, take the conditional expectation of their product."
+  ],
+  "kind": [
+   "引理",
+   "Lemma"
+  ]
+ },
+ {
+  "id": "5-risk",
+  "title": [
+   "凹效用下的回报风险",
+   "Return risk under concave utility"
+  ],
+  "text": [
+   "严格凹的目标函数使边际最优条件至多有一个内点根。在比较风险前后同一消费选择时，可以先比较期望边际成本，再用目标导数的单调性判断最优消费的方向。Jensen 不等式给出 $\\mathbb E f(R)\\ge f(\\mathbb E R)$ 对凸 $f$ 成立，严格凸且 $R$ 非退化时严格成立。",
+   "A strictly concave objective has at most one interior stationary point. To compare choices with and without risk, first compare the expected marginal cost at the same consumption level. The monotonicity of the objective's derivative then determines the direction of the adjustment. Jensen's inequality gives $\\mathbb E f(R)\\ge f(\\mathbb E R)$ for convex $f$, with strict inequality when $f$ is strictly convex and $R$ is nondegenerate."
+  ],
+  "kind": [
+   "引理",
+   "Lemma"
+  ]
+ },
+ {
+  "id": "5-rbc",
+  "title": [
+   "基准 RBC 模型与均衡增长路径",
+   "The baseline RBC model and its balanced growth path"
+  ],
+  "text": [
+   "$N_t=e^{\\bar N+nt}$、$L_t=\\ell_tN_t$，生产为 $Y_t=K_t^\\alpha(A_tL_t)^{1-\\alpha}$，\n$0<\\alpha<1$。资源约束与竞争性要素价格为\n\n$$K_{t+1}=(1-\\delta)K_t+Y_t-C_t-G_t,\\qquad w_t=(1-\\alpha)Y_t/L_t,\\qquad r_t=\\alpha Y_t/K_t-\\delta.$$\n\n政府购买以总额税融资。无冲击时 $A_t$ 按对数速率 $g$ 增长。均衡增长路径上，$Y,K,C,G$ 均以总因子 $e^{n+g}$ 增长，$L/N$、$w/A$、$r$ 与各总量除以 $AL$ 后的值保持不变。常见教材记号中，带星号表示该路径的平稳量。",
+   "Let $N_t=e^{\\bar N+nt}$, $L_t=\\ell_tN_t$, and $Y_t=K_t^\\alpha(A_tL_t)^{1-\\alpha}$, $0<\\alpha<1$.\nThe resource constraint and competitive factor prices are\n\n$$\\begin{gathered} K_{t+1}=(1-\\delta)K_t+Y_t-C_t-G_t,\\\\ w_t=(1-\\alpha)Y_t/L_t,\\qquad r_t=\\alpha Y_t/K_t-\\delta. \\end{gathered}$$\n\nGovernment purchases are financed by lump-sum taxes. In the absence of shocks, technology has log growth rate $g$. On the balanced growth path, $Y,K,C,G$ grow by a factor of $e^{n+g}$ each period, while $L/N$, $w/A$, $r$ and the aggregates divided by $AL$ are constant. Stars denote these stationary values."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "5-full",
+  "title": [
+   "完全折旧下的恒定储蓄率与劳动供给",
+   "Constant saving and labor with full depreciation"
+  ],
+  "text": [
+   "令 $\\delta=1,G_t=0$，设 $s_t=K_{t+1}/Y_t$ 且 $u=\\ln c+v(1-\\ell)$。\n将 $c_t=(1-s_t)Y_t/N_t$ 和 $1+r_{t+1}=\\alpha Y_{t+1}/K_{t+1}$ 代入消费 Euler 式。\n在可行性、内点性及通常的横截条件下，恒定解为\n$\\widehat s=\\alpha e^{n-\\rho}\\in(0,1)$。\n当 $v(q)=b\\ln q$ 时，期内条件给出\n$\\widehat\\ell=(1-\\alpha)/[1-\\alpha+b(1-\\widehat s)]$。",
+   "Set $\\delta=1,G_t=0$, $s_t=K_{t+1}/Y_t$, and $u=\\ln c+v(1-\\ell)$.\nSubstitute $c_t=(1-s_t)Y_t/N_t$ and $1+r_{t+1}=\\alpha Y_{t+1}/K_{t+1}$ into the consumption Euler equation. Under feasibility, interiority, and the usual transversality condition, the constant saving solution is $\\widehat s=\\alpha e^{n-\\rho}\\in(0,1)$.\nWith $v(q)=b\\ln q$, the intratemporal condition gives $\\widehat\\ell=(1-\\alpha)/[1-\\alpha+b(1-\\widehat s)]$."
+  ],
+  "kind": [
+   "命题",
+   "Proposition"
+  ]
+ },
+ {
+  "id": "5-bellman",
+  "title": [
+   "Bellman 方程与待定系数",
+   "The Bellman equation and undetermined coefficients"
+  ],
+  "text": [
+   "对折现动态问题，以状态 $x_t$ 和控制 $a_t$ 表示当前收益 $u(x_t,a_t)$ 与状态转移。价值函数满足\n$V(x_t)=\\max_{a_t}\\{u(x_t,a_t)+\\beta\\,\\mathbb E_t V(x_{t+1})\\}$。\n猜测函数形式后，将最优策略代回并匹配各项系数。验证需同时满足可行性和相应的终值条件。",
+   "In a discounted dynamic problem, write $x_t$ for the state, $a_t$ for the control, and $u(x_t,a_t)$ for the current payoff. The value function obeys\n$V(x_t)=\\max_{a_t}\\{u(x_t,a_t)+\\beta\\,\\mathbb E_t V(x_{t+1})\\}$.\nGuess a functional form, substitute the optimal policy, and match coefficients. Verification also requires feasibility and the relevant terminal condition."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ },
+ {
+  "id": "5-log",
+  "title": [
+   "对数线性化与增长路径去趋势",
+   "Log-linearization and detrending"
+  ],
+  "text": [
+   "令 $\\widetilde X_t=\\ln X_t-\\ln X_t^*$。对正值且可微的 $Z=F(X_1,\\ldots,X_m)$，在基准路径附近一阶展开得\n\n$$\\widetilde Z\\simeq \\sum_{j=1}^m \\left.\\frac{\\partial\\ln F}{\\partial\\ln X_j}\\right|_*\\widetilde X_j .$$\n\n若 $F$ 对各输入联合一次齐次，各弹性之和为 $1$。如果原方程已在对数中线性，减去基准方程即可得到精确的偏差递推。",
+   "Write $\\widetilde X_t=\\ln X_t-\\ln X_t^*$. For a positive differentiable function $Z=F(X_1,\\ldots,X_m)$, a first-order expansion around the reference path gives\n\n$$\\widetilde Z\\simeq \\sum_{j=1}^m \\left.\\frac{\\partial\\ln F}{\\partial\\ln X_j}\\right|_*\\widetilde X_j .$$\n\nIf $F$ is jointly homogeneous of degree one, its elasticities sum to one. When the original equation is already linear in logs, subtracting the reference equation gives the exact law of motion for deviations."
+  ],
+  "kind": [
+   "引理",
+   "Lemma"
+  ]
+ },
+ {
+  "id": "5-ols",
+  "title": [
+   "圣路易斯方程与累计关联系数",
+   "The St. Louis equation and the sum of money-growth coefficients"
+  ],
+  "text": [
+   "令 $y_t=\\ln Y_t$、$m_t=\\ln M_t$，以季度对数差分估计\n\n$$\\Delta y_t=a+b\\,t+\\sum_{j=0}^{J}\\beta_j\\Delta m_{t-j}+u_t .$$\n\n一次货币增速脉冲在随后 $J+1$ 季的产出增长关联系数之和为 $B=\\sum_j\\beta_j$。\n其标准误由货币系数的协方差矩阵 $V_\\beta$ 求出，即\n$\\sqrt{\\boldsymbol 1^\\mathsf{T}V_\\beta\\boldsymbol 1}$。\n货币需求、政策反应和同时冲击均会影响这些系数的解释。",
+   "Let $y_t=\\ln Y_t$ and $m_t=\\ln M_t$. Estimate the regression in quarterly log differences\n\n$$\\Delta y_t=a+b\\,t+\\sum_{j=0}^{J}\\beta_j\\Delta m_{t-j}+u_t .$$\n\nThe cumulative association between a one-time pulse in money growth and output growth over the next $J+1$ quarters is $B=\\sum_j\\beta_j$. Its standard error is\n$\\sqrt{\\boldsymbol 1^\\mathsf{T}V_\\beta\\boldsymbol 1}$, where $V_\\beta$ is the covariance matrix of the estimated money-growth coefficients. Money demand, monetary policy responses and simultaneous shocks affect the interpretation of these coefficients."
+  ],
+  "kind": [
+   "定义",
+   "Definition"
+  ]
+ }
+]

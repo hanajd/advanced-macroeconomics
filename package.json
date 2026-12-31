@@ -1,0 +1,6 @@
+{
+  "name":"advanced-macroeconomics",
+  "private":true,
+  "scripts":{"build":"node build.cjs","test":"node build.cjs && node check.cjs"},
+  "dependencies":{"katex":"0.16.22"}
+}

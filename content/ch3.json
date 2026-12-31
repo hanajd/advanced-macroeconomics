@@ -1,0 +1,287 @@
+[
+ {
+  "id": "3.1",
+  "title": [
+   "平衡增长上的最优研发份额",
+   "Research share that maximizes balanced output"
+  ],
+  "q": [
+   "无资本经济满足 $Y=A(1-a_L)L$，$\\dot A=B(a_LL)^\\gamma A^\\theta$，$\\dot L=nL$，其中 $B>0,\\ 0<a_L<1,\\ \\theta<1$。考虑 $n,\\gamma>0$ 的正增长情形。\n\n(a) 利用 $\\dot A=g_A^* A$ 求平衡增长路径上的 $A(t)$，说明所需的参数。\n\n(b) 写出对应的 $Y(t)$，选择使该路径产出最大的 $a_L$。",
+   "An economy without capital has $Y=A(1-a_L)L$, $\\dot A=B(a_LL)^\\gamma A^\\theta$ and $\\dot L=nL$, with $B>0,\\ 0<a_L<1,\\ \\theta<1$. Consider positive growth with $n,\\gamma>0$.\n\n(a) Use $\\dot A=g_A^* A$ to express $A(t)$ on the balanced growth path. Identify the parameters needed.\n\n(b) Obtain $Y(t)$ on this path and choose $a_L$ to maximize it."
+  ],
+  "hint": [
+   "先用增长率恒定找 $g_A^*$，再用增长率的水平式找 $A$。跨路径比较时，研发挤出生产用工，也提高知识水平。",
+   "Use constancy of growth to find $g_A^*$, then recover $A$ from its growth rate. Comparing paths requires both lost production labor and the gain in knowledge."
+  ],
+  "a": [
+   "(a) $g_A=B(a_LL)^\\gamma A^{\\theta-1}>0$，故平衡增长要求\n\n$$0=\\frac{\\dot g_A}{g_A}=\\gamma n-(1-\\theta)g_A^*,\\qquad g_A^*=\\frac{\\gamma n}{1-\\theta}.$$\n\n由 $g_A^* A^{1-\\theta}=B(a_LL)^\\gamma$ 得\n\n$$A(t)=\\left[\\frac{B(1-\\theta)}{\\gamma n}\\right]^{1/(1-\\theta)}[a_LL(t)]^{\\gamma/(1-\\theta)}.$$\n\n只给当期 $L(t)$ 仍须知道 $n$ 或 $g_A^*$。若 $\\gamma n=0$，则 $g_A$ 随时间下降至零，上述正增长路径不存在。\n\n(b) 代回生产函数得\n\n$$Y(t)=\\left[\\frac{B(1-\\theta)}{\\gamma n}\\right]^{1/(1-\\theta)} L(t)^{1+\\gamma/(1-\\theta)} a_L^{\\gamma/(1-\\theta)}(1-a_L).$$\n\n固定日期，对 $\\ln Y$ 求导。\n\n$$\\frac{\\gamma}{(1-\\theta)a_L}-\\frac1{1-a_L}=0\\quad\\Longrightarrow\\quad a_L^*=\\frac{\\gamma}{\\gamma+1-\\theta}.$$\n\n左侧严格递减且由正变负，故这是唯一最大点。$a_L$ 改变平衡产出水平，$g_A^*$ 保持不变。",
+   "(a) Since $g_A=B(a_LL)^\\gamma A^{\\theta-1}>0$, balanced growth requires\n\n$$0=\\frac{\\dot g_A}{g_A}=\\gamma n-(1-\\theta)g_A^*,\\qquad g_A^*=\\frac{\\gamma n}{1-\\theta}.$$\n\nFrom $g_A^* A^{1-\\theta}=B(a_LL)^\\gamma$,\n\n$$A(t)=\\left[\\frac{B(1-\\theta)}{\\gamma n}\\right]^{1/(1-\\theta)}[a_LL(t)]^{\\gamma/(1-\\theta)}.$$\n\nThe current level $L(t)$ alone does not supply $n$ or $g_A^*$. If $\\gamma n=0$, $g_A$ declines to zero and there is no such positive-growth path.\n\n(b) Substitution yields\n\n$$Y(t)=\\left[\\frac{B(1-\\theta)}{\\gamma n}\\right]^{1/(1-\\theta)} L(t)^{1+\\gamma/(1-\\theta)} a_L^{\\gamma/(1-\\theta)}(1-a_L).$$\n\nDifferentiate $\\ln Y$ at a fixed date.\n\n$$\\frac{\\gamma}{(1-\\theta)a_L}-\\frac1{1-a_L}=0\\quad\\Longrightarrow\\quad a_L^*=\\frac{\\gamma}{\\gamma+1-\\theta}.$$\n\nThe derivative is strictly decreasing and changes sign from positive to negative, proving uniqueness. The share $a_L$ changes balanced output levels while leaving $g_A^*$ unchanged."
+  ]
+ },
+ {
+  "id": "3.2",
+  "title": [
+   "递增报酬与发散的产出比",
+   "Increasing returns and a widening output ratio"
+  ],
+  "q": [
+   "两个经济体满足 $Y_i=K_i^\\theta$，$\\dot K_i=s_iY_i$，$i=1,2$，$\\theta>1$。已知 $K_1(0)=K_2(0)=K_0>0$，$s_1>s_2>0$。证明 $Y_1/Y_2$ 持续上升。",
+   "Two economies obey $Y_i=K_i^\\theta$, $\\dot K_i=s_iY_i$, $i=1,2$, with $\\theta>1$, $K_1(0)=K_2(0)=K_0>0$ and $s_1>s_2>0$. Prove that $Y_1/Y_2$ rises continuously."
+  ],
+  "hint": [
+   "产出比的增长率等于两国产出增长率之差。先解可分离方程，顺带检查有限时间爆炸。",
+   "The growth rate of a ratio is the difference of growth rates. Solve the separable equation first to check the horizon of the comparison."
+  ],
+  "a": [
+   "把 $\\dot K_i=s_iK_i^\\theta$ 乘以 $(1-\\theta)K_i^{-\\theta}$ 后积分。\n\n$$K_i^{1-\\theta}=K_0^{1-\\theta}-(\\theta-1)s_it,\\qquad \\frac{\\dot K_i}{K_i}=\\frac{s_i}{K_0^{1-\\theta}-(\\theta-1)s_it}.$$\n\n只要两分母为正，第一国分子更大而分母不大于第二国，故\n\n$$\\frac{d}{dt}\\ln\\frac{Y_1}{Y_2}=\\theta\\left(\\frac{\\dot K_1}{K_1}-\\frac{\\dot K_2}{K_2}\\right)>0.$$\n\n共同存在区间为 $0\\le t<K_0^{1-\\theta}/[(\\theta-1)s_1]$。右端点前第一国资本趋于无穷，第二国仍有限，产出比从 1 上升至无穷。",
+   "Multiply $\\dot K_i=s_iK_i^\\theta$ by $(1-\\theta)K_i^{-\\theta}$ and integrate.\n\n$$K_i^{1-\\theta}=K_0^{1-\\theta}-(\\theta-1)s_it,\\qquad \\frac{\\dot K_i}{K_i}=\\frac{s_i}{K_0^{1-\\theta}-(\\theta-1)s_it}.$$\n\nWhile both denominators are positive, the first numerator is larger and its denominator no larger. Hence\n\n$$\\frac{d}{dt}\\ln\\frac{Y_1}{Y_2}=\\theta\\left(\\frac{\\dot K_1}{K_1}-\\frac{\\dot K_2}{K_2}\\right)>0.$$\n\nThe common interval is $0\\le t<K_0^{1-\\theta}/[(\\theta-1)s_1]$. As its endpoint approaches, capital diverges in economy 1 while remaining finite in economy 2, so the ratio rises from one to infinity."
+  ]
+ },
+ {
+  "id": "3.3",
+  "title": [
+   "参数冲击时零线和经济位置的区别",
+   "Nullclines and impact jumps"
+  ],
+  "q": [
+   "设各存量为正，$0\\le\\alpha<1,\\ \\beta>0,\\ \\gamma\\ge0$，$0<s,a_K,a_L<1$，$B>0$。令 $g_X=\\dot X/X$。\n\n$$Y=[(1-a_K)K]^\\alpha[A(1-a_L)L]^{1-\\alpha}$$\n\n$$\\dot K=sY,\\quad \\dot L=nL,\\quad \\dot A=B(a_K K)^\\beta(a_L L)^\\gamma A^\\theta.$$\n\n经济初始处于 $\\beta+\\theta<1$、$n>0$ 的平衡增长路径上。分别考察 (a) $n$ 上升、(b) $a_K$ 上升、(c) $\\theta$ 上升。说明 $\\dot g_A=0$、$\\dot g_K=0$ 两线及冲击瞬间 $(g_A,g_K)$ 的位置如何变动。",
+   "Take positive stocks, $0\\le\\alpha<1,\\ \\beta>0,\\ \\gamma\\ge0$, $0<s,a_K,a_L<1$ and $B>0$. Write $g_X=\\dot X/X$.\n\n$$Y=[(1-a_K)K]^\\alpha[A(1-a_L)L]^{1-\\alpha}$$\n\n$$\\dot K=sY,\\quad \\dot L=nL,\\quad \\dot A=B(a_K K)^\\beta(a_L L)^\\gamma A^\\theta.$$\n\nStart from balanced growth with $\\beta+\\theta<1$ and $n>0$. Consider separate increases in (a) $n$, (b) $a_K$, and (c) $\\theta$. For each, determine the shifts of $\\dot g_A=0$ and $\\dot g_K=0$ and the immediate movement of $(g_A,g_K)$."
+  ],
+  "hint": [
+   "把冲击时点的 $A,K,L$ 固定，用 $g_A,g_K$ 算跳跃。零线描述增长率下一刻的变化方向，要从 $\\dot g_A,\\dot g_K$ 判断。",
+   "Hold $A,K,L$ fixed and use the levels of $g_A,g_K$ to find jumps. Read the nullclines from $\\dot g_A,\\dot g_K$, which govern subsequent movement."
+  ],
+  "a": [
+   "先把积累式分别除以存量。\n\n$$g_K=s(1-a_K)^\\alpha(1-a_L)^{1-\\alpha}(AL/K)^{1-\\alpha}$$\n\n$$g_A=B a_K^\\beta a_L^\\gamma K^\\beta L^\\gamma A^{\\theta-1}.$$\n\n对上式取对数再求时间导数。\n\n$$\\frac{\\dot g_K}{g_K}=(1-\\alpha)(g_A+n-g_K)$$\n\n$$\\frac{\\dot g_A}{g_A}=\\beta g_K+\\gamma n-(1-\\theta)g_A.$$\n\n以 $g_A$ 为横轴、$g_K$ 为纵轴。正象限中的两条零线分别为\n\n$$\\dot g_K=0:\\ g_K=g_A+n,\\qquad \\dot g_A=0:\\ g_K=\\frac{1-\\theta}{\\beta}g_A-\\frac{\\gamma n}{\\beta}.$$\n\n(a) 前一条上移 $\\Delta n$，后一条下移 $\\gamma\\Delta n/\\beta$。水平式里没有 $n$，两增长率当期均不跳。若 $\\gamma=0$，后一条不动。\n\n(b) 两线均不动。$g_A$ 乘以 $(a_K^+/a_K^-)^\\beta$，$g_K$ 乘以 $[(1-a_K^+)/(1-a_K^-)]^\\alpha$。研发资本增加，生产资本减少，点向右下跳。若允许 $\\alpha=0$，则只向右跳。\n\n(c) 第一条不动，第二条绕纵截距顺时针转，斜率降 $\\Delta\\theta/\\beta$。$g_K$ 不跳，$g_A^+/g_A^-=A^{\\Delta\\theta}$。固定计量单位和 $B$，若 $A>1,=1,<1$，则分别右移、不动、左移。",
+   "Divide each accumulation equation by its stock.\n\n$$g_K=s(1-a_K)^\\alpha(1-a_L)^{1-\\alpha}(AL/K)^{1-\\alpha}$$\n\n$$g_A=B a_K^\\beta a_L^\\gamma K^\\beta L^\\gamma A^{\\theta-1}.$$\n\nTake logs and differentiate with respect to time.\n\n$$\\frac{\\dot g_K}{g_K}=(1-\\alpha)(g_A+n-g_K)$$\n\n$$\\frac{\\dot g_A}{g_A}=\\beta g_K+\\gamma n-(1-\\theta)g_A.$$\n\nWith $g_A$ horizontal and $g_K$ vertical, the positive-quadrant nullclines are\n\n$$\\dot g_K=0:\\ g_K=g_A+n,\\qquad \\dot g_A=0:\\ g_K=\\frac{1-\\theta}{\\beta}g_A-\\frac{\\gamma n}{\\beta}.$$\n\n(a) The first shifts up by $\\Delta n$ and the second down by $\\gamma\\Delta n/\\beta$. Neither level equation contains $n$, so there is no impact jump. If $\\gamma=0$, the second line is unchanged.\n\n(b) Both lines stay put. Multiply $g_A$ by $(a_K^+/a_K^-)^\\beta$ and $g_K$ by $[(1-a_K^+)/(1-a_K^-)]^\\alpha$. Capital moves from production to research, so the point jumps down and right, or only right if $\\alpha=0$.\n\n(c) The first stays fixed. The second rotates clockwise about its vertical intercept as its slope falls by $\\Delta\\theta/\\beta$. There is no jump in $g_K$, but $g_A^+/g_A^-=A^{\\Delta\\theta}$. At fixed units and $B$, $A>1,=1,<1$ imply a rightward jump, no jump and a leftward jump respectively."
+  ]
+ },
+ {
+  "id": "3.4",
+  "title": [
+   "储蓄率上调与知识反馈",
+   "Saving and the feedback through knowledge"
+  ],
+  "q": [
+   "设各存量为正，$0\\le\\alpha<1,\\ \\beta>0,\\ \\gamma\\ge0$，$0<s,a_K,a_L<1$，$B>0$。令 $g_X=\\dot X/X$。\n\n$$Y=[(1-a_K)K]^\\alpha[A(1-a_L)L]^{1-\\alpha}$$\n\n$$\\dot K=sY,\\quad \\dot L=nL,\\quad \\dot A=B(a_K K)^\\beta(a_L L)^\\gamma A^\\theta.$$\n\n从 $\\beta+\\theta<1,\\ n>0$ 的平衡增长路径出发，$s$ 永久提高。\n\n(a) 两条增长率零线及 $(g_A,g_K)$ 在冲击时怎样变动？\n\n(b) 说明两增长率的过渡路径，并画出 $\\ln(Y/L)$ 随时间的变化。\n\n(c) 与 Solow 模型比较，解释差异。",
+   "Take positive stocks, $0\\le\\alpha<1,\\ \\beta>0,\\ \\gamma\\ge0$, $0<s,a_K,a_L<1$ and $B>0$. Write $g_X=\\dot X/X$.\n\n$$Y=[(1-a_K)K]^\\alpha[A(1-a_L)L]^{1-\\alpha}$$\n\n$$\\dot K=sY,\\quad \\dot L=nL,\\quad \\dot A=B(a_K K)^\\beta(a_L L)^\\gamma A^\\theta.$$\n\nStart on the balanced growth path with $\\beta+\\theta<1,\\ n>0$. The saving rate $s$ rises permanently.\n\n(a) What happens to the two growth-rate nullclines and to $(g_A,g_K)$ on impact?\n\n(b) Describe the transition in both rates and sketch $\\ln(Y/L)$ over time.\n\n(c) Compare with Solow and explain the difference."
+  ],
+  "hint": [
+   "先分清流量和存量。接着在旧交点的东北方逐条检查轨迹能否穿过零线，最后把两种增长率合成为产出斜率。",
+   "Distinguish flows from stocks. Check possible crossings of each nullcline northeast of the original intersection, then combine the two rates to find the output slope."
+  ],
+  "a": [
+   "先把积累式分别除以存量。\n\n$$g_K=s(1-a_K)^\\alpha(1-a_L)^{1-\\alpha}(AL/K)^{1-\\alpha}$$\n\n$$g_A=B a_K^\\beta a_L^\\gamma K^\\beta L^\\gamma A^{\\theta-1}.$$\n\n对上式取对数再求时间导数。\n\n$$\\frac{\\dot g_K}{g_K}=(1-\\alpha)(g_A+n-g_K)$$\n\n$$\\frac{\\dot g_A}{g_A}=\\beta g_K+\\gamma n-(1-\\theta)g_A.$$\n\n(a) 令两式右侧同时为零可得\n\n$$g_A^*=\\frac{(\\beta+\\gamma)n}{1-\\theta-\\beta},\\qquad g_K^*=g_A^*+n.$$\n\n$s$ 不进入零线。冲击时 $A,K,L$ 连续，$g_A$ 不变，$g_K$ 立即乘以 $s^+/s^->1$。\n\n(b) 起初 $\\dot g_A>0,\\dot g_K<0$。在 $g_A=g_A^*,g_K>g_K^*$ 的边界上 $\\dot g_A>0$。在 $g_K=g_A+n,g_A>g_A^*$ 上 $\\dot g_A<0$，故 $g_K-g_A-n$ 的导数为正。轨迹留在 $g_A>g_A^*,g_K>g_A+n$ 内，$g_K$ 单调下降。\n\n当 $\\dot g_A=0$，其增长率方程右端的导数为 $\\beta\\dot g_K<0$，只能由升转降。若从未转折，两变量单调有界，极限须为唯一正交点，却与 $g_A$ 已严格上升矛盾。故 $g_A$ 先升后降，二者最终回到原增长率。\n\n$$\\frac{d\\ln(Y/L)}{dt}=\\alpha(g_K-n)+(1-\\alpha)g_A>g_A^*.$$\n\n产出水平连续，斜率当期上跳，过渡期一直高于旧趋势斜率，最终渐近于更高的平行线。若 $\\alpha=0$，斜率在冲击后才开始上升。\n\n(c) 与 Solow 相同，长期增长率不变。这里更高的 $K$ 还促进研发。对比同一日期的两条平衡路径，固定 $L$ 与两增长率，第一式给出 $K/A\\propto s^{1/(1-\\alpha)}$，第二式给出 $A^{1-\\theta-\\beta}\\propto(K/A)^\\beta$。因此\n\n$$\\frac{\\partial\\ln (Y/L)^*}{\\partial\\ln s}=\\frac{\\alpha}{1-\\alpha}+\\frac{\\beta}{(1-\\alpha)(1-\\theta-\\beta)}.$$\n\n右边第二项正是额外的知识水平效应。",
+   "Divide each accumulation equation by its stock.\n\n$$g_K=s(1-a_K)^\\alpha(1-a_L)^{1-\\alpha}(AL/K)^{1-\\alpha}$$\n\n$$g_A=B a_K^\\beta a_L^\\gamma K^\\beta L^\\gamma A^{\\theta-1}.$$\n\nTake logs and differentiate with respect to time.\n\n$$\\frac{\\dot g_K}{g_K}=(1-\\alpha)(g_A+n-g_K)$$\n\n$$\\frac{\\dot g_A}{g_A}=\\beta g_K+\\gamma n-(1-\\theta)g_A.$$\n\n(a) Setting both right sides to zero yields\n\n$$g_A^*=\\frac{(\\beta+\\gamma)n}{1-\\theta-\\beta},\\qquad g_K^*=g_A^*+n.$$\n\nNeither nullcline contains $s$. Since $A,K,L$ are continuous, $g_A$ is unchanged while $g_K$ jumps by a factor $s^+/s^->1$.\n\n(b) Initially $\\dot g_A>0,\\dot g_K<0$. At $g_A=g_A^*,g_K>g_K^*$ we have $\\dot g_A>0$. On $g_K=g_A+n,g_A>g_A^*$ we have $\\dot g_A<0$, so the derivative of $g_K-g_A-n$ is positive. Hence $g_A>g_A^*,g_K>g_A+n$ persists and $g_K$ declines monotonically.\n\nAt $\\dot g_A=0$ the derivative of its log-growth equation's right side is $\\beta\\dot g_K<0$, allowing only a peak. Without a turn, both rates would be monotone and bounded, forcing convergence to the unique positive intersection despite $g_A$ having risen strictly above it. Thus $g_A$ peaks once and both rates return to their original values.\n\n$$\\frac{d\\ln(Y/L)}{dt}=\\alpha(g_K-n)+(1-\\alpha)g_A>g_A^*.$$\n\nOutput is continuous, its slope jumps up and stays above the old trend slope during transition, and the log path approaches a higher parallel line. For $\\alpha=0$ the slope only starts rising after the shock.\n\n(c) Long-run growth is unchanged as in Solow. Here extra capital $K$ also raises research output. Compare the two balanced paths at the same date, fixing $L$ and both rates. The level equations give $K/A\\propto s^{1/(1-\\alpha)}$ and $A^{1-\\theta-\\beta}\\propto(K/A)^\\beta$. Thus\n\n$$\\frac{\\partial\\ln (Y/L)^*}{\\partial\\ln s}=\\frac{\\alpha}{1-\\alpha}+\\frac{\\beta}{(1-\\alpha)(1-\\theta-\\beta)}.$$\n\nThe second term is the additional knowledge-level effect."
+  ]
+ },
+ {
+  "id": "3.5",
+  "title": [
+   "常报酬边界的长期增长率",
+   "Growth at the constant-returns boundary"
+  ],
+  "q": [
+   "设各存量为正，$0\\le\\alpha<1,\\ \\beta>0,\\ \\gamma\\ge0$，$0<s,a_K,a_L<1$，$B>0$。令 $g_X=\\dot X/X$。\n\n$$Y=[(1-a_K)K]^\\alpha[A(1-a_L)L]^{1-\\alpha}$$\n\n$$\\dot K=sY,\\quad \\dot L=nL,\\quad \\dot A=B(a_K K)^\\beta(a_L L)^\\gamma A^\\theta.$$\n\n取 $\\beta+\\theta=1$ 且 $n=0$。记 $c_K=s(1-a_K)^\\alpha(1-a_L)^{1-\\alpha},\\ c_A=B a_K^\\beta a_L^\\gamma$。\n\n(a) 求令 $g_K=g_A$ 的 $A/K$。\n\n(b) 求共同增长率。\n\n(c) 提高 $s$ 如何影响它？\n\n(d) 使增长最快的 $a_K$ 是多少？为何它不随 $\\beta$ 提高？",
+   "Take positive stocks, $0\\le\\alpha<1,\\ \\beta>0,\\ \\gamma\\ge0$, $0<s,a_K,a_L<1$ and $B>0$. Write $g_X=\\dot X/X$.\n\n$$Y=[(1-a_K)K]^\\alpha[A(1-a_L)L]^{1-\\alpha}$$\n\n$$\\dot K=sY,\\quad \\dot L=nL,\\quad \\dot A=B(a_K K)^\\beta(a_L L)^\\gamma A^\\theta.$$\n\nSet $\\beta+\\theta=1$ and $n=0$. Define $c_K=s(1-a_K)^\\alpha(1-a_L)^{1-\\alpha},\\ c_A=B a_K^\\beta a_L^\\gamma$.\n\n(a) For $g_K=g_A$, find $A/K$.\n\n(b) Find the common rate.\n\n(c) How does it change with $s$?\n\n(d) Which $a_K$ maximizes growth and why does it not rise with $\\beta$?"
+  ],
+  "hint": [
+   "两条增长率零线重合时还要用存量关系。把两种增长率写成同一比值的相反方向幂函数，交点决定共同速度。",
+   "Coincident nullclines require an extra stock relation. Express the two rates as powers of the same ratio moving in opposite directions."
+  ],
+  "a": [
+   "(a) 由 $\\theta-1=-\\beta$ 得\n\n$$g_K=c_K L^{1-\\alpha}(A/K)^{1-\\alpha},\\qquad g_A=c_A L^\\gamma(A/K)^{-\\beta}.$$\n\n两式相等要求\n\n$$\\left(\\frac AK\\right)^*=\\left(\\frac{c_A L^\\gamma}{c_K L^{1-\\alpha}}\\right)^{1/(1-\\alpha+\\beta)}.$$\n\n比值低于此值时 $d\\ln(A/K)/dt=g_A-g_K>0$，高于时反号，故收敛。\n\n(b) 代入 $g_K$，合并 $c_K L^{1-\\alpha}$ 的指数得到\n\n$$g^*=(c_K L^{1-\\alpha})^{\\beta/(1-\\alpha+\\beta)}(c_A L^\\gamma)^{(1-\\alpha)/(1-\\alpha+\\beta)}.$$\n\n人口固定，$Y$ 和 $Y/L$ 同样按此速度增长。\n\n(c) 只有 $c_K$ 正比于 $s$，故 $\\partial\\ln g^*/\\partial\\ln s=\\beta/(1-\\alpha+\\beta)>0$。\n\n(d) 展开对数，保留与分配有关的部分。\n\n$$\\ln g^*=\\mathrm{const}+\\frac{\\beta}{1-\\alpha+\\beta}\\left[\\alpha\\ln(1-a_K)+(1-\\alpha)\\ln a_K\\right].$$\n\n若 $\\alpha>0$，中括号严格凹，令 $-\\alpha/(1-a_K)+(1-\\alpha)/a_K=0$ 得 $a_K^*=1-\\alpha$。提高 $\\beta$ 既加强研发对资本的依赖，也增加生产部门供给新增资本的重要性。两种边际效应同乘一正数，最优比例不变。若 $\\alpha=0$，增长随 $a_K$ 增加而增加，$a_K\\to1$ 时达到上确界。",
+   "(a) Using $\\theta-1=-\\beta$ gives\n\n$$g_K=c_K L^{1-\\alpha}(A/K)^{1-\\alpha},\\qquad g_A=c_A L^\\gamma(A/K)^{-\\beta}.$$\n\nEquating the rates requires\n\n$$\\left(\\frac AK\\right)^*=\\left(\\frac{c_A L^\\gamma}{c_K L^{1-\\alpha}}\\right)^{1/(1-\\alpha+\\beta)}.$$\n\nBelow this ratio $d\\ln(A/K)/dt=g_A-g_K>0$. Above it the sign reverses, establishing convergence.\n\n(b) Substitute in $g_K$ and collect the exponents on $c_K L^{1-\\alpha}$.\n\n$$g^*=(c_K L^{1-\\alpha})^{\\beta/(1-\\alpha+\\beta)}(c_A L^\\gamma)^{(1-\\alpha)/(1-\\alpha+\\beta)}.$$\n\nWith fixed population, both $Y$ and $Y/L$ grow at this rate.\n\n(c) Only $c_K$ scales with $s$, so $\\partial\\ln g^*/\\partial\\ln s=\\beta/(1-\\alpha+\\beta)>0$.\n\n(d) Retain the allocation-dependent terms in log growth.\n\n$$\\ln g^*=\\mathrm{const}+\\frac{\\beta}{1-\\alpha+\\beta}\\left[\\alpha\\ln(1-a_K)+(1-\\alpha)\\ln a_K\\right].$$\n\nFor $\\alpha>0$, the bracket is strictly concave. Setting $-\\alpha/(1-a_K)+(1-\\alpha)/a_K=0$ gives $a_K^*=1-\\alpha$. A larger $\\beta$ makes research more capital-intensive and makes the goods sector's supply of new capital more valuable. The two margins share a positive multiplier, leaving the optimum fixed. For $\\alpha=0$, growth rises with $a_K$ and approaches its supremum as $a_K\\to1$."
+  ]
+ },
+ {
+  "id": "3.6",
+  "title": [
+   "研发增长率为何最终同时上升",
+   "Why both growth rates eventually rise"
+  ],
+  "q": [
+   "设各存量为正，$0\\le\\alpha<1,\\ \\beta>0,\\ \\gamma\\ge0$，$0<s,a_K,a_L<1$，$B>0$。令 $g_X=\\dot X/X$。\n\n$$Y=[(1-a_K)K]^\\alpha[A(1-a_L)L]^{1-\\alpha}$$\n\n$$\\dot K=sY,\\quad \\dot L=nL,\\quad \\dot A=B(a_K K)^\\beta(a_L L)^\\gamma A^\\theta.$$\n\n设 $n>0$。\n\n(a) 取 $\\beta+\\theta>1$，画出 $(g_A,g_K)$ 相图。\n\n(b) 证明从任何正初值出发，$A,K$ 及 $Y$ 的增长率最终持续上升。\n\n(c) 对 $\\beta+\\theta=1$ 重做两问。",
+   "Take positive stocks, $0\\le\\alpha<1,\\ \\beta>0,\\ \\gamma\\ge0$, $0<s,a_K,a_L<1$ and $B>0$. Write $g_X=\\dot X/X$.\n\n$$Y=[(1-a_K)K]^\\alpha[A(1-a_L)L]^{1-\\alpha}$$\n\n$$\\dot K=sY,\\quad \\dot L=nL,\\quad \\dot A=B(a_K K)^\\beta(a_L L)^\\gamma A^\\theta.$$\n\nTake $n>0$.\n\n(a) For $\\beta+\\theta>1$, draw the $(g_A,g_K)$ phase diagram.\n\n(b) Prove that from all positive initial conditions the growth rates of $A,K$ and $Y$ eventually keep increasing.\n\n(c) Repeat for $\\beta+\\theta=1$."
+  ],
+  "hint": [
+   "同升要满足两个严格不等式。分别证明边界向内、带外必在有限时间进入。区分沿轨迹的单调性、斜率和解的最大存在时间。",
+   "Find both strict inequalities for joint growth. Show inward movement at each boundary and finite-time entry from outside. Separate monotonicity, the path's slope and the solution's lifetime."
+  ],
+  "a": [
+   "先把积累式分别除以存量。\n\n$$g_K=s(1-a_K)^\\alpha(1-a_L)^{1-\\alpha}(AL/K)^{1-\\alpha}$$\n\n$$g_A=B a_K^\\beta a_L^\\gamma K^\\beta L^\\gamma A^{\\theta-1}.$$\n\n对上式取对数再求时间导数。\n\n$$\\frac{\\dot g_K}{g_K}=(1-\\alpha)(g_A+n-g_K)$$\n\n$$\\frac{\\dot g_A}{g_A}=\\beta g_K+\\gamma n-(1-\\theta)g_A.$$\n\n(a) 横轴为 $g_A$，纵轴为 $g_K$。两线间距是\n\n$$g_A+n-\\frac{(1-\\theta)g_A-\\gamma n}{\\beta}=\\frac{(\\beta+\\theta-1)g_A+(\\beta+\\gamma)n}{\\beta}>0.$$\n\n上界 $g_K=g_A+n$ 以上向右下，带内向右上，下界 $g_K=[(1-\\theta)g_A-\\gamma n]/\\beta$ 以下向左上。若 $\\theta\\ge1$，下界不进入正象限。\n\n(b) 在上界，$\\dot g_K=0,\\dot g_A>0$，向右即进入带内。在下界，$\\dot g_A=0,\\dot g_K>0$，向上亦进入带内。由微分方程解的连续性，进入后无法离开。\n\n若起初在上方，则在进入前 $g_K$ 不升，$\\dot g_A/g_A\\ge(\\beta+\\gamma)n>0$。若始终在上方，指数增长的 $g_A$ 必突破上界条件 $g_A\\le g_K(0)-n$，矛盾。\n\n若起初在下方，则在进入前 $g_A$ 不升，$\\dot g_K/g_K\\ge(1-\\alpha)(\\beta+\\gamma)n/\\beta>0$。而下界的高度至多是它的初始值，故必在有限时间越过它。两种情形在带外都有界，解不会提前终止。\n\n带内两率均严格上升，故 $g_Y=\\alpha g_K+(1-\\alpha)(g_A+n)$ 也严格上升。\n\n(c) 等号情形的两线平行，带宽为 $(\\beta+\\gamma)n/\\beta$，上述证明的严格下界仍为正，故结论相同。\n\n存在时间的区别。两条对数导数相加消去 $g_K$，得到\n\n$$\\frac{d}{dt}\\ln\\left(g_A g_K^{\\beta/(1-\\alpha)}\\right)=(\\beta+\\gamma)n+(\\beta+\\theta-1)g_A.$$\n\n等号情形下乘积按固定比例增长。两率同升且差有界，因此均在无限远才趋于无穷。严格递增报酬下，带内 $g_K<g_A+n$ 且 $g_A$ 有正下界。若记左侧对数内的乘积为 $P$，则对常数 $C>0$ 有\n\n$$P\\le Cg_A^{1+\\beta/(1-\\alpha)},\\qquad \\dot P\\ge(\\beta+\\theta-1)P(P/C)^{(1-\\alpha)/(1-\\alpha+\\beta)}.$$\n\n右端是次数超过 1 的幂。分离变量积分可知 $P$ 在有限时间内爆炸，因此持续上升仅指最大存在区间内。\n\n加深一步。等号情形下，令 $\\Delta=g_K-g_A$。直接相减可得\n\n$$\\dot\\Delta=-(1-\\alpha+\\beta)g_A\\left(\\Delta-\\frac{(1-\\alpha-\\gamma)n}{1-\\alpha+\\beta}\\right)+(1-\\alpha)\\Delta(n-\\Delta).$$\n\n带内 $-\\gamma n/\\beta<\\Delta<n$，末项有界而 $g_A\\to\\infty$。偏离括号内目标任意固定正距离时，第一项最终压过末项，以至少固定速度将 $\\Delta$ 推回该邻域，并在两端指向内部。因此 $g_K-g_A\\to(1-\\alpha-\\gamma)n/(1-\\alpha+\\beta)$。两条箭头同时朝右上本身无法推出这条渐近线。\n\n把差值极限代回，两种相对增速 $\\dot g_A/g_A,\\dot g_K/g_K$ 都趋于 $(1-\\alpha)(\\beta+\\gamma)n/(1-\\alpha+\\beta)>0$，从而轨迹斜率 $\\dot g_K/\\dot g_A\\to1$。\n\n再看 $\\beta+\\theta>1$ 且 $0<\\theta<1$。带宽随横坐标增加，有界差值的论证失效。令 $u=g_K/g_A$，按 $d\\sigma=g_A\\,dt$ 换时间。由前面的乘积恒等式，有限爆炸时刻 $T$ 前 $\\int_0^T g_A\\,dt=\\infty$，故新时间趋于无穷。\n\n$$\\frac{du}{d\\sigma}=u\\left[2-\\alpha-\\theta-(1-\\alpha+\\beta)u+\\frac{(1-\\alpha-\\gamma)n}{g_A}\\right].$$\n\n由带内不等式，$u$ 最终有正下界且有上界，末项趋于零。故在下式极限值的任意小邻域外，导数最终以严格正的速度指向内部。将比率极限代回两条微分方程可得同一切线斜率。\n\n$$\\lim_{t\\uparrow T}\\frac{g_K}{g_A}=\\lim_{t\\uparrow T}\\frac{\\dot g_K}{\\dot g_A}=\\frac{2-\\alpha-\\theta}{1-\\alpha+\\beta}<1.$$\n\n仅有比率极限还不能确定截距。为此令 $Z=g_K-[(2-\\alpha-\\theta)/(1-\\alpha+\\beta)]g_A$，代入原方程，二次主项抵消，得到\n\n$$\\begin{aligned}\\frac{dZ}{d\\sigma}={}&-\\frac{(1-\\alpha)^2+(1-\\theta)[2(1-\\alpha)+\\beta]}{1-\\alpha+\\beta}Z\\\\&+\\frac{(2-\\alpha-\\theta)(1-\\alpha-\\gamma)n}{1-\\alpha+\\beta}\\\\&+\\frac{(1-\\alpha)Z(n-Z)}{g_A}.\\end{aligned}$$\n\n因 $Z/g_A\\to0$，末项中乘 $Z$ 的系数趋于零，第一项的系数严格为负。因此当 $|Z|$ 足够大时导数朝向零，保证最终有界。于是末项整体趋于零，用相同的邻域夹逼得\n\n$$\\lim_{t\\uparrow T}Z=\\frac{(2-\\alpha-\\theta)(1-\\alpha-\\gamma)n}{(1-\\alpha)^2+(1-\\theta)[2(1-\\alpha)+\\beta]}.$$\n\n例如 $\\alpha=0.5,\\gamma=0.4,n=2$ 时，$(\\beta,\\theta)=(0.4,0.6)$ 的渐近线为 $g_K=g_A+2/9$，$(0.5,0.8)$ 时为 $g_K=0.7g_A+14/55$。这描述尾部行为，不代表整条轨迹是一条直线。",
+   "Divide each accumulation equation by its stock.\n\n$$g_K=s(1-a_K)^\\alpha(1-a_L)^{1-\\alpha}(AL/K)^{1-\\alpha}$$\n\n$$g_A=B a_K^\\beta a_L^\\gamma K^\\beta L^\\gamma A^{\\theta-1}.$$\n\nTake logs and differentiate with respect to time.\n\n$$\\frac{\\dot g_K}{g_K}=(1-\\alpha)(g_A+n-g_K)$$\n\n$$\\frac{\\dot g_A}{g_A}=\\beta g_K+\\gamma n-(1-\\theta)g_A.$$\n\n(a) With $g_A$ horizontal and $g_K$ vertical the vertical gap is\n\n$$g_A+n-\\frac{(1-\\theta)g_A-\\gamma n}{\\beta}=\\frac{(\\beta+\\theta-1)g_A+(\\beta+\\gamma)n}{\\beta}>0.$$\n\nAbove the upper line $g_K=g_A+n$, arrows point southeast. Inside the strip they point northeast. Below $g_K=[(1-\\theta)g_A-\\gamma n]/\\beta$ they point northwest. For $\\theta\\ge1$ the lower line does not enter the open positive quadrant.\n\n(b) At the top, $\\dot g_K=0,\\dot g_A>0$ points right into the strip. At the bottom, $\\dot g_A=0,\\dot g_K>0$ points up into it. Continuous trajectories cannot subsequently leave.\n\nFrom above, $g_K$ is nonincreasing until entry and $\\dot g_A/g_A\\ge(\\beta+\\gamma)n>0$. Staying above would force an exponentially growing $g_A$ to obey $g_A\\le g_K(0)-n$, a contradiction.\n\nFrom below, $g_A$ is nonincreasing and $\\dot g_K/g_K\\ge(1-\\alpha)(\\beta+\\gamma)n/\\beta>0$. The lower boundary is no higher than initially, so it must be crossed in finite time. In either outer region both rates are bounded until entry, ensuring continuation.\n\nInside, both rates rise strictly, so $g_Y=\\alpha g_K+(1-\\alpha)(g_A+n)$ rises strictly too.\n\n(c) Under equality the two lines are parallel with gap $(\\beta+\\gamma)n/\\beta$. All strict bounds used for entry stay positive, so the result continues to hold.\n\nTime horizon. Combine the log derivatives to eliminate $g_K$ on the right.\n\n$$\\frac{d}{dt}\\ln\\left(g_A g_K^{\\beta/(1-\\alpha)}\\right)=(\\beta+\\gamma)n+(\\beta+\\theta-1)g_A.$$\n\nAt equality the product grows exponentially. Both rates rise with bounded difference, so both diverge only as time tends to infinity. With strictly increasing returns, inside the strip $g_K<g_A+n$ and $g_A$ is bounded away from zero. Denote the product inside the logarithm by $P$. For some $C>0$,\n\n$$P\\le Cg_A^{1+\\beta/(1-\\alpha)},\\qquad \\dot P\\ge(\\beta+\\theta-1)P(P/C)^{(1-\\alpha)/(1-\\alpha+\\beta)}.$$\n\nThe power exceeds one. Separating variables gives finite-time blow-up of $P$, so persistence of the increase refers to the maximal interval of existence.\n\nFurther detail. In the equality case set $\\Delta=g_K-g_A$. Direct subtraction gives\n\n$$\\dot\\Delta=-(1-\\alpha+\\beta)g_A\\left(\\Delta-\\frac{(1-\\alpha-\\gamma)n}{1-\\alpha+\\beta}\\right)+(1-\\alpha)\\Delta(n-\\Delta).$$\n\nInside, $-\\gamma n/\\beta<\\Delta<n$, so the final term stays bounded while $g_A\\to\\infty$. Outside any fixed neighborhood of the target, the first term eventually dominates, drives $\\Delta$ back at a speed bounded away from zero and points inward at both endpoints. Thus $g_K-g_A\\to(1-\\alpha-\\gamma)n/(1-\\alpha+\\beta)$. Northeast arrows alone would not establish this asymptote.\n\nSubstitute this gap into the system. Both relative rates $\\dot g_A/g_A,\\dot g_K/g_K$ tend to $(1-\\alpha)(\\beta+\\gamma)n/(1-\\alpha+\\beta)>0$, so the tangent slope $\\dot g_K/\\dot g_A\\to1$.\n\nNow take $\\beta+\\theta>1$ with $0<\\theta<1$. The widening strip no longer bounds the difference. Set $u=g_K/g_A$ and change time via $d\\sigma=g_A\\,dt$. The product identity implies that at finite blow-up time $T$ we have $\\int_0^T g_A\\,dt=\\infty$, so the new time tends to infinity.\n\n$$\\frac{du}{d\\sigma}=u\\left[2-\\alpha-\\theta-(1-\\alpha+\\beta)u+\\frac{(1-\\alpha-\\gamma)n}{g_A}\\right].$$\n\nThe strip bounds $u$ above and eventually away from zero. The last term vanishes, so outside each small neighborhood of the limit below the derivative eventually points inward at speed bounded away from zero. Substitution into the two differential equations gives the same limiting tangent slope.\n\n$$\\lim_{t\\uparrow T}\\frac{g_K}{g_A}=\\lim_{t\\uparrow T}\\frac{\\dot g_K}{\\dot g_A}=\\frac{2-\\alpha-\\theta}{1-\\alpha+\\beta}<1.$$\n\nThe limiting ratio alone does not determine the intercept. Set $Z=g_K-[(2-\\alpha-\\theta)/(1-\\alpha+\\beta)]g_A$. Substitution cancels the leading quadratic terms and gives\n\n$$\\begin{aligned}\\frac{dZ}{d\\sigma}={}&-\\frac{(1-\\alpha)^2+(1-\\theta)[2(1-\\alpha)+\\beta]}{1-\\alpha+\\beta}Z\\\\&+\\frac{(2-\\alpha-\\theta)(1-\\alpha-\\gamma)n}{1-\\alpha+\\beta}\\\\&+\\frac{(1-\\alpha)Z(n-Z)}{g_A}.\\end{aligned}$$\n\nSince $Z/g_A\\to0$, the coefficient multiplying $Z$ in the last term vanishes, while the first coefficient is strictly negative. For large $|Z|$ the derivative therefore points toward zero, ensuring boundedness. The entire last term now vanishes, so the same neighborhood argument yields\n\n$$\\lim_{t\\uparrow T}Z=\\frac{(2-\\alpha-\\theta)(1-\\alpha-\\gamma)n}{(1-\\alpha)^2+(1-\\theta)[2(1-\\alpha)+\\beta]}.$$\n\nFor example, with $\\alpha=0.5,\\gamma=0.4,n=2$, the pair $(\\beta,\\theta)=(0.4,0.6)$ gives asymptote $g_K=g_A+2/9$, while $(0.5,0.8)$ gives $g_K=0.7g_A+14/55$. These are tail properties. The transition itself can bend."
+  ]
+ },
+ {
+  "id": "3.7",
+  "title": [
+   "干中学与唯一的平衡速度",
+   "Learning by doing and balanced growth"
+  ],
+  "q": [
+   "劳动固定为 1。设 $Y=K^\\alpha A^{1-\\alpha}$，$0<\\alpha<1$，$\\dot K=sY,\\ \\dot A=BY$，$s,B>0$，初值为正。\n\n(a) 用存量与参数表示 $g_A,g_K$。\n\n(b) 画出两条增长率零线。\n\n(c) 判断是否收敛并求平衡增长路径上 $A,K,Y$ 的增速。\n\n(d) 储蓄率上升如何影响长期增长？",
+   "Labor is fixed at one. Let $Y=K^\\alpha A^{1-\\alpha}$, $0<\\alpha<1$, $\\dot K=sY,\\ \\dot A=BY$, with $s,B>0$ and positive initial stocks.\n\n(a) Express $g_A,g_K$ using stocks and parameters.\n\n(b) Sketch the two nullclines in growth-rate space.\n\n(c) Establish convergence or divergence and find balanced growth of $A,K,Y$.\n\n(d) What is the long-run effect of higher saving?"
+  ],
+  "hint": [
+   "两种存量的增量都来自同一产出，所以 $\\dot A/\\dot K$ 恒定。用这个条件选出重合零线上的实际极限点。",
+   "Both stocks are produced out of the same flow, so $\\dot A/\\dot K$ is constant. This identifies the attainable limit on the coincident nullclines."
+  ],
+  "a": [
+   "(a) 直接相除可得\n\n$$g_A=B(K/A)^\\alpha,\\qquad g_K=s(A/K)^{1-\\alpha}.$$\n\n(b) 取对数后求导得 $\\dot g_A/g_A=\\alpha(g_K-g_A)$，$\\dot g_K/g_K=(1-\\alpha)(g_A-g_K)$。以 $g_A$ 为横轴，两线重合于 $g_K=g_A$，线上方右下、下方左上。\n\n(c) 从 $\\dot A=(B/s)\\dot K$ 积分得\n\n$$\\frac{A(t)}{K(t)}=\\frac Bs+\\frac{A(0)-(B/s)K(0)}{K(t)}.$$\n\n两存量递增使 $\\dot K\\ge sY(0)>0$。又 $Y\\le K+A$ 排除有限时间爆炸，故 $K\\to\\infty$，比值趋于 $B/s$。代回 (a) 得\n\n$$g_A^*=g_K^*=g_Y^*=B^{1-\\alpha}s^\\alpha.$$\n\n(d) 对数求导得长期增长率对 $s$ 的弹性为 $\\alpha>0$。资本积累带来更多生产，生产又使知识同步积累。",
+   "(a) Division by each stock gives\n\n$$g_A=B(K/A)^\\alpha,\\qquad g_K=s(A/K)^{1-\\alpha}.$$\n\n(b) Log differentiation gives $\\dot g_A/g_A=\\alpha(g_K-g_A)$ and $\\dot g_K/g_K=(1-\\alpha)(g_A-g_K)$. With $g_A$ horizontal the lines coincide on $g_K=g_A$, with southeast arrows above and northwest arrows below.\n\n(c) Integrate $\\dot A=(B/s)\\dot K$ to obtain\n\n$$\\frac{A(t)}{K(t)}=\\frac Bs+\\frac{A(0)-(B/s)K(0)}{K(t)}.$$\n\nBoth stocks rise, so $\\dot K\\ge sY(0)>0$. Also $Y\\le K+A$ prevents finite-time blow-up. Hence $K\\to\\infty$ and the ratio tends to $B/s$. Substitute in (a).\n\n$$g_A^*=g_K^*=g_Y^*=B^{1-\\alpha}s^\\alpha.$$\n\n(d) The elasticity of balanced growth with respect to $s$ is $\\alpha>0$. Capital raises production, which also generates knowledge."
+  ]
+ },
+ {
+  "id": "3.8",
+  "title": [
+   "风险厌恶如何改变研发用工",
+   "Risk aversion and research employment"
+  ],
+  "q": [
+   "总劳动 $L=L_A+L_Y$ 固定，研发生产新创意 $\\dot A=B L_A A$，$B>0$。最终品 $Y=(\\int_0^A L(i)^\\phi di)^{1/\\phi}$ 全部消费，$0<\\phi<1$，人均消费 $C=Y/L$。\n\n每单位中间品耗费一单位劳动，工资为 $w$。各品种对称，专利永久有效，研发自由进入，家庭贴现率 $\\rho>0$。求劳动配置恒定的均衡。\n\n专利商自由选择单价。家庭瞬时效用为 CRRA，$u'(C)=C^{-\\theta}$，$\\theta>0$。求均衡研发人数 $L_A$。",
+   "Labor $L=L_A+L_Y$ is fixed. Research produces ideas at $\\dot A=B L_A A$, $B>0$. Final output $Y=(\\int_0^A L(i)^\\phi di)^{1/\\phi}$ is entirely consumed, with $0<\\phi<1$ and $C=Y/L$ per person.\n\nA unit of any input costs one unit of labor at wage $w$. Varieties are symmetric, patents perpetual and entry into research free. Households discount at $\\rho>0$. Seek a constant labor allocation.\n\nPatent holders set their own linear prices. Households have CRRA utility with $u'(C)=C^{-\\theta}$ and $\\theta>0$. Find equilibrium research labor $L_A$."
+  ],
+  "hint": [
+   "风险厌恶改变消费增长对应的利率，继而影响专利贴现价值。只按利率贴现当期利润会遗漏单项专利利润自身的增长。",
+   "Risk aversion changes the interest rate consistent with consumption growth and hence the value of a patent. Account for the growth of profits per patent in discounting."
+  ],
+  "a": [
+   "最终品企业的成本最小化要求 $p(i)\\propto L(i)^{\\phi-1}$，需求弹性绝对值为 $1/(1-\\phi)$。垄断定价满足边际收益 $\\phi p=w$。对称时每种投入为 $(L-L_A)/A$，故\n\n$$Y=A^{(1-\\phi)/\\phi}(L-L_A),\\quad \\pi=\\frac{1-\\phi}{\\phi}\\frac{(L-L_A)w}{A}.$$\n\n最终品企业零利润要求 $Y=p(L-L_A)$，所以工资和消费增速相同。家庭一阶条件 $e^{-\\rho t}C(t)^{-\\theta}\\propto e^{-rt}$ 给出\n\n$$g_C=g_w=\\frac{1-\\phi}{\\phi}BL_A,\\qquad r=\\rho+\\theta g_C.$$\n\n每项专利利润按 $g_\\pi=g_C-BL_A$ 增长。正研发时，永久利润现值等于雇用 $1/(BA)$ 单位劳动的成本。\n\n$$\\int_0^\\infty e^{-(r-g_\\pi)u}\\pi(t)\\,du=\\frac{\\pi(t)}{\\rho+(\\theta-1)g_C+BL_A}=\\frac{w(t)}{BA(t)}.$$\n\n消去 $w/A$ 并整理得\n\n$$\\frac{1-\\phi}{\\phi}B(L-L_A)=\\rho+\\left[1+(\\theta-1)\\frac{1-\\phi}{\\phi}\\right]BL_A.$$\n\n$$L_A=\\max\\left\\{0,\\frac{(1-\\phi)L-\\phi\\rho/B}{\\phi+\\theta(1-\\phi)}\\right\\}.$$\n\n当 $(1-\\phi)BL\\le\\phi\\rho$，在零研发处新专利价值不超过成本。内点须有 $L_A<L$ 且横截条件要求 $r>g_C$，因为全部专利财富按 $g_C$ 增长。$\\theta<1$ 时须核验 $\\rho>(1-\\theta)g_C$，否则候选路径无法满足有限现值条件。取 $\\theta=1$ 可还原对数效用结果。",
+   "Cost minimization implies $p(i)\\propto L(i)^{\\phi-1}$ and absolute demand elasticity $1/(1-\\phi)$. The monopolist sets marginal revenue $\\phi p=w$. With $(L-L_A)/A$ units per variety,\n\n$$Y=A^{(1-\\phi)/\\phi}(L-L_A),\\quad \\pi=\\frac{1-\\phi}{\\phi}\\frac{(L-L_A)w}{A}.$$\n\nZero profit in final production requires $Y=p(L-L_A)$, so wages and consumption grow together. The household condition $e^{-\\rho t}C(t)^{-\\theta}\\propto e^{-rt}$ gives\n\n$$g_C=g_w=\\frac{1-\\phi}{\\phi}BL_A,\\qquad r=\\rho+\\theta g_C.$$\n\nProfits per patent grow at $g_\\pi=g_C-BL_A$. Positive research equates the perpetuity value to the cost of hiring $1/(BA)$ labor units.\n\n$$\\int_0^\\infty e^{-(r-g_\\pi)u}\\pi(t)\\,du=\\frac{\\pi(t)}{\\rho+(\\theta-1)g_C+BL_A}=\\frac{w(t)}{BA(t)}.$$\n\nCancel $w/A$ and collect terms.\n\n$$\\frac{1-\\phi}{\\phi}B(L-L_A)=\\rho+\\left[1+(\\theta-1)\\frac{1-\\phi}{\\phi}\\right]BL_A.$$\n\n$$L_A=\\max\\left\\{0,\\frac{(1-\\phi)L-\\phi\\rho/B}{\\phi+\\theta(1-\\phi)}\\right\\}.$$\n\nWhen $(1-\\phi)BL\\le\\phi\\rho$, a first patent cannot cover its cost at zero research. An interior solution requires $L_A<L$ and transversality requires $r>g_C$ since aggregate patent wealth grows at $g_C$. For $\\theta<1$ check $\\rho>(1-\\theta)g_C$, without which the finite-value condition fails. Setting $\\theta=1$ recovers log utility."
+  ]
+ },
+ {
+  "id": "3.9",
+  "title": [
+   "专利限价与创新激励",
+   "Patent price caps and incentives"
+  ],
+  "q": [
+   "总劳动 $L=L_A+L_Y$ 固定，研发生产新创意 $\\dot A=B L_A A$，$B>0$。最终品 $Y=(\\int_0^A L(i)^\\phi di)^{1/\\phi}$ 全部消费，$0<\\phi<1$，人均消费 $C=Y/L$。\n\n每单位中间品耗费一单位劳动，工资为 $w$。各品种对称，专利永久有效，研发自由进入，家庭贴现率 $\\rho>0$。求劳动配置恒定的均衡。\n\n家庭采用对数效用。规定专利产品单价为 $p=\\delta w/\\phi$，$\\phi\\le\\delta\\le1$。\n\n(a) 求均衡产出增长率并判断降低 $\\delta$ 的作用。\n\n(b) 解释为何边际成本定价 $\\delta=\\phi$ 可能损害福利。",
+   "Labor $L=L_A+L_Y$ is fixed. Research produces ideas at $\\dot A=B L_A A$, $B>0$. Final output $Y=(\\int_0^A L(i)^\\phi di)^{1/\\phi}$ is entirely consumed, with $0<\\phi<1$ and $C=Y/L$ per person.\n\nA unit of any input costs one unit of labor at wage $w$. Varieties are symmetric, patents perpetual and entry into research free. Households discount at $\\rho>0$. Seek a constant labor allocation.\n\nHouseholds have log utility. The regulated price of each patented input is $p=\\delta w/\\phi$, with $\\phi\\le\\delta\\le1$.\n\n(a) Find equilibrium output growth and the effect of reducing $\\delta$.\n\n(b) Why can marginal-cost pricing at $\\delta=\\phi$ harm welfare?"
+  ],
+  "hint": [
+   "把价格减去工资求单位利润。价格即使改变工资水平，也会同时改变研发成本，因此要比较专利价值与成本的比值。",
+   "Subtract the wage to obtain the unit margin. A wage-level change affects invention costs too, so compare patent value to cost."
+  ],
+  "a": [
+   "(a) 对称生产给出 $Y=A^{(1-\\phi)/\\phi}(L-L_A)$。在固定政策下，$Y=p(L-L_A)$，故 $g_w=g_Y=g_C=(1-\\phi)BL_A/\\phi$。对数效用给出 $r=\\rho+g_C$。每项专利的利润为\n\n$$\\pi=(p-w)\\frac{L-L_A}{A}=\\frac{\\delta-\\phi}{\\phi}\\frac{w(L-L_A)}{A}.$$\n\n若利润为正，其增长率是 $g_C-BL_A$，故现值是 $\\pi/(\\rho+BL_A)$。令其等于 $w/(BA)$ 并消去工资和知识，得到\n\n$$(\\delta-\\phi)B(L-L_A)=\\phi(\\rho+BL_A).$$\n\n若首次创新不回本，研发为零。于是\n\n$$g_Y=\\frac{1-\\phi}{\\phi}B\\max\\left\\{0,L-\\frac{\\phi}{\\delta}(L+\\rho/B)\\right\\}.$$\n\n内点处 $\\partial L_A/\\partial\\delta=\\phi(L+\\rho/B)/\\delta^2>0$。降低 $\\delta$ 使正增长下降，触及零后维持为零。\n\n(b) $\\delta=\\phi$ 时 $p=w$，利润恒为零。私人无法收回发明成本，但创新仍扩大品种并提高后续研发效率。把一名工人从生产转向研发在 $L_A=0$ 附近的边际福利为 $[-1/L+(1-\\phi)B/(\\phi\\rho)]/\\rho$。若 $(1-\\phi)BL>\\phi\\rho$，该式为正，边际成本定价牺牲动态收益。反之规划者也可能选择零研发。",
+   "(a) Symmetric production gives $Y=A^{(1-\\phi)/\\phi}(L-L_A)$. At a fixed policy $Y=p(L-L_A)$, so $g_w=g_Y=g_C=(1-\\phi)BL_A/\\phi$. Log utility implies $r=\\rho+g_C$. Profit per patent is\n\n$$\\pi=(p-w)\\frac{L-L_A}{A}=\\frac{\\delta-\\phi}{\\phi}\\frac{w(L-L_A)}{A}.$$\n\nPositive profits grow at $g_C-BL_A$, so their present value is $\\pi/(\\rho+BL_A)$. Equating this to $w/(BA)$ and canceling wages and knowledge yields\n\n$$(\\delta-\\phi)B(L-L_A)=\\phi(\\rho+BL_A).$$\n\nIf the first innovation cannot recover its cost, research is zero. Thus\n\n$$g_Y=\\frac{1-\\phi}{\\phi}B\\max\\left\\{0,L-\\frac{\\phi}{\\delta}(L+\\rho/B)\\right\\}.$$\n\nIn the interior $\\partial L_A/\\partial\\delta=\\phi(L+\\rho/B)/\\delta^2>0$. Cutting $\\delta$ reduces positive growth until it reaches zero, after which it stays zero.\n\n(b) With $\\delta=\\phi$, $p=w$ and profits vanish. Inventors cannot recover their costs, though ideas expand variety and facilitate later research. At $L_A=0$ the welfare derivative from moving labor into research is $[-1/L+(1-\\phi)B/(\\phi\\rho)]/\\rho$. If $(1-\\phi)BL>\\phi\\rho$ this is positive and marginal-cost pricing sacrifices dynamic gains. Otherwise the planner also chooses zero research."
+  ]
+ },
+ {
+  "id": "3.10",
+  "title": [
+   "规划者的研发选择与 Bellman 方程",
+   "Research planning and the Bellman equation"
+  ],
+  "q": [
+   "设总劳动 $L$ 固定，$0\\le L_A<L$，$\\dot A=BL_AA$，$A(0),B,\\rho>0$，$0<\\phi<1$，$C=A^{(1-\\phi)/\\phi}(L-L_A)/L$。\n\n(a) 对恒定 $L_A$ 计算 $U=\\int_0^\\infty e^{-\\rho t}\\ln C(t)\\,dt$，推得教材式 (3.48)。\n\n(b) 求使效用最大的研发用工，含角点，即式 (3.49)。",
+   "Labor $L$ is fixed, $0\\le L_A<L$, $\\dot A=BL_AA$, $A(0),B,\\rho>0$, $0<\\phi<1$ and $C=A^{(1-\\phi)/\\phi}(L-L_A)/L$.\n\n(a) For constant $L_A$, evaluate $U=\\int_0^\\infty e^{-\\rho t}\\ln C(t)\\,dt$ to derive (3.48).\n\n(b) Find the welfare-maximizing research employment in (3.49), including the corner."
+  ],
+  "hint": [
+   "积分法先求恒定配置下的福利。要验证允许每一时点重新选择也给出同一政策，把知识存量作为状态，写出连续时间 Bellman 方程。",
+   "Integrate welfare under a constant allocation. Then use knowledge as the state in the continuous-time Bellman equation to verify the policy even when choices can vary freely."
+  ],
+  "a": [
+   "(a) $A(t)=A(0)e^{BL_At}$。消费取对数后拆成常数项和时间项。\n\n$$\\ln C(t)=\\ln\\frac{L-L_A}{L}+\\frac{1-\\phi}{\\phi}\\ln A(0)+\\frac{1-\\phi}{\\phi}BL_At.$$\n\n常数项积分乘以 $1/\\rho$。对时间项分部积分得\n\n$$\\int_0^\\infty t e^{-\\rho t}dt=\\left[-\\frac{t e^{-\\rho t}}{\\rho}\\right]_0^\\infty+\\frac1\\rho\\int_0^\\infty e^{-\\rho t}dt=\\frac1{\\rho^2}.$$\n\n$$U=\\frac1\\rho\\left[\\ln\\frac{L-L_A}{L}+\\frac{1-\\phi}{\\phi}\\ln A(0)+\\frac{(1-\\phi)BL_A}{\\phi\\rho}\\right].$$\n\n(b) 对研发人数求导，比较就业损失和未来增长收益。\n\n$$U'=\\frac1\\rho\\left[-\\frac1{L-L_A}+\\frac{(1-\\phi)B}{\\phi\\rho}\\right],\\qquad U''=-\\frac1{\\rho(L-L_A)^2}<0.$$\n\n若 $U'(0)\\le0$，最优为零。否则导数单调下降到负无穷，唯一内点满足 $U'=0$。\n\n$$L_A^{\\mathrm{opt}}=\\max\\left\\{0,L-\\frac{\\phi\\rho}{(1-\\phi)B}\\right\\}.$$\n\n另一解法。令 $V(A)$ 为从当前状态开始可得的最大贴现效用，控制为 $L_A$。连续时间 Bellman 方程为\n\n$$\\rho V(A)=\\max_{0\\le L_A<L}\\left\\{\\ln\\frac{L-L_A}{L}+\\frac{1-\\phi}{\\phi}\\ln A+V'(A)BL_AA\\right\\}.$$\n\n令 $V(A)=b_0+b_1\\ln A$，则 $AV'(A)=b_1$。比较 $\\ln A$ 系数得 $b_1=(1-\\phi)/(\\phi\\rho)$。最大化 $\\ln[(L-L_A)/L]+b_1BL_A$ 得同一最优政策，最大值除以 $\\rho$ 即 $b_0$。\n\n验证。对任意可行控制，$\\ln A(t)$ 至多线性增长，故 $e^{-\\rho t}V(A(t))\\to0$。由方程 $e^{-\\rho t}\\ln C(t)\\le-d[e^{-\\rho t}V(A(t))]/dt$，积分得福利不超过 $V(A(0))$，上述政策逐点取等。",
+   "(a) Since $A(t)=A(0)e^{BL_At}$, log consumption splits into a constant and a linear trend.\n\n$$\\ln C(t)=\\ln\\frac{L-L_A}{L}+\\frac{1-\\phi}{\\phi}\\ln A(0)+\\frac{1-\\phi}{\\phi}BL_At.$$\n\nThe constant receives weight $1/\\rho$. Integration by parts gives\n\n$$\\int_0^\\infty t e^{-\\rho t}dt=\\left[-\\frac{t e^{-\\rho t}}{\\rho}\\right]_0^\\infty+\\frac1\\rho\\int_0^\\infty e^{-\\rho t}dt=\\frac1{\\rho^2}.$$\n\n$$U=\\frac1\\rho\\left[\\ln\\frac{L-L_A}{L}+\\frac{1-\\phi}{\\phi}\\ln A(0)+\\frac{(1-\\phi)BL_A}{\\phi\\rho}\\right].$$\n\n(b) Differentiate with respect to research labor, comparing lost production with future growth.\n\n$$U'=\\frac1\\rho\\left[-\\frac1{L-L_A}+\\frac{(1-\\phi)B}{\\phi\\rho}\\right],\\qquad U''=-\\frac1{\\rho(L-L_A)^2}<0.$$\n\nIf $U'(0)\\le0$, choose zero. Otherwise the derivative falls to negative infinity and the unique interior optimum solves $U'=0$.\n\n$$L_A^{\\mathrm{opt}}=\\max\\left\\{0,L-\\frac{\\phi\\rho}{(1-\\phi)B}\\right\\}.$$\n\nAlternative derivation. Let $V(A)$ be maximal discounted utility from the current stock, with $L_A$ the control. The continuous-time Bellman equation is\n\n$$\\rho V(A)=\\max_{0\\le L_A<L}\\left\\{\\ln\\frac{L-L_A}{L}+\\frac{1-\\phi}{\\phi}\\ln A+V'(A)BL_AA\\right\\}.$$\n\nSet $V(A)=b_0+b_1\\ln A$, so $AV'(A)=b_1$. Matching the coefficient of $\\ln A$ gives $b_1=(1-\\phi)/(\\phi\\rho)$. Maximizing $\\ln[(L-L_A)/L]+b_1BL_A$ gives the same policy and the maximized expression divided by $\\rho$ gives $b_0$.\n\nFor verification, $\\ln A(t)$ grows at most linearly under every feasible control, so $e^{-\\rho t}V(A(t))\\to0$. The equation implies $e^{-\\rho t}\\ln C(t)\\le-d[e^{-\\rho t}V(A(t))]/dt$. Integration bounds welfare by $V(A(0))$, with equality throughout under the proposed policy."
+  ]
+ },
+ {
+  "id": "3.11",
+  "title": [
+   "半内生增长中的专利价值",
+   "Patent valuation with semi-endogenous growth"
+  ],
+  "q": [
+   "令 $L(t)=L(0)e^{nt}$，$\\dot A=BL_AA^\\theta$，$B>0,\\ \\theta<1,\\ \\rho>n>0$。人口加权的对数效用为 $\\int_0^\\infty e^{-\\rho t}L(t)\\ln C(t)\\,dt$，$C=Y/L$。\n\n对称品种模型中 $0<\\phi<1$，$Y=A^{(1-\\phi)/\\phi}(L-L_A)$，专利产品永久按 $w/\\phi$ 定价，单位成本为工资 $w$，研发自由进入。只考虑研发占比 $a_L=L_A/L$ 固定的平衡增长路径，工资与人均产出同速增长。\n\n(a) 用 $g_A$ 和参数表示 $g_Y,g_{Y/L},r$。\n\n(b) 用当期 $L,A,w$ 和参数写出一项新专利的利润现值。\n\n(c) 求 $g_A$ 与 $LA^{\\theta-1}$。\n\n(d) 求 $a_L$。\n\n(e) 分别提高 $\\rho,B,\\phi,n,\\theta$ 会如何改变 $a_L$？前三者与固定人口、$\\dot A=BL_AA$ 时研发人数的反应是否同向？",
+   "Let $L(t)=L(0)e^{nt}$ and $\\dot A=BL_AA^\\theta$, with $B>0,\\ \\theta<1,\\ \\rho>n>0$. Population-weighted log utility is $\\int_0^\\infty e^{-\\rho t}L(t)\\ln C(t)\\,dt$, where $C=Y/L$.\n\nIn a symmetric variety model with $0<\\phi<1$, $Y=A^{(1-\\phi)/\\phi}(L-L_A)$. Each perpetual patent charges $w/\\phi$ against unit cost $w$. Research entry is free. Consider balanced growth with constant $a_L=L_A/L$ and wages growing with output per person.\n\n(a) Using $g_A$ and parameters, express $g_Y,g_{Y/L},r$.\n\n(b) Express a new patent's value using current $L,A,w$ and exogenous parameters.\n\n(c) Determine $g_A$ and $LA^{\\theta-1}$.\n\n(d) Solve for $a_L$.\n\n(e) How do increases in $\\rho,B,\\phi,n,\\theta$ affect $a_L$? Compare the first three effects with research employment under fixed population and $\\dot A=BL_AA$."
+  ],
+  "hint": [
+   "一项专利的销量随人口扩大，却被增加的品种稀释。先从利润增速算贴现分母，再用恒定的知识增长率消去时间变量。",
+   "A patent's market expands with population and shrinks with product proliferation. Compute the discount denominator from profit growth, then eliminate time-varying factors using constant knowledge growth."
+  ],
+  "a": [
+   "(a) $Y=(1-a_L)LA^{(1-\\phi)/\\phi}$。总预算和效用的一阶条件含相同的人口权重，消去后得 $r=\\rho+g_C$。于是\n\n$$g_Y=n+\\frac{1-\\phi}{\\phi}g_A,\\qquad g_C=g_{Y/L}=g_w=\\frac{1-\\phi}{\\phi}g_A,\\qquad r=\\rho+\\frac{1-\\phi}{\\phi}g_A.$$\n\n(b) 单项利润为 $\\pi=(1-\\phi)(1-a_L)Lw/(\\phi A)$，增长率 $g_\\pi=n+g_w-g_A$。所以 $r-g_\\pi=\\rho-n+g_A>0$，积分得\n\n$$R(t)=\\frac{\\pi(t)}{r-g_\\pi}=\\frac{(1-\\phi)(1-a_L)L(t)w(t)}{\\phi A(t)(\\rho-n+g_A)}.$$\n\n(c) $g_A=B a_L L A^{\\theta-1}$。对数求导得 $0=n-(1-\\theta)g_A$，因此\n\n$$g_A=\\frac{n}{1-\\theta},\\qquad LA^{\\theta-1}=\\frac{n}{(1-\\theta)Ba_L}.$$\n\n(d) 自由进入要求 $R=w/(BA^\\theta)$。代入 (b) 后用 (c) 消去 $BLA^{\\theta-1}$。\n\n$$\\frac{(1-\\phi)(1-a_L)g_A}{\\phi a_L}=\\rho-n+g_A,\\qquad a_L=\\frac{(1-\\phi)n}{n+\\phi(\\rho-n)(1-\\theta)}.$$\n\n因为 $\\rho>n$，份额严格在零与一之间。把它代回 (b) 得完全用外生参数和当期量表示的专利价值。\n\n$$R(t)=\\frac{(1-\\phi)L(t)w(t)}{A(t)[\\phi(\\rho-n)+n/(1-\\theta)]}.$$\n\n(e) 将份额分子分母除以 $n$，分母成为 $1+\\phi(\\rho/n-1)(1-\\theta)$。提高 $\\rho$ 或 $\\phi$ 降低份额，提高 $n$ 或 $\\theta$ 提高份额，$B$ 只改变知识水平。固定人口模型的内点是 $(1-\\phi)L-\\phi\\rho/B$，所以 $\\rho,\\phi$ 的方向相同，而 $B$ 在该基准中提高研发人数。",
+   "(a) We have $Y=(1-a_L)LA^{(1-\\phi)/\\phi}$. Identical population weights in utility and the aggregate budget cancel in the first-order condition, yielding $r=\\rho+g_C$. Thus\n\n$$g_Y=n+\\frac{1-\\phi}{\\phi}g_A,\\qquad g_C=g_{Y/L}=g_w=\\frac{1-\\phi}{\\phi}g_A,\\qquad r=\\rho+\\frac{1-\\phi}{\\phi}g_A.$$\n\n(b) Each patent earns $\\pi=(1-\\phi)(1-a_L)Lw/(\\phi A)$ growing at $g_\\pi=n+g_w-g_A$. Hence $r-g_\\pi=\\rho-n+g_A>0$, and integration gives\n\n$$R(t)=\\frac{\\pi(t)}{r-g_\\pi}=\\frac{(1-\\phi)(1-a_L)L(t)w(t)}{\\phi A(t)(\\rho-n+g_A)}.$$\n\n(c) From $g_A=B a_L L A^{\\theta-1}$, log differentiation yields $0=n-(1-\\theta)g_A$. Therefore\n\n$$g_A=\\frac{n}{1-\\theta},\\qquad LA^{\\theta-1}=\\frac{n}{(1-\\theta)Ba_L}.$$\n\n(d) Free entry requires $R=w/(BA^\\theta)$. Substitute (b) and eliminate $BLA^{\\theta-1}$ via (c).\n\n$$\\frac{(1-\\phi)(1-a_L)g_A}{\\phi a_L}=\\rho-n+g_A,\\qquad a_L=\\frac{(1-\\phi)n}{n+\\phi(\\rho-n)(1-\\theta)}.$$\n\nSince $\\rho>n$, the share lies strictly between zero and one. Substituting into (b) gives the requested value in exogenous parameters and current quantities.\n\n$$R(t)=\\frac{(1-\\phi)L(t)w(t)}{A(t)[\\phi(\\rho-n)+n/(1-\\theta)]}.$$\n\n(e) Divide the fraction by $n$ throughout to obtain denominator $1+\\phi(\\rho/n-1)(1-\\theta)$. Increases in $\\rho$ or $\\phi$ lower the share. Increases in $n$ or $\\theta$ raise it. Changes in $B$ adjust knowledge levels only. The fixed-population interior solution is $(1-\\phi)L-\\phi\\rho/B$, giving the same signs for $\\rho,\\phi$ but a positive effect of $B$ on research labor."
+  ]
+ },
+ {
+  "id": "3.12",
+  "title": [
+   "干中学的私人回报与社会回报",
+   "Private and social returns to learning by doing"
+  ],
+  "q": [
+   "企业 $i$ 生产 $Y_i=K_i^\\alpha(AL_i)^{1-\\alpha}$，$0<\\alpha<1$。全社会资本 $K$ 决定 $A=BK$，$B>0$。企业把 $A$ 视为给定，要素按私人边际产出计酬。无折旧，人口 $L$ 固定。代表性家庭拥有初始资本，以 $\\rho>0$ 贴现，瞬时边际效用为 $C^{-\\theta}$，$\\theta>0$。\n\n(a) 求 (i) 私人资本与劳动边际产出，(ii) 说明各企业资本劳动比相同，(iii) 求工资与利率。\n\n(b) 求均衡消费增速，并在该增速介于 0 和利率之间时证明产出同速增长。\n\n(c) $B,\\rho,L$ 分别上升会怎样？\n\n(d) 比较均衡增长与社会最优增长。",
+   "Firm $i$ produces $Y_i=K_i^\\alpha(AL_i)^{1-\\alpha}$ with $0<\\alpha<1$. Aggregate capital $K$ determines $A=BK$, $B>0$. Firms take $A$ as given and pay private marginal products. There is no depreciation and population $L$ is fixed. The representative household owns initial capital, discounts at $\\rho>0$ and has marginal utility $C^{-\\theta}$, $\\theta>0$.\n\n(a) (i) Derive both private marginal products. (ii) Why is capital per worker equal across firms? (iii) Find the wage and interest rate.\n\n(b) Find consumption growth and explain why output grows at the same rate when this rate lies strictly between zero and the interest rate.\n\n(c) What happens when $B,\\rho,L$ rise separately?\n\n(d) Compare equilibrium growth with socially optimal growth."
+  ],
+  "hint": [
+   "企业对自有资本求偏导时保持知识给定，规划者对总资本求全导数。要证明产出与消费同速，需排除资源方程中的爆炸项。",
+   "A firm holds knowledge fixed in differentiation. The planner includes the effect of aggregate capital on knowledge. Remove the explosive term in the resource equation to prove equal consumption and output growth."
+  ],
+  "a": [
+   "(a)(i) 求偏导后代入 $A=BK$。\n\n$$MP_{K_i}=\\alpha(BK)^{1-\\alpha}(K_i/L_i)^{\\alpha-1}$$\n\n$$MP_{L_i}=(1-\\alpha)(BK)^{1-\\alpha}(K_i/L_i)^\\alpha.$$\n\n(ii) 所有在产企业面对相同利率，而资本边际产出随 $K_i/L_i$ 严格下降，各比值必相同。求和得 $K_i/L_i=K/L$。\n\n(iii) 代入并加总得\n\n$$r=\\alpha(BL)^{1-\\alpha},\\qquad w=(1-\\alpha)(BL)^{1-\\alpha}K/L,\\qquad Y=(BL)^{1-\\alpha}K.$$\n\n(b) 家庭 Euler 方程给出 $g_C=[\\alpha(BL)^{1-\\alpha}-\\rho]/\\theta$。设 $C$ 为人均消费，则 $\\dot K=(BL)^{1-\\alpha}K-LC(0)e^{g_Ct}$。用积分因子 $e^{-(BL)^{1-\\alpha}t}$ 得\n\n$$K(t)=\\left[K(0)-\\frac{LC(0)}{(BL)^{1-\\alpha}-g_C}\\right]e^{(BL)^{1-\\alpha}t}+\\frac{LC(0)e^{g_Ct}}{(BL)^{1-\\alpha}-g_C}.$$\n\n由 $0<g_C<r<(BL)^{1-\\alpha}$，方括号若负会使资本最终为负，若正会违反 $\\lim_{t\\to\\infty}e^{-rt}K(t)=0$。故该项为零，$K,Y$ 与消费同速。\n\n(c) $B$ 或 $L$ 提高均提高私人回报，从而提高增长率。$\\rho$ 提高压低增长率，导数为 $-1/\\theta$。\n\n(d) 总产出的全导数是 $(BL)^{1-\\alpha}$，故社会最优增速 $[(BL)^{1-\\alpha}-\\rho]/\\theta$ 高于均衡 $(1-\\alpha)(BL)^{1-\\alpha}/\\theta$ 个单位。这一比较要求规划者内点解存在。若 $\\theta<1$，另需 $\\rho>(1-\\theta)(BL)^{1-\\alpha}$ 使增长低于资源上限且效用有限。",
+   "(a)(i) Differentiate privately and then substitute $A=BK$.\n\n$$MP_{K_i}=\\alpha(BK)^{1-\\alpha}(K_i/L_i)^{\\alpha-1}$$\n\n$$MP_{L_i}=(1-\\alpha)(BK)^{1-\\alpha}(K_i/L_i)^\\alpha.$$\n\n(ii) Active firms face the same interest rate and the marginal product of capital decreases strictly with $K_i/L_i$. The ratios coincide and aggregation gives $K_i/L_i=K/L$.\n\n(iii) Substitute and aggregate.\n\n$$r=\\alpha(BL)^{1-\\alpha},\\qquad w=(1-\\alpha)(BL)^{1-\\alpha}K/L,\\qquad Y=(BL)^{1-\\alpha}K.$$\n\n(b) The household Euler equation gives $g_C=[\\alpha(BL)^{1-\\alpha}-\\rho]/\\theta$. With $C$ per person, $\\dot K=(BL)^{1-\\alpha}K-LC(0)e^{g_Ct}$. Multiply by $e^{-(BL)^{1-\\alpha}t}$ and integrate.\n\n$$K(t)=\\left[K(0)-\\frac{LC(0)}{(BL)^{1-\\alpha}-g_C}\\right]e^{(BL)^{1-\\alpha}t}+\\frac{LC(0)e^{g_Ct}}{(BL)^{1-\\alpha}-g_C}.$$\n\nSince $0<g_C<r<(BL)^{1-\\alpha}$, a negative bracket eventually makes capital negative. A positive bracket violates $\\lim_{t\\to\\infty}e^{-rt}K(t)=0$. It must vanish, so $K,Y$ grow with consumption.\n\n(c) Higher $B$ or $L$ raises private returns and growth. Higher $\\rho$ reduces growth with derivative $-1/\\theta$.\n\n(d) The social derivative of output is $(BL)^{1-\\alpha}$. Optimal growth $[(BL)^{1-\\alpha}-\\rho]/\\theta$ exceeds private growth by $(1-\\alpha)(BL)^{1-\\alpha}/\\theta$. This comparison presumes a well-defined interior planning solution. If $\\theta<1$, require $\\rho>(1-\\theta)(BL)^{1-\\alpha}$ for finite utility and growth below the resource ceiling."
+  ]
+ },
+ {
+  "id": "3.13",
+  "title": [
+   "资本品价格变化与投资所得税",
+   "Capital gains and investment income taxation"
+  ],
+  "q": [
+   "两部门中 $C=K_C^\\alpha T^{1-\\alpha}$，$\\dot K=BK_K$，$K_C+K_K=K$，土地 $T=1$，$0<\\alpha<1$，$B>0$。资本自由流动，按边际产出取酬。\n\n(a) 求资本品的消费品价格 $P_K$ 与 $K_C$ 的关系。若 $K_C$ 的增长率记作 $g_K$，求价格增长率 $g_P$。\n\n(b) 设 $g_C=(B+g_P-\\rho)/\\theta$，$0<\\rho<B$，$\\theta>0$。(i) 用 $g_K$ 替换 $g_P$。(ii) 从生产函数反推 $g_K$。(iii) 解两个增速。\n\n(c) 投资所得税使家庭净收益率为 $(1-\\tau)(B+g_P)$，$0\\le\\tau<1$。税率如何影响消费增长？",
+   "Two sectors produce $C=K_C^\\alpha T^{1-\\alpha}$ and $\\dot K=BK_K$, with $K_C+K_K=K$, fixed land $T=1$, $0<\\alpha<1$ and $B>0$. Capital moves freely and earns its marginal product.\n\n(a) Relate the price of capital in consumption units $P_K$ to $K_C$. Denote growth of $K_C$ by $g_K$ and find price growth $g_P$.\n\n(b) Suppose $g_C=(B+g_P-\\rho)/\\theta$ with $0<\\rho<B$ and $\\theta>0$. (i) Use $g_K$ to eliminate $g_P$. (ii) Recover $g_K$ from production. (iii) Solve for both rates.\n\n(c) Investment taxation leaves households with $(1-\\tau)(B+g_P)$, $0\\le\\tau<1$. How does the tax affect consumption growth?"
+  ],
+  "hint": [
+   "部门间比较资本租金时先统一计价单位，家庭 Euler 方程中再加入资本利得。税后收益率同时乘到这两项上。",
+   "Value capital rentals in the same units across sectors. Add capital gains in the household Euler equation and apply taxation to both components."
+  ],
+  "a": [
+   "(a) 同一单位资本在两部门的边际产值相等，所以\n\n$$BP_K=\\alpha K_C^{\\alpha-1},\\qquad g_P=\\frac{d\\ln P_K}{dt}=-(1-\\alpha)g_K.$$\n\n(b)(i) 代入 Euler 方程得 $\\theta g_C=B-\\rho-(1-\\alpha)g_K$。\n\n(ii) $C=K_C^\\alpha$，故 $g_K=g_C/\\alpha$。\n\n(iii) 将 $g_C=\\alpha g_K$ 代入 (i)，得 $(\\alpha\\theta+1-\\alpha)g_K=B-\\rho$，故\n\n$$g_K=\\frac{B-\\rho}{\\alpha\\theta+1-\\alpha},\\qquad g_C=\\frac{\\alpha(B-\\rho)}{\\alpha\\theta+1-\\alpha}.$$\n\n两部门长期均在产时还需 $g_K<B$，即 $\\rho>\\alpha(1-\\theta)B$，因为 $\\dot K=B(K-K_C)$ 且消费部门须保留资本。\n\n(c) 用税后利率替换，$\\theta g_C=(1-\\tau)[B-(1-\\alpha)g_C/\\alpha]-\\rho$，即\n\n$$g_C(\\tau)=\\frac{\\alpha[(1-\\tau)B-\\rho]}{\\alpha\\theta+(1-\\tau)(1-\\alpha)}.$$\n\n$$g_C'(\\tau)=-\\frac{\\alpha[\\alpha\\theta B+(1-\\alpha)\\rho]}{[\\alpha\\theta+(1-\\tau)(1-\\alpha)]^2}<0.$$\n\n内点增长随税率下降而提高。若 $(1-\\tau)B\\le\\rho$，正增长内点已不成立，须复核部门边界。",
+   "(a) Equal value marginal products require\n\n$$BP_K=\\alpha K_C^{\\alpha-1},\\qquad g_P=\\frac{d\\ln P_K}{dt}=-(1-\\alpha)g_K.$$\n\n(b)(i) Substitution into the Euler equation gives $\\theta g_C=B-\\rho-(1-\\alpha)g_K$.\n\n(ii) From $C=K_C^\\alpha$, $g_K=g_C/\\alpha$.\n\n(iii) Inserting $g_C=\\alpha g_K$ into (i) yields $(\\alpha\\theta+1-\\alpha)g_K=B-\\rho$, so\n\n$$g_K=\\frac{B-\\rho}{\\alpha\\theta+1-\\alpha},\\qquad g_C=\\frac{\\alpha(B-\\rho)}{\\alpha\\theta+1-\\alpha}.$$\n\nContinued production in both sectors requires $g_K<B$, or $\\rho>\\alpha(1-\\theta)B$, since $\\dot K=B(K-K_C)$ and consumption production requires capital.\n\n(c) With the after-tax rate, $\\theta g_C=(1-\\tau)[B-(1-\\alpha)g_C/\\alpha]-\\rho$, giving\n\n$$g_C(\\tau)=\\frac{\\alpha[(1-\\tau)B-\\rho]}{\\alpha\\theta+(1-\\tau)(1-\\alpha)}.$$\n\n$$g_C'(\\tau)=-\\frac{\\alpha[\\alpha\\theta B+(1-\\alpha)\\rho]}{[\\alpha\\theta+(1-\\tau)(1-\\alpha)]^2}<0.$$\n\nLower taxes raise interior growth. If $(1-\\tau)B\\le\\rho$ a positive-growth interior solution no longer applies and sectoral corners must be checked."
+  ]
+ },
+ {
+  "id": "3.14",
+  "title": [
+   "技术传播要滞后多久才相差十倍",
+   "The technology lag behind a tenfold gap"
+  ],
+  "q": [
+   "(a) 北方 $Y_N=A_N(1-a_L)L_N$，$\\dot A_N=a_LL_NA_N$，人口固定。南方 $Y_S=A_SL_S$，$A_S(t)=A_N(t-\\tau)$。北方每工人产出连续年增速为 $3\\%$，$a_L$ 接近零。北方每工人产出达到南方十倍需要多久的技术时滞？\n\n(b) 现两地满足 $Y_i=A_iL_if(k_i)$，$k_i=K_i/(A_iL_i)$，$\\dot K_i=sY_i-\\delta K_i$，$\\dot L_i=nL_i$。采用相同的标准 Solow 技术和参数，$\\dot A_N=gA_N$，$g=0.03$，南方技术仍滞后 $\\tau$ 年。(i) 证明 $k^*$ 相同。(ii) 加入资本是否改变 (a) 的答案？",
+   "(a) In the North, $Y_N=A_N(1-a_L)L_N$, $\\dot A_N=a_LL_NA_N$ and population is fixed. In the South, $Y_S=A_SL_S$ with $A_S(t)=A_N(t-\\tau)$. Northern output per worker grows at a continuous annual rate of $3\\%$, with $a_L$ close to zero. What technology lag gives the North ten times the South's output per worker?\n\n(b) Now both follow $Y_i=A_iL_if(k_i)$, $k_i=K_i/(A_iL_i)$, $\\dot K_i=sY_i-\\delta K_i$, $\\dot L_i=nL_i$. They share standard Solow technology and parameters, $\\dot A_N=gA_N$ with $g=0.03$, and the South still lags by $\\tau$ years. (i) Show that $k^*$ is common. (ii) Does capital change the answer in (a)?"
+  ],
+  "hint": [
+   "把时间差换成技术水平比，再看生产用工比例和单位有效劳动产出是否能约掉。",
+   "Convert the time lag to a technology ratio. Check separately whether the production labor share and output per effective worker cancel."
+  ],
+  "a": [
+   "(a) 北方生产用工占比固定，故 $g_{A_N}=0.03$。以时间差积分这个增长率得 $A_N(t)/A_N(t-\\tau)=e^{0.03\\tau}$。于是\n\n$$10=\\frac{Y_N/L_N}{Y_S/L_S}=(1-a_L)e^{0.03\\tau},\\qquad \\tau=\\frac{\\ln10-\\ln(1-a_L)}{0.03}.$$\n\n忽略很小的 $a_L$ 后为约 76.75 年。\n\n(b)(i) $\\dot A_S(t)/A_S(t)=\\dot A_N(t-\\tau)/A_N(t-\\tau)=g$。对 $k_i$ 求导得\n\n$$\\dot k_i=sf(k_i)-(n+g+\\delta)k_i.$$\n\n两地稳态均解 $sf(k^*)/k^*=n+g+\\delta$，严格凹性和标准端点条件保证同一正根。\n\n(ii) 此时 $Y_i/L_i=A_if(k^*)$，消去共同的 $f(k^*)$ 得 $10=e^{0.03\\tau}$。资本随技术调整，仍得到 76.75 年。若在 (a) 保留正的研发用工，该问的时滞会稍长。",
+   "(a) A fixed production share implies $g_{A_N}=0.03$. Integrating over the lag gives $A_N(t)/A_N(t-\\tau)=e^{0.03\\tau}$. Thus\n\n$$10=\\frac{Y_N/L_N}{Y_S/L_S}=(1-a_L)e^{0.03\\tau},\\qquad \\tau=\\frac{\\ln10-\\ln(1-a_L)}{0.03}.$$\n\nNeglecting the small $a_L$ gives approximately 76.75 years.\n\n(b)(i) We have $\\dot A_S(t)/A_S(t)=\\dot A_N(t-\\tau)/A_N(t-\\tau)=g$. Differentiating $k_i$ gives\n\n$$\\dot k_i=sf(k_i)-(n+g+\\delta)k_i.$$\n\nBoth solve $sf(k^*)/k^*=n+g+\\delta$. Strict concavity and the usual endpoint conditions ensure the same unique positive root.\n\n(ii) Now $Y_i/L_i=A_if(k^*)$. Cancel the common $f(k^*)$ to get $10=e^{0.03\\tau}$. Capital adjusts to technology, giving the same 76.75 years. Retaining positive research employment in (a) would make that lag slightly longer."
+  ]
+ },
+ {
+  "id": "3.15",
+  "title": [
+   "经济量级与估计精度",
+   "Economic magnitude and statistical precision"
+  ],
+  "q": [
+   "长期产出对储蓄率弹性的四组可能估计如下。每对依次为点估计和标准误。哪组最支持储蓄率差异对跨国收入差距贡献很小？说明依据。\n\n$$(1)\\ (5,2),\\quad (2)\\ (0.1,0.01),\\quad (3)\\ (0.001,5),\\quad (4)\\ (-2,5).$$",
+   "The four pairs below are potential estimates of the long-run elasticity of output with respect to saving, each followed by its standard error. Which provides the best evidence for a small contribution of saving differences to cross-country income gaps? Explain.\n\n$$(1)\\ (5,2),\\quad (2)\\ (0.1,0.01),\\quad (3)\\ (0.001,5),\\quad (4)\\ (-2,5).$$"
+  ],
+  "hint": [
+   "要判断经济效应小，必须能排除足够大的弹性。检验弹性是否恰好为零回答的是另一个问题。",
+   "Evidence for a small economic effect requires excluding sizable elasticities. Testing exact equality to zero addresses a different question."
+  ],
+  "a": [
+   "用正态近似，以点估计加减 $1.96$ 倍标准误构造约 $95\\%$ 置信区间，四组依次为\n\n$$[1.08,8.92],\\qquad [0.0804,0.1196],$$\n\n$$[-9.799,9.801],\\qquad [-11.8,7.8].$$\n\n选 (2)。其 $t=10$，虽显著异于零，但区间上端也仅约 $0.12$。若弹性恒为 $0.1$，储蓄率翻倍对应的产出增加仅 $2^{0.1}-1\\approx7.18\\%$。\n\n(1) 支持较大弹性。(3)、(4) 很不精确，均容许相当大的正效应。衡量实际贡献还需知道各国储蓄率的离散程度，并确认回归有因果解释。",
+   "Under a normal approximation, use the estimate plus and minus $1.96$ standard errors for approximate $95\\%$ confidence intervals. In order these are\n\n$$[1.08,8.92],\\qquad [0.0804,0.1196],$$\n\n$$[-9.799,9.801],\\qquad [-11.8,7.8].$$\n\nChoose (2). Its $t=10$ rejects zero but the upper endpoint is only about $0.12$. At constant elasticity $0.1$, doubling saving raises output by just $2^{0.1}-1\\approx7.18\\%$.\n\n(1) favors a large effect. (3) and (4) are imprecise and allow large positive effects. Measuring the actual contribution also requires the dispersion of saving rates and a credible causal interpretation."
+  ]
+ }
+]

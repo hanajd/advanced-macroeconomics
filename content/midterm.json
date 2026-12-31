@@ -1,0 +1,1144 @@
+{
+  "cards": [
+    {
+      "id": "1-growth",
+      "title": [
+        "连续时间增长率",
+        "Growth rates in continuous time"
+      ],
+      "text": [
+        "对任意正变量 $X(t)$，其瞬时增长率为 $g_X=\\dot X/X=\\mathrm{d}\\ln X/\\mathrm{d}t$。累积对数变化为 $\\ln[X(t)/X(0)]=\\int_0^t g_X(u)\\,\\mathrm{d}u$。当水平发生离散跳跃时，以跳跃前后的比值表示变化，导数公式用于跳跃之间。",
+        "For a positive variable $X(t)$, the instantaneous growth rate is $g_X=\\dot X/X=\\mathrm{d}\\ln X/\\mathrm{d}t$. The cumulative log change is $\\ln[X(t)/X(0)]=\\int_0^t g_X(u)\\,\\mathrm{d}u$ over an interval without jumps. At a discrete jump, compare the levels immediately before and after the jump by taking their ratio."
+      ],
+      "kind": [
+        "定义",
+        "Definition"
+      ]
+    },
+    {
+      "id": "1-solow",
+      "title": [
+        "单位有效劳动与索洛积累",
+        "Effective labor and capital accumulation"
+      ],
+      "text": [
+        "设 $Y=F(K,AL)$，其中 $A$ 为劳动效率，$L$ 为劳动量，$F$ 具有规模报酬不变性质。记 $k=K/(AL)$、$y=Y/(AL)$、$c=C/(AL)$，令 $f(k)=F(k,1)$，则 $y=f(k)$。若 $\\dot A/A=g$、$\\dot L/L=n$，储蓄率为 $0<s<1$，折旧率为 $\\delta\\geq0$，则 $\\dot K=sY-\\delta K$ 给出\n\n$$\\dot k=sf(k)-(n+g+\\delta)k,$$\n\n$$c=(1-s)f(k).$$\n\n$sf(k)$ 为实际总投资，$(n+g+\\delta)k$ 为维持 $k$ 不变的持平投资，两者均按单位有效劳动计。",
+        "Let $Y=F(K,AL)$, where $A$ is labor efficiency, $L$ is labor, and $F$ has constant returns to scale. Write $k=K/(AL)$, $y=Y/(AL)$, $c=C/(AL)$, and $f(k)=F(k,1)$, so that $y=f(k)$. Suppose $\\dot A/A=g$, $\\dot L/L=n$, the saving rate is $0<s<1$, and the depreciation rate is $\\delta\\geq0$. The accumulation equation $\\dot K=sY-\\delta K$ gives\n\n$$\\dot k=sf(k)-(n+g+\\delta)k,$$\n\n$$c=(1-s)f(k).$$\n\nBoth investment terms are measured per unit of effective labor. Actual gross investment is $sf(k)$. Break-even investment, $(n+g+\\delta)k$, is what it takes to keep $k$ constant."
+      ],
+      "kind": [
+        "定义",
+        "Definition"
+      ]
+    },
+    {
+      "id": "1-bgp",
+      "title": [
+        "正稳态、平衡增长与方向场",
+        "The positive steady state and balanced growth"
+      ],
+      "text": [
+        "假定 $n+g+\\delta>0$，$f(0)=0$，$f'>0$、$f''<0$，且 $f'(0^+)=+\\infty$、$f'(+\\infty)=0$。$f(k)/k$ 由正无穷严格降至零，故 $sf(k^*)=(n+g+\\delta)k^*$ 有唯一正解。$0<k<k^*$ 时 $\\dot k>0$，$k>k^*$ 时 $\\dot k<0$，故任意 $k(0)>0$ 单调趋向 $k^*$。$k=k^*$ 时，$K,Y,C$ 均按 $n+g$ 增长，人均量按 $g$ 增长。这条总量按恒定速率增长的轨迹称为平衡增长路径（BGP）。",
+        "Assume $n+g+\\delta>0$, $f(0)=0$, $f'>0$, $f''<0$, $f'(0^+)=+\\infty$, and $f'(+\\infty)=0$. Then $f(k)/k$ decreases strictly from infinity to zero, so $sf(k^*)=(n+g+\\delta)k^*$ has a unique positive solution. For $0<k<k^*$, $\\dot k>0$, and for $k>k^*$, $\\dot k<0$. Thus $k$ converges monotonically to $k^*$ from any $k(0)>0$. When $k=k^*$, $K,Y,C$ all grow at rate $n+g$, and their per-worker counterparts grow at rate $g$. This trajectory is a balanced growth path (BGP)."
+      ],
+      "kind": [
+        "定理",
+        "Theorem"
+      ]
+    },
+    {
+      "id": "1-golden",
+      "title": [
+        "资本的黄金律水平",
+        "The golden-rule capital stock"
+      ],
+      "text": [
+        "在可持续稳态上，$c^*=f(k^*)-(n+g+\\delta)k^*$。在正稳态定理的假设下，唯一使可持续消费最大的资本水平 $k_{\\mathrm{GR}}$ 满足 $f'(k_{\\mathrm{GR}})=n+g+\\delta$。竞争定价下，这等价于净资本回报 $r=n+g$。",
+        "Sustainable steady-state consumption is $c^*=f(k^*)-(n+g+\\delta)k^*$. Under the assumptions of the positive steady-state theorem, the unique capital stock $k_{\\mathrm{GR}}$ that maximizes sustainable consumption satisfies $f'(k_{\\mathrm{GR}})=n+g+\\delta$. Under competitive factor pricing, this is equivalent to a net return on capital of $r=n+g$."
+      ],
+      "kind": [
+        "定义",
+        "Definition"
+      ]
+    },
+    {
+      "id": "1-factor",
+      "title": [
+        "要素报酬与总、净份额",
+        "Factor payments and gross and net income shares"
+      ],
+      "text": [
+        "令 $B=AL$。对 $F(K,B)=Bf(K/B)$ 求偏导得 $F_K=f'(k)$、$F_B=f(k)-kf'(k)$。实际工资 $w=AF_B$，净资本回报 $r=F_K-\\delta$，欧拉定理给出 $Y=KF_K+Lw$。资本产出弹性 $\\alpha_K(k)=kf'(k)/f(k)$ 在竞争定价下也是资本总收入份额。令 $z=K/Y$，只要净产出为正，资本净收入份额为\n\n$$\\eta_K=\\frac{K(F_K-\\delta)}{Y-\\delta K}=\\frac{(F_K-\\delta)z}{1-\\delta z}.$$\n\n若工资为正，则 $0<\\alpha_K(k)<1$，故 $\\mathrm{d}\\ln z/\\mathrm{d}\\ln k=1-\\alpha_K(k)>0$。",
+        "Let $B=AL$. Differentiating $F(K,B)=Bf(K/B)$ gives $F_K=f'(k)$ and $F_B=f(k)-kf'(k)$. The real wage is $w=AF_B$, and the net return to capital is $r=F_K-\\delta$. Euler's theorem gives $Y=KF_K+Lw$. Under competitive pricing, the output elasticity of capital $\\alpha_K(k)=kf'(k)/f(k)$ is also capital's share of gross income. Let $z=K/Y$. If net output is positive, the net capital income share is\n\n$$\\eta_K=\\frac{K(F_K-\\delta)}{Y-\\delta K}=\\frac{(F_K-\\delta)z}{1-\\delta z}.$$\n\nIf the wage is positive, $0<\\alpha_K(k)<1$, and $\\mathrm{d}\\ln z/\\mathrm{d}\\ln k=1-\\alpha_K(k)>0$."
+      ],
+      "kind": [
+        "引理",
+        "Lemma"
+      ]
+    },
+    {
+      "id": "1-sigma",
+      "title": [
+        "总生产函数的替代弹性",
+        "Elasticity of substitution in gross production"
+      ],
+      "text": [
+        "在规模报酬不变、内点且可微的生产技术下，资本与有效劳动的替代弹性定义为\n\n$$\\sigma=\\frac{\\mathrm{d}\\ln k}{\\mathrm{d}\\ln(F_B/F_K)},\\qquad B=AL.$$\n\n此式沿生产函数的要素比例变化求导。利用 $F_B=f-kf'$、$F_K=f'$，可得 $\\mathrm{d}\\ln F_K/\\mathrm{d}\\ln k=-(1-\\alpha_K)/\\sigma$。结合资本产出比的弹性，有 $\\mathrm{d}\\ln F_K/\\mathrm{d}\\ln z=-1/\\sigma$。",
+        "Under a differentiable constant-returns technology with positive inputs, the elasticity of substitution between capital and effective labor is\n\n$$\\sigma=\\frac{\\mathrm{d}\\ln k}{\\mathrm{d}\\ln(F_B/F_K)},\\qquad B=AL.$$\n\nThe derivatives follow changes in the factor ratio. From $F_B=f-kf'$ and $F_K=f'$, it follows that $\\mathrm{d}\\ln F_K/\\mathrm{d}\\ln k=-(1-\\alpha_K)/\\sigma$. Combining this with the elasticity of the capital-output ratio gives $\\mathrm{d}\\ln F_K/\\mathrm{d}\\ln z=-1/\\sigma$."
+      ],
+      "kind": [
+        "定义",
+        "Definition"
+      ]
+    },
+    {
+      "id": "1-elastic",
+      "title": [
+        "稳态产出的弹性",
+        "Elasticities of steady-state output"
+      ],
+      "text": [
+        "对 $sf(k^*)=(n+g+\\delta)k^*$ 作隐函数求导，且保持其余参数不变，得到\n\n$$\\frac{\\partial\\ln y^*}{\\partial\\ln s} =\\frac{\\alpha_K(k^*)}{1-\\alpha_K(k^*)},$$\n\n$$\\frac{\\partial\\ln y^*}{\\partial n} =-\\frac{\\alpha_K(k^*)}{1-\\alpha_K(k^*)}\\frac{1}{n+g+\\delta}.$$\n\n第二式是对 $n$ 的半弹性。当 $n>0$ 时，乘 $n$ 得关于 $n$ 的弹性。比较有限变动时，可在同一个评价点用半弹性乘参数变化，或在有足够信息时积分局部关系。",
+        "Implicit differentiation of $sf(k^*)=(n+g+\\delta)k^*$, holding the other parameters fixed, gives\n\n$$\\frac{\\partial\\ln y^*}{\\partial\\ln s} =\\frac{\\alpha_K(k^*)}{1-\\alpha_K(k^*)},$$\n\n$$\\frac{\\partial\\ln y^*}{\\partial n} =-\\frac{\\alpha_K(k^*)}{1-\\alpha_K(k^*)}\\frac{1}{n+g+\\delta}.$$\n\nThe second expression is the semi-elasticity with respect to $n$. If $n>0$, multiply by $n$ to get the elasticity. To approximate a finite change, multiply the semi-elasticity at a chosen evaluation point by the change in the parameter. If the local relationship is known throughout the interval, integrate it to obtain the exact change."
+      ],
+      "kind": [
+        "命题",
+        "Proposition"
+      ]
+    },
+    {
+      "id": "1-conv",
+      "title": [
+        "局部收敛与变量变换",
+        "Local convergence under a change of variables"
+      ],
+      "text": [
+        "设 $\\dot k=H(k)$、$H(k^*)=0$、$H'(k^*)<0$。在 $k^*$ 附近有 $k(t)-k^*\\simeq[k(0)-k^*]e^{-\\lambda t}$，其中 $\\lambda=-H'(k^*)$。在索洛模型中，\n\n$$\\lambda=(n+g+\\delta)-sf'(k^*)=[1-\\alpha_K(k^*)](n+g+\\delta).$$\n\n若 $y=f(k)$ 且 $f'(k^*)\\ne0$，则 $y-y^*\\simeq f'(k^*)(k-k^*)$，产出也以同一速率在局部收敛。教材式（1.29）至（1.32）依次使用线性化、定义 $\\lambda$、求解一阶方程及用稳态条件化简 $\\lambda$。",
+        "Suppose $\\dot k=H(k)$, $H(k^*)=0$, and $H'(k^*)<0$. Near $k^*$, $k(t)-k^*\\simeq[k(0)-k^*]e^{-\\lambda t}$, where $\\lambda=-H'(k^*)$. For the Solow model,\n\n$$\\lambda=(n+g+\\delta)-sf'(k^*)=[1-\\alpha_K(k^*)](n+g+\\delta).$$\n\nIf $y=f(k)$ and $f'(k^*)\\ne0$, then $y-y^*\\simeq f'(k^*)(k-k^*)$, so output converges locally at the same rate. Textbook equations (1.29)–(1.32) linearize the equation of motion, define $\\lambda$, solve the first-order equation, and use the steady-state condition to simplify $\\lambda$."
+      ],
+      "kind": [
+        "引理",
+        "Lemma"
+      ]
+    },
+    {
+      "id": "1-embodied",
+      "title": [
+        "资本增强型与体现型技术进步",
+        "Capital-augmenting and embodied technological progress"
+      ],
+      "text": [
+        "资本增强型技术可在当期生产中提高全部既有资本的服务效率，例如 $Y=(AK)^\\alpha L^{1-\\alpha}$。体现型技术通过新投资进入资本存量，例如 $Y=J^\\alpha L^{1-\\alpha}$、$\\dot J=sAY-\\delta J$，其中 $J$ 是有效资本。两种模型可先求候选平衡增长率，再用相应趋势量去除状态变量的趋势。",
+        "Capital-augmenting technology improves the productive services of all existing capital, as in $Y=(AK)^\\alpha L^{1-\\alpha}$. Embodied technology enters the capital stock through new investment, as in $Y=J^\\alpha L^{1-\\alpha}$ and $\\dot J=sAY-\\delta J$, where $J$ is effective capital. For either model, first find the candidate balanced-growth rates and then use the corresponding trends to normalize the state variables."
+      ],
+      "kind": [
+        "定义",
+        "Definition"
+      ]
+    },
+    {
+      "id": "1-account",
+      "title": [
+        "增长核算与索洛余项",
+        "Growth accounting and the Solow residual"
+      ],
+      "text": [
+        "对 $Y=F(K,AL)$ 取增长率并利用规模报酬不变，有\n\n$$g_{Y/L}=\\alpha_K g_{K/L}+(1-\\alpha_K)g.$$\n\n以总产出增长减去资本与劳动数量的增长贡献，得到索洛余项 $g_Y-\\alpha_K g_K-(1-\\alpha_K)n=(1-\\alpha_K)g$。在此模型中，劳动效率增长率是 $g$，余项是它对产出增长的直接核算贡献。",
+        "Taking growth rates of $Y=F(K,AL)$ and using constant returns to scale gives\n\n$$g_{Y/L}=\\alpha_K g_{K/L}+(1-\\alpha_K)g.$$\n\nSubtracting the contributions of measured capital and labor growth from total output growth gives the Solow residual $g_Y-\\alpha_K g_K-(1-\\alpha_K)n=(1-\\alpha_K)g$. Here $g$ is the rate of growth of labor efficiency, and the residual is its direct accounting contribution to output growth."
+      ],
+      "kind": [
+        "命题",
+        "Proposition"
+      ]
+    },
+    {
+      "id": "1-regression",
+      "title": [
+        "收敛回归与初始收入测量误差",
+        "Convergence regressions with mismeasured initial income"
+      ],
+      "text": [
+        "令 $x_i^*$ 为经济体 $i$ 的真实初期对数人均收入，$x_i=x_i^*+u_i$ 为观测值，$v_i$ 为真实期末对数人均收入。教材式（1.39）和（1.40）的模型为\n\n$$v_i-x_i^*=a+b x_i^*+\\varepsilon_i,\\qquad x_i=x_i^*+u_i.$$\n\n假定 $x_i^*,u_i,\\varepsilon_i$ 两两不相关。用 $v_i-x_i$ 对常数与 $x_i$ 回归，实际误差项为 $\\varepsilon_i-(1+b)u_i$。因此初期误差同时进入回归两端。仅凭两两不相关可推导总体斜率。若要求有限样本的条件无偏性，则须检查条件均值。",
+        "Let $x_i^*$ be economy $i$'s true initial log income per person, $x_i=x_i^*+u_i$ its observed value, and $v_i$ its true final log income per person. Textbook equations (1.39) and (1.40) specify\n\n$$v_i-x_i^*=a+b x_i^*+\\varepsilon_i,\\qquad x_i=x_i^*+u_i.$$\n\nAssume $x_i^*,u_i,\\varepsilon_i$ are pairwise uncorrelated. In a regression of $v_i-x_i$ on an intercept and $x_i$, the composite error is $\\varepsilon_i-(1+b)u_i$. The initial measurement error thus enters both sides of the regression. Pairwise zero correlations suffice to derive the population slope. Finite-sample conditional unbiasedness depends on the conditional mean of the error."
+      ],
+      "kind": [
+        "定义",
+        "Definition"
+      ]
+    },
+    {
+      "id": "1-resources",
+      "title": [
+        "自然资源、土地与增长基准",
+        "Natural resources, land, and the growth benchmark"
+      ],
+      "text": [
+        "设 $Y=K^\\alpha R^\\beta T^\\gamma(AL)^{1-\\alpha-\\beta-\\gamma}$，$\\dot K=sY-\\delta K$，$R$ 是资源使用流量，$T$ 是土地投入，各指数为正且 $\\alpha+\\beta+\\gamma<1$。正平衡增长路径上，$\\dot K/K=sY/K-\\delta$ 恒定，故 $g_Y=g_K$。若 $g_R=-b$、$g_T=0$，则教材式（1.47）及（1.48）分别为\n\n$$g_Y=\\alpha g_K-\\beta b+(1-\\alpha-\\beta-\\gamma)(n+g),$$\n\n$$g_Y^{\\mathrm{BGP}}=\\frac{(1-\\alpha-\\beta-\\gamma)(n+g)-\\beta b}{1-\\alpha}.$$\n\n将 $g_R,g_T$ 改为 $n$，可构造人均资源使用量和人均土地投入恒定的比较基准。",
+        "Let $Y=K^\\alpha R^\\beta T^\\gamma(AL)^{1-\\alpha-\\beta-\\gamma}$ and $\\dot K=sY-\\delta K$. Here $R$ is the flow of resource use, $T$ is the land input, the exponents are positive, and $\\alpha+\\beta+\\gamma<1$. On a positive BGP, $\\dot K/K=sY/K-\\delta$ is constant, so $g_Y=g_K$. With $g_R=-b$ and $g_T=0$, textbook equations (1.47) and (1.48) are\n\n$$g_Y=\\alpha g_K-\\beta b+(1-\\alpha-\\beta-\\gamma)(n+g),$$\n\n$$g_Y^{\\mathrm{BGP}}=\\frac{(1-\\alpha-\\beta-\\gamma)(n+g)-\\beta b}{1-\\alpha}.$$\n\nSetting both $g_R$ and $g_T$ equal to $n$ defines a comparison economy with constant resource use and land input per worker."
+      ],
+      "kind": [
+        "命题",
+        "Proposition"
+      ]
+    },
+    {
+      "id": "2-firm",
+      "title": [
+        "规模报酬不变与厂商聚合",
+        "Constant returns to scale and aggregation"
+      ],
+      "text": [
+        "令 $X=AL$ 为有效劳动，$k=K/X$，则 $F(K,X)=Xf(k)$。竞争性单位要素价格为 $r_K=f'(k)$ 和 $w=f(k)-kf'(k)$。正价格下的内点成本最小化条件是 $r_K/w=f'(k)/[f(k)-kf'(k)]$。当所有厂商使用相同的 $k$ 时，总产出可按同一生产函数对加总后的投入求值。由单位成本的一阶条件可见，最优 $k$ 与生产规模无关，详见 2.1。",
+        "Let $X=AL$ denote effective labor and $k=K/X$. Then $F(K,X)=Xf(k)$. Competitive factor prices per unit are $r_K=f'(k)$ and $w=f(k)-kf'(k)$. At an interior cost minimum with positive prices, $r_K/w=f'(k)/[f(k)-kf'(k)]$. When all firms use the same $k$, aggregate output equals the production function evaluated at aggregate inputs. The unit-cost condition makes the optimal $k$ independent of the scale of production. See 2.1."
+      ],
+      "kind": [
+        "引理",
+        "Lemma"
+      ]
+    },
+    {
+      "id": "2-pref",
+      "title": [
+        "CRRA 偏好与跨期替代弹性",
+        "CRRA utility and the elasticity of intertemporal substitution"
+      ],
+      "text": [
+        "瞬时效用取 $u(C)=C^{1-\\theta}/(1-\\theta)$（$\\theta\\ne1$）或 $\\ln C$（$\\theta=1$），其中 $\\theta>0$。两种写法均满足 $u'(C)=C^{-\\theta}$，相对风险厌恶系数为 $-Cu''(C)/u'(C)=\\theta$。两期效用为 $u(C_1)+u(C_2)/(1+\\rho)$。消费比对相对价格的负对数斜率定义为跨期替代弹性。在此偏好下，它等于 $1/\\theta$，详见 2.2。",
+        "Instantaneous utility is $u(C)=C^{1-\\theta}/(1-\\theta)$ for $\\theta\\ne1$ and $\\ln C$ for $\\theta=1$, where $\\theta>0$. In both cases $u'(C)=C^{-\\theta}$ and the coefficient of relative risk aversion is $-Cu''(C)/u'(C)=\\theta$. Two-period utility is $u(C_1)+u(C_2)/(1+\\rho)$. The elasticity of intertemporal substitution is the negative log slope of the consumption ratio with respect to the relative price. For CRRA utility it equals $1/\\theta$. See 2.2."
+      ],
+      "kind": [
+        "定义",
+        "Definition"
+      ]
+    },
+    {
+      "id": "2-budget",
+      "title": [
+        "无限期家庭的预算与 Euler 方程",
+        "Lifetime budget and Euler equation"
+      ],
+      "text": [
+        "人口 $L(t)=L_0e^{nt}$，家庭数 $H$ 固定。单户效用为 $\\int_0^\\infty e^{-\\rho t}u(C(t))L(t)/H\\,dt$，其中 $C$ 为人均消费。令 $R(t)=\\int_0^t r(s)\\,ds$，单户终身财富现值 $\\mathcal W$ 等于初始资产和劳动收入现值之和。有限正财富下的内点最优满足\n\n$$\\int_0^\\infty e^{-R(t)}C(t)\\frac{L(t)}{H}\\,dt=\\mathcal W,$$\n\n$$e^{-\\rho t} C(t)^{-\\theta}=\\lambda e^{-R(t)},\\qquad \\frac{\\dot C}{C}=\\frac{r(t)-\\rho}{\\theta}.$$\n\n一阶条件中的 $L(t)/H$ 抵消，预算中的人口权重仍然保留。积分 Euler 方程确定相对消费，现值预算确定初值。",
+        "Population is $L(t)=L_0e^{nt}$, with a fixed number $H$ of households. A household's utility is $\\int_0^\\infty e^{-\\rho t}u(C(t))L(t)/H\\,dt$, where $C$ denotes consumption per person. Write $R(t)=\\int_0^t r(s)\\,ds$. The present value of household lifetime wealth $\\mathcal W$ is initial assets plus the present value of labor income. With finite positive wealth, an interior optimum satisfies\n\n$$\\int_0^\\infty e^{-R(t)}C(t)\\frac{L(t)}{H}\\,dt=\\mathcal W,$$\n\n$$e^{-\\rho t} C(t)^{-\\theta}=\\lambda e^{-R(t)},\\qquad \\frac{\\dot C}{C}=\\frac{r(t)-\\rho}{\\theta}.$$\n\nThe factor $L(t)/H$ cancels from the first-order condition and remains in the budget. Integrating the Euler equation determines relative consumption across dates. The budget determines its initial level."
+      ],
+      "kind": [
+        "命题",
+        "Proposition"
+      ]
+    },
+    {
+      "id": "2-jump",
+      "title": [
+        "政策时点的边际衔接",
+        "Consumption at a policy change"
+      ],
+      "text": [
+        "若实施日已知，资产在该时点按 $a^+=\\Phi(a^-)$ 变换，则可作跨时点边际调配的家庭满足\n\n$$u'(C^-)=\\Phi'(a^-)\\,u'(C^+).$$\n\n预定的有限流量政策没有瞬时资产乘数，故 $C$ 连续，消费增长率可以改变。突发公告会改变未来预算和最优计划，因此公告日消费可跳。物质资本在无存量毁损的流量政策下连续。若 $c=C/A$，还需核对 $A$ 的水平是否连续。",
+        "Suppose an anticipated policy maps assets across the implementation date according to $a^+=\\Phi(a^-)$. A household that can reallocate resources at the margin across the date satisfies\n\n$$u'(C^-)=\\Phi'(a^-)\\,u'(C^+).$$\n\nA scheduled change in a finite flow has a unit instantaneous asset multiplier. Consumption is continuous, while its growth rate can change. An unexpected announcement changes future resources and the optimal plan, so consumption can jump at the announcement. Physical capital remains continuous under a flow policy without destruction of the capital stock. With $c=C/A$, continuity also depends on the level of $A$."
+      ],
+      "kind": [
+        "引理",
+        "Lemma"
+      ]
+    },
+    {
+      "id": "2-rck",
+      "title": [
+        "RCK 模型的相图与平衡增长",
+        "The RCK phase diagram and balanced growth"
+      ],
+      "text": [
+        "令 $D=n+g$、$B=\\rho+\\theta g$、$\\beta=B-D>0$，取 $A(t)=A_0e^{gt}$。以有效劳动计，$k=K/(AL)$、$c=C/A$、$y=f(k)$。折旧率为 $\\delta$，单位有效劳动政府购买为 $G$，家庭获得净回报 $r_{\\mathrm h}$。运动方程是\n\n$$\\dot k=f(k)-(D+\\delta)k-c-G,$$\n\n$$\\frac{\\dot c}{c}=\\frac{r_{\\mathrm h}-B}{\\theta}.$$\n\n无资本税时 $r_{\\mathrm h}=f'(k)-\\delta$。正消费区的 $\\dot c=0$ 曲线由 $r_{\\mathrm h}=B$ 确定，$\\dot k=0$ 曲线由 $c=f(k)-(D+\\delta)k-G$ 确定。稳态两式同时成立，原量按其各自的平衡增长率增长。零购买时的黄金律资本满足 $f'(k_{\\mathrm{GR}})=D+\\delta$。由于 $\\beta>0$ 和 $f''<0$，无税稳态 $k^*$ 小于 $k_{\\mathrm{GR}}$。本章 RCK 习题采用零折旧、零政府购买的基准，除非另有指定。",
+        "Let $D=n+g$, $B=\\rho+\\theta g$, and $\\beta=B-D>0$, with $A(t)=A_0e^{gt}$. Per unit of effective labor, $k=K/(AL)$, $c=C/A$, and $y=f(k)$. Write $\\delta$ for depreciation, $G$ for government purchases per unit of effective labor, and $r_{\\mathrm h}$ for the net return received by households. The equations of motion are\n\n$$\\dot k=f(k)-(D+\\delta)k-c-G,$$\n\n$$\\frac{\\dot c}{c}=\\frac{r_{\\mathrm h}-B}{\\theta}.$$\n\nWithout capital taxation, $r_{\\mathrm h}=f'(k)-\\delta$. At positive consumption the $\\dot c=0$ locus satisfies $r_{\\mathrm h}=B$, and the $\\dot k=0$ locus is $c=f(k)-(D+\\delta)k-G$. Both conditions hold at the steady state, where unscaled quantities follow their respective balanced growth rates. With zero purchases, golden-rule capital satisfies $f'(k_{\\mathrm{GR}})=D+\\delta$. Since $\\beta>0$ and $f''<0$, the untaxed steady-state capital $k^*$ is below $k_{\\mathrm{GR}}$. The RCK exercises use zero depreciation and government purchases unless specified."
+      ],
+      "kind": [
+        "命题",
+        "Proposition"
+      ]
+    },
+    {
+      "id": "2-saddle",
+      "title": [
+        "鞍路径、收敛速度与终端条件",
+        "The saddle path, convergence, and the terminal condition"
+      ],
+      "text": [
+        "无税、常量 $G$ 下的正稳态，按 $(k,c)$ 排列的 Jacobian 矩阵为\n\n$$J=\\begin{pmatrix} \\beta&-1\\\\ c^* f''(k^*)/\\theta&0 \\end{pmatrix}.$$\n\n行列式为负，故稳定根 $\\mu_-<0$ 与不稳定根 $\\mu_+>0$ 各一个。局部鞍路径斜率为 $m=\\beta-\\mu_-$，沿稳定支的局部衰减率为 $-\\mu_-$。$k(0)$ 已定，$c(0)$ 由可行性和终端条件选取。无税规划者问题的横截条件是\n\n$$\\lim_{t\\to\\infty}e^{-\\beta t}u'(c(t))k(t)=0.$$\n\n在凹生产和凹效用下，满足状态方程、内点 Euler 条件及横截条件的可行路径为最优，应用见 2.13。",
+        "With no tax, constant $G$, and a positive steady state, the Jacobian in the order $(k,c)$ is\n\n$$J=\\begin{pmatrix} \\beta&-1\\\\ c^* f''(k^*)/\\theta&0 \\end{pmatrix}.$$\n\nThe negative determinant yields one stable root $\\mu_-<0$ and one unstable root $\\mu_+>0$. The local saddle-path slope is $m=\\beta-\\mu_-$, and the local decay rate along it is $-\\mu_-$. Given $k(0)$, feasibility and the terminal condition select $c(0)$. The transversality condition of the untaxed planner's problem is\n\n$$\\lim_{t\\to\\infty}e^{-\\beta t}u'(c(t))k(t)=0.$$\n\nWith concave production and utility, a feasible path that satisfies the state equation, the interior Euler equation, and this condition is optimal. See 2.13."
+      ],
+      "kind": [
+        "定理",
+        "Theorem"
+      ]
+    },
+    {
+      "id": "2-diamond",
+      "title": [
+        "Diamond 两期家庭与资本映射",
+        "Diamond households and the capital map"
+      ],
+      "text": [
+        "$L_t$ 是第 $t$ 期出生人数，$L_{t+1}/L_t=1+n$，$A_{t+1}/A_t=1+g$。年轻时工作，按单位有效劳动得工资 $w_t=f(k_t)-k_tf'(k_t)$，个人工资为 $A_tw_t$。老年消费为 $R_{t+1}S_t$，其中 $S_t$ 是年轻时的储蓄，毛回报 $R_{t+1}=1-\\delta+f'(k_{t+1})$。若最优储蓄比例为 $s(R)$，则\n\n$$k_{t+1}=\\frac{s(R_{t+1})\\,w_t}{(1+n)(1+g)}.$$\n\n这来自 $K_{t+1}=L_tS_t$。对数偏好给出 $s=1/(2+\\rho)$，所以映射为显式函数。一般 CRRA 偏好下，回报依赖下一期资本，映射通常为隐式关系。",
+        "$L_t$ is the number born at $t$, with $L_{t+1}/L_t=1+n$ and $A_{t+1}/A_t=1+g$. A young worker earns $A_tw_t$, where $w_t=f(k_t)-k_tf'(k_t)$ is the wage per unit of effective labor. Old-age consumption is $R_{t+1}S_t$, where $S_t$ is saving when young and $R_{t+1}=1-\\delta+f'(k_{t+1})$ is the gross return. If $s(R)$ is the optimal fraction of wages saved, then\n\n$$k_{t+1}=\\frac{s(R_{t+1})\\,w_t}{(1+n)(1+g)}.$$\n\nThis follows from $K_{t+1}=L_tS_t$. With log utility, $s=1/(2+\\rho)$ and the map is explicit. With general CRRA preferences, the return depends on next period's capital and the map is typically implicit."
+      ],
+      "kind": [
+        "定义",
+        "Definition"
+      ]
+    },
+    {
+      "id": "2-discrete",
+      "title": [
+        "离散资本稀释与黄金律",
+        "Discrete capital dilution and the golden rule"
+      ],
+      "text": [
+        "令 $M=(1+n)(1+g)$。按有效劳动计的离散 Solow 资本映射为\n\n$$k_{t+1}=\\frac{(1-\\delta)k_t+sf(k_t)}{M}.$$\n\n正稳态资源条件给出 $c^*=f(k^*)-[M-1+\\delta]k^*$，故黄金律满足 $f'(k_{\\mathrm{GR}})=M-1+\\delta$。离散模型的局部乘数为资本映射在稳态处的导数。若乘数为 $0<q<1$，每期消除的偏差比例为 $1-q$，对数衰减率为 $-\\ln q$。",
+        "Let $M=(1+n)(1+g)$. The discrete-time Solow capital map per unit of effective labor is\n\n$$k_{t+1}=\\frac{(1-\\delta)k_t+sf(k_t)}{M}.$$\n\nAt a positive steady state, $c^*=f(k^*)-[M-1+\\delta]k^*$, so the golden rule satisfies $f'(k_{\\mathrm{GR}})=M-1+\\delta$. The local multiplier is the derivative of the capital map at the steady state. For a multiplier $0<q<1$, a fraction $1-q$ of the deviation is eliminated each period and the log decay rate is $-\\ln q$."
+      ],
+      "kind": [
+        "命题",
+        "Proposition"
+      ]
+    },
+    {
+      "id": "2-efficiency",
+      "title": [
+        "动态效率与代际转移",
+        "Dynamic efficiency and intergenerational transfers"
+      ],
+      "text": [
+        "动态效率要求不存在使每代都弱受益且至少一代严格受益的可行跨期重配。在 Diamond 的平衡增长比较中，资本黄金律要求资本的毛回报等于有效劳动的毛增长率。初始稳态若 $g=0$ 且 $r^*<n$，资本过度积累。现收现付的每份缴费下一期支付 $1+n$ 倍，完全积累的每份缴费下一期支付资本毛回报 $1+r_{t+1}$ 倍。政策对过渡世代的福利还取决于工资和退休时回报，详见 2.17。",
+        "Dynamic efficiency rules out a feasible reallocation across dates that weakly benefits every generation and strictly benefits at least one. In the balanced-growth comparison of the Diamond model, golden-rule capital equates the gross return on capital to the gross growth factor of effective labor. With $g=0$, an initial steady state with $r^*<n$ has excessive capital accumulation. A pay-as-you-go pension pays $1+n$ next period per unit contributed. A fully funded pension pays $1+r_{t+1}$. Welfare along the transition also depends on wages and retirement returns. See 2.17."
+      ],
+      "kind": [
+        "定义",
+        "Definition"
+      ]
+    },
+    {
+      "id": "2-money",
+      "title": [
+        "储存回报、货币回报与市场出清",
+        "Storage, money returns, and market clearing"
+      ],
+      "text": [
+        "禀赋模型中，每单位商品储存一期得到 $x$ 单位。若商品名义价格为 $P_t$，持币一期的商品毛回报为 $R_t=P_t/P_{t+1}$。第 $t$ 代年轻时花 $q_t$ 单位商品购币并储存 $S_t$，消费为 $(A-q_t-S_t,\\,xS_t+R_tq_t)$。储存和购币均可自由调整时，年轻人只持有较高回报的资产，相同回报允许混合。固定名义货币存量 $\\mathcal M$ 由年轻人接手，故 $L_tP_tq_t=\\mathcal M$。无限期环境允许有价值的货币，有限期环境的终端条件排除该配置，详见 2.19。",
+        "One unit of the good stored yields $x$ units in the next period. If $P_t$ is the nominal price of the good, the gross real return on money is $R_t=P_t/P_{t+1}$. A young agent who spends $q_t$ units of the good on money and stores $S_t$ consumes $(A-q_t-S_t,\\,xS_t+R_tq_t)$. When both positions can adjust freely, agents hold the asset with the higher return. Equal returns allow a mix. The young absorb the fixed nominal money stock $\\mathcal M$, so $L_tP_tq_t=\\mathcal M$. Valued money can arise over an infinite horizon. The terminal condition rules it out in the finite-horizon economy. See 2.19."
+      ],
+      "kind": [
+        "引理",
+        "Lemma"
+      ]
+    }
+  ],
+  "links": {
+    "1.1": [
+      "1-growth"
+    ],
+    "1.2": [
+      "1-growth"
+    ],
+    "1.3": [
+      "1-solow",
+      "1-bgp"
+    ],
+    "1.4": [
+      "1-bgp"
+    ],
+    "1.5": [
+      "1-solow",
+      "1-golden"
+    ],
+    "1.6": [
+      "1-bgp"
+    ],
+    "1.7": [
+      "1-elastic"
+    ],
+    "1.8": [
+      "1-factor",
+      "1-elastic",
+      "1-conv"
+    ],
+    "1.9": [
+      "1-factor",
+      "1-bgp"
+    ],
+    "1.10": [
+      "1-solow",
+      "1-factor"
+    ],
+    "1.11": [
+      "1-sigma",
+      "1-factor"
+    ],
+    "1.12": [
+      "1-bgp",
+      "1-golden"
+    ],
+    "1.13": [
+      "1-conv"
+    ],
+    "1.14": [
+      "1-embodied",
+      "1-elastic",
+      "1-conv",
+      "1-bgp"
+    ],
+    "1.15": [
+      "1-bgp",
+      "1-account"
+    ],
+    "1.16": [
+      "1-regression"
+    ],
+    "1.17": [
+      "1-resources"
+    ],
+    "2.1": [
+      "2-firm"
+    ],
+    "2.2": [
+      "2-pref"
+    ],
+    "2.3": [
+      "2-jump",
+      "2-pref"
+    ],
+    "2.4": [
+      "2-budget"
+    ],
+    "2.5": [
+      "2-budget",
+      "2-pref"
+    ],
+    "2.6": [
+      "2-rck",
+      "2-saddle"
+    ],
+    "2.7": [
+      "2-rck"
+    ],
+    "2.8": [
+      "2-rck",
+      "2-saddle"
+    ],
+    "2.9": [
+      "2-rck",
+      "2-saddle"
+    ],
+    "2.10": [
+      "2-rck",
+      "2-saddle"
+    ],
+    "2.11": [
+      "2-jump",
+      "2-rck"
+    ],
+    "2.12": [
+      "2-jump",
+      "2-saddle"
+    ],
+    "2.13": [
+      "2-rck",
+      "2-saddle"
+    ],
+    "2.14": [
+      "2-diamond"
+    ],
+    "2.15": [
+      "2-discrete"
+    ],
+    "2.16": [
+      "2-diamond"
+    ],
+    "2.17": [
+      "2-diamond",
+      "2-efficiency"
+    ],
+    "2.18": [
+      "2-efficiency",
+      "2-money"
+    ],
+    "2.19": [
+      "2-money"
+    ],
+    "2.20": [
+      "2-efficiency"
+    ],
+    "2.21": [
+      "2-pref",
+      "2-money"
+    ]
+  },
+  "coaching": {
+    "1.1": {
+      "a": [
+        "先对整个乘积取自然对数，利用正值条件拆开对数，再分别对时间求导。",
+        "Take the natural log of the entire product. Positivity lets you split the log before differentiating each term over time."
+      ],
+      "b": [
+        "想想把分母移回等式另一侧后，哪两个量的乘积等于分子。再把上一问的增长关系解回去。",
+        "Move the denominator across the equality. Which product gives the numerator? Solve the preceding growth relation for the desired rate."
+      ],
+      "c": [
+        "取对数后圈出所有常数。检查哪些项整体不随时间变，哪些只是乘在时变量前面的常数。",
+        "Circle the constants after taking logs. Which terms are entirely time invariant, and which constants multiply a time-varying quantity?"
+      ]
+    },
+    "1.2": {
+      "a": [
+        "先在时间轴上标两个转折点，区分瞬间变化与逐渐恢复。题面有没有规定恢复段一定是直线？",
+        "Mark both turning dates and distinguish an abrupt change from gradual recovery. Does the question require the recovery segment to be linear?"
+      ],
+      "b": [
+        "把第一张图看作 $\\ln X$ 的斜率。恢复段与原趋势之间少了多少面积？在 $t_2$ 之后，这个差额还会改变吗？",
+        "Read the first graph as the slope of $\\ln X$. How much area is lost during recovery relative to the original trend? Can that gap change after $t_2$?"
+      ]
+    },
+    "1.3": {
+      "a": [
+        "在同一资本水平上，把报废掉的资本单列出来。降低折旧率会影响哪条线的斜率？",
+        "At a fixed capital intensity, separate out the capital that wears out. Which schedule’s slope depends on depreciation?"
+      ],
+      "b": [
+        "从有效劳动的分母入手。技术进步更快时，要保持原来的资本密度不变，需要补充多少投资？",
+        "Start with the effective-labor denominator. How much investment is needed to keep capital intensity fixed when technology grows faster?"
+      ],
+      "c": [
+        "固定 $k$，对 $sk^\\alpha$ 中的指数求偏导。检查出现的对数项在哪里变号，再定位原稳态。",
+        "Hold $k$ fixed and differentiate $sk^\\alpha$ in the exponent. Locate the sign change in the resulting log term and then place the old steady state."
+      ],
+      "d": [
+        "沿用原有效劳动单位，在同一横坐标上逐点比较储蓄额，再检查持平投资的三个来源有没有变化。",
+        "Keep the original effective-labor units. Compare saving at each horizontal coordinate and check all three components of break-even investment."
+      ]
+    },
+    "1.4": {
+      "a": [
+        "先写单位有效劳动资本的分子与分母。劳动人数变化的瞬间，哪些量来不及调整？",
+        "Separate numerator and denominator in capital per effective worker. Which quantities are fixed at the instant employment changes?"
+      ],
+      "b": [
+        "用冲击后的资本密度定位经济。比较该点实际投资和持平投资，再通过生产函数判断产出运动方向。",
+        "Locate the economy at its post-shock capital intensity. Compare actual with break-even investment there and use production to infer the direction of output."
+      ],
+      "c": [
+        "把劳动人数的一次变化和此后的人口增速分开。重新列稳态条件，找出真正进入方程的人口变量。",
+        "Separate the one-time change in employment from subsequent population growth. Rewrite the steady-state condition and identify which demographic variable enters."
+      ]
+    },
+    "1.5": {
+      "a": [
+        "先令 $\\dot k=0$，只在正半轴约去资本的共同幂次。把所得资本依次代回生产函数与消费式。",
+        "Set $\\dot k=0$ and cancel the common power of capital only on the positive half-line. Substitute the resulting stock into production and consumption in turn."
+      ],
+      "b": [
+        "把储蓄改写为维持给定资本所需的投资，得到只含资本的消费函数。驻点还要用曲率核实。",
+        "Replace saving with the investment needed to maintain capital. Optimize the resulting consumption function in capital and check curvature at the stationary point."
+      ],
+      "c": [
+        "同一个黄金律资本既要满足消费最大化，又要能由储蓄维持。并列这两条等式，消去共同的资本幂次。",
+        "Golden-rule capital must maximize consumption and be maintained by saving. Write both equalities and eliminate the common power of capital."
+      ]
+    },
+    "1.6": {
+      "a": [
+        "人口增速改变时，先区分人口水平和斜率。把旧稳态代进新的资本运动方程，确定曲线从哪里起步。",
+        "Distinguish the population level from its slope when growth changes. Evaluate the new capital law at the old steady state to establish how the path begins."
+      ],
+      "b": [
+        "总产出由人口与人均产出两部分组成。把增速拆开，分别检查冲击当期和过渡结束时两项的贡献。",
+        "Decompose total output into population and output per worker. Compare their growth contributions on impact and at the end of the transition."
+      ]
+    },
+    "1.8": {
+      "a": [
+        "把投资份额的百分点变化换成相对原值的比例变化。用初始点的稳态弹性估算时，检查两者单位是否一致。",
+        "Convert the percentage-point change in the investment share into a change relative to its initial value. Match units before using the initial steady-state elasticity."
+      ],
+      "b": [
+        "储蓄率变动会同时影响产出水平和留给消费的比例。先对两项的乘积取对数，再加总各自的变化。",
+        "Saving affects both output and the fraction left for consumption. Take logs of their product before combining the two effects."
+      ],
+      "c": [
+        "先固定当期存量算出消费起点。求追平时间 $T$ 时，想想 $e^{-\\lambda T}$ 应对应哪两个稳态缺口之比。",
+        "Hold impact stocks fixed to find initial consumption. For the catch-up time $T$, which ratio of gaps from the new steady state should equal $e^{-\\lambda T}$?"
+      ]
+    },
+    "1.9": {
+      "a": [
+        "把生产函数写成有效劳动乘以集约产出。固定技术和资本后，劳动还会通过资本密度影响第二个因子。",
+        "Write production as effective labor times intensive output. With technology and capital fixed, labor also changes the second factor through capital intensity."
+      ],
+      "b": [
+        "先对总生产函数应用一次齐次函数的欧拉定理，再检查题目中的资本报酬已经扣除了哪笔成本。",
+        "Apply Euler’s theorem for homogeneous functions to aggregate production. Which cost has already been deducted from the stated capital return?"
+      ],
+      "c": [
+        "将两个要素价格和收入份额都写成技术与资本密度的函数。沿平衡增长路径，逐项判断哪些还随时间变动。",
+        "Write factor prices and income shares in terms of technology and capital intensity. Identify which terms still vary on a balanced path."
+      ],
+      "d": [
+        "先判断 $\\dot k$ 的符号。对两个价格公式求导，用凹性判方向。准备除以 $r$ 时还需要什么符号条件？",
+        "First sign $\\dot k$. Differentiate both price formulas and use concavity. What sign condition is needed before dividing by $r$?"
+      ]
+    },
+    "1.10": {
+      "a": [
+        "先把总量比值改写成单位有效劳动的比值。对数求导后，哪一项的符号需要劳动收入份额为正来保证？",
+        "Express the aggregate ratio in effective-labor units. After log differentiation, which sign requires a positive labor income share?"
+      ],
+      "b": [
+        "从总产出中扣掉劳动报酬，找出实际投资的来源。用边际产出递减判断资本增速偏离持平增速时能否持续。",
+        "Subtract labor income from output to identify actual investment. Use diminishing marginal product to check whether excess capital growth can persist."
+      ],
+      "c": [
+        "先由储蓄规则联系 $g_K$ 与 $r$。即使今天回报超过产出增速，资本继续深化后这个差距还能否维持？",
+        "Use the saving rule to connect $g_K$ and $r$. Even if the return exceeds output growth now, can the gap persist as capital deepens?"
+      ],
+      "d": [
+        "把净资本收入和净产出都除以总产出。利用总资本份额恒定，单独对资本产出比求导，留意折旧为零的情形。",
+        "Divide net capital income and net output by gross output. Use the constant gross capital share, differentiate in the capital-output ratio and check zero depreciation."
+      ]
+    },
+    "1.11": {
+      "a": [
+        "把净份额写成 $K/Y$ 与 $F_K$ 的函数。两者都随资本变，试用替代弹性消去生产函数的二阶导数。",
+        "Write the net share as a function of $K/Y$ and $F_K$. Both vary with capital. Use substitution elasticity to eliminate the second derivative of production."
+      ],
+      "b": [
+        "题目给的是净回报。先还原资本边际产出，核对净产出分母为正，再解上一问的严格不等式。",
+        "The given return is net. Recover the marginal product, check that net output is positive and solve the strict inequality from the previous part."
+      ]
+    },
+    "1.14": {
+      "a": [
+        "将资本还原为标准化资本乘以有效劳动。比较技术项两边的指数，确认运动方程中不再显含时间。",
+        "Restore capital as normalized capital times effective labor. Compare technology exponents on both sides to check that time drops out of the transformed law."
+      ],
+      "b": [
+        "先对 $\\bar J=J/A$ 用商法则，检查分母增长带来的扣减。最后从标准化变量恢复原存量时，逐层补回趋势。",
+        "Apply the quotient rule to $\\bar J=J/A$ and track dilution from the denominator. Undo each normalization when recovering the trend of the original stock."
+      ],
+      "c": [
+        "固定同一日期的技术和人口路径，先求标准化稳态产出。取对数后，找出乘在储蓄率对数前的系数。",
+        "Hold technology and population fixed at a common date. Find normalized steady output and read off the coefficient on log saving after taking logs."
+      ],
+      "d": [
+        "在正稳态附近对标准化资本的净积累函数作一阶展开。检查衰减速度和局部斜率的符号关系。",
+        "Expand net accumulation of normalized capital around the positive steady state. Check the sign relating the decay rate to the local slope."
+      ],
+      "e": [
+        "比较前要先说明两种模型匹配什么增长率。若长期人均产出增速相同，标准模型的技术参数应怎样选？",
+        "Specify which growth rates are being matched. How should technical progress in the standard model be chosen to match long-run output growth per worker?"
+      ]
+    },
+    "1.15": {
+      "a": [
+        "先对人均生产函数作增长核算，再代入平衡增长条件。将贡献换成比例时，检查被除的增长率是否为零。",
+        "Do the growth accounting in per-worker units before imposing balanced growth. Check for zero growth before converting contributions to shares."
+      ],
+      "b": [
+        "追踪技术进步多创造的产出如何转化为投资。思考核算中列为资本深化的部分，是由什么机制持续推动的。",
+        "Trace how extra output from technical progress becomes investment. What mechanism sustains the part recorded as capital deepening?"
+      ]
+    },
+    "1.16": {
+      "a": [
+        "初始测量误差在等式两边都出现。把真实初值换回观测初值，合并误差的系数后再代入 $b=-1$。",
+        "Initial measurement error enters both sides. Replace true initial income with its observed counterpart, collect the error terms and then set $b=-1$."
+      ],
+      "b": [
+        "只在期末收入中加入误差项。把总体斜率写成协方差与方差之比，检查哪一个协方差会受到影响。",
+        "Add noise only to terminal income. Write the population slope as covariance divided by variance and check which covariance term may change."
+      ]
+    },
+    "2.1": {
+      "a": [
+        "给定产量后，用 $k$ 表示两种投入。将产量从成本中提出，再检查单位成本导数的分子能否多次变号。",
+        "Express both inputs in terms of $k$ at given output. Factor output out of costs and check whether the numerator of the unit-cost derivative can change sign repeatedly."
+      ],
+      "b": [
+        "先算合并投入后的资本密度。若每家企业都用了同一个比例，求和后这个比例怎样变化？",
+        "Compute capital intensity after pooling inputs. If every firm used the same proportions, what happens to that ratio when inputs are summed?"
+      ]
+    },
+    "2.2": {
+      "a": [
+        "先用 $W-P_1C_1$ 表示第二期可支配财富。求导时，今天多买一单位会挤掉多少第二期消费？",
+        "Write $W-P_1C_1$ for the wealth left for period two. When differentiating, how much future consumption does an extra unit today displace?"
+      ],
+      "b": [
+        "从边际效用比恢复消费数量比，取对数后分别圈出相对价格项与只随时间偏好变动的项。",
+        "Recover the quantity ratio from the ratio of marginal utilities. Take logs and separate the relative price term from the term driven only by time preference."
+      ]
+    },
+    "2.3": {
+      "a": [
+        "让家庭在征收前少消费一单位。沿着这笔新增储蓄跨过征收日，算出它能换来多少征收后的消费。",
+        "Let the household consume one unit less just before confiscation. Trace that marginal saving across the date and calculate how much later consumption it buys."
+      ],
+      "b": [
+        "仍然追踪单户新增的一单位储蓄。计算征收额的边际变化时，严格使用题目中家庭对平均财富的看法。",
+        "Trace an extra unit saved by one household again. When differentiating its tax bill, use the specified treatment of average wealth by that household."
+      ]
+    },
+    "2.6": {
+      "a": [
+        "把资本不变时允许的消费写成产出减去持平投资。固定横坐标，直接比较变化前后的稀释项。",
+        "Write feasible consumption at stationary capital as output less break-even investment. Compare dilution at the same horizontal coordinate before and after the change."
+      ],
+      "b": [
+        "令单位有效劳动消费的增速为零，先问所需的边际产出怎样变，再用边际产出递减定位竖线。",
+        "Set consumption growth in effective-labor units to zero. Find the required change in marginal product and locate the vertical line using diminishing returns."
+      ],
+      "c": [
+        "固定冲击时的 $k$。设局部稳定支斜率为 $m$，从新稳态沿稳定支退回原资本时，高度变化能否抵消稳态消费的变化？",
+        "Hold impact $k$ fixed. Let $m$ be the local stable slope. Can the height change along the new branch back to initial capital offset the change in steady consumption?"
+      ],
+      "d": [
+        "先判断 $k$ 在冲击日能否跳跃，由此确定 $f'(k)$ 当期怎样变，再比较利率和技术增速的变化。",
+        "Can $k$ jump on impact? Infer what happens to $f'(k)$ immediately and compare changes in the interest rate and technical progress."
+      ],
+      "e": [
+        "在新稳态用消费 Euler 条件替换利率。把利率变化与直接减去技术增速的变化合在一起，再按曲率分类。",
+        "Replace the steady interest rate using the consumption Euler condition. Combine its response with the direct subtraction of growth and classify by curvature."
+      ],
+      "f": [
+        "稳态储蓄要弥补有效劳动增长。对储蓄率求全导数时，同时保留增长率的直接效应与稳态资本调整的效应。",
+        "Steady saving must cover effective-labor growth. Retain both the direct growth term and the induced change in steady capital in the total derivative."
+      ],
+      "g": [
+        "将幂函数的边际产出和平均产出写在一起。用稳态 Euler 条件消去共同的幂次，再对所得比值求导。",
+        "Write marginal and average products side by side. Use the steady Euler condition to eliminate their common power and differentiate the resulting ratio."
+      ]
+    },
+    "2.7": {
+      "a": [
+        "找出曲率参数在两条零线中的具体位置，分别检查技术进步为正和为零时，参数变动的作用是否相同。",
+        "Locate curvature in the two nullcline equations. Compare its role when technical progress is positive and when it is zero."
+      ],
+      "b": [
+        "题面只说生产函数下移。比较按比例缩小和整条曲线平移两种情形，它们对边际产出的影响是否相同？",
+        "The question specifies a downward shift in production. Compare a proportional reduction with a parallel shift. Do they affect marginal product equally?"
+      ],
+      "c": [
+        "把折旧在实物资源和家庭净回报中的作用分别写出。比较稳态消费时，别忘了资本本身也会调整。",
+        "Track depreciation separately in resources and the household’s net return. Allow steady capital itself to adjust when comparing consumption."
+      ]
+    },
+    "2.9": {
+      "a": [
+        "在正消费的稳态，先找能使消费增速为零的资本。检查指数为负时怎样把资本单独移到一边。",
+        "At a positive-consumption steady state, first find the capital stock giving zero consumption growth. Take care when isolating a variable with a negative exponent."
+      ],
+      "b": [
+        "把上一问的资本放回资源式，扣掉维持单位有效劳动资本所需的投资，再用稳态边际产出化简。",
+        "Insert steady capital into the resource equation, deduct break-even investment and use the steady marginal product to simplify."
+      ],
+      "c": [
+        "先用生产函数消去 $y$，再对两个比率取对数导数。比较消费和资本增速时，留意共同的产出资本比。",
+        "Eliminate $y$ using production and log-differentiate both ratios. Look for the common output-capital ratio when comparing consumption and capital growth."
+      ],
+      "d": [
+        "由 $\\dot x=0$ 确定比率，再解 $z$ 的线性方程。还原产出时，检查幂变换能否保留偏差的等比衰减。",
+        "Use $\\dot x=0$ to identify the ratio, then solve the linear equation for $z$. Does the power transformation back to output preserve exponential decay of the gap?"
+      ],
+      "e": [
+        "将两个比率还原为资本和消费，对所得路径求导。分开核对资源与 Euler 方程，以免仅验证了比率恒等式。",
+        "Recover capital and consumption from the ratios and differentiate the paths. Check the resource and Euler equations separately so the verification goes beyond ratio identities."
+      ]
+    },
+    "2.10": {
+      "a": [
+        "分别从家庭和整个经济的角度记账。总额返还会不会改变多存一单位所得的净收益？会不会消耗产品？",
+        "Keep separate accounts for the household and the economy. Does a lump-sum rebate alter the payoff to extra saving? Does it absorb goods?"
+      ],
+      "b": [
+        "在横坐标 $k_O^*$ 上找新鞍路径。若沿这条路径向新稳态移动，起点的 $\\dot k$ 应是什么符号？",
+        "Find the new saddle path at $k_O^*$. To move toward the new steady state along it, what sign must $\\dot k$ have at the starting point?"
+      ],
+      "c": [
+        "先排出新旧稳态资本和黄金律资本的次序。只需判断两个稳态之间可供消费的净产出如何随资本变化。",
+        "Order the two steady capital stocks and golden-rule capital. Determine how net output available for consumption varies between the two steady states."
+      ],
+      "d": [
+        "用持平投资改写储蓄率，再对稳态资本求导。比较跨国投资时，先说明谁征税、投资者收到哪一种回报。",
+        "Rewrite the saving rate using break-even investment and differentiate with respect to steady capital. For foreign investment specify who levies the tax and which return investors receive."
+      ],
+      "e": [
+        "从相同初始资本比较两条可行路径。若要到达消费更高的稳态，需要在哪些时期承担额外积累的代价？",
+        "Compare feasible paths from the same initial capital. In which periods would extra accumulation have to be financed to reach a steady state with higher consumption?"
+      ],
+      "f": [
+        "在资源式中写出政府实际买走的产品。比较新鞍路径和原消费高度时，要同时计入资源变化与稳态位置变化。",
+        "Enter the goods actually purchased by government in the resource equation. To compare impact consumption with its old level, account for both resource use and the moving steady state."
+      ]
+    },
+    "2.11": {
+      "a": [
+        "先分开写税后回报 $(1-\\tau)f'(k)$ 和全社会的资源式。总额返还分别影响哪一项？据此画零线与稳定支。",
+        "Write the after-tax return $(1-\\tau)f'(k)$ separately from aggregate resources. How does lump-sum rebating enter each? Use this to draw the loci and stable branch."
+      ],
+      "b": [
+        "把消费从 $t_1$ 前挪到 $t_1$ 后。缩短这段间隔时，有限的税率变化能否让累计毛回报与一保持距离？",
+        "Move consumption from just before $t_1$ to just after $t_1$. As this interval shrinks, can a finite tax change keep the cumulative gross return away from one?"
+      ],
+      "c": [
+        "公告后、实施前，家庭实际面对哪个税率？用它画出方向场，再把实施时必须接上的稳定支叠在同一图上。",
+        "Which tax rate actually applies between announcement and implementation? Draw that vector field and overlay the stable branch that the path must reach at implementation."
+      ],
+      "d": [
+        "初始资本已定。让 $c(0^+)$ 分别高于和低于原稳态消费，沿实施前的箭头走，排除接不上新稳定支的一侧。",
+        "Initial capital is fixed. Try $c(0^+)$ above and below old steady consumption, follow the pre-tax arrows and rule out the side that cannot meet the new stable branch."
+      ],
+      "e": [
+        "先在时间轴上标出公告与实施两个时点。分段读出两种变量的导数符号，再分别判断各点的水平和斜率是否连续。",
+        "Mark announcement and implementation separately. Read the sign of each derivative in every interval, then check continuity of levels and slopes at each date."
+      ]
+    },
+    "2.12": {
+      "a": [
+        "从 $t_1$ 撤税后的长期条件倒推。要找资本的谷底，沿税期轨迹判断 $\\dot k$ 在哪里变号。",
+        "Work backward from the long-run condition after repeal at $t_1$. To locate the trough in capital, follow the taxed path and find where $\\dot k$ changes sign."
+      ],
+      "b": [
+        "先在 $t_2$ 接上长期稳定支，倒推到 $t_1$ 后换回等待期方程。哪些日期有新消息，哪些只是执行原计划？",
+        "Join the long-run stable branch at $t_2$, work back to $t_1$ and switch to the waiting-period laws. Which dates bring news and which merely implement the plan?"
+      ]
+    },
+    "2.13": {
+      "a": [
+        "比较黄金律条件和消费不再增长的条件。用净产出曲线的凹性排出两处资本的大小，再选初始点所在的鞍路径分支。",
+        "Compare the golden-rule condition with zero consumption growth. Use concavity of net output to order the capital stocks and choose the appropriate saddle-path branch."
+      ],
+      "b": [
+        "先验算零线交点的消费是否可行。再用 $h(k)=\\bar G$ 找维持购买的边界，分别用可行性和横截条件筛选终点。",
+        "Check consumption feasibility at the nullcline intersection. Find the boundaries for sustaining purchases using $h(k)=\\bar G$ and test candidate endpoints for feasibility and transversality."
+      ]
+    },
+    "2.14": {
+      "a": [
+        "先写下一期总资本由哪一代的储蓄形成。保持当期每名青年的储蓄不变，看看要除以下一期多少劳动者。",
+        "Identify the cohort financing next period’s stock. Hold saving per young worker fixed and check how many next-period workers share it."
+      ],
+      "b": [
+        "资本密度给定时，用劳动边际产品表示工资。再追踪生产率变化怎样经工资和青年储蓄进入资本映射。",
+        "At given capital intensity, express wages as the marginal product of labor. Trace productivity through wages and young workers’ saving into the capital map."
+      ],
+      "c": [
+        "$\\alpha$ 同时进入工资系数和资本幂次。固定 $k_t$ 和计量单位，对映射取对数后再对份额求偏导。",
+        "The share $\\alpha$ enters both the wage coefficient and the power of capital. Hold $k_t$ and its units fixed, then differentiate the log map with respect to the share."
+      ]
+    },
+    "2.15": {
+      "a": [
+        "将总资本递推式两边都除以下一期有效劳动。把两个毛增长因子完整相乘，检查有没有遗漏交叉项。",
+        "Divide both sides of aggregate accumulation by next period’s effective labor. Multiply the two gross growth factors and check for a missing cross term."
+      ],
+      "b": [
+        "在同一图上画映射和四十五度线。凹性帮助判断交点数，单调性还要用来排除一步越过稳态。",
+        "Plot the map and the identity line. Use concavity to count intersections and monotonicity to rule out crossing the steady state in one step."
+      ],
+      "c": [
+        "用不动点条件把稳态消费中的储蓄率消去，再问多保持一单位资本需要牺牲多少当期产品。",
+        "Eliminate the saving rate from steady consumption using the fixed point. How much output must be set aside to maintain one more unit of capital?"
+      ],
+      "d": [
+        "代入幂函数后，先用正稳态条件化简映射在交点的斜率。区分每期剩余偏差的比例和连续复利口径的速度。",
+        "Insert the power function and simplify the slope at the positive fixed point. Distinguish the fraction of the gap left per period from a continuously compounded speed."
+      ]
+    },
+    "2.16": {
+      "a": [
+        "先把下一期净回报当作给定，求年轻人愿意存下的工资比例。再将净回报换回下一期资本的函数。",
+        "Take next period’s net return as given and derive the share of wages saved. Then express that return as a function of next period’s capital."
+      ],
+      "b": [
+        "取 $\\theta=1$，检查储蓄率中回报项的指数。比较两模型时，怎样将工资的储蓄比例换成产出的储蓄比例？",
+        "Set $\\theta=1$ and inspect the exponent on the return in the saving rate. How do you convert a wage saving share to an output saving share for the comparison?"
+      ]
+    },
+    "2.17": {
+      "a": [
+        "先把养老金按退休时的总回报折现，再由私人储蓄求资本映射。比较各代福利时，分别追踪缴费、工资和退休回报。",
+        "Discount pension benefits by the gross return at retirement, then derive the capital map from private saving. For each cohort track contributions, wages and retirement returns separately."
+      ],
+      "b": [
+        "把个人与政府持有的资产合在一起写两期预算。若要抵消强制缴费，私人储蓄是否还有足够的调整空间？",
+        "Combine privately and publicly held assets in both budgets. Does private saving have enough room to adjust if the worker wants to offset mandatory contributions?"
+      ]
+    },
+    "2.18": {
+      "a": [
+        "先问当期老人还能向青年承诺什么未来交付。再把青年储存的一单位分别记为当期成本和下期收益。",
+        "Ask what the current old can promise to deliver to the young in the future. Record each stored unit as a cost today and a benefit next period."
+      ],
+      "b": [
+        "计算人均值时按两代人数加权。检验帕累托改进时，试将部分储存转给当期老人，并单独核对初始老人。",
+        "Weight consumption by cohort sizes. To test for a Pareto improvement, try redirecting some storage to current retirees and check the initial old separately."
+      ]
+    },
+    "2.19": {
+      "a": [
+        "先固定青年用于养老的总支出，比较两种资产下一期能换回的商品。确定资产组合后再优化总支出。",
+        "Fix total retirement investment and compare the goods each asset delivers next period. Choose the portfolio first and then optimize total spending."
+      ],
+      "b": [
+        "从零储存出发，把每名青年买币的商品量换成货币需求。令总需求等于固定货币量，再核对个人是否愿意持有。",
+        "Start with zero storage. Convert each young worker’s goods expenditure into money demand. Equate total demand to the fixed stock and verify willingness to hold it."
+      ],
+      "c": [
+        "检查假设的价格路径下两种资产的回报。由逐期货币出清倒算人均购币量，并检查它是否超出养老支出。",
+        "Check asset returns under the proposed price path. Use money clearing to infer individual purchases each period and verify that they fit the retirement budget."
+      ],
+      "d": [
+        "设想今天买入货币的人明天要把它卖给谁。在有限期情形从最后一代的用途开始，逐期往前推。",
+        "Who would buy tomorrow from someone acquiring money today? In the finite economy, start with possible uses for the last generation and reason backward."
+      ]
+    },
+    "2.20": {
+      "a": [
+        "将储存项从现值预算中提出，用它的系数判断个人选择。若价格首次偏离，先扣掉当期老人已确定的商品需求。",
+        "Collect storage in the present-value budget and use its coefficient to infer individual choices. At the first price deviation, deduct the old cohort’s predetermined demand."
+      ],
+      "b": [
+        "用同一组日期价格给每期资源约束加权求和。逐项配对储存支出和次期收益，特别检查最后一代的预算。",
+        "Weight each period’s resources by the same dated prices and sum. Pair storage costs with subsequent receipts and check the final generation’s budget carefully."
+      ],
+      "c": [
+        "把直接转移给当期老人和储存到下一期并列。考虑哪种期限允许转移一直兑现，以及现值求和何时有效。",
+        "Compare a direct transfer to current retirees with storage for tomorrow. Which horizon permits the transfers to continue, and when is summing present values legitimate?"
+      ]
+    },
+    "2.21": {
+      "a": [
+        "以青年售出的商品量为决策变量，先写两期消费，再从一阶条件中分离回报的幂次。检查该幂次的符号。",
+        "Choose the goods sold by a young person. Write both consumptions, isolate the power of the return in the first-order condition and check the sign of that exponent."
+      ],
+      "b": [
+        "先算第零代用币能买回多少商品，再令它等于第一代的出售量。用上一问的单调性比较 $P_0/P_1$ 与 $P_1/P_2$。",
+        "Compute what the date-zero cohort can buy with money and equate it to sales by the date-one cohort. Use the preceding monotonicity to compare $P_0/P_1$ and $P_1/P_2$."
+      ],
+      "c": [
+        "把上一问的市场出清关系逐期推进。若回报有正极限，代回递推式检验，再用货币总量恢复价格。",
+        "Iterate market clearing. Test any positive limiting return in the recursion and use the fixed money supply to recover prices."
+      ],
+      "d": [
+        "先判断每次能成功出清时回报向哪边走。用初始回报给交易量构造逐期界，再与青年禀赋比较。",
+        "Determine how the return moves after each successful clearing step. Use the initial return to bound successive trades and compare them with the youth endowment."
+      ]
+    }
+  },
+  "traps": [
+    {
+      "id": "T01",
+      "topic": [
+        "资本弹性与交点",
+        "The exponent and the intersection"
+      ],
+      "ask": [
+        "索洛模型中 $f(k)=k^\\alpha$。固定 $s,n,g,\\delta$，将指数 $\\alpha$ 在区间 $(0,1)$ 内上调，会使所有正资本水平上的实际投资增加。",
+        "In the Solow model with $f(k)=k^\\alpha$, hold $s,n,g,\\delta$ fixed. Raising the exponent $\\alpha$ within $(0,1)$ increases actual investment at every positive capital stock."
+      ],
+      "truth": false,
+      "why": [
+        "对同一个 $k$ 求偏导，$\\partial(sk^\\alpha)/\\partial\\alpha=sk^\\alpha\\ln k$。取 $k=1/4$，把指数从 $1/2$ 提至 $3/4$，投资从 $s/2$ 降到 $s/(2\\sqrt2)$。曲线在 $k=1$ 相交，只有右侧上移。",
+        "At fixed $k$ the derivative is $\\partial(sk^\\alpha)/\\partial\\alpha=sk^\\alpha\\ln k$. At $k=1/4$, raising the exponent from $1/2$ to $3/4$ reduces investment from $s/2$ to $s/(2\\sqrt2)$. The curves cross at $k=1$ and only the part to the right moves up."
+      ],
+      "test": [
+        "若 $s/(n+g+\\delta)=1/2$，同样的指数变化使正稳态如何移动？若比值恰为 1 呢？",
+        "If $s/(n+g+\\delta)=1/2$, how does the positive steady state move under the same change? What if the ratio equals one?"
+      ],
+      "answer": [
+        "由 $k^*=[s/(n+g+\\delta)]^{1/(1-\\alpha)}$，幂次由 2 变为 4。比值为一半时，$k^*$ 从 $1/4$ 降至 $1/16$。比值为 1 时，两次都得到 $k^*=1$。",
+        "In $k^*=[s/(n+g+\\delta)]^{1/(1-\\alpha)}$ the exponent rises from two to four. With a ratio of one half, $k^*$ falls from $1/4$ to $1/16$. At a ratio of one, both choices give $k^*=1$."
+      ],
+      "ref": "1.3",
+      "card": "1-solow"
+    },
+    {
+      "id": "T02",
+      "topic": [
+        "储蓄与消费",
+        "Saving and consumption"
+      ],
+      "ask": [
+        "设 $f(k)=\\sqrt k$ 且 $n+g+\\delta=0.1$。只要新稳态产出更高，新稳态消费也会更高。",
+        "Let $f(k)=\\sqrt k$ and $n+g+\\delta=0.1$. A higher level of steady output always implies higher steady consumption."
+      ],
+      "truth": false,
+      "why": [
+        "正稳态满足 $s\\sqrt{k^*}=0.1k^*$，故 $y^*=10s$，$c^*=10s(1-s)$。将 $s$ 从 0.4 提至 0.7，产出从 4 增至 7，消费却从 2.4 降至 2.1。多出的产出不足以弥补留给消费的比例下降。",
+        "The positive steady state satisfies $s\\sqrt{k^*}=0.1k^*$, giving $y^*=10s$ and $c^*=10s(1-s)$. Raising $s$ from 0.4 to 0.7 increases output from 4 to 7 but lowers consumption from 2.4 to 2.1. The extra output cannot offset the smaller fraction consumed."
+      ],
+      "test": [
+        "从 $s=0.4$ 出发，另一个能维持原稳态消费的储蓄率是多少？哪个储蓄率使稳态消费最高？",
+        "Starting at $s=0.4$, which other saving rate preserves steady consumption? Which one maximizes it?"
+      ],
+      "answer": [
+        "解 $10s(1-s)=2.4$ 得 $s=0.4,0.6$。再令 $10(1-2s)=0$，因二阶导数为 $-20$，最大值在 $s=0.5$，此时 $c^*=2.5$。",
+        "Solving $10s(1-s)=2.4$ gives $s=0.4,0.6$. Set $10(1-2s)=0$. The second derivative is $-20$, so the maximum occurs at $s=0.5$, where $c^*=2.5$."
+      ],
+      "ref": "1.5",
+      "card": "1-golden"
+    },
+    {
+      "id": "T03",
+      "topic": [
+        "回报与净份额",
+        "Returns and the net share"
+      ],
+      "ask": [
+        "规模报酬不变，全部工资用于消费，资本总收入全部投资。若为 Cobb–Douglas 技术、$\\delta>0$ 且净产出为正，则在 $r>g_Y$ 的时段，资本净收入占净产出的份额下降。",
+        "With constant returns, all wages are consumed and all gross capital income is invested. Under Cobb–Douglas production with $\\delta>0$ and positive net output, the net capital share falls whenever $r>g_Y$."
+      ],
+      "truth": true,
+      "why": [
+        "由 $\\dot K=KF_K-\\delta K$ 得 $g_K=r$。因此 $z=K/Y$ 满足 $\\dot z/z=r-g_Y>0$。总资本份额为 $\\alpha$，净份额为 $\\eta_K=(\\alpha-\\delta z)/(1-\\delta z)$。其导数 $-\\delta(1-\\alpha)/(1-\\delta z)^2<0$，故资本产出比上升与净份额下降可以同时发生。",
+        "The law $\\dot K=KF_K-\\delta K$ gives $g_K=r$. Consequently $z=K/Y$ satisfies $\\dot z/z=r-g_Y>0$. The gross capital share is $\\alpha$ and the net share is $\\eta_K=(\\alpha-\\delta z)/(1-\\delta z)$. Its derivative is $-\\delta(1-\\alpha)/(1-\\delta z)^2<0$. Thus the capital-output ratio can rise while the net share falls."
+      ],
+      "test": [
+        "去掉折旧，再把工资中的一部分也用于储蓄。净份额和 $g_K=r$ 两个结论各自如何变化？",
+        "Remove depreciation and then save part of wages too. What changes for the net share and for the identity $g_K=r$?"
+      ],
+      "answer": [
+        "无折旧时净份额恒为 $\\alpha$。若再储蓄工资的比例 $p>0$，则 $\\dot K=KF_K+pwL$，故 $g_K=r+pwL/K$。正工资下，资本增速高于回报率。",
+        "Without depreciation the net share stays at $\\alpha$. If a fraction $p>0$ of wages is also saved, then $\\dot K=KF_K+pwL$, so $g_K=r+pwL/K$. Capital grows faster than its return when wages are positive."
+      ],
+      "ref": "1.10",
+      "card": "1-factor"
+    },
+    {
+      "id": "T04",
+      "topic": [
+        "同一误差进入两轴",
+        "One error on both axes"
+      ],
+      "ask": [
+        "设 $v_i-x_i^*=a+bx_i^*+\\varepsilon_i$，观测初值 $x_i=x_i^*+u_i$。三项 $x_i^*,u_i,\\varepsilon_i$ 两两不相关且方差有限，初值方差为正。若 $b=-1$，用 $v_i-x_i$ 对常数和 $x_i$ 回归，总体斜率仍为 $-1$。",
+        "Suppose $v_i-x_i^*=a+bx_i^*+\\varepsilon_i$ with observed initial income $x_i=x_i^*+u_i$. The three terms $x_i^*,u_i,\\varepsilon_i$ are pairwise uncorrelated with finite variances and positive initial variance. If $b=-1$, regressing $v_i-x_i$ on an intercept and $x_i$ still gives population slope $-1$."
+      ],
+      "truth": true,
+      "why": [
+        "代入真实初值，得 $v_i-x_i=a+bx_i+\\varepsilon_i-(1+b)u_i$。当 $b=-1$ 时，最后一项消失，剩余扰动与观测初值不相关。图上一个误差带来的位移是 $(u_i,-u_i)$，正好沿斜率为负一的直线。",
+        "Substituting for true initial income gives $v_i-x_i=a+bx_i+\\varepsilon_i-(1+b)u_i$. At $b=-1$ the last term vanishes and the remaining disturbance is uncorrelated with observed initial income. The displacement $(u_i,-u_i)$ lies along a line of slope minus one."
+      ],
+      "test": [
+        "若 $b=-0.4$，真实初值与初期误差方差相等，总体斜率是多少？",
+        "If $b=-0.4$ and the true initial value and its measurement error have equal variances, what is the population slope?"
+      ],
+      "answer": [
+        "观测初值的方差有一半来自误差。取两边与 $x_i$ 的协方差，再除以 $\\operatorname{Var}(x_i)$，得到 $b-(1+b)/2=-0.7$。",
+        "Error accounts for half the variance of the observed initial value. Take the covariance with $x_i$ and divide by $\\operatorname{Var}(x_i)$ to obtain $b-(1+b)/2=-0.7$."
+      ],
+      "ref": "1.16",
+      "card": "1-regression"
+    },
+    {
+      "id": "T05",
+      "topic": [
+        "财富税的计税基数",
+        "The wealth tax base"
+      ],
+      "ask": [
+        "连续时间下 $u'(C)=C^{-\\theta}$，$\\theta>0$，利率局部有界，选择为内点。只要提前公布一次性财富征收，征收当天消费就连续。",
+        "In continuous time let $u'(C)=C^{-\\theta}$ with $\\theta>0$, locally bounded interest rates and an interior optimum. Advance notice of a one-time wealth levy always makes consumption continuous on the collection date."
+      ],
+      "truth": false,
+      "why": [
+        "若征收本人财富的一半，多存 1 单位只能带过征收日半单位。跨过该时点的最优条件为 $C_-^{-\\theta}=\\tfrac12 C_+^{-\\theta}$，所以 $C_+/C_-=2^{-1/\\theta}<1$。公告消除了意外，却没有消除边际损失。",
+        "A levy on half of personal wealth leaves only half of each extra unit saved. The optimum across the date satisfies $C_-^{-\\theta}=\\tfrac12 C_+^{-\\theta}$, so $C_+/C_-=2^{-1/\\theta}<1$. Advance notice removes surprise but leaves the marginal loss intact."
+      ],
+      "test": [
+        "改征每户平均财富的一半，单户把平均数视为给定。若 $\\theta=2$，两种税制下的消费比各是多少？",
+        "Instead charge each household half of average wealth, taking the average as given. At $\\theta=2$, what is the consumption ratio under each scheme?"
+      ],
+      "answer": [
+        "按本人财富征收时为 $1/\\sqrt2$。按平均财富征收时，个人多存 1 单位可以全额带到征收日后，$u'(C_-)=u'(C_+)$，消费比为 1。税款金额相同也可能产生不同的边际激励。",
+        "The personal levy gives $1/\\sqrt2$. With the average levy, an extra unit saved survives in full, so $u'(C_-)=u'(C_+)$ and the ratio is one. Equal tax bills can imply different marginal incentives."
+      ],
+      "ref": "2.3",
+      "card": "2-jump"
+    },
+    {
+      "id": "T06",
+      "topic": [
+        "税率变动时的切线",
+        "Slopes on the tax date"
+      ],
+      "ask": [
+        "无折旧的 Ramsey 经济预告从 $t_1$ 起征收资本收益税 $0<\\tau<1$，收入全部按总额返还。若无其他冲击且消费为内点，则实施时 $\\dot k$ 连续，$\\dot c$ 可以跳变。",
+        "In a Ramsey economy without depreciation, a capital income tax beginning at $t_1$ is announced in advance at rate $0<\\tau<1$ with all proceeds rebated lump sum. With no other shocks and interior consumption, $\\dot k$ is continuous on implementation while $\\dot c$ can jump."
+      ],
+      "truth": true,
+      "why": [
+        "有限流量税在趋于零的时间内不没收离散财富，故 $c,k$ 连续。返还使资源式 $\\dot k=f(k)-(n+g)k-c$ 保持不变。Euler 方程中的私人回报却从 $f'(k)$ 降至 $(1-\\tau)f'(k)$，故 $\\dot c$ 的右极限减左极限为 $-\\tau f'(k)c/\\theta$。",
+        "A bounded flow tax removes no discrete wealth over a vanishing interval, so $c,k$ are continuous. Rebating the proceeds preserves $\\dot k=f(k)-(n+g)k-c$. The private return in the Euler equation falls from $f'(k)$ to $(1-\\tau)f'(k)$. The right limit of $\\dot c$ minus its left limit is $-\\tau f'(k)c/\\theta$."
+      ],
+      "test": [
+        "设 $\\tau=0.2$、$f'(k(t_1))=0.1$、$\\theta=2$。消费增长率的左右极限相差多少？这能否说明公告时消费也连续？",
+        "Let $\\tau=0.2$, $f'(k(t_1))=0.1$ and $\\theta=2$. How much does consumption growth change across implementation? Does this imply continuity at the announcement?"
+      ],
+      "answer": [
+        "增长率下降 $0.2\\times0.1/2=0.01$，即 1 个百分点。公告带来新信息，原消费计划需要重新选择。上述边际衔接只约束已知的实施日。",
+        "Growth falls by $0.2\\times0.1/2=0.01$, or one percentage point. The announcement brings new information and prompts replanning. The marginal matching argument applies to the anticipated implementation date only."
+      ],
+      "ref": "2.11",
+      "card": "2-jump"
+    },
+    {
+      "id": "T07",
+      "topic": [
+        "离散时间的稀释",
+        "Dilution in discrete time"
+      ],
+      "ask": [
+        "假设集约生产函数 $f$ 严格凹且存在内点黄金律。资本积累满足 $K_{t+1}=(1-\\delta)K_t+sY_t$，人口和技术的毛增长因子分别为 $1+n,1+g$。即使两者都按固定速率增长，离散时间的黄金律边际产出也包含交叉项 $ng$。",
+        "Assume a strictly concave intensive production function $f$ and an interior golden rule. Under $K_{t+1}=(1-\\delta)K_t+sY_t$, the gross growth factors of population and technology are $1+n,1+g$. Even when both grow at fixed rates, the discrete-time golden-rule marginal product includes the cross term $ng$."
+      ],
+      "truth": true,
+      "why": [
+        "保持 $k$ 不变需要总资本乘以 $(1+n)(1+g)$。减去保留下来的比例 $1-\\delta$，得持平投资系数 $n+g+ng+\\delta$。从 $f(k)$ 减去相应持平投资并对资本求导，最优条件就是 $f'(k_{\\mathrm{GR}})=n+g+ng+\\delta$。",
+        "Holding $k$ fixed requires multiplying aggregate capital by $(1+n)(1+g)$. Subtract the retained fraction $1-\\delta$ to get the break-even coefficient $n+g+ng+\\delta$. Deduct break-even investment from $f(k)$ and differentiate with respect to capital to obtain $f'(k_{\\mathrm{GR}})=n+g+ng+\\delta$."
+      ],
+      "test": [
+        "若 $n=0.1,g=0.2,\\delta=0.05$ 且 $f(k)=\\sqrt k$，漏掉交叉项会高估还是低估黄金律资本？",
+        "For $n=0.1,g=0.2,\\delta=0.05$ and $f(k)=\\sqrt k$, does dropping the cross term overstate or understate golden-rule capital?"
+      ],
+      "answer": [
+        "正确条件为 $1/(2\\sqrt k)=0.37$，解得 $k=1/0.74^2\\approx1.83$。漏项后得到 $1/0.70^2\\approx2.04$，高估了黄金律资本。",
+        "The correct equation is $1/(2\\sqrt k)=0.37$, giving $k=1/0.74^2\\approx1.83$. Omitting the cross term gives $1/0.70^2\\approx2.04$ and overstates golden-rule capital."
+      ],
+      "ref": "2.15",
+      "card": "2-discrete"
+    },
+    {
+      "id": "T08",
+      "topic": [
+        "强制储蓄的抵消",
+        "Offsetting mandatory saving"
+      ],
+      "ask": [
+        "两期 Diamond 模型取 $A=1$，效用为 $\\ln C_{1,t}+\\ln C_{2,t+1}/(1+\\rho)$。完全积累制按市场回报兑付。即使私人储蓄不得为负，提高缴费 $T$ 也总会被私人储蓄等额抵消。",
+        "In a two-period Diamond model take $A=1$ with utility $\\ln C_{1,t}+\\ln C_{2,t+1}/(1+\\rho)$. A funded pension pays the market return. Even if private saving must be nonnegative, an increase in contributions $T$ is always offset one for one."
+      ],
+      "truth": false,
+      "why": [
+        "退休收入取决于总储蓄 $S_t+T$。内点一阶条件给出 $S_t+T=w_t/(2+\\rho)$。私人储蓄非负还要求 $S_t+T\\ge T$。若 $w_t=3,\\rho=1,T=1.2$，目标总储蓄只有 1，抵消需要 $S_t=-0.2$，因而不可行。",
+        "Retirement income depends on total saving $S_t+T$. The interior condition gives $S_t+T=w_t/(2+\\rho)$. Nonnegative private saving also requires $S_t+T\\ge T$. For $w_t=3,\\rho=1,T=1.2$, desired total saving is only one. Full offset would require $S_t=-0.2$, which is infeasible."
+      ],
+      "test": [
+        "沿用上述工资和偏好，先将缴费从 0.4 提至 0.9，再提至 1.2。总储蓄分别是多少？",
+        "With those wages and preferences, raise the contribution from 0.4 to 0.9 and then to 1.2. What is total saving at each step?"
+      ],
+      "answer": [
+        "由严格凹性和下界，总储蓄为 $\\max\\{T,1\\}$，依次为 1、1、1.2。私人储蓄依次为 0.6、0.1、0。只有前一次调整完全抵消。",
+        "Strict concavity and the lower bound give total saving $\\max\\{T,1\\}$, hence 1, 1 and 1.2. Private saving is 0.6, 0.1 and 0. Only the first change is fully offset."
+      ],
+      "ref": "2.17",
+      "card": "2-diamond"
+    }
+  ]
+}

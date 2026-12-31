@@ -1,0 +1,104 @@
+/* Keep the figure, the time controls and the link back to the exercise together. */
+.labTop{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.labTrail{display:contents}
+.labTrail .crumb{white-space:nowrap}
+.labReturn{order:2}
+.labReturn .labBack{
+ display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+ min-height:38px;padding:7px 12px;border:1px solid #b6c6ef;border-radius:8px;
+ background:var(--pale);color:var(--blue);font-size:14px;font-weight:650
+}
+.labReturn .labBack:hover,.labReturn .labBack:focus-visible{background:var(--pale);border-color:var(--blue)}
+.midterm .labReturn .labBack{border-color:#acd6cf}
+.labReturn svg{width:18px;height:18px}
+.labTop .models{margin:0 auto 0 8px;padding:0;border:0;gap:6px}
+.labTop .labShort{display:none}
+.labTop+.labTitle{font-size:clamp(20px,2vw,25px);line-height:1.4;margin:19px 0 15px}
+#instrument{padding:0;border:0;background:transparent;min-width:0}
+#labSettings{background:#fff;border:1px solid #d3dff1;border-radius:9px;scroll-margin-top:calc(var(--host-top) + var(--head) + 6px)}
+#labSettings summary{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:43px;padding:7px 14px;list-style:none;font-size:14px}
+#labSettings summary::-webkit-details-marker{display:none}
+#labSettings summary b{color:var(--blue);flex-shrink:0}
+#labSettings summary:after{
+ content:'';width:7px;height:7px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);
+ transform:rotate(45deg);margin:-4px 3px 0 auto;flex-shrink:0
+}
+#labSettings[open] summary:after{transform:rotate(225deg);margin-top:4px}
+#labSummary{color:var(--dim);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#labSettings .controls{padding:10px 14px 12px;border-top:1px solid var(--line)}
+#labSettings select{background:white;color:var(--ink);border:1px solid #becce3;border-radius:6px}
+#labSettings .choice{min-height:32px;cursor:pointer}
+#labSettings .sliders input{width:100%;height:25px}
+#labSettings .slider span{flex-wrap:wrap;gap:0 6px}
+#labSettings .slider output{margin-left:auto}
+#labSettings .labActions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:8px}
+#labSettings [data-lab=reset]{background:transparent;color:var(--dim)}
+#labSettings [data-lab=collapse],#labLead [data-lab=best]{background:var(--blue);color:white}
+#labLead{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:9px 2px 3px;color:#375578;line-height:1.5}
+#labLead button{flex-shrink:0}
+#transport:not(:empty){padding:5px 0 3px}
+#transport .playstrip{border-radius:8px;gap:8px}
+#transport .playstrip input{height:28px}
+#transport #now{padding:0;background:none;gap:0 14px}
+#transport .landmarks{gap:6px;flex-wrap:wrap;margin:3px 0 0}
+#transport .landmarks button{min-height:33px;padding:4px 10px;border-radius:6px}
+#transport .landmarks button[aria-pressed=true]{background:var(--pale);color:var(--blue);font-weight:650}
+#livePlots .twin{margin-top:6px;gap:12px}
+#livePlots .twin>.chart{margin-top:0}
+#livePlots .chart svg[data-trace],#rdPick svg{cursor:crosshair;touch-action:manipulation}
+#labFoot .explain p{margin:0}
+#labFoot .explain p+p{margin-top:.6em}
+@media(min-width:1100px){
+ #transport:not(:empty){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px}
+ #transport #now{font-size:13px}
+ #transport .landmarks{grid-column:1/-1}
+}
+@media(max-width:1099px){
+ .labTop{display:block}
+ .labTrail{display:flex;justify-content:space-between;align-items:center;gap:10px}
+ .labTop .models{margin:10px 0 0}
+ #transport .playstrip{border-radius:8px 8px 0 0}
+ #transport #now{background:#f5f8fc;border-radius:0 0 8px 8px;padding:0 6px 5px}
+}
+@media(max-width:700px){
+ #main:has(.labTop){padding-top:10px}
+ .labTop{display:flex;gap:8px}
+ .labTrail{display:contents}
+ .labTrail .crumb{display:none}
+ .labReturn{order:-1}
+ .labTop .models{display:grid;margin:0;flex:1;grid-template-columns:auto auto auto auto;gap:3px;overflow:visible}
+ .labTop .models button{padding:5px 1px;min-height:36px;font-size:12px;letter-spacing:0}
+ .labTop .labShort{display:inline}
+ .labTop .labFull{display:none}
+ .labTop+.labTitle{font-size:18px;margin:12px 0 10px}
+ .labReturn .labBack{font-size:13px;min-height:36px;padding:5px 7px;gap:3px}
+ #labSettings summary{padding:7px 11px;gap:9px;font-size:13px;min-height:40px}
+ #labSettings .controls{padding:8px 10px}
+ #labSettings select{font-size:16px}
+ #labSettings .sliders{gap:5px 14px;align-items:end}
+ #labLead{margin:6px 2px 1px;font-size:12.5px}
+ #labLead button{max-width:44%}
+ #transport .playstrip{gap:5px;padding:4px}
+ #transport .playstrip input{width:0}
+ #transport .landmarks{gap:2px;justify-content:space-between;overflow:visible}
+ #transport .landmarks button{padding:3px 6px;min-height:32px;font-size:12.5px}
+ #transport #now{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;padding:1px 9px 5px;font-size:12px;line-height:1.45}
+ #transport #now span{white-space:normal;overflow-wrap:anywhere}
+ #livePlots .twin{gap:10px;margin-top:4px}
+ #livePlots .legend{gap:5px 11px;padding:4px 5px}
+ #livePlots .chart{padding:8px 3px}
+ #livePlots .chart h3{line-height:1.45;margin-bottom:3px}
+}
+@media(max-width:375px){
+ .labTop{gap:5px}
+ .labReturn .labBack{padding-inline:4px;font-size:12px}
+ #transport .landmarks button{font-size:12px;padding:3px 4px}
+ #transport .playstrip{gap:2px}
+}
+@media(max-height:500px){
+ #transport:not(:empty){position:static}
+}
+@media(min-width:366px) and (max-width:700px){
+ #transport #now{display:flex;justify-content:space-between;gap:1px 4px}
+ #transport #now span{white-space:nowrap}
+}

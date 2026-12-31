@@ -1,24 +1,54 @@
 'use strict'
 const $=s=>document.querySelector(s),dlg=$('#dialog'),main=$('#main')
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
-const Q=DB.questions,C=DB.cards,L=DB.lessons,all=[...Q,...C,...L],P=Object.create(null)
-all.forEach(x=>P[x.id]=x)
+const chapterNames=[['索洛增长','Solow growth'],['Ramsey 与世代交叠','Ramsey and OLG'],['内生增长','Endogenous growth'],['跨国收入差异','Income differences'],['实际经济周期','Real business cycles']]
 const nn=x=>String(x).padStart(2,'0')
-const code=x=>x.q?(/^\d/.test(x.id)?'Romer '+x.id:x.id):x.kind?'K'+nn(C.indexOf(x)+1):'M'+(L.indexOf(x)+1)
-const chapters=[['索洛增长','Solow growth'],['Ramsey 与世代交叠','Ramsey and OLG'],['内生增长','Endogenous growth'],['跨国收入差异','Income differences'],['实际经济周期','Real business cycles'],['动态规划加练','Dynamic programming']]
-const sections=[...studioIds,...extraIds,...routeIds,'atlas','matrix','traps','home','focus','methods','cards','saved','paper','plan','bank']
-const valid=id=>!!P[id]||sections.includes(id)||/^ch[1-6]$/.test(id)
+const code=x=>x.q?'Romer '+x.id:x.kind?'K'+nn(C.indexOf(x)+1):'M'+nn(L.indexOf(x)+1)
+const shared=['home','routeIndex','bank','plan','cards','atlas','saved','traps','paper','focus']
+const sections=[...studioIds,...extraIds,...finalRoutes,...midRoutes,...shared,...shared.map(id=>'mid-'+id),'matrix','methods','midterm','final']
+const known=Object.assign(Object.create(null),Object.fromEntries([DB,DB.midterm].flatMap(b=>[...b.questions,...b.cards,...b.lessons]).map(v=>[v.id,v])))
+const valid=id=>typeof id==='string'&&(!!known[id]||sections.includes(id)||/^ch[1-5]$/.test(id))
+const belongsMid=id=>/^(?:mid-|midterm$|midpath|ch[12]$|[12][.-])/.test(id)||extraIds.includes(id)||studioIds.slice(4).includes(id)
+let Q,C,L,P,all,book,chapters,nums,midterm=false,S,cur,stored=true,toastTimer,cardFilter='0',savedFilter='stars',pickedPlan=0,params=.18
 function normal(a){
- const ids=k=>Array.from(new Set((Array.isArray(a[k])?a[k]:[]).filter(x=>typeof x==='string'&&P[x]&&(k!=='paper'||P[x].q))))
+ const ids=k=>Array.from(new Set((Array.isArray(a[k])?a[k]:[]).filter(x=>typeof x==='string'&&known[x]&&(k!=='paper'||known[x].q))))
  const status={}
- Q.forEach(q=>{if(a.status&&['again','ok'].includes(a.status[q.id]))status[q.id]=a.status[q.id]})
- return {lang:+(a.lang===1),size:[16,18,20,22].includes(a.size)?a.size:18,last:valid(a.last)?a.last:'focus',stars:ids('stars'),paper:ids('paper'),status}
+ for(const q of [...DB.questions,...DB.midterm.questions])if(a.status&&['again','ok'].includes(a.status[q.id]))status[q.id]=a.status[q.id]
+ return {recent:[false,true].map((mid,i)=>{const q=a.recent?.[i];return typeof q==='string'&&known[q]?.q&&belongsMid(q)===mid?q:''}),lang:+(a.lang===1),size:[16,18,20,22].includes(a.size)?a.size:18,last:valid(a.last)?a.last:'focus',stars:ids('stars'),paper:ids('paper'),status}
 }
-let S=normal(port.load()),stored=true,cur,toastTimer,cardFilter='0',savedFilter='stars',pickedPlan=0,params=.18
+const state=normal(port.load())
+const partition=(data,mid)=>Object.fromEntries(['stars','paper'].map(k=>[k,data[k].filter(id=>belongsMid(id)===mid)]))
+const scoped=[partition(state,false),partition(state,true)]
+const packed=()=>({...state,paper:[...scoped[0].paper,...scoped[1].paper],stars:[...scoped[0].stars,...scoped[1].stars]})
+function remember(){
+ if(!S)return
+ scoped[+midterm]={stars:S.stars,paper:S.paper}
+ Object.assign(state,{lang:S.lang,size:S.size,last:S.last,status:S.status})
+}
+function selectTerm(mid){
+ if(S&&mid===midterm)return
+ remember()
+ midterm=mid
+ book=mid?DB.midterm:DB
+ Q=book.questions;C=book.cards;L=book.lessons;all=[...Q,...C,...L];P=Object.fromEntries(all.map(x=>[x.id,x]))
+ nums=mid?[1,2]:[3,4,5]
+ chapters=nums.map(i=>chapterNames[i-1])
+ tracks=mid?midTracks:finalTracks;routeIds=mid?midRoutes:finalRoutes
+ plans=mid?midPlans:finalPlans
+ S={...state,...scoped[+mid]}
+ cardFilter='0';pickedPlan=atlasPart=quizPart=0;via=-1;savedFilter='stars'
+ document.body.classList.toggle('midterm',mid)
+}
 const Z=(cn,en)=>S.lang?en:cn,txt=x=>x[S.lang],title=x=>esc(txt(x.title))
-const chap=x=>x.id.startsWith('B')?6:Number(x.id[0])
+const chap=x=>Number(x.id[0])
 const bucket=i=>Q.filter(q=>chap(q)===i)
-function persist(){stored=port.save(S)}
+const termName=()=>midterm?Z('期中','Midterm'):Z('期末','Final')
+const rangeName=()=>midterm?Z('第 1–2 章','Ch. 1–2'):Z('第 3–5 章','Ch. 3–5')
+const localId=id=>midterm&&shared.includes(id)?'mid-'+id:id
+const firstLab=()=>midterm?'solowLab':'lab'
+const moveTo=port.go.bind(port)
+port.go=id=>moveTo(localId(id))
+function persist(){remember();stored=port.save(packed())}
 function toast(t){const n=$('#toast');n.textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.textContent='',2450)}
 function icon(name){
  const d={home:'M3 11L12 3L21 11M5 10V21H10V15H14V21H19V10',search:'M17 17L22 22 M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10',star:'M12 3L15 9L22 10L17 15L18 22L12 18L6 22L7 15L2 10L9 9Z',paper:'M5 3H15L19 7V21H5ZM14 3V8H19M8 12H16M8 16H14',next:'M9 5L16 12L9 19',back:'M15 5L8 12L15 19',close:'M5 5L19 19M5 19L19 5',cards:'M3 7H18V21H3ZM6 3H22V17M7 12H14M7 16H11',book:'M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20ZM12 6V21',method:'M4 5H20M4 19H20M7 12H17M12 9V15',lab:'M3 3V21H21M4 18Q7 5 20 5M4 18L20 3',focus:'M4 5H8V9H4ZM4 15H8V19H4ZM12 7H21M12 17H21',up:'M5 15L12 8L19 15',down:'M5 9L12 16L19 9',check:'M4 13L10 19L21 5',plan:'M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M9 15L11 17L15 13',menu:'M3 6H21M3 12H21M3 18H21'}
@@ -70,64 +100,91 @@ function pop(t,body){
 function fold(name,inside,extra=''){return '<details class="fold '+extra+'"><summary>'+name+'</summary><div class="inside">'+inside+'</div></details>'}
 const status=id=>S.status[id]==='ok'?Z('已掌握','Done'):S.status[id]==='again'?Z('再看','Review'):''
 const star=x=>act('star',icon('star')+Z(S.stars.includes(x.id)?'已收藏':'收藏',S.stars.includes(x.id)?'Saved':'Save'),S.stars.includes(x.id)?'btn active':'btn',x.id)
-const pick=x=>act('pick',S.paper.includes(x.id)?Z('移出试卷','Remove'):Z('加入组卷','Add to paper'),S.paper.includes(x.id)?'btn active':'btn',x.id)
+const pick=x=>act('pick',S.paper.includes(x.id)?Z('移出组卷','Remove'):Z('加入组卷','Add to paper'),S.paper.includes(x.id)?'btn active':'btn',x.id)
 function row(x){
  const c=x.q?x.id:code(x)
  return jump(x.id,'<span>'+c+'</span><strong>'+title(x)+'</strong><span class="note">'+(S.stars.includes(x.id)?'★ ':'')+status(x.id)+'</span>'+icon('next'),'row')
 }
 const rows=arr=>'<div class="rows">'+arr.map(row).join('')+'</div>'
-const navNames=()=>[['home','home',Z('复习首页','Overview')],['bank','book',Z('习题','Practice')],['cards','cards',Z('知识卡','Cards')],['saved','star',Z('收藏','Saved')],['paper','paper',Z('组卷','Paper')+(S.paper.length?' '+S.paper.length:'')]]
+function switcher(){
+ return '<nav class="scopeSwitch" aria-label="'+Z('考试范围','Exam scope')+'">'+[false,true].map((m,i)=>act('scope','<strong>'+(m?Z('期中','Midterm'):Z('期末','Final'))+'</strong><span>'+(m?Z('第 1–2 章','Ch. 1–2'):Z('第 3–5 章','Ch. 3–5'))+'</span>',m===midterm?'current':'',i).replace('<button','<button aria-pressed="'+(m===midterm)+'"')).join('')+'</nav>'
+}
+const paperLabel=()=>Z('组卷','Paper')+(S.paper.length?' '+S.paper.length:'')
+const navNames=()=>[['home','home',Z('首页','Home')],['bank','book',Z('习题','Practice')],[firstLab(),'lab',Z('互动图','Labs')],['cards','cards',Z('知识卡','Cards')],['paper','paper',paperLabel()]]
 function logoBar(){
- $('#mast').innerHTML='<div class="top">'+jump('home',logo+'<b>'+Z('高级宏观经济学','Macro Study')+'</b><small>'+Z('期末复习手册','Final review')+'</small>','brand')+act('search',icon('search')+'<span class="desktop">'+Z('搜索题号或考点','Find a topic')+'</span><span class="desktop">/</span>','tool wideSearch','',Z('搜索','Search'))+act('language',Z('EN','中文'),'tool')+act('settings','Aa','tool','',Z('阅读设置','Settings'))+ib('outline','menu',Z('目录','Contents'))+'</div>'
- const menu=[['focus','高频考点','Topics'],['cards','知识卡','Cards'],['bank','课后题','Exercises'],['lab','互动实验','Labs'],['atlas','图解','Figures'],['traps','易错点','Quiz'],['methods','Bellman','Bellman'],['plan','复习计划','Plan']]
- $('#mast .brand').insertAdjacentHTML('afterend','<nav class="mainmenu">'+menu.map(r=>jump(r[0],r[1+S.lang],(r[0]===cur||r[0]==='lab'&&studioIds.includes(cur)||r[0]==='bank'&&P[cur]?.q||r[0]==='focus'&&routeIds.includes(cur))?'current':'')).join('')+'</nav>'+jump('paper',icon('paper')+Z('组卷','Paper'),'paperTop'))
- const x=P[cur],tab=x?.q||cur.startsWith('ch')?'bank':x?.kind?'cards':cur
+ const compact=!!P[cur]||studioIds.includes(cur)||extraIds.includes(cur)
+ document.body.classList.toggle('readingPage',compact)
+ const scopeMenu=compact?act('rangeMenu',termName()+' '+(midterm?'1–2':'3–5')+Z(' 章','')+icon('next'),'rangeMenu','',termName()+' '+rangeName()+Z('，切换范围',', change scope')):''
+ $('#mast').innerHTML='<div class="top">'+jump('home',logo+'<b>'+Z('高级宏观经济学','Macro Study')+'</b><small>'+Z('Romer · 复习手册','Romer · Review')+'</small>','brand')+switcher()+scopeMenu+'<div class="topTools">'+act('search',icon('search')+'<span class="desktop">'+Z('搜题号或概念','Search')+'</span>','tool wideSearch','',Z('搜索','Search'))+act('language',Z('EN','中文'),'tool')+act('settings','Aa','tool','',Z('阅读设置','Settings'))+ib('outline','menu',Z('目录','Contents'))+jump('paper',icon('paper')+paperLabel(),'paperTop')+'</div></div>'
+ $('#mast .brand').setAttribute('aria-label',Z('复习首页','Review home'))
+ const x=P[cur],tab=x?.q||cur.startsWith('ch')?'bank':x?.kind?'cards':studioIds.includes(cur)?firstLab():['home','focus'].includes(cur)?'home':cur
  $('#dock').innerHTML=navNames().map(([i,k,t])=>jump(i,icon(k)+t,tab===i?'active':'')).join('')
  $('#side').innerHTML=sidebar()
+ for(const el of document.querySelectorAll('#dock .active,#side .slim.active'))el.setAttribute('aria-current','page')
+ for(const el of document.querySelectorAll('.paperTop,#dock [data-id=paper]'))el.setAttribute('aria-label',Z('组卷，已选 '+S.paper.length+' 题','Paper, '+S.paper.length+' selected'))
  const hit=$('#side .slim.active')
  if(hit)$('#side').scrollTop=Math.max(0,hit.offsetTop-290)
 }
 function sidebar(){
- const linkRow=([i,k,t])=>jump(i,icon(k)+t,'nav'+(cur===i?' active':''))
- let a=act('search',icon('search')+Z('搜索题号、概念或公式','Search the guide'),'sideFind')+linkRow(navNames()[0])+[['focus','focus',Z('高频考点与路线','Topic routes')],['plan','plan',Z('复习计划','Study plan')],['methods','method',Z('Bellman 方法','Bellman method')],['lab','lab',Z('互动实验','Model labs')],['atlas','cards',Z('图解目录','Figure index')],['traps','book',Z('易错点','Self-test')]].map(linkRow).join('')
- a+='<div class="group">'+Z('按章练习','Chapters')+'</div>'
+ const linkRow=([i,k,t])=>jump(i,icon(k)+t,'nav'+(cur===i||i==='home'&&cur==='focus'||i===firstLab()&&studioIds.includes(cur)||i==='routeIndex'&&routeIds.includes(cur)?' active':''))
+ let a='<div class="scopeNote">'+termName()+' · '+rangeName()+'</div>'+linkRow(['home','home',Z('复习首页','Overview')])+linkRow(['routeIndex','focus',Z('专题路线','Study routes')])+linkRow(['plan','plan',Z('限时计划','Timed practice')])
+ a+='<div class="group">'+Z('按章练习','Practice')+'</div>'
  chapters.forEach((name,j)=>{
-  const i=j+1,items=bucket(i),here=cur==='ch'+i||P[cur]?.q&&chap(P[cur])===i
-  a+=jump('ch'+i,'<span class="num">'+(i===6?'B':nn(i))+'</span>'+txt(name)+'<small>'+items.length+'</small>','nav'+(here?' active':''))
+  const i=nums[j],items=bucket(i),here=cur==='ch'+i||P[cur]?.q&&chap(P[cur])===i
+  a+=jump('ch'+i,'<span class="num">'+nn(i)+'</span>'+txt(name)+'<small>'+items.length+'</small>','nav'+(here?' active':''))
   if(here)a+=items.map(x=>jump(x.id,'<b>'+x.id+'</b>'+title(x),'nav slim'+(cur===x.id?' active':''))).join('')
  })
+ a+='<div class="group">'+Z('查阅与巩固','Explore')+'</div>'+[[firstLab(),'lab',Z('互动图','Model labs')],['atlas','cards',Z('图解库','Figures')],...(!midterm?[['methods','method',Z('Bellman 方法','Bellman method')]]:[]),['cards','cards',Z('知识卡','Cards')],['traps','book',Z('易错点自测','Self-test')],['saved','star',Z('收藏与复习','Saved')]].map(linkRow).join('')
  const n=Q.filter(x=>S.status[x.id]==='ok').length
- return a+'<div class="divider"></div>'+navNames().slice(2).map(linkRow).join('')+'<div class="progress">'+Z('已掌握 ','Mastered ')+n+' / '+Q.length+'<div class="track"><i style="width:'+n/Q.length*100+'%"></i></div></div>'
+ return a+'<div class="progress">'+Z('已掌握 ','Mastered ')+n+' / '+Q.length+'<div class="track"><i style="width:'+n/Q.length*100+'%"></i></div></div>'
 }
 function head(t,d){return '<h1>'+t+'</h1><p class="lead">'+d+'</p>'}
 function chapterPage(i){
  const items=bucket(i)
- return '<div class="headbar">'+jump('bank',Z('全部习题','Problem bank'),'crumb')+'　/　'+(i===6?Z('原创题','Original'):Z('第 '+i+' 章','Chapter '+i))+'</div>'+head(txt(chapters[i-1]),i===6?Z('四道原创题，从递推、借贷约束练到知识外部性和人力资本。','Four original drills on recursion, constraints, spillovers and skills.'):Z('Romer 第五版，按教材题号排列。先独立完成，再展开思路和作答。','Romer, fifth edition, in book order. Try each problem before opening the solution.'))+'<div class="line">'+act('filterCards',Z('本章知识卡','Concept cards'),'btn',i===6?5:i)+act('sample',Z('随机练一题','Random question'),'btn',i)+act('whole',Z('整章加入组卷','Add chapter'),'btn',i)+'</div>'+rows(items)
+ return '<div class="headbar">'+jump('bank',Z('全部习题','Problem bank'),'crumb')+'　/　'+Z('第 '+i+' 章','Chapter '+i)+'</div>'+head(txt(chapterNames[i-1]),Z('Romer 第五版，按教材题号排列。先独立完成，再展开思路和作答。','Romer, fifth edition, in book order. Try each problem before opening the solution.'))+'<div class="line">'+act('filterCards',Z('本章知识卡','Concept cards'),'btn',i)+act('sample',Z('随机练一题','Random question'),'btn',i)+act('whole',Z('整章加入组卷','Add chapter'),'btn',i)+'</div>'+rows(items)
 }
-const routes=[
- ['稳态与黄金律','Steady states and the golden rule','1.5 1.9 1.12 1.13','先统一分母，再比较净边际产出与稀释率。','Normalize first. Compare the net marginal product with dilution.'],
- ['Ramsey 冲击与 OLG','Ramsey shocks and OLG','2.8 2.10 2.12 2.17','标出公告和实施时点，再决定哪些变量可以跳。','Mark announcement and implementation dates before allowing jumps.'],
- ['研发与外部性','R&D and spillovers','3.5 3.6 3.10 3.12','区分增长率与增长率的变化，最后比较私人回报和社会回报。','Separate growth rates from their derivatives and compare private and social returns.'],
- ['人力资本与收入差异','Skills and income differences','4.1 4.5 4.6 4.11','先解两条资本积累方程，再讨论回归能识别什么。','Solve the accumulation laws before interpreting regressions.'],
- ['实际经济周期','Real business cycles','5.4 5.8 5.11 5.15','先核对收入和回报的时点，再取条件期望。','Date income and returns before taking conditional expectations.']
-]
-function routePanel(i){const r=routes[i];return '<div class="box"><h3 style="margin:0 0 4px">'+txt(r)+'</h3><div class="muted">'+r[3+S.lang]+'</div>'+group(r[2])+'</div>'}
+let previewRD,previewIndex
+function rdPreview(){
+ if(!previewRD){
+  previewRD=rdSolve(rdField(regimes[4]),[.1,.001])
+  previewIndex=previewRD.events[0][1]
+ }
+ const {pts,events}=previewRD,q=pts[previewIndex]
+ const B=plane([0,6],[0,4],'g_A','d g_K / d g_A',{h:229,xt:6})
+ let g=B.fn(()=>.8,gray,0,6,'4 3',1.3)+B.trace(pts.map(p=>[p.a,p.m]),cobalt,2.7)
+ for(const [,j] of events)g+=B.pin(pts[j].a,pts[j].m,sea)
+ g+=marker(B,Math.min(6,q.a))+B.pin(q.a,q.m,orange,5)
+ return svg(B.g+g,Z('研发增长率轨迹的切线斜率','Tangent slope along the research path'),B.w,B.h)+'<div class="muted">'+mathText('g_A = '+num(q.a,4)+'　 g_K = '+num(q.k,4))+'　'+Z('斜率','Slope')+' = '+num(q.m,4)+'</div>'
+}
+function chapterDeck(){
+ const descriptions=midterm?[['增长核算、黄金律与收敛','Growth accounting, the golden rule and convergence'],['最优路径、政策与代际效率','Optimal paths, policy and generational efficiency']]:[['研发相图、专利与外部性','R&D dynamics, patents and spillovers'],['人力资本、双资本与收敛','Skills, two-capital dynamics and convergence'],['冲击响应、Bellman 与线性化','Shocks, Bellman equations and linearization']]
+ return '<div class="chapterDeck">'+chapters.map((name,j)=>{
+  const i=nums[j],items=bucket(i),done=items.filter(x=>S.status[x.id]==='ok').length
+  return jump('ch'+i,'<div class="deckNumber"><span>'+Z('第 '+i+' 章','Chapter '+i)+'</span><small>'+items.length+Z(' 题',' exercises')+'</small></div><strong>'+txt(name)+'</strong><div class="deckSub">'+txt(descriptions[j])+'</div><div class="deckFoot"><span>'+Z('已掌握 ','Done ')+done+' / '+items.length+'</span>'+icon('next')+'</div><span class="track"><i style="width:'+100*done/items.length+'%"></i></span>','chapterCard')
+ }).join('')+'</div>'
+}
 function home(){
- return '<div class="hero"><div><div class="edition">Romer · Advanced Macroeconomics</div><h1>'+Z('储蓄增加后，消费何时恢复？','When does consumption recover?')+'</h1><p class="lead">'+Z('把储蓄率从 15% 调到另一个水平，比较消费与原路径。取 α = 1/3，n + g + δ = 6%。','Change saving from 15% and compare consumption to its old path. Use α = 1/3 and n + g + δ = 6%.')+'</p><div class="line">'+jump('1.8',Z('推导这条路径','Derive the path'),'primary')+jump('solowLab',Z('索洛实验','Solow lab'),'btn')+jump('lab',Z('相图实验','Phase lab'),'btn')+'</div></div><div class="plotbox"><div id="solow">'+solow(params)+'</div><label><b>'+Z('储蓄率','Saving')+' <output id="sv">'+Math.round(params*100)+'%</output></b><input type="range" id="saving" min="10" max="40" value="'+Math.round(params*100)+'"></label></div></div>'+
- '<div class="line">'+jump('bank',Z('81 道教材题','81 exercises'),'btn')+jump('cards',Z('50 张知识卡','50 cards'),'btn')+jump('focus',Z('考点对照','Exam topics'),'btn')+jump('plan',Z('复习计划','Study plan'),'btn')+'</div>'+
- '<h2>'+Z('动态规划怎么入手','Learn dynamic programming')+'</h2>'+rows([...L,P['5.11']])+'<h2>'+Z('五章主线','Five study routes')+'</h2>'+routes.map((r,i)=>routePanel(i)).join('')+'<p class="muted foot">'+Z('参考 David Romer《高级宏观经济学》第五版第 1–5 章。题意重述，按教材编号排列。B1–B4 是补充练习。','Based on David Romer, Advanced Macroeconomics, 5th ed., chapters 1–5. Prompts are restated in book order. B1–B4 are additional exercises.')+'</p>'
+ const next=P[state.recent[+midterm]]||Q.find(x=>S.status[x.id]!=='ok')||Q[0]
+ const lab=midterm?'solowLab':'lab'
+ const feature=midterm?Z('储蓄率提高后，消费多久能恢复？','When does consumption recover?'):Z('增长率都在升，斜率也会一直升吗？','Both growth rates rise. Must the slope rise too?')
+ const desc=midterm?Z('把新储蓄率与原来的 15% 对比，沿时间轴寻找消费恢复到原路径的时点。','Compare the new saving rate with 15% and find when consumption returns to trend.'):Z('拖动图下方的滑块，看同一条研发轨迹上的斜率怎样转向。虚线是斜率的极限 0.8。','Drag the slider to see two turns in the slope along a single R&D trajectory. The dashed line is the limit, 0.8.')
+ const chart=midterm?'<div id="homeChart">'+solow(params)+'</div><label class="homeSlider">'+Z('储蓄率','Saving')+' <output id="sv">'+Math.round(params*100)+'%</output><input type="range" id="saving" min="10" max="40" value="'+Math.round(params*100)+'"></label>':'<div id="homeChart">'+rdPreview()+'</div><div class="homeSlider">'+act('turn',Z('斜率极大','Max slope'),'chip',previewRD.events[0][1])+'<input id="rdPreview" aria-label="'+Z('沿轨迹移动','Follow the path')+'" type="range" min="0" max="'+(previewRD.pts.length-1)+'" value="'+previewIndex+'">'+act('turn',Z('斜率极小','Min slope'),'chip',previewRD.events[1][1])+'</div>'
+ return '<div class="welcome"><div><div class="eyebrow">ROMER　 /　 '+Z('第五版','FIFTH EDITION')+'</div><h1>'+termName()+Z('复习',' review')+'</h1><p>'+rangeName()+'　·　'+Q.length+Z(' 道习题',' exercises')+'　·　'+C.length+Z(' 张知识卡',' cards')+'</p></div>'+jump(next.id,(state.recent[+midterm]?Z('继续练习 ','Resume '):Z('开始练习 ','Start '))+next.id+icon('next'),'primary')+'</div>'+
+ chapterDeck()+'<div class="quick">'+jump('routeIndex',icon('focus')+Z('专题路线','Study routes'),'minor')+jump('plan',icon('plan')+Z('限时计划','Timed practice'),'minor')+jump('traps',icon('check')+Z('易错自测','Self-test'),'minor')+'</div>'+
+ '<div class="homeGrid"><section class="previewCard"><div class="intro"><div class="eyebrow">'+Z('读图练习','GRAPH EXERCISE')+'　  /　  '+(midterm?'1.8':'3.6')+'</div><h2>'+feature+'</h2><p>'+desc+'</p>'+jump(lab,Z('打开互动图','Open interactive graph')+icon('next'),'minor')+'</div><div class="plotbox">'+chart+'</div></section>'+
+ '<section class="homeNote"><div class="eyebrow">'+(midterm?'RAMSEY':'BELLMAN')+'</div><h2>'+(midterm?Z('公告和实施有何不同？','News or implementation?'):Z('用递推法解 5.11','Recursion for 5.11'))+'</h2><p>'+(midterm?Z('分开写等待期与征税期的资源约束。再用相图找资本触底的时点。','Separate the waiting and tax regimes. Locate the capital trough in the phase plane.'):Z('先写状态和控制，再匹配价值函数系数。最后用两个一阶条件核对储蓄和劳动选择。','List states and controls, match the value coefficients, then check the saving and labor conditions.'))+'</p>'+jump(midterm?'midpath04':'path07',Z('查看解题路线','View guided route')+icon('next'),'minor')+'</section></div>'
 }
 function bank(){
- return head(Z('按章练习','Practice by chapter'),Z('Romer 第五版前五章共 81 题，另有 4 道动态规划练习。','All 81 exercises in Romer’s first five chapters plus four original drills.'))+'<div class="rows">'+chapters.map((t,i)=>jump('ch'+(i+1),'<span>'+(i===5?'B':nn(i+1))+'</span><strong>'+txt(t)+'</strong><small>'+bucket(i+1).length+'</small>'+icon('next'),'row')).join('')+'</div><h2>'+Z('选一种练法','Study tools')+'</h2><div class="line">'+jump('methods',Z('Bellman 方法','Bellman method'))+jump('focus',Z('考点对照','Topic guide'))+jump('lab',Z('相图实验','Phase lab'))+jump('plan',Z('复习计划','Plan'))+'</div>'
+ return head(Z('按章练习','Practice by chapter'),termName()+' · '+rangeName()+' · '+Q.length+Z(' 题，按 Romer 第五版原题号排列。',' exercises in textbook order.'))+chapterDeck()+'<h2>'+Z('本范围全部习题','All exercises')+'</h2>'+rows(Q)
 }
 function tabs(op,names,current){return '<div class="tabs">'+names.map((s,i)=>act(op,s,Number(current)===i?'active':'',i)).join('')+'</div>'}
-function cardPage(){return head(Z('知识卡','Concept cards'),Z('按章查条件和公式。每张卡下方都有相关题目。','Look up conditions and formulas. Each card links to exercises.'))+tabs('filterCards',[Z('全部','All'),...chapters.slice(0,5).map((t,i)=>Z('第 '+(i+1)+' 章','Ch. '+(i+1)))],cardFilter)+rows(C.filter(x=>cardFilter==='0'||x.id[0]===cardFilter))}
+function cardPage(){return head(Z('知识卡','Concept cards'),Z('按章查条件和公式。每张卡下方都有相关题目。','Look up conditions and formulas. Each card links to exercises.'))+tabs('cardTab',[Z('全部','All'),...nums.map(i=>Z('第 '+i+' 章','Ch. '+i))],cardFilter==='0'?0:nums.indexOf(+cardFilter)+1)+rows(C.filter(x=>cardFilter==='0'||x.id[0]===cardFilter))}
 function knowledge(x){
- const isCard=!!x.kind,list=isCard?C:L,refs=isCard?Q.filter(q=>DB.links[q.id].includes(x.id)):x.related.map(k=>P[k])
+ const isCard=!!x.kind,list=isCard?C:L,refs=isCard?Q.filter(q=>book.links[q.id].includes(x.id)):x.related.map(k=>P[k])
  return '<div class="sheet"><div class="around">'+jump(isCard?'cards':'methods',code(x)+'　'+(isCard?txt(x.kind):Z('方法专题','Method')),'crumb')+star(x)+'</div><h1>'+title(x)+'</h1><div class="rich">'+rich(txt(x.text),true,true)+'</div>'+expLink(x.id)+'<div class="context"><h3>'+Z('对应练习与延伸','Related reading and practice')+'</h3>'+rows(refs)+'</div></div>'+pager(list,x)
 }
 function methods(){
- return head(Z('用 Bellman 方程解题','Solving with Bellman equations'),Z('先做 B1，用两种方法求同一个政策函数。再回到第 5.11 题，加入劳动选择和随机技术。','Start with B1 and recover one policy two ways. Then add labor choice and technology shocks in 5.11.'))+rows(L)+'<h2>'+Z('递推与约束','Recursion and constraints')+'</h2>'+rows(bucket(6))+'<h2>'+Z('回到教材','Back to Romer')+'</h2>'+rows('2.2 2.5 2.9 2.16 2.17 3.10 5.8 5.9 5.11 5.12'.split(' ').map(k=>P[k]))
+ return head(Z('用 Bellman 方程解题','Solving with Bellman equations'),Z('先列状态和控制，写出递推式，再用包络条件验证最优政策。第 5.11 题把这三步用于随机技术与劳动选择。','List states and controls, write the recursion and use the envelope condition to verify the policy. Apply these steps in 5.11.'))+rows(L)+'<div class="line">'+jump('5.11',Z('从 5.11 开始','Start at 5.11'),'primary')+expLink('5.11')+'</div><h2>'+Z('相关习题','Related problems')+'</h2>'+rows(['5.12','5.13','3.10'].map(k=>P[k]))
 }
 function pager(list,x){
  const i=list.indexOf(x),a=list[i-1],b=list[i+1]
@@ -136,52 +193,40 @@ function pager(list,x){
 function solutionBody(x){
  return '<h3 class="stage">'+Z('思路','Approach')+'</h3>'+rich(txt(x.hint))+'<h3 class="stage">'+Z('作答','Solution')+'</h3>'+rich(txt(x.a))+graphs(x.id)
 }
+let origin=null
+function labReturn(target){
+ const id=origin?.id||target
+ return jump(id,icon('back')+(origin?Z('返回原题 ','Back to '):Z('查看习题 ','Exercise '))+id,'minor labBack')
+}
 function problem(x){
- const id=x.id,n=chap(x),cs=DB.links[id]
+ const id=x.id,n=chap(x),cs=book.links[id]
  const cards=cs.map(k=>act('peek',title(P[k]),'minor',k)).join('')
- return '<div class="colLayout problemBody"><div><section class="sheet"><div class="around">'+jump('ch'+n,txt(chapters[n-1])+'　/　'+code(x),'crumb')+'<div class="line" style="margin:0">'+star(x)+pick(x)+'</div></div><h1>'+title(x)+'</h1><div class="rich question">'+rich(txt(x.q),false,true)+'</div><div class="context"><div class="muted">'+Z('查条件与公式','Review a definition')+'</div><div class="line">'+cards+'</div></div>'+
+ return '<div class="colLayout problemBody"><div><section class="sheet"><div class="around">'+jump('ch'+n,txt(chapterNames[n-1])+'　/　'+code(x),'crumb')+'<div class="line" style="margin:0">'+star(x)+pick(x)+'</div></div><h1>'+title(x)+'</h1><div class="rich question">'+rich(txt(x.q),false,true)+'</div>'+
+ '<div class="solveActions">'+
  fold(Z('先看思路','Show approach'),renderHints(x),'idea')+
- fold(Z('作答与推导','Worked solution'),splitAnswer(x)+'<div class="figureNav"><b>'+Z('图解','Figures')+' · '+graphCount(id)+'</b>'+act('diagrams',Z('逐图放大','View gallery'),'chip',id)+expLink(id)+'</div>'+graphs(id),'answer')+
- '<div class="mark line">'+act('again',Z('还要再看','Review later'),S.status[id]==='again'?'btn wrong':'btn',id)+act('ok',icon('check')+Z('已掌握','Mastered'),S.status[id]==='ok'?'btn grade':'btn',id)+jump('paper',Z('组卷','Paper')+' ('+S.paper.length+')','minor')+'</div></section>'+
- pager(Q,x)+'</div><div class="rail"><h3>'+Z('同一方法还可以用在哪','Related practice')+'</h3>'+rows(related(x))+
+ fold(book.coaching[id]?Z('逐问作答与推导','Step-by-step solution'):Z('作答与推导','Worked solution'),splitAnswer(x)+'<div class="figureNav"><b>'+Z('图解','Figures')+' · '+graphCount(id)+'</b>'+act('diagrams',Z('逐图放大','View gallery'),'chip',id)+'</div>'+graphs(id),'answer')+
+ '<div class="readingLinks">'+expLink(id)+'</div></div><div class="context"><div class="muted">'+Z('参考','Reference')+'</div><div class="line">'+(id==='5.11'?jump('methods',Z('Bellman 方法','Bellman method'),'minor'):'')+cards+'</div></div>'+
+ '<div class="mark line">'+pick(x)+act('again',Z('还要再看','Review later'),S.status[id]==='again'?'btn wrong':'btn',id)+act('ok',icon('check')+Z('已掌握','Mastered'),S.status[id]==='ok'?'btn grade':'btn',id)+'</div></section>'+
+ pager(Q,x)+'</div><div class="rail"><h3>'+Z('相似习题','Related practice')+'</h3>'+rows(related(x))+
  (tracksOf(id).length?'<h3>'+Z('对应路线','Study routes')+'</h3>'+tracksOf(id).map(routeLink).join(''):'')+
- '<h3>'+Z('读图练习','Explore')+'</h3>'+expLink(id)+jump('atlas',Z('图解目录','Figures'),'nav')+quiz().map((q,i)=>q.ref===id?act('openTrap',txt(q.topic),'minor',i):'').join('')+'</div></div>'
+ quiz().map((q,i)=>q.ref===id?act('openTrap',Z('自测 · ','Quiz · ')+txt(q.topic),'minor',i):'').join('')+'</div></div>'
 }
-const topics=[
- ['跨期最优','Intertemporal choice','1234 2 4 2 1 13 4','bellman B1 B4 5.8 5.11','定状态与控制，写约束、Euler 方程和终值条件。','Identify states and controls, then derive Euler and check the terminal condition.'],
- ['知识生产与外部性','R&D and spillovers','- 1 3 3 4 1 -','3.2 3.5 3.6 3.12 B3','比较私人和社会边际产出，区分水平、增长率与斜率。','Distinguish private and social products, levels, growth rates and slopes.'],
- ['人力资本','Human capital','3 2 - - 2 - 3','4.1 4.5 4.6 4.9 B4','先确定技能如何生产，再决定用哪个量去趋势。','Identify the skill technology before choosing a trend.'],
- ['政策与税收','Fiscal policy','2 1 - - 5 - 2','2.10 2.11 2.12 5.15','税收返还看私人回报，政府购买还会改变资源约束。','Rebated taxes affect private returns. Purchases also absorb resources.'],
- ['稳态与收敛','Steady states','1 2 12 1 2 1 13','1.5 1.9 1.12 1.13 2.8 4.5','先令标准化变量不再变化，再做局部线性化。','Set normalized changes to zero, then linearize locally.'],
- ['随机冲击','Shocks','- 3 4 - 5 3 4','5.3 5.8 5.9 5.14 5.15','固定其他创新，用条件期望求响应，核对资本的时点。','Hold other innovations fixed. Use conditional expectations and date capital correctly.'],
- ['指定递推法','Bellman prompt','34 - - - - - -','bellman B4 5.11','区分试卷明确指定递推法的题，以及可以选用递推法的题。','Distinguish a required recursion from an optional way to solve a problem.']
+let plans
+const finalPlans=[
+ ['45 分钟','45 min',[[12,'3.5'],[13,'4.6'],[20,'5.11']]],
+ ['2 小时','2 hours',[[20,'3.6'],[15,'3.12'],[18,'4.5'],[12,'4.11'],[15,'5.8'],[25,'5.11'],[15,'5.15']]],
+ ['4 小时','4 hours',[[15,'3.3'],[25,'3.6'],[20,'3.10'],[20,'3.12'],[20,'4.5'],[20,'4.6'],[15,'4.11'],[15,'4.12'],[20,'5.8'],[30,'5.11'],[20,'5.12'],[20,'5.15']]]
 ]
-function focusPage(){
- const names='ABCDEFG'.split('')
- const gridline=topics.map((r,i)=>{
-  const v=r[2].split(' ')
-  return act('topic',txt(r),'',i)+v.map(t=>'<span class="'+(t==='-'?'blank':'hit')+'">'+(t==='-'?'·':t==='1234'?'1–4':t.split('').join(','))+'</span>').join('')
- })
- return head(Z('七组考点对照','Topic coverage'),Z('将六份练习资料中的七组期末题记为 A–G，仅统计能直接核对且与前五章有关的设问。','Six documents contain seven papers, labeled A–G. Only directly identifiable prompts relevant to chapters 1–5 are marked.'))+
- '<div class="box"><p class="muted">'+Z('格内是卷内大题号。点左侧考点看对应练习。圆点表示未标记。','Numbers are question positions. Select a topic for practice. A dot means unmarked.')+'</p><div class="matrix"><span></span>'+names.map(n=>'<span>'+n+'</span>').join('')+gridline.join('')+'</div></div>'+
- '<p class="lead">'+Z('同一题可以有多个考点。每组对同一考点只计一次，覆盖数不代表考试概率。','A prompt can cover several topics. Each paper counts once per topic. Coverage is descriptive only.')+'</p>'+
- topics.map((r,i)=>'<div class="box" id="topic'+i+'"><div class="around"><h3>'+txt(r)+'</h3><span class="pill">'+r[2].split(' ').filter(v=>v!=='-').length+' / 7</span></div><p class="muted">'+r[4+S.lang]+'</p>'+routeLink(i)+group(r[3])+'</div>').join('')
-}
-const plans=[
- ['45 分钟','45 min',[['8','1.5'],['9','2.10'],['8','3.5'],['8','4.6'],['12','5.11']]],
- ['2 小时','2 hours',[['12','1.12'],['16','2.12'],['14','2.17'],['20','3.6'],['15','4.5'],['12','B1'],['16','5.8'],['15','5.15']]],
- ['4 小时','4 hours',[['15','1.8'],['15','1.11'],['20','2.9'],['18','2.12'],['17','2.17'],['25','3.6'],['20','3.12'],['20','4.5'],['15','4.11'],['15','B4'],['20','5.8'],['25','5.11'],['15','5.15']]]
+const midPlans=[
+ ['45 分钟','45 min',[[10,'1.5'],[10,'1.12'],[15,'2.10'],[10,'2.17']]],
+ ['2 小时','2 hours',[[15,'1.5'],[15,'1.8'],[15,'1.12'],[15,'2.8'],[20,'2.10'],[20,'2.12'],[20,'2.17']]],
+ ['4 小时','4 hours',[[15,'1.3'],[15,'1.5'],[20,'1.8'],[15,'1.11'],[20,'1.12'],[15,'1.15'],[20,'2.8'],[20,'2.9'],[20,'2.10'],[20,'2.11'],[20,'2.12'],[20,'2.17'],[20,'2.19']]]
 ]
 function plan(){
  const a=plans[pickedPlan][2]
- return head(Z('按时间复习','Timed practice'),Z('建议用纸笔作答。每题先写约束与条件，再核对推导。计时只含练习，不含休息。','Work on paper. Write the constraints and assumptions before checking the derivation. Times exclude breaks.'))+tabs('plan',plans.map(txt),pickedPlan)+
+ return head(termName()+Z('限时计划',' timed practice'),rangeName()+' · '+Z('建议用纸笔作答。每题先写约束与条件，再核对推导。计时只含练习，不含休息。','Work on paper. Write the constraints and assumptions before checking the derivation. Times exclude breaks.'))+tabs('plan',plans.map(txt),pickedPlan)+
  '<div class="rows">'+a.map(([t,id])=>jump(id,'<span>'+id+'</span><strong>'+title(P[id])+'</strong><span class="note">'+status(id)+'</span><small>'+t+Z(' 分',' min')+'</small>'+icon('next'),'row')).join('')+'</div><div class="line">'+act('addplan',Z('加入这组题','Add this set'),'primary')+jump('paper',Z('打开组卷','Open paper'),'btn')+'</div>'+
- '<h2>'+Z('合上答案自测','Quick recall')+'</h2>'+[
- ['稳态资本越多，消费一定越高吗？','Does more steady capital always raise consumption?','若边际产出低于持平投资线的斜率，继续积累会降低稳态消费。','When the marginal product falls short of break-even investment per unit, steady consumption falls.','1.5'],
- ['为什么税率在实施日改变，消费却可以连续？','Why can consumption be continuous at a tax change?','已知的流量税改变瞬时回报。若无资产没收，跨过这一瞬间没有离散财富损失，左右边际效用衔接。','A known flow tax changes the return. Without confiscation, wealth has no discrete loss across that instant, so marginal utilities match.','2.11'],
- ['零线之间都向右上走，斜率是否固定？','Does northeast motion imply constant slope?','它只确定两个导数的符号。斜率取决于两者的比值，还要用运动方程求极限。','It fixes both signs. The slope is their ratio and its limit requires the laws of motion.','3.6'],
- ['为什么包络条件里没有最优储蓄的导数？','Why is the derivative of optimal saving absent from the envelope?','在可微内点最优解处，这个导数乘以对储蓄的一阶导，后者为零。边界要另查约束。','At a differentiable interior optimum it multiplies the zero saving FOC. Check constraints at a boundary.','B1']
- ].map(a=>fold(txt(a),'<p class="lead">'+a[2+S.lang]+'</p>'+link(a[4]))).join('')
+ jump('traps',Z('练完后做易错点自测','Follow up with a self-test'),'minor')
 }
 function saved(){
  const arr=savedFilter==='stars'?S.stars.map(i=>P[i]):Q.filter(q=>S.status[q.id]===savedFilter)
@@ -190,39 +235,51 @@ function saved(){
 }
 function sheetBody(solved){return S.paper.map((id,i)=>'<article class="sheetPage"><h2>Q'+nn(i+1)+'　'+code(P[id])+'</h2>'+(solved?solutionBody(P[id]):rich(txt(P[id].q)))+'</article>').join('')}
 function paper(){
- return head(Z('自选练习卷','Build a paper'),Z('逐题加入或按章随机补题。抽取时自动跳过已选题。','Add individual exercises or sample by chapter. Selected items are skipped.'))+
- '<div class="box"><div class="line"><select id="pool" aria-label="'+Z('选择题库','Question pool')+'"><option value="0">'+Z('全题库','All questions')+'</option>'+chapters.map((t,i)=>'<option value="'+(i+1)+'">'+txt(t)+'</option>').join('')+'</select><select id="count" aria-label="'+Z('抽题数量','Count')+'">'+[1,3,5,8,10].map(n=>'<option '+(n===3?'selected':'')+' value="'+n+'">'+n+Z(' 题','')+'</option>').join('')+'</select>'+act('random',Z('随机加入','Draw'),'primary')+'</div><div class="line">'+jump('bank',Z('按章选题','Browse'))+jump('saved',Z('从收藏选','From saved'))+jump('plan',Z('按计划选','Use a plan'))+'</div></div>'+
+ return head(termName()+Z('自选练习卷',' practice paper'),rangeName()+' · '+Z('逐题加入或按章随机补题。抽取时自动跳过已选题。','Add individual exercises or sample by chapter. Selected items are skipped.'))+
+ '<div class="box"><div class="line"><select id="pool" aria-label="'+Z('选择题库','Question pool')+'"><option value="0">'+termName()+' · '+rangeName()+'</option>'+chapters.map((t,i)=>'<option value="'+nums[i]+'">'+txt(t)+'</option>').join('')+'</select><select id="count" aria-label="'+Z('抽题数量','Count')+'">'+[1,3,5,8,10].map(n=>'<option '+(n===3?'selected':'')+' value="'+n+'">'+n+Z(' 题','')+'</option>').join('')+'</select>'+act('random',Z('随机加入','Draw'),'primary')+'</div><div class="line">'+jump('bank',Z('按章选题','Browse'))+jump('saved',Z('从收藏选','From saved'))+jump('plan',Z('按计划选','Use a plan'))+'</div></div>'+
  '<h2>'+Z('已选 ','Selected ')+S.paper.length+Z(' 题','')+'</h2>'+(S.paper.length?'<div class="box"><div class="line">'+act('exportQ',port.sheet(false),'primary')+act('exportA',port.sheet(true),'primary')+'</div><div class="line">'+act('previewQ',Z('预览试题','Preview questions'))+act('previewA',Z('预览解析','Preview answers'))+act('clear',Z('清空','Clear'),'minor')+'</div>'+
  S.paper.map((id,i)=>'<div class="order">'+jump(id,'<b>'+id+'</b>　'+title(P[id]),'item')+(i?ib('up','up',Z('上移','Move up'),id):'')+(i<S.paper.length-1?ib('down','down',Z('下移','Move down'),id):'')+ib('pick','close',Z('移除','Remove'),id)+'</div>').join('')+'</div>':'<p class="muted">'+Z('选题后可分别预览和导出试题与解析。','Select questions to preview and save problems and solutions separately.')+'</p>')
 }
 function search(){
- pop(Z('搜索题号、术语与公式','Search the guide'),'<input id="query" type="search" autocomplete="off" placeholder="'+Z('试试 5.11、黄金律、Euler','Try 5.11, Solow or Euler')+'"><div id="results"></div>')
+ pop(termName()+Z(' · 搜索',' · Search'),'<input id="query" type="search" autocomplete="off" placeholder="'+(midterm?Z('试试 1.8、黄金律、Euler','Try 1.8, Solow or Euler'):Z('试试 3.6、5.11、Bellman','Try 3.6, 5.11 or Bellman'))+'"><div id="results"></div>')
  const q=$('#query')
  function list(){
   const term=q.value.trim().toLowerCase(),hit=(s)=>s.toLowerCase().includes(term)
   const rank=x=>[x.id,code(x)].some(v=>v.toLowerCase()===term)?0:hit(x.id+' '+code(x))?1:hit(x.title.join(' '))?2:hit(JSON.stringify(x))?3:4
-  const arr=term?all.map(x=>[x,rank(x)]).filter(e=>e[1]!==4).sort((a,b)=>a[1]-b[1]).map(e=>e[0]):[...L,P['5.11'],P['3.6'],P['2.12'],P['1.5']]
+  const arr=term?all.map(x=>[x,rank(x)]).filter(e=>e[1]!==4).sort((a,b)=>a[1]-b[1]).map(e=>e[0]):[...L,P['5.11'],P['3.6'],P['2.12'],P['1.5']].filter(Boolean)
   $('#results').innerHTML=arr.length?rows(arr):'<p class="muted">'+Z('没有匹配项，请缩短关键词。','No matches. Try a shorter term.')+'</p>'
  }
  q.oninput=list;q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();$('#results button')?.click()}};list();q.focus()
 }
 function settings(){
  pop(Z('阅读设置','Reading preferences'),'<div class="muted">'+Z('正文字号','Text size')+'</div>'+tabs('size',['16','18','20','22'],[16,18,20,22].indexOf(S.size))+
- '<p class="muted" id="cacheStatus">'+(stored?Z('学习记录仅保存在当前设备。','Progress is stored on this device only.'):Z('未能持久保存，本次记录仅在当前打开期间有效。','Storage unavailable. Progress lasts only for this session.'))+'</p>'+port.settings()+'<div class="divider"></div><p class="muted">'+Z('左右滑动查看长公式。按 / 搜索，方向键翻页。参考 David Romer《高级宏观经济学》第五版，题目均为重述或原创练习。','Swipe across long equations. Press / to search and use arrow keys to turn pages. Exercises are restatements or original drills based on David Romer, Advanced Macroeconomics, fifth edition.')+'</p>')
+ '<p class="muted" id="cacheStatus">'+(stored?Z('学习记录仅保存在当前设备。','Progress is stored on this device only.'):Z('未能持久保存，本次记录仅在当前打开期间有效。','Storage unavailable. Progress lasts only for this session.'))+'</p>'+port.settings()+'<div class="divider"></div><p class="muted">'+Z('左右滑动查看长公式。按 / 搜索，方向键翻页。参考 David Romer《高级宏观经济学》第五版，题目均为重述。','Swipe across long equations. Press / to search and use arrow keys to turn pages. Exercises are restatements based on David Romer, Advanced Macroeconomics, fifth edition.')+'</p>')
 }
 function render(id,keep=false){
  stopLab()
+ if(!keep){clearTimeout(toastTimer);$('#toast').textContent=''}
  if(!valid(id))id='home'
+ const raw=id
+ selectTerm(belongsMid(id))
+ id=/^(midterm|final)$/.test(raw)?'home':raw.replace(/^mid-/,'')
+ const returning=origin?.id===id?origin:null
+ if(studioIds.includes(id)){
+  if(P[cur]?.q)origin={id:cur,y:window.scrollY,opens:[...main.querySelectorAll('details')].map(d=>d.open),via}
+  else if(!studioIds.includes(cur)||belongsMid(origin?.id)!==midterm)origin=null
+ }else origin=null
+ if(returning)via=returning.via
+ if(P[id]?.q)state.recent[+midterm]=id
  const sx=window.scrollY,open=keep?[...main.querySelectorAll('details')].map(d=>d.open):[]
- cur=id;S.last=id;persist()
+ cur=id;S.last=raw;persist()
  document.documentElement.lang=Z('zh-CN','en');document.documentElement.style.setProperty('--size',S.size+'px')
- document.title=(P[id]?txt(P[id].title)+' · ':'')+Z('高级宏观经济学 · 期末复习','Advanced Macroeconomics')
+ document.title=(P[id]?txt(P[id].title)+' · ':'')+Z('高级宏观经济学','Advanced Macroeconomics')+' · '+termName()+' '+rangeName()
  logoBar()
- const fn={home,bank,focus:examGuide,matrix:focusPage,plan,atlas,traps:quizPage,cards:cardPage,saved,paper,methods}
- main.innerHTML=studioIds.includes(id)?studio():extraIds.includes(id)?extraPage(id):routeIds.includes(id)?trackPage(routeIds.indexOf(id)):P[id]?(P[id].q?problem(P[id]):knowledge(P[id])):/^ch[1-6]$/.test(id)?chapterPage(Number(id[2])):fn[id]()
+ const fn={home,bank,focus:home,routeIndex:examGuide,matrix:examGuide,plan,atlas,traps:quizPage,cards:cardPage,saved,paper,methods}
+ main.innerHTML=studioIds.includes(id)?studio():extraIds.includes(id)?extraPage(id):routeIds.includes(id)?trackPage(routeIds.indexOf(id)):P[id]?(P[id].q?problem(P[id]):knowledge(P[id])):/^ch[1-5]$/.test(id)?chapterPage(Number(id[2])):fn[id]()
  enhanceReading()
  if(keep)main.querySelectorAll('details').forEach((d,i)=>d.open=!!open[i])
- fit(main);window.scrollTo(0,keep?sx:0)
+ if(returning)main.querySelectorAll('details').forEach((d,i)=>d.open=!!returning.opens[i])
+ fit(main);window.scrollTo(0,returning?returning.y:keep?sx:0)
 }
 function toggle(key,id){const a=S[key],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1)}
 function add(ids){const n=S.paper.length;S.paper=Array.from(new Set(S.paper.concat(ids)));toast(Z('加入 '+(S.paper.length-n)+' 题','Added '+(S.paper.length-n)))}
@@ -230,17 +287,28 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-op]');if(!b)return
  const {op,id}=b.dataset,x=P[id]
  switch(op){
+ case 'rangeMenu':pop(Z('切换考试范围','Change exam scope'),switcher());return
+ case 'scope':if(dlg.open)dlg.close();if(+id!==+midterm)moveTo(+id?'midterm':'final');return
+ case 'turn':previewIndex=+id;$('#rdPreview').value=id;$('#homeChart').innerHTML=rdPreview();return
+ case 'cardTab':cardFilter=+id?String(nums[+id-1]):'0';break
  case 'openTrap':quizPart=+id;port.go('traps');return
- case 'go':if(dlg.open)dlg.close();port.go(id);return
+ case 'go':{
+  if(dlg.open)dlg.close()
+  if(id==='lab'&&b.closest('.previewCard')){
+   sheets[0]={...defaults[0],preset:4,a:.1,k:.001,frame:previewIndex}
+  }
+  if(id==='solowLab'&&b.closest('.previewCard'))sheets[4]={...defaults[4],saving:Math.round(params*100)}
+  port.go(id);return
+ }
  case 'close':dlg.close();return
  case 'search':search();return
  case 'outline':pop(Z('目录','Contents'),sidebar());return
  case 'peek':pop(title(x),'<div class="rich">'+rich(txt(x.text))+'</div><div class="line">'+jump(id,Z('查看相关题目','See related exercises'))+'</div>');return
  case 'settings':settings();return
- case 'size':S.size=[16,18,20,22][+id];render(cur,true);settings();return
+ case 'size':S.size=[16,18,20,22][+id];render(localId(cur),true);settings();return
  case 'language':S.lang=1-S.lang;break
  case 'star':toggle('stars',id);break
- case 'pick':toggle('paper',id);toast(S.paper.includes(id)?Z('已加入组卷','Added to paper'):Z('已从试卷移除','Removed'));break
+ case 'pick':toggle('paper',id);if(!P[cur]?.q)toast(S.paper.includes(id)?Z('已加入组卷，当前 ','Added to paper · ')+S.paper.length+Z(' 题',' selected'):Z('已从试卷移除','Removed'));break
  case 'ok':case 'again':if(S.status[id]===op)delete S.status[id];else S.status[id]=op;break
  case 'fold':case 'unfold':main.querySelectorAll('.part').forEach(d=>d.open=op==='unfold');fit(main);return
  case 'filterCards':cardFilter=id;if(cur!=='cards'){port.go('cards');return}break
@@ -255,7 +323,7 @@ document.addEventListener('click',e=>{
   const pool=$('#pool').value,n=$('#count').value
   const arr=(+pool?bucket(+pool):Q).filter(q=>!S.paper.includes(q.id))
   for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
-  add(arr.slice(0,+n).map(q=>q.id));render(cur,true);$('#pool').value=pool;$('#count').value=n;return
+  add(arr.slice(0,+n).map(q=>q.id));render(localId(cur),true);$('#pool').value=pool;$('#count').value=n;return
  }
  case 'up':case 'down':{const i=S.paper.indexOf(id),j=op==='up'?i-1:i+1;if(j>=0&&j<S.paper.length)[S.paper[i],S.paper[j]]=[S.paper[j],S.paper[i]];break}
  case 'clear':pop(Z('清空这张卷？','Clear this paper?'),'<p class="muted">'+Z('保留收藏和学习进度。','Saved items and progress are preserved.')+'</p><div class="line">'+act('clearYES',Z('清空试卷','Clear paper'),'primary')+act('close',Z('取消','Cancel'))+'</div>');return
@@ -265,9 +333,9 @@ document.addEventListener('click',e=>{
  case 'paper':dlg.close();port.go('paper');return
  default:port.extra(op);return
  }
- render(cur,true)
+ render(localId(cur),true)
 })
-document.addEventListener('input',e=>{if(e.target.id==='saving'){params=e.target.value/100;$('#sv').textContent=e.target.value+'%';$('#solow').innerHTML=solow(params)}})
+document.addEventListener('input',e=>{if(e.target.id==='rdPreview'){previewIndex=+e.target.value;$('#homeChart').innerHTML=rdPreview()}if(e.target.id==='saving'){params=e.target.value/100;$('#sv').textContent=e.target.value+'%';$('#homeChart').innerHTML=solow(params)}})
 document.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'&&e.target.open)fit(e.target)},true)
 document.addEventListener('keydown',e=>{
  if(dlg.open||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,select,textarea'))return
@@ -281,4 +349,4 @@ document.addEventListener('keydown',e=>{
 })
 let resizeTimer
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{fit(main);if(dlg.open)fit(dlg)},100)})
-bindReading();connectLabs();port.listen();render(port.start(S.last));if(document.fonts)document.fonts.ready.then(()=>fit(main))
+selectTerm(false);bindReading();connectLabs();port.listen();render(port.start('focus'));if(document.fonts)document.fonts.ready.then(()=>fit(main))

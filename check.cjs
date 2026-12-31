@@ -1,57 +1,190 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
 const page=fs.readFileSync('index.html','utf8')
 const data=JSON.parse(page.split('const DB=')[1].split(';\n')[0])
-const {questions:q,lessons:l,cards:c,links}=data
-assert.equal(q.length,85);assert.equal(l.length,3);assert.equal(c.length,50)
-const ids=new Set([...q,...c,...l].map(x=>x.id));assert.equal(ids.size,138)
-for(const [i,n] of [17,21,15,12,16].entries())
- for(let j=1;j<=n;j++)assert(ids.has((i+1)+'.'+j))
-for(const item of q){
- assert(links[item.id].length)
- assert(links[item.id].every(k=>c.some(r=>r.id===k)))
- for(const field of ['q','hint','a']){
-  const [z,e]=item[field];assert(/[\u4e00-\u9fff]/.test(z)&&!(/[\u4e00-\u9fff]/.test(e)),item.id+' '+field)
-  assert(z.length>14&&e.length>14,item.id)
- }
-}
-for(const r of c)assert(Object.values(links).flat().includes(r.id))
-for(const r of l)assert(r.related.every(k=>ids.has(k)))
 assert(!/<script[^>]+src=|<iframe|@import |url\(fonts\//i.test(page))
 assert.equal((page.match(/data:font\/woff2/g)||[]).length,20)
-const ctx=vm.createContext({S:{lang:0},Z:(a,b)=>a,esc:s=>s})
+
+// Exercise the same reader and term-selection logic that the bundled page uses.
+const ctx=vm.createContext({
+ DB:data,katex:require('katex'),document:{querySelector:()=>null,body:{classList:{toggle(){}}}},
+ port:{go(){},save(){return true},load(){return {
+  stars:['5.11','2.17','B3','5.11'],paper:['1.1','3.1','B1','bellman'],
+  status:{'3.1':'ok','1.1':'again',B2:'ok'},last:'B4',recent:['2.10','5.11']
+ }}}
+})
 const read=k=>vm.runInContext(k,ctx)
-vm.runInContext(['graphs','tax','solow','ramsey','fourfive','dynamics','labs','reader'].map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n'),ctx)
+const code=['graphs','tax','solow','ramsey','dynamics','fourfive','labs','reader','app']
+ .map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n')
+assert(page.includes(code),'Run the build before checking the bundle')
+const stop=code.indexOf("document.addEventListener('click',e=>{",code.indexOf('function selectTerm('))
+assert(stop>0,'Missing application startup')
+read(code.slice(0,stop))
+const {valid,belongsMid,bucket,localId,firstLab,trackIds,indexOfGraph}=read('({valid,belongsMid,bucket,localId,firstLab,trackIds,indexOfGraph})')
+assert.equal(read('state.last'),'focus')
+assert.deepEqual([...read('state.recent')],['',''])
+assert.deepEqual(Object.keys(read('state.status')).sort(),['1.1','3.1'])
+for(const id of ['B1','B2','B3','B4','ch6','toString'])assert(!valid(id),id)
 const extras=read('extraIds'),labs=read('studioIds')
-const known=new Set([...ids,...extras,...labs])
-assert.equal(labs.length,8)
-for(const seq of read('tracks'))for(const id of seq[2].split(' '))assert(known.has(id),id)
-for(const test of data.traps)assert(ids.has(test.card)&&ids.has(test.ref))
-assert.equal(data.traps.length,22)
-const guide=Object.entries(data.coaching)
-for(const [id,steps] of guide){
- const exercise=q.find(row=>row.id===id)
- for(const [letter,hints] of Object.entries(steps)){
-  assert.equal(hints.length,2)
-  for(const text of exercise.q)assert(text.includes('('+letter+')'),id+letter)
- }
+assert.equal(new Set(extras).size,7)
+assert.deepEqual([...labs],['lab','skillsLab','rbcLab','bellmanLab','solowLab','ramseyLab','olgLab','govLab'])
+const prep=['prepareRD','prepareSkills','prepareImpulse','policyDesk','prepareSolow','prepareTax','prepareOLG','preparePurchases']
+const bilingual=(pair,where)=>{
+ assert.equal(pair.length,2,where)
+ assert(pair.every(s=>typeof s==='string'&&s.trim()),where)
+ assert(/[\u4e00-\u9fff]/.test(pair[0])&&!/[\u4e00-\u9fff]/.test(pair[1]),where)
 }
+const clean=(s,id)=>assert(!/undefined|NaN|Infinity|<script|katex-error/.test(s),id)
+const linksIn=(html,op)=>Array.from(html.matchAll(/data-op="([^"]+)" data-id="([^"]*)"/g))
+ .filter(m=>m[1]===op).map(m=>m[2])
 const count={}
-for(const lang of [0,1]){
- ctx.S.lang=lang;ctx.Z=(a,b)=>lang?b:a
- for(const id of [...q.map(x=>x.id),...extras]){
-  const svg=ctx.graphs(id)
-  assert(!/undefined|NaN|Infinity|<script/.test(svg),id)
-  const n=(svg.match(/<figure\b/g)||[]).length
-  assert(n>0,id);assert.equal((svg.match(/<svg\b/g)||[]).length,n)
-  assert.equal((svg.match(/<figcaption>/g)||[]).length,n)
-  if(lang)assert.equal(count[id],n,id)
-  else count[id]=n
+for(const mid of [false,true]){
+ ctx.selectTerm(mid)
+ const b=mid?data.midterm:data
+ const {questions:q,cards:c,lessons:l,links,coaching,traps}=b
+ const chapters=mid?[[1,17],[2,21]]:[[3,15],[4,12],[5,16]]
+ const questionIds=chapters.flatMap(([ch,n])=>Array.from({length:n},(_,i)=>ch+'.'+(i+1)))
+ const cardIds=new Set(c.map(x=>x.id))
+ const itemIds=new Set([...q,...c,...l].map(x=>x.id))
+ assert.deepEqual(q.map(x=>x.id),questionIds)
+ assert.deepEqual(Object.keys(links).sort(),[...questionIds].sort())
+ assert.equal(q.length,mid?38:43)
+ assert.equal(c.length,mid?22:28)
+ assert.equal(itemIds.size,mid?60:74)
+ assert.deepEqual(l.map(x=>x.id).sort(),mid?[]:['bellman','hjb','verify'])
+ assert.equal(read('book'),b)
+ assert.equal(read('Q'),q);assert.equal(read('C'),c);assert.equal(read('L'),l)
+ assert.equal(read('quiz()'),traps)
+ assert.deepEqual([...read('nums')],chapters.map(([n])=>n))
+ for(const [n,size] of chapters)assert.equal(bucket(n).length,size)
+ assert.deepEqual([...read('S.paper')],[mid?'1.1':'3.1'])
+ assert.deepEqual([...read('S.stars')],[mid?'2.17':'5.11'])
+ for(const key of read('shared'))assert.equal(localId(key),(mid?'mid-':'')+key)
+ for(const item of [...q,...c,...l]){
+  bilingual(item.title,item.id+' title')
+  for(const field of item.q?['q','hint','a']:['text']){
+   bilingual(item[field],item.id+' '+field)
+   assert(item[field].every(s=>s.length>14),item.id+' '+field)
+  }
  }
- assert(ctx.solow(.18).includes('11.7'))
+ for(const item of q){
+  const id=item.id,keys=links[id],steps=coaching[id]||{}
+  assert(keys.length&&keys.every(k=>cardIds.has(k)),id)
+  assert.equal(new Set(keys).size,keys.length,id)
+  for(const text of item.q){
+   const letters=new Set(Array.from(text.matchAll(/\(([a-h])\)/g),m=>m[1]))
+   assert.deepEqual(Object.keys(steps).sort(),[...letters].sort(),id+' subparts')
+  }
+  for(const [letter,pair] of Object.entries(steps))bilingual(pair,id+letter)
+  for(const other of ctx.related(item))assert(other.id!==id&&q.includes(other),id+' related')
+ }
+ assert.deepEqual(new Set(Object.values(links).flat()),cardIds)
+ for(const row of l)assert(row.related.length&&row.related.every(k=>itemIds.has(k)),row.id)
+ assert.equal(Object.keys(coaching).length,mid?31:38)
+ assert.equal(Object.values(coaching).flatMap(Object.keys).length,mid?99:115)
+ assert(Object.keys(coaching).every(id=>questionIds.includes(id)))
+ assert.equal(traps.length,mid?8:14)
+ assert.equal(new Set(traps.map(t=>t.id)).size,traps.length)
+ for(const t of traps){
+  assert(links[t.ref]?.includes(t.card),t.id+' reference')
+  assert.equal(typeof t.truth,'boolean')
+  for(const field of ['topic','ask','why','test','answer'])bilingual(t[field],t.id+' '+field)
+ }
+
+ const tracks=read('tracks'),routes=read('routeIds'),studios=read('activeStudios()')
+ assert.equal(tracks,read(mid?'midTracks':'finalTracks'))
+ assert.equal(routes,read(mid?'midRoutes':'finalRoutes'))
+ assert.equal(tracks.length,mid?5:8)
+ assert.equal(routes.length,tracks.length)
+ assert.deepEqual(Array.from(studios,s=>s[0]),[...labs].slice(mid?4:0,mid?8:4))
+ assert.equal(firstLab(),studios[0][0])
+ const inScope=new Set([...itemIds,...studios.map(s=>s[0]),...(mid?extras:[])])
+ for(const id of [...inScope,...routes]){
+  assert(valid(id),id)
+  assert.equal(belongsMid(id),mid,id)
+ }
+ for(const s of studios){
+  const links=s[5].split(' ')
+  for(const id of links)assert(itemIds.has(id),s[0]+' → '+id)
+  const target=read('labTargets')[labs.indexOf(s[0])]
+  assert(questionIds.includes(target)&&links.includes(target),s[0]+' return link')
+ }
+ const checkJumps=(html,where)=>{
+  for(const id of linksIn(html,'go')){
+   const dest=localId(id)
+   assert(valid(dest)&&belongsMid(dest)===mid,where+' → '+dest)
+  }
+ }
+ if(mid)for(const s of read('supplements'))assert(questionIds.includes(s[3]),s[0])
+ const visited=new Set()
+ for(const [i,track] of tracks.entries()){
+  const seq=trackIds(i)
+  assert.equal(routes[i],(mid?'midpath':'path')+String(i+1).padStart(2,'0'))
+  assert(questionIds.includes(track[5])&&seq.includes(track[5]),routes[i]+' checkpoint')
+  for(const id of seq){
+   assert(inScope.has(id),routes[i]+' → '+id)
+   visited.add(id)
+  }
+ }
+ for(const id of [...questionIds,...studios.map(s=>s[0]),...(mid?extras:[])])assert(visited.has(id),'No route for '+id)
+ const plans=read('plans')
+ assert.equal(plans.length,3)
+ for(const [i,[,,steps]] of plans.entries()){
+  for(const [time,id] of steps)assert(time>0&&questionIds.includes(id),id)
+  assert.equal(steps.reduce((t,[n])=>t+n,0),[45,120,240][i])
+ }
+
+ const plotIds=[...questionIds,...(mid?extras:[])]
+ for(const lang of [0,1]){
+  read('S.lang='+lang)
+  for(const [i,id] of routes.entries())clean(ctx.trackPage(i),id)
+  for(const id of plotIds){
+   const svg=ctx.graphs(id)
+   clean(svg,id)
+   const n=(svg.match(/<figure\b/g)||[]).length
+   assert(n>0,id)
+   for(const re of [/<svg\b/g,/<\/svg>/g,/<figcaption>/g,/<\/figure>/g])assert.equal((svg.match(re)||[]).length,n,id)
+   if(lang)assert.equal(count[id],n,id)
+   else count[id]=n
+  }
+  for(const tab of [0,1,2]){
+   const html=read('atlasPart='+tab+';atlas()')
+   const want=mid&&tab===2?[...extras]:questionIds.filter(id=>id.startsWith(chapters[tab][0]+'.'))
+   assert.deepEqual(linksIn(html,'diagrams'),want,'Atlas tab '+tab)
+   checkJumps(html,'Atlas tab '+tab)
+  }
+  for(const item of q){
+   const html=ctx.problem(item)
+   checkJumps(html,item.id)
+   // In 1.9 and 1.15, “undefined” is part of the economic explanation.
+   clean(html.replaceAll('are undefined.','').replaceAll('is undefined.',''),item.id)
+   const fold=html.indexOf('<details class="fold answer"')
+   assert(fold>=0&&html.indexOf('<figure')>fold,item.id+' answer visibility')
+   assert.equal(indexOfGraph(html),count[item.id],item.id)
+  }
+  for(const s of studios){
+   const id=s[0],i=labs.indexOf(id)
+   const html=read('cur=studioIds['+i+'];studio()')
+   clean(html,id)
+   checkJumps(html,id)
+   assert(html.includes('id="livePlots"'),id)
+   const lab=read(prep[i]+'()')
+   for(const frame of lab.pts?[0,lab.pts.length-1]:[0]){
+    const view=lab.view(frame)
+    clean(view,id+' '+frame)
+    assert(view.includes('<svg')&&view.includes('class="facts"'),id)
+   }
+  }
+  if(mid)assert(ctx.solow(.18).includes('11.7'))
+ }
+ console.log(mid?'Midterm':'Final',q.length,'questions,',c.length,'cards,',tracks.length,'routes,',
+  questionIds.reduce((n,id)=>n+count[id],0),'exercise figures,',mid?extras.reduce((n,id)=>n+count[id],0):0,'supplementary figures')
 }
-const subtotal=rows=>rows.reduce((sum,id)=>sum+count[id],0)
-console.log('Exercises',subtotal(q.map(x=>x.id)),'Supplementary',subtotal(extras),'Figures',subtotal(Object.keys(count)),'Hints',guide.length,guide.reduce((n,v)=>n+Object.keys(v[1]).length,0))
-assert.equal(count['3.6'],8)
+ctx.selectTerm(false)
+assert.deepEqual([...read('S.paper')],['3.1'])
+assert.deepEqual([...read('packed().paper')],['3.1','1.1'])
+assert.deepEqual([...read('packed().stars')],['5.11','2.17'])
+for(const [id,n] of Object.entries({'3.3':3,'3.4':2,'3.5':2,'3.6':8,'4.5':2,'4.8':2,'5.11':3,'1.3':6,'2.12':4,'govNews':5}))
+ assert(count[id]>=n,id+' missing figures')
 for(const [idx,expected] of [[4,[3.635574749,.775479485]],[5,[2.187898804,.980749169]]]){
  const {pts,events}=read('rdSolve(rdField(regimes['+idx+']),[.1,.001])')
  assert.equal(events.length,2)
@@ -70,23 +203,43 @@ for(const i of [0,1]){
   assert(Math.abs((j?f.lower:f.upper)(p.a)-p.k)<1e-8)
  }
 }
-const sol=read('D=sheets[1];prepareSolow()'),cross=sol.pts[sol.timeline[0][1]]
-assert(Math.abs(cross[0]-11.7)<.1&&Math.abs(cross[3]-1)<1e-10)
-const tax=read('D=sheets[2];prepareTax()')
-assert(tax.pts[tax.timeline[2][1]][0]<30)
-const best=read('D=sheets[6];policyDesk()')
-assert(Math.abs(best.s-.3135)<1e-9)
-for(const a of [.15,.3,.65])for(const b of [.7,.91,.99]){
- const d=a/(1-a*b),s=b*d/(1+b*d)
- assert(Math.abs(s-a*b)<1e-12)
- assert(Math.abs((1-a*b)*(1+b*d)-1)<1e-12)
-}
-assert(Math.abs(.08*(1-.03*3)/.05-1.456)<1e-10)
-console.log('Coverage, bilingual fields, card links, plots, offline assets and numeric checks passed.')
 
+// Compare numerical paths with analytical benchmarks.
+const close=(x,y,eps=1e-9)=>assert(Math.abs(x-y)<eps,x+' ≠ '+y)
+for(const i of [0,1,2]){
+ const r=read('D={...sheets[1],...skillExamples['+i+'],scenario:'+i+'};prepareSkills()')
+ const [,k,h,y,dk,dh]=r.pts[0]
+ close(k,1);close(h,1);close(y,1)
+ assert(dk>0)
+ if(i===1){close(dh,.1);close(r.ks,64);close(r.hs,64);close(r.ys,32)}
+ else close(dh,0)
+}
+for(const shock of [0,1]){
+ const {pts}=read('D={...sheets[2],shock:'+shock+'};prepareImpulse()')
+ close(pts[0][1],0);close(pts[0][2],shock?0:1);close(pts[0][3],shock?-.8:.25/(1.25-.6))
+ if(shock){close(pts[1][1],.8);close(pts[1][2],.2);close(pts[1][3],.2)}
+ for(let i=1;i<pts.length;i++)close(pts[i][1]-pts[i-1][1],pts[i-1][4])
+}
+for(const a of [15,33,60])for(const b of [75,95,99]){
+ const best=read('D={...sheets[3],elastic:'+a+',discount:'+b+'};policyDesk()')
+ const d=(a/100)/(1-a*b/10000)
+ close(best.s,a*b/10000)
+ close(b/100*d/best.s,1/(1-best.s))
+ close((1-a/100)*(1+b/100*d)/best.l,2/(1-best.l))
+}
+ctx.selectTerm(true)
+const sol=read('D=sheets[4];prepareSolow()'),cross=sol.pts[sol.timeline[0][1]]
+close(cross[0],11.7,.1);close(cross[3],1)
+const tax=read('D=sheets[5];prepareTax()')
+assert(tax.pts[tax.timeline[2][1]][0]<30)
+const olg=read('D=sheets[6];prepareOLG()')
+close(olg.pts[0][1],.2)
+close(olg.pts[1][1],4*(1-.45)*.2**.45/(2.1*1.03))
 for(let i=0;i<6;i++){
- const gov=read('D=sheets[7];D.fiscal='+i+';preparePurchases()')
+ const gov=read('D={...sheets[7],fiscal:'+i+'};preparePurchases()')
  assert(gov.pts.length>20)
  for(const [name,j] of gov.timeline)assert(j>=1&&j<gov.pts.length,name)
  assert.equal(gov.horizon,60)
 }
+close(.08*(1-.03*3)/.05,1.456)
+console.log('Term isolation, bilingual content, routes, offline assets, figures and all eight labs passed.')

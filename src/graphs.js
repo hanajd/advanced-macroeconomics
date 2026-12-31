@@ -14,6 +14,21 @@ const arrow=(x,y,dx,dy,c=gray)=>{
 const svg=(inside,title,w=412,h=246)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(title)+'">'+inside+'</svg>'
 const plot=(inside,cap,w,h)=>'<figure class="solutionPlot">'+svg(inside,cap,w,h)+'<figcaption>'+mathText(cap)+'</figcaption></figure>'
 const ax=(x,y)=>arrow(35,214,354,0)+arrow(35,214,0,-190)+label(397,232,x)+label(28,17,y,gray,'start')
+function responseFigures(id){
+ const x=t=>35+340*t,y=t=>214-173*t
+ const f=(fn,c=blue,lo=0,hi=1,d='')=>path(curve(t=>[x(t),y(fn(t))],lo,hi),c,2.4,d)
+ if(id==='3.4')return plot(ax('t','ln (Y/L)')+f(t=>.08+.59*t,gray,0,1,'5 5')+f(t=>.08+.59*t+.26*(1-Math.exp(-6*Math.max(0,t-.22))))+label(x(.22),234,'t₀')+lin(x(.22),y(0),x(.22),y(.21),grid,'3 3'),Z('示意图。储蓄率上升时产出连续，长期趋势线平行上移。','Schematic. A rise in saving leaves output continuous and shifts the eventual trend up in parallel.'))
+ if(id==='5.8'||id==='5.9'){
+  const tech=id==='5.8',A=.25,phi=.6,gamma=A/(1+A-phi)
+  const C=tech?gamma:A/(1+A)-1
+  const fy=t=>y((t+(tech?0:.83))/(tech?1.75:1.78))
+  const seq=(fn,c)=>{let p=curve(j=>[x(j/10),fy(fn(j))],0,10,10);return path(p,c,2)+p.map(v=>dot(...v,c,2.8)).join('')}
+  const K=j=>tech?(1-gamma)*(1-phi**j)/(1-phi):-C*(j>0?1:0)
+  return plot(ax('j','Δ')+lin(x(0),fy(0),x(1),fy(0),grid,'3 4')+seq(K,blue)+seq(j=>K(j)*A+(tech?phi**j:0),teal)+seq(j=>tech||j===0?C:C+1,copper)+label(193,19,'K',blue)+label(235,19,'Y',teal)+label(279,19,'C',copper)+label(34,232,'0')+label(373,232,'10'),Z('一次单位创新的偏离量，A = ρ = 0.25。','Deviations after a unit innovation, A = ρ = 0.25. ')+(tech?'φ = 0.6.':''))
+ }
+ return ''
+}
+
 function solow(s){
  const r=(1-s)/.85,steady=r*Math.sqrt(s/.15),v=t=>100*r*Math.sqrt((s-(s-.15)*Math.exp(-.04*t))/.15)
  const x=t=>53+t*3.7,y=a=>174-(a-70)*2.88
@@ -50,21 +65,12 @@ function oldGraphs(id){
   let t=.045;for(let i=0;i<6;i++){g+=path([[x(t),y(i?t:0)],[x(t),y(m(t))],[x(m(t)),y(m(t))]],copper,1.5);t=m(t)}
   return plot(g,Z('横纵轴以同一单位计量。沿蓝色映射竖直读下一期，再水平回到 45° 线。','Move vertically to the blue transition map, then horizontally to the identity line.'),240,245)
  }
- if(id==='3.4')return plot(ax('t','ln (Y/L)')+f(t=>.08+.59*t,gray,0,1,'5 5')+f(t=>.08+.59*t+.26*(1-Math.exp(-6*Math.max(0,t-.22))))+label(x(.22),234,'t₀')+lin(x(.22),y(0),x(.22),y(.21),grid,'3 3'),Z('示意图。储蓄率上升时产出连续，长期趋势线平行上移。','Schematic. A rise in saving leaves output continuous and shifts the eventual trend up in parallel.'))
- if(id==='5.8'||id==='5.9'){
-  const tech=id==='5.8',A=.25,phi=.6,gamma=A/(1+A-phi)
-  const C=tech?gamma:A/(1+A)-1
-  const fy=t=>y((t+(tech?0:.83))/(tech?1.75:1.78))
-  const seq=(fn,c)=>{let p=curve(j=>[x(j/10),fy(fn(j))],0,10,10);return path(p,c,2)+p.map(v=>dot(...v,c,2.8)).join('')}
-  const K=j=>tech?(1-gamma)*(1-phi**j)/(1-phi):-C*(j>0?1:0)
-  return plot(ax('j','Δ')+lin(x(0),fy(0),x(1),fy(0),grid,'3 4')+seq(K,blue)+seq(j=>K(j)*A+(tech?phi**j:0),teal)+seq(j=>tech||j===0?C:C+1,copper)+label(193,19,'K',blue)+label(235,19,'Y',teal)+label(279,19,'C',copper)+label(34,232,'0')+label(373,232,'10'),Z('一次单位创新的偏离量，A = ρ = 0.25。','Deviations after a unit innovation, A = ρ = 0.25. ')+(tech?'φ = 0.6.':''))
- }
  return ''
 }
-
 function graphs(id){
  if(id[0]==='1')return oldGraphs(id)+extraOne(id)
- if(id[0]==='3')return extraThree(id)+oldGraphs(id)
- if(['4','5','B'].includes(id[0]))return extraFourFive(id)+oldGraphs(id)
- return oldGraphs(id)+extraTwo(id)
+ if(id[0]==='2'||extraIds.includes(id))return oldGraphs(id)+extraTwo(id)
+ if(id[0]==='3')return extraThree(id)+responseFigures(id)
+ if(id[0]==='4'||id[0]==='5')return extraFourFive(id)+responseFigures(id)
+ return ''
 }

@@ -1,0 +1,147 @@
+/* Reading and navigation for the two exam scopes */
+:root{--ink:#142e4d;--blue:#2455a0;--teal:#016e64;--line:#dae4ed;--pale:#edf4fd;--dim:#526982;--head:74px}
+body.midterm{--blue:#006b60;--pale:#e7f5f1}
+#mast{box-shadow:0 2px 12px #122b4805}
+.top,#shell{max-width:1536px}
+.top{gap:24px}.top .brand{margin-right:18px;min-width:177px}.brand b{letter-spacing:.01em}
+.topTools,.scopeSwitch,.scopeSwitch button,.paperTop,.quick,.homeSlider,.readingLinks{display:flex;align-items:center}
+.topTools{gap:8px;margin-left:auto}.topTools .tool,.topTools .icon,.paperTop{height:40px;min-width:40px;border:0;padding:7px 10px}
+.topTools .wideSearch{display:inline-flex;background:#f3f7fb;min-width:178px;gap:9px}.topTools .wideSearch span{display:block;margin:0;font-size:14px}
+.paperTop{margin-left:7px;border:1px solid var(--line);border-radius:9px;padding-inline:15px}
+.scopeSwitch{background:#edf2f7;border-radius:11px;padding:4px;gap:3px;white-space:nowrap}
+.scopeSwitch button{justify-content:center;gap:8px;padding:8px 16px;font-size:15px;color:var(--dim);border-radius:8px;min-height:39px}
+.scopeSwitch strong{font-weight:630}.scopeSwitch span{font-size:13px}
+.scopeSwitch button.current{background:#183d66;color:#fff;box-shadow:0 2px 4px #06335912}
+.midterm .scopeSwitch button.current{background:var(--teal)}
+.scopeSwitch button:not(.current):hover{background:white;color:var(--blue)}
+.scopeNote,.eyebrow,.group,.deckNumber span{color:var(--teal);font-size:13px;line-height:1.55;font-weight:650;letter-spacing:.05em}
+.scopeNote{padding:2px 10px 13px}.group{font-weight:500;color:var(--dim);font-size:12px;padding:19px 10px 6px}
+#side{width:242px;background:#f6f9fc;padding:24px 14px;border-right:1px solid #e5ecf4}
+#side .nav{padding:9px 10px;font-size:15px;gap:11px}
+#side .nav.slim{min-height:33px;font-size:13px;padding:8px 5px;gap:7px}
+.nav .num{font-family:Georgia,serif;font-size:17px;font-style:normal;line-height:1.2}
+.nav svg{width:18px;height:18px}
+.nav.active,.nav:hover{background:#e4eefb}.midterm .nav.active,.midterm .nav:hover{background:var(--pale)}
+main#main{max-width:1100px; padding-top:32px}
+.welcome,.deckNumber,.deckFoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.welcome{margin:4px 0 28px}.welcome h1{font-size:36px;letter-spacing:.018em;margin:6px 0}
+.welcome p{color:var(--dim);font-size:16px;line-height:1.65}
+.welcome .primary{padding:12px 19px;font-size:16px;gap:14px}.primary{background:#1f559c}.midterm .primary{background:#006b60}
+.chapterDeck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.midterm .chapterDeck{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chapterCard{display:flex;flex-direction:column;position:relative;padding:20px 22px 18px;text-align:left;border:1px solid #d4e1ee;box-shadow:0 4px 12px #233f6710;border-radius:14px}
+.chapterCard:hover{border-color:#82accf;background:#fbfdff;box-shadow:0 5px 15px #233f6715}
+.deckNumber,.deckFoot,.chapterCard .track{width:100%}.deckNumber small{font-size:13px}
+.chapterCard strong{margin:12px 0 6px;display:block;font-size:22px;font-weight:650;line-height:1.38}
+.deckSub{font-size:14px;line-height:1.65;color:var(--dim)}
+.deckFoot{margin-top:auto;padding-top:24px;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.deckFoot svg{width:17px;height:17px;color:var(--blue)}
+.chapterCard .track{height:4px;background:#e8eef4}
+.quick{gap:22px;margin:14px 0 22px}.quick .minor{font-size:15px;padding:6px 0}.quick svg{height:18px;width:18px}
+.homeGrid{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(0,1fr);border-top:1px solid var(--line);padding-top:27px;gap:32px}
+.previewCard,.homeNote,.intro{min-width:0}.homeGrid h2{font-size:21px;line-height:1.45;margin:9px 0}
+.homeGrid p{font-size:15px;line-height:1.85;color:var(--dim)}
+.previewCard{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:18px}
+.homeNote{border-left:1px solid var(--line);padding:18px 0 18px 26px;align-self:center}
+.homeGrid .minor{margin:12px 0 0;padding:5px 0;line-height:1.5;font-size:15px;justify-content:flex-start;text-align:left}
+.homeGrid .minor svg{width:17px;height:17px}
+.homeGrid .plotbox{background:#f6f9fc;padding:10px 12px 12px}.plotbox .muted{text-align:center;line-height:1.6;font-variant-numeric:tabular-nums}
+.homeSlider{margin:8px 0 0;gap:8px;white-space:nowrap}.homeSlider .chip{background:#fff;border:1px solid var(--line);padding:5px 10px}
+.readingLinks:empty{display:none}.readingLinks{gap:8px;flex-wrap:wrap;margin:16px 0}
+.readingLinks .chip{min-height:41px;padding:8px 14px}
+.problemBody .sheet h1{margin:15px 0 18px}.problemBody .question{padding:2px 0}
+.problemBody .context{display:flex;align-items:baseline;gap:7px 14px;flex-wrap:wrap;padding:12px 0;margin:7px 0 0}
+.context .line{margin:0;gap:4px 13px}.sheet .fold{border-radius:9px}.sheet .fold .fold{border-radius:0}
+.sheet .fold:not(.idea)>summary{background:#f4f8fe;border-radius:inherit}
+.sheet .fold .fold>summary{background:none}.part summary,.inlineTerm,.minor{cursor:pointer}
+.rich .eq{margin-block:8px}.rail{padding-left:19px;border-left:1px solid var(--line)}
+.rail .minor{text-align:left}.sheet .mark{margin:22px 0}
+.routeRow,.row{min-height:58px}.figureEntry{padding:5px 5px 10px;border:1px solid var(--line);border-radius:10px}
+.figureEntry .previewFigure{border:none;border-radius:6px}
+.figureEntry .minor{padding-left:12px;min-height:36px}
+#dialog summary:focus-visible,summary:focus-visible,.solutionPlot:focus-visible{outline:3px solid #bc6628;outline-offset:2px}
+@media(min-width:881px){.quick{display:none}.homeGrid{margin-top:34px}#mast [data-op=outline]{display:none}}
+@media(max-width:1190px){
+ .top{gap:14px}.top .brand{margin-right:0;min-width:0}.topTools .wideSearch{min-width:40px;background:transparent}
+ .topTools .wideSearch .desktop{display:none}.scopeSwitch button{padding:7px 13px}
+ #side{width:215px;padding-inline:12px}.rail{border-left:none;padding:0}
+ .homeGrid{grid-template-columns:1fr;gap:20px}.previewCard{grid-template-columns:1fr minmax(0,1.2fr)}
+ .homeNote{border:0;padding:20px 0 0;border-top:1px solid var(--line)}.chapterCard{padding:17px}.chapterCard strong{font-size:19px}
+}
+@media(max-width:985px){.topTools{gap:3px}.scopeSwitch button{padding-inline:10px}.top{padding-inline:14px;gap:8px}.topTools .tool,.topTools .icon{padding:6px}.paperTop{padding-inline:8px;margin-left:2px}}
+@media(max-width:880px){
+ :root{--head:62px}main#main{padding-top:20px}#shell{padding-top:0}
+ .top .paperTop{display:none}.top .brand{font-size:16px}.brand svg{width:29px;height:29px}
+ .chapterDeck{gap:12px}.chapterCard{padding:15px}.deckSub{font-size:14px}.deckFoot{padding-top:18px}
+ .welcome h1{font-size:30px}.welcome{margin:0 0 19px}.quick{margin-block:10px 14px}
+ .scopeSwitch button{gap:5px;padding:6px 8px;font-size:14px}.scopeSwitch span{font-size:12px}
+ .topTools .tool,.topTools .icon{min-width:37px;min-height:38px}
+}
+@media(max-width:713px){
+ :root{--head:97px}
+ .top{display:grid;grid-template-columns:1fr auto;grid-template-rows:45px 42px;gap:1px 7px;padding-inline:14px}
+ .topTools{grid-column:2;grid-row:1}.scopeSwitch{grid-column:1/-1;grid-row:2;gap:2px;padding:3px}
+ .scopeSwitch button{flex:1;min-height:35px;gap:9px;padding:4px 6px}.scopeSwitch span{font-size:13px}
+ .top .brand{gap:6px}.brand svg{height:25px;width:25px}.brand b{font-size:15px}
+ .welcome h1{font-size:27px;margin:4px 0}.welcome p{font-size:14px}
+ .welcome{position:relative;display:block}.welcome .primary{position:absolute;right:0;top:7px;gap:4px;padding:9px 12px;font-size:14px}.welcome .primary svg{height:16px;width:16px}
+ .eyebrow{font-size:12px}.chapterDeck,.midterm .chapterDeck{grid-template-columns:minmax(0,1fr);gap:10px}
+ .chapterCard{display:grid;grid-template-columns:1fr auto;align-items:center;padding:13px 16px 12px;gap:4px 12px;border-radius:11px;box-shadow:0 2px 6px #233f6708}
+ .deckNumber{justify-content:flex-start;gap:12px;grid-column:1}.deckNumber small,.deckNumber span{font-size:12px}
+ .chapterCard strong{grid-column:1;grid-row:2;font-size:18px;margin:0}.deckSub{grid-column:1/-1;font-size:13px}
+ .deckFoot{grid-column:2;grid-row:1/3;flex-direction:row;gap:6px;justify-content:flex-end;padding:0;font-size:12px}.chapterCard .track{grid-column:1/-1;margin-top:4px;height:3px}
+ .quick{gap:5px;justify-content:space-between}.quick .minor{font-size:14px;gap:5px}
+ .previewCard{display:flex;flex-direction:column;gap:10px;align-items:stretch}.homeGrid{padding-top:20px}.homeGrid h2{font-size:19px}.homeGrid p{font-size:14px}
+ .homeGrid .minor{margin-top:4px;font-size:14px}.homeGrid .plotbox{padding:7px 10px 10px}
+ .problemBody .sheet h1{margin:13px 0 4px;font-size:22px}.readingLinks{gap:4px;margin:12px 0}
+ .problemBody .context{margin:0;padding-bottom:1px;gap:3px}.sheet>.around .line{gap:6px}.sheet>.around .line .btn{font-size:13px;min-height:37px;padding:7px 10px}
+ .rich{line-height:1.84}.rich .eq{margin:3px 0}.sheet .fold>summary{font-size:16px;padding:12px 14px}
+ .mark.line{gap:5px}.sheet .mark button{font-size:14px}.rail{padding:0;border:0}
+ .row{min-height:54px}.routeRow{padding:14px 2px}.deckFoot span{white-space:nowrap}
+ #dock button.active{background:transparent;color:var(--blue);font-weight:700}#dock button:not(.active){color:#5c6e85}
+}
+@media(max-width:365px){.top{padding-inline:9px}.topTools{gap:0}.topTools .tool,.topTools .icon{min-width:34px;padding:5px}.brand b{font-size:14px}.welcome .primary{padding:8px}.quick .minor{font-size:13px;gap:3px}.chapterCard{padding-inline:12px}.welcome h1{font-size:24px}}
+@media(max-width:450px){html[lang=en] .welcome .primary{position:static;margin-top:10px}html[lang=en] .deckFoot{grid-row:1}html[lang=en] .chapterCard strong{grid-column:1/-1}}
+
+.solveActions{display:flex;align-items:stretch;flex-wrap:wrap;gap:10px;margin:15px 0 18px}
+.solveActions .fold{margin:0;min-width:0;flex:1 1 190px}
+.solveActions .fold[open]{flex-basis:100%}
+.solveActions .fold .fold{margin:8px 0}
+.solveActions .fold>summary{padding:12px 15px;font-size:16px}
+.solveActions .readingLinks{width:100%;margin:0}
+.solveActions .readingLinks .chip{background:white;border:1px solid #bdd2ee}
+@media(max-width:680px){.solveActions{gap:8px}.solveActions>.fold{flex-basis:40%}.solveActions .fold>summary{padding:11px;font-size:15px;gap:5px}.solveActions>.fold>summary:after{font-size:16px}.solveActions .readingLinks .chip{font-size:13px}.readingLinks .minor{font-size:13px}}
+
+/* Keep reading actions next to the current exercise. */
+.rangeMenu,.mark [data-op=pick]{display:none}
+#side .slim[aria-current]{box-shadow:inset 3px 0 var(--blue);font-weight:700}
+.rail .row:hover{background:#f5f8fc;color:var(--ink)}
+.problemBody .context .muted{font-weight:600}
+.solveActions>.fold:not([open]){overflow:hidden}
+.solveActions .readingLinks .chip{justify-content:flex-start}
+.dlgBody .scopeSwitch button{flex:1}
+.homeSlider .chip{padding-inline:7px;font-size:13px;flex-shrink:0}
+@media(max-width:713px){
+ body.readingPage{--head:52px}
+ .readingPage .top{display:flex;gap:7px;padding-inline:12px}
+ .readingPage #mast .scopeSwitch,.readingPage #mast .brand b,.readingPage #mast .brand small,.problemBody .sheet>.around [data-op=pick]{display:none}
+ .readingPage #mast .brand{width:27px;flex:none}
+ .readingPage .rangeMenu{display:flex;align-items:center;gap:5px;background:var(--pale);color:var(--blue);font-size:14px;border-radius:7px;font-weight:600;min-height:36px;padding:5px 10px;white-space:nowrap}
+ .rangeMenu svg{transform:rotate(90deg);width:15px;height:15px}
+ .mark [data-op=pick]{display:inline-flex}
+ .sheet .mark{gap:8px;margin:14px 0;align-items:stretch}
+ .sheet .mark button{flex:1 0 auto;min-height:42px;justify-content:center;padding:8px 6px;gap:4px}
+ .sheet .mark svg{width:16px;height:16px}
+ .mark [data-op=pick]:not(.active){border-color:var(--blue);color:var(--blue)}
+ .dlgBody .scopeSwitch{flex-direction:column;align-items:stretch}
+ .dlgBody .scopeSwitch button{min-height:46px}
+ .readingPage .topTools{gap:4px}
+ .readingPage .topTools .wideSearch{display:inline-flex}
+ .homeSlider .chip{min-height:36px}
+}
+@media(max-width:365px){
+ .readingPage .top{gap:4px;padding-inline:8px}
+ .readingPage .rangeMenu{gap:3px;padding:5px 7px;font-size:13px}
+ .readingPage .topTools{gap:0}
+ .sheet .mark{gap:5px}.sheet .mark button{font-size:13px}
+}

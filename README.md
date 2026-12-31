@@ -1,54 +1,52 @@
-# 高级宏观经济学期末复习手册
+# 高级宏观经济学复习手册
 
-[在线阅读](https://hanajd.github.io/advanced-macroeconomics/) · [Bellman 方程](https://hanajd.github.io/advanced-macroeconomics/#bellman) · [Romer 5.11](https://hanajd.github.io/advanced-macroeconomics/#5.11) · [相图实验](https://hanajd.github.io/advanced-macroeconomics/#lab) · [自选组卷](https://hanajd.github.io/advanced-macroeconomics/#paper)
+[期末第 3–5 章](https://hanajd.github.io/advanced-macroeconomics/#final) · [期中第 1–2 章](https://hanajd.github.io/advanced-macroeconomics/#midterm) · [下载离线版 HTML](https://github.com/hanajd/advanced-macroeconomics/raw/refs/heads/main/index.html)
 
-[下载离线单文件](https://github.com/hanajd/advanced-macroeconomics/raw/refs/heads/main/index.html) 后直接用浏览器打开。公式、图形、字体和题库均随文件提供，断网可读。网页上的 Aa 菜单也可下载离线版。
+参考 David Romer 的 *Advanced Macroeconomics* 第五版。习题按教材编号重述，题面、思路、作答和图解可中英切换。首次打开进入期末。顶栏可以切换范围，直接打开题号或图形链接也会显示对应范围。
 
-## 从一道题开始
+| 范围 | 章节 | 习题 | 知识卡 | 习题图解 |
+| --- | --- | ---: | ---: | ---: |
+| **期末** | [3 内生增长](https://hanajd.github.io/advanced-macroeconomics/#ch3)、[4 跨国收入差异](https://hanajd.github.io/advanced-macroeconomics/#ch4)、[5 实际经济周期](https://hanajd.github.io/advanced-macroeconomics/#ch5) | 43 | 28 | 58 |
+| **期中** | [1 Solow 增长](https://hanajd.github.io/advanced-macroeconomics/#ch1)、[2 Ramsey 与世代交叠](https://hanajd.github.io/advanced-macroeconomics/#ch2) | 38 | 22 | 89 |
 
-1. 在 [十条复习路线](https://hanajd.github.io/advanced-macroeconomics/#focus) 选一个专题。可按顺序学习，也可以一次把这条路线的练习加入组卷。
-2. 先独立写出方程，卡住再打开思路。71 道多问题有 220 条分问提示。作答区可以单独展开某一问，隐藏提示或切换中英对照。
-3. 在 [图解目录](https://hanajd.github.io/advanced-macroeconomics/#atlas) 按章查找。85 道题配有 152 幅解析图，另有 17 幅政策专题图。点图放大，按方向键翻图。练完可用 [22 道易错判断](https://hanajd.github.io/advanced-macroeconomics/#traps) 检查假设与边界条件。
+## 期末怎么练
 
-## 八组互动图
+1. 从 [3.1](https://hanajd.github.io/advanced-macroeconomics/#3.1) 顺序练，或选一条[专题路线](https://hanajd.github.io/advanced-macroeconomics/#routeIndex)。先独立写出约束与条件，卡住时展开思路。38 道多问题共配 115 条分问提示。作答区可单独展开某一问、隐藏提示或切换中英对照。
+2. 用 [5.11](https://hanajd.github.io/advanced-macroeconomics/#5.11) 练习 [Bellman 方程](https://hanajd.github.io/advanced-macroeconomics/#methods)。先列出状态与控制，推导一阶条件，再求价值函数的系数。沿 [Bellman 路线](https://hanajd.github.io/advanced-macroeconomics/#path07) 继续练习猜解验证、包络条件和连续时间 HJB。
+3. 在[图解库](https://hanajd.github.io/advanced-macroeconomics/#atlas) 按章找图。点缩略图可放大，方向键可翻图。练完用 [14 道易错判断](https://hanajd.github.io/advanced-macroeconomics/#traps) 检查假设和边界情况。
+4. 用[限时计划](https://hanajd.github.io/advanced-macroeconomics/#plan) 选 45、120 或 240 分钟练习，也能从题目、章节、收藏夹或专题路线中[自选组卷](https://hanajd.github.io/advanced-macroeconomics/#paper)。试题和解析可分别导出，在浏览器打印。
 
-| 模型 | 建议操作 |
+## 互动图
+
+从习题进入互动图后，点「返回原题」可回到刚才展开的推导。「调整参数」内有预设和模型参数。图上的标记、数值与曲线取自同一条计算路径。方向场箭头长度经过标准化，研发图沿弧长播放，模型时间另列。参数用于说明机制，跨题比较时请核对图注。
+
+| 期末 | 读图练习 |
 | --- | --- |
-| [研发增长率](https://hanajd.github.io/advanced-macroeconomics/#lab) | 选“斜率两次转向”，依次点极大与极小，比较两条增长率、切线和偏移量。可直接点相图指定初值。 |
-| [索洛与黄金律](https://hanajd.github.io/advanced-macroeconomics/#solowLab) | 将储蓄率从 15% 调到 18%，找回原消费趋势的交点，再将储蓄率调过黄金律。 |
-| [资本税](https://hanajd.github.io/advanced-macroeconomics/#ramseyLab) | 选预告临时税，比较公告、开征、资本触底和撤税。 |
-| [政府购买](https://hanajd.github.io/advanced-macroeconomics/#govLab) | 对比即期与预告实施。用两条资本不变线解释资本运动方向的改变。 |
+| [研发增长率](https://hanajd.github.io/advanced-macroeconomics/#lab) | 点主图选初值。选择「斜率两次转向」预设，依次看斜率极大与极小处的切线。 |
+| [双资本积累](https://hanajd.github.io/advanced-macroeconomics/#skillsLab) | 对照 4.5、4.6、4.8，分别改变物质投资率与教育投入。 |
+| [冲击响应](https://hanajd.github.io/advanced-macroeconomics/#rbcLab) | 改变持久性和冲击来源，比较资本、消费与储蓄的反应时点。 |
+| [Bellman 最优选择](https://hanajd.github.io/advanced-macroeconomics/#bellmanLab) | 点两条曲线试选储蓄率与工时，再代入最优策略核对两个一阶条件。 |
+
+| 期中 | 读图练习 |
+| --- | --- |
+| [Solow 与黄金律](https://hanajd.github.io/advanced-macroeconomics/#solowLab) | 将储蓄率从 15% 调到 18%，找回到原消费趋势的时点，再将储蓄率调过黄金律。 |
+| [Ramsey 资本税](https://hanajd.github.io/advanced-macroeconomics/#ramseyLab) | 选择预告临时税，比较公告、开征、资本触底和撤税。 |
+| [政府购买](https://hanajd.github.io/advanced-macroeconomics/#govLab) | 对比即期与预告实施，用两条资本不变线解释运动方向的变化。 |
 | [世代交叠](https://hanajd.github.io/advanced-macroeconomics/#olgLab) | 先找映射交点，再将初始资本移到交点两侧，逐代推进。 |
-| [双资本](https://hanajd.github.io/advanced-macroeconomics/#skillsLab) | 只提高物质投资率，观察人力资本怎样偏离旧稳态。 |
-| [冲击响应](https://hanajd.github.io/advanced-macroeconomics/#rbcLab) | 改变持久性和冲击来源，比较资本、消费与储蓄的时点。 |
-| [Bellman 最优选择](https://hanajd.github.io/advanced-macroeconomics/#bellmanLab) | 点两条曲线试选储蓄率与工时，再用最优策略检查两个一阶条件。 |
 
-相图和时间路径共享同一组数值。研发图按弧长播放，模型时间另列。方向场箭头长度经过标准化。政策图的开征、实施和退出是给定日期，其他时点为数值轨迹上的样本。参数用于说明各题机制，跨题比较时请先检查图注。
+期中另有 17 幅[政策专题图](https://hanajd.github.io/advanced-macroeconomics/#mid-atlas)。期末第 3.4、3.14 等题中保留题设所需的 Solow 对照。独立的 Solow 单元只在期中区。
 
-## 教材与使用说明
+## 离线阅读和进度
 
-- **按章练习** 以 David Romer 的 *Advanced Macroeconomics* 第五版为参考，按教材编号重述第 1–5 章 81 道习题。题面、思路、作答与图解均可切换中英文。展开思路前可以点题目下的知识卡查条件，50 张卡片都能跳回对应练习。
-- **动态规划** 按 [Bellman 路线](https://hanajd.github.io/advanced-macroeconomics/#path07) 学习，从 [B1](https://hanajd.github.io/advanced-macroeconomics/#B1) 同一道题对照序列法与 Bellman 方程。然后练借贷约束、知识外部性和人力资本。三节方法专题依次推导最优条件、验证猜解、转入连续时间 HJB。
-- **考点对照** A–G 表示七组期末练习，格内为大题位置。各组统计一次同一主题，题目可跨主题。只记录可直接核实的相关设问。对应练习按方法匹配，频次仅描述这批样本。
-- **复习计划** 可选 45、120 或 240 分钟方案，按练习用时估计。休息时间另计。用 / 搜索题号和术语，方向键翻页，Esc 关闭弹窗。窄屏可横向滑动长公式。
-- **自选组卷** 可按章添加、随机抽题、从收藏或计划选题，支持排序以及分开导出试题和解析。导出的 HTML 可在浏览器打印。
-- **进度** 收藏、题目状态、上次阅读位置与选题只保存在本浏览器。切换设备前，在 Aa 中导出记录，再在新设备导入。导入合并收藏和选题，状态冲突时保留当前设备记录。离线手册本身不含个人记录。
+题库、公式、图形、字体均内嵌在 index.html 中。按 / 搜索当前范围，方向键翻页，Esc 关闭弹窗。长公式可横向滑动。两区分别显示掌握进度、上次练习、收藏和组卷。记录只保存在当前浏览器，切换设备时可在「Aa」中导出和导入。导入合并两区的收藏与组卷，状态冲突时保留本机记录。下载的离线手册不含个人记录。
 
-本手册为独立编写的学习材料。B1–B4 是额外练习。数据题按各题注明的样本、序列和计算口径作答，数据修订可能改变估计结果。手册不附教材或其他资料的扫描件。
+数据题按题中注明的样本、序列和计算口径作答，数据修订可能改变估计结果。手册不附教材扫描件。
 
 ## 本地构建
 
-使用 Node.js 22。首次运行 npm ci，编辑后执行 npm test 重建 index.html，并检查公式、双语字段、题号、引用、图形和数值例子。
+使用 Node.js 22。首次运行 npm ci，修改后执行 npm test 重建 index.html，并检查公式、双语字段、题号、分区、图形和数值例子。
 
-| 文件 | 内容 |
-| --- | --- |
-| content/ch1.json 至 ch5.json | 五章习题与双语解答 |
-| content/cards.json 与 links.json | 知识卡和题目关联 |
-| content/lessons.json 与 practice.json | 动态规划专题与练习 |
-| src/app.js、web.js | 阅读、复习、组卷、存储与导出 |
-| content/coaching.json 与 traps.json | 分问提示、判断和追问 |
-| src/graphs.js、tax.js、solow.js、ramsey.js、dynamics.js、fourfive.js | 各章图解与数值路径 |
-| src/labs.js 与 reader.js | 互动图、读图、路线和自测 |
-| src/frame.html、style.css、edition.css | 页面结构与布局 |
-
-数学排版使用 KaTeX，许可见 [KaTeX-LICENSE.txt](KaTeX-LICENSE.txt)。
+- content/ch1.json 至 ch5.json 存放各章题面与双语解答。期中辅助资料在 content/midterm.json，期末知识卡、关联、提示、自测和方法分别在 cards、links、coaching、traps 和 lessons 中。
+- src/app.js、reader.js 和 web.js 管理阅读、复习路线、存储与组卷。
+- src/graphs.js、tax.js、solow.js、ramsey.js、dynamics.js 和 fourfive.js 绘制各章图解，labs.js 提供互动图。
+- src/frame.html 和样式表定义桌面、移动与打印布局。数学排版使用 KaTeX，许可见 [KaTeX-LICENSE.txt](KaTeX-LICENSE.txt)。

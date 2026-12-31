@@ -8,12 +8,12 @@ const port={
  settings(){return '<div class="line">'+act('offline',Z('下载离线版 HTML','Offline HTML'))+act('backup',Z('导出记录','Back up'))+act('restore',Z('导入记录','Import'))+'</div>'},
  sheet(solved){return Z(solved?'导出解析':'导出试题',solved?'Save solutions':'Save paper')},
  export(solved){
-  const title=Z(solved?'高宏 · 作答与解析':'高宏 · 练习卷',solved?'Worked solutions':'Practice paper')
+  const title=termName()+' · '+rangeName()+' · '+Z(solved?'高宏 · 作答与解析':'高宏 · 练习卷',solved?'Worked solutions':'Practice paper')
   const body=sheetBody(solved)
   download(solved?'macro-solutions.html':'macro-paper.html','<!doctype html><html lang="'+document.documentElement.lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><style>'+document.querySelector('style').textContent+'</style><body class="print"><main><h1>'+title+'</h1>'+body+'</main></body></html>','text/html')
  },
  extra(op){
-  if(op==='backup')download('macro-progress.json',JSON.stringify(S),'application/json')
+  if(op==='backup')download('macro-progress.json',JSON.stringify(packed()),'application/json')
   if(op==='offline'){
    const doc=document.documentElement.cloneNode(true)
    for(const el of doc.querySelectorAll('#mast,#main,#side,#dock,#dialog,#toast')){el.innerHTML='';el.removeAttribute('open');el.removeAttribute('class')}
@@ -27,8 +27,9 @@ const port={
      const data=JSON.parse(await el.files[0].text())
      if(!Array.isArray(data.stars)||!Array.isArray(data.paper)||!data.status)throw Error()
      const r=normal(data)
-     for(const key of ['stars','paper'])S[key]=Array.from(new Set(S[key].concat(r[key])))
-     S.status=Object.assign({},r.status,S.status);persist();dlg.close();render(cur);toast(Z('已合并记录','Records merged'))
+     for(const [idx,part] of scoped.entries())for(const k of ['stars','paper'])part[k]=Array.from(new Set(part[k].concat(partition(r,!!idx)[k])))
+     Object.assign(S,scoped[+midterm])
+     S.status=Object.assign({},r.status,S.status);persist();dlg.close();render(localId(cur));toast(Z('已合并记录','Records merged'))
     }catch(e){toast(Z('无法读取记录文件','Invalid progress file'))}
    };el.click()
   }

@@ -1,7 +1,7 @@
 // Diagrams for human capital, business cycles and recursive choice.
 // Coordinates are in model units until mapped into an SVG viewport.
 function extraFourFive(id){
- if(!/^(?:4\.(?:[1-9]|1[0-2])|5\.(?:[1-7]|1[0-6])|B[1-4])$/.test(id))return ''
+ if(!/^(?:4\.(?:[1-9]|1[0-2])|5\.(?:[1-7]|1[0-6]))$/.test(id))return ''
  const ink='#22364f',pale='#dce6f2'
  const fmt=t=>String(+t.toFixed(3)).replace('-','−')
  const rect=(x,y,w,h,c)=>'<rect x="'+round(x)+'" y="'+round(y)+'" width="'+round(w)+'" height="'+round(h)+'" fill="'+c+'"/>'
@@ -245,29 +245,13 @@ function extraFourFive(id){
    row(116,[[Z('折旧补偿','Replacement')+'  '+(100*replace).toFixed(2)+'%',replace/investment,teal],[Z('净额','Net')+'  '+(100*net).toFixed(2)+'%',net/investment,ink]])
   return plot(s,Z('季度校准。上条将产出分为消费、总投资和政府购买。下条放大总投资，百分数仍以产出为分母。由 K/Y = 8.3333，补偿折旧需要 20.83%，维持资本增长还需约 6.27%。各项独立四舍五入。','Quarterly calibration. The top bar divides output among consumption, investment and purchases. The lower bar enlarges investment alone, with labels still relative to output. At K/Y = 8.3333, replacement takes 20.83% and net accumulation about 6.27%. Shares are rounded independently.'),420,179)
  }
- if(id==='5.11'||id==='B1'){
-  const planner=id==='5.11',discount=.9,alpha=1/3,s=alpha*discount,coef=alpha/(1-s)
+ if(id==='5.11'){
+  const discount=.9,alpha=1/3,s=alpha*discount,coef=alpha/(1-s)
   const c=chart([0,1],[0,5.5],[0,.2,.4,.6,.7,.8,1],[0,1,2,3,4,5],'Cₜ / Yₜ',Z('边际价值 × Yₜ','Marginal value × Yₜ'),[[Z('当期消费','Consume today'),blue],[Z('留给下期','Carry forward'),teal]])
   c.fn(u=>1/u,blue,1/5.5,1);c.fn(u=>discount*coef/(1-u),teal,0,1-discount*coef/5.5)
   c.guide(1-s,1/(1-s));c.mark(1-s,1/(1-s))
   c.add(label(c.x(.7)-8,c.y(1/.7)-19,'0.70',copper,'end'))
   let out=c.html('消费一阶条件。取 α = 1/3，贴现因子为 0.9。横轴上每多消费一点，蓝色边际收益下降，绿色延续价值损失上升。代入价值函数的资本系数 10/21 后，两条曲线在消费份额 0.70 处相交。产出水平已约去。','Consumption first-order condition. Set α = 1/3 and discount factor 0.9. As the consumption share rises, the blue benefit falls and the green cost in continuation value rises. With log-capital coefficient 10/21, the two curves meet at a consumption share of 0.70. The output level cancels.')
-  if(!planner){
-   const x=t=>44+t*230,y=t=>359-t*230
-   let g=label(44,21,'Kₜ₊₁ / K*',gray,'start')+label(388,394,'Kₜ / K*',gray,'end')
-   g+=path([[44,34],[44,359],[365,359]],gray,1.3)+lin(x(0),y(0),x(1.37),y(1.37),gray,'5 4',1.5)
-   for(const t of [0,.5,1])g+=label(x(t),378,t)+label(32,y(t)+5,t,gray,'end')
-   g+=path(curve(u=>[x(u**3),y(u)],0,Math.cbrt(1.37)),blue,2.6)
-   let k=.125
-   for(let i=0;i<5;i++){
-    const next=Math.cbrt(k)
-    g+=path([[x(k),y(i?k:0)],[x(k),y(next)],[x(next),y(next)]],copper,1.9)
-    if(i<2)g+=arrow(x(k),y(next)+25,0,-16,copper)+arrow(x(next)-25,y(next),16,0,copper)
-    k=next
-   }
-   g+=dot(x(1),y(1),ink)+label(x(1)-10,y(1)-12,'(1, 1)',ink,'end')+label(x(1.2),y(1.32),'45°',gray)
-   return out+plot(g,Z('从策略回到资本路径。将 K 除以稳态 K*，此时投资占产出 30%，下一期资本比值等于本期比值的立方根。以 1/8 为起点，竖直读蓝线，再水平回到 45° 线，依次得到 1/2、约 0.794 和接近 1 的数列。','From policy to capital. Divide K by K*. With investment equal to 30% of output, the next normalized stock is the cube root of the current one. Starting at 1/8, read up to the blue curve and across to the identity line to obtain 1/2, about 0.794 and eventually 1.'),410,406)
-  }
   const l=chart([0,1],[0,5.5],[0,.2,.4,.6,.8,1],[0,1,2,3,4,5],'ℓₜ',Z('每多工作一单位','Per extra unit of work'),[[Z('产出的效用价值','Value of output'),blue],[Z('闲暇损失','Lost leisure'),teal]])
   const p=(1-alpha)/(1-s),hours=p/(p+1)
   l.fn(u=>p/u,blue,p/5.5,1);l.fn(u=>1/(1-u),teal,0,1-1/5.5)
@@ -291,19 +275,9 @@ function extraFourFive(id){
   for(const u of [1,3]){c.mark(u,u/.3,blue);c.mark(u,.7*u,teal);c.mark(u,1/.21,copper)}
   return c.html('技术过程更换后为何可以约去产出。令人口为 1，α = 1/3，贴现因子为 0.9，Kₜ₊₁ = 0.1。下一期产出变化时，总回报和消费同比移动，二者的比值始终为 100/21。这个抵消在每个正产出状态都成立，先于取期望。','Why output cancels for other technology processes. Set population to one, α = 1/3, the discount factor to 0.9 and next capital to 0.1. Gross return and consumption vary proportionally with future output, so their ratio stays at 100/21. Cancellation holds in every positive-output state before taking expectations.')
  }
- if(id==='5.13'||id==='B4'){
-  const skills=id==='B4'
-  const c=chart([0,.8],[0,2.5],[0,.2,.4,.6,.8],[0,.5,1,1.5,2,2.5],'ℓ',Z('乘以工时后的边际条件','Marginal terms times hours'),skills?[[Z('闲暇成本','Leisure cost'),blue],[Z('只看当期','Current only'),gray,'4 4'],[Z('计入技能','With skill'),teal]]:[['γ = 1',blue],['γ = 2',teal],[Z('劳动收益','Work benefit'),gray,'5 3']])
+ if(id==='5.13'){
+  const c=chart([0,.8],[0,2.5],[0,.2,.4,.6,.8],[0,.5,1,1.5,2,2.5],'ℓ',Z('乘以工时后的边际条件','Marginal terms times hours'),[['γ = 1',blue],['γ = 2',teal],[Z('劳动收益','Work benefit'),gray,'5 3']])
   const cost=(l,g)=>l/(1-l)**g
-  if(skills){
-   const benefit=1+.9*.5*.2/(1-.9*.8)
-   c.fn(l=>cost(l,1),blue,0,2.5/3.5);c.fn(()=>1,gray,0,.8,'4 4',1.6);c.fn(()=>benefit,teal)
-   for(const [v,col] of [[1,gray],[benefit,teal]]){
-    const t=v/(v+1);c.guide(t,v,col);c.mark(t,v,col)
-    c.add(label(c.x(t)-10,c.y(v)+(v===1?42:-14),t.toFixed(3),col,'end',13))
-   }
-   return c.html('技能带来的额外回报。取 β = 0.9，α = 0.5，δ = 0.2，b = 1。用稳态包络条件消去技能的影子价值，劳动收益从 1 提高到约 1.321。蓝线与绿线的交点给出稳态工时约 0.569，高于只看当期时的 0.5。','Extra returns from learning. Set β = 0.9, α = 0.5, δ = 0.2 and b = 1. Using the steady-state envelope condition to eliminate the shadow value of skills raises the work benefit from 1 to about 1.321. Steady hours rise from the static 0.5 to about 0.569.')
-  }
   const v=(2/3)/.7
   c.fn(()=>v,gray,0,.8,'5 3',1.8)
   for(const [g,col] of [[1,blue],[2,teal]]){
@@ -317,7 +291,7 @@ function extraFourFive(id){
   const c=chart([-1,9],[-.08,1.1],[-1,0,1,2,3,4,5,6,7,8,9],[0,.25,.5,.75,1],'t',Z('对数偏离（百分点）','Log deviation (percentage points)'),[[Z('技术','Technology'),blue],[Z('产出','Output'),teal]])
   const a=[0],y=[0]
   for(let i=0;i<10;i++){
-   a.push(.8**i);y.push(y.at(-1)/3+2/3*a.at(-1))
+   a.push(.8**i);y.push(y[y.length-1]/3+2/3*a[a.length-1])
   }
   c.seq(a,blue,-1);c.seq(y,teal,-1)
   return c.html('剥离趋势后的一次技术创新。α = 1/3，ρₐ = 0.8。第 0 期技术比趋势高 1 个对数百分点，此后创新为零。产出当期只响应 2/3 个百分点，上期产出偏离经资本继续传递，产出响应在下一期达到峰值。','Response to one technology innovation after detrending. Set α = 1/3 and persistence to 0.8. Technology is one log percentage point above trend at time zero, with no further innovations. Output responds by 2/3 of a point on impact. Lagged output feeds into capital and the response peaks one period later.')
@@ -343,27 +317,6 @@ function extraFourFive(id){
   })
   c.add(label(c.x(5),c.y(-.72)+18,'B',copper),lin(c.x(4.5),c.y(-.72),c.x(4.5),c.y(.72),gray,'4 4'),label(c.x(5),c.y(.06687+.06585)-10,'0.067',copper))
   return c.html('M2 四阶式，1960Q2 至 2026Q3。蓝点从当期排到滞后四季，橙点 B 为累计系数，误差棒各取一个常规标准误。当前与滞后一期方向相反，相加后接近零。累计标准误使用系数协方差矩阵，不能把各棒长度相加。','M2 regression with four lags, 1960Q2–2026Q3. Blue points show the current and lagged coefficients. Orange B is their sum. Bars span one conventional standard error on each side. The first two effects largely offset. The standard error of the sum uses the covariance matrix of the estimates.')
- }
- if(id==='B2'){
-  const c=chart([-.75,1.25],[.1,1.45],[-.5,0,.5,1],[.25,.5,.75,1,1.25],'a',Z('储蓄的边际收益与成本','Marginal benefit and cost of saving'),[[Z('未来消费收益','Future benefit'),teal],[Z('当期消费损失','Current cost'),blue]])
-  const root=(.9*1.1*2-3)/(1.1*1.9)
-  const cost=a=>1/(2-a),income=a=>.99/(3+1.1*a)
-  c.add(rect(c.x(-.75),c.y(1.45),c.x(0)-c.x(-.75),c.y(.1)-c.y(1.45),'#f4ebe3'),label(c.x(-.375),c.y(1.24),Z('不可行','Infeasible'),copper))
-  c.add(lin(c.x(0),c.y(.1),c.x(0),c.y(1.45),gray,'4 4'))
-  for(const [f,col] of [[cost,blue],[income,teal]]){
-   c.fn(f,col,-.75,0,'4 3',1.8);c.fn(f,col,0,1.25);c.mark(0,f(0),col)
-  }
-  c.mark(root,cost(root))
-  c.add(label(c.x(root),c.y(cost(root))-19,fmt(root),copper),label(c.x(0)+9,c.y(.5)-17,'0.50',blue,'start'),label(c.x(0)+10,c.y(.33)+19,'0.33',teal,'start'))
-  return c.html('借贷约束生效。按题给的 y₀ = 2，y₁ = 3，R = 1.1，β = 0.9，无约束交点需要借款约 0.488。可行域从 a = 0 开始，此处储蓄的边际成本 0.50 已大于边际收益 0.33。因此最优储蓄为零，Euler 条件取严格不等号。','A binding borrowing constraint. With y₀ = 2, y₁ = 3, R = 1.1 and β = 0.9, the unrestricted crossing requires borrowing about 0.488. Feasibility starts at a = 0. There the marginal cost of 0.50 already exceeds the benefit of 0.33. Saving is zero and the Euler inequality is strict.')
- }
- if(id==='B3'){
-  const c=chart([0,5],[-1.55,2.55],[0,1,2,3,4,5],[-1,0,1,2],'t','ln c(t)',[[Z('竞争均衡','Competitive'),blue],[Z('规划者','Planner'),teal]])
-  const t0=Math.log(.6/.25)/.35
-  c.fn(t=>Math.log(.6)+.4*t,blue);c.fn(t=>Math.log(.25)+.75*t,teal)
-  c.guide(t0,Math.log(.6)+.4*t0);c.mark(t0,Math.log(.6)+.4*t0)
-  c.add(label(c.x(t0)+13,c.y(-.74),'t ≈ '+t0.toFixed(2),copper,'start'))
-  return c.html('私人回报和社会回报。令初始资本为 1，α = 0.65，ρ = 0.25。规划者初始只消费 0.25，低于竞争均衡的 0.60。内部化知识外部性后，消费增速从 0.4 升至 0.75，规划者消费在约 2.50 个时间单位后反超。','Private and social returns. Set initial capital to 1, α = 0.65 and ρ = 0.25. The planner initially consumes 0.25 versus 0.60 under competition. Internalizing knowledge spillovers raises consumption growth from 0.4 to 0.75. The planner’s level overtakes competitive consumption after about 2.50 time units.')
  }
  return ''
 }

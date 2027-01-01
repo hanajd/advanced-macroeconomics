@@ -2,7 +2,7 @@
 const studios=[
  ['lab','研发增长率','R&D dynamics','两个增长率同时上升，切线斜率会怎样变？','If both rates rise, what happens to the slope?','3.3 3.4 3.5 3.6 3.7'],
  ['skillsLab','双资本积累','Two capitals','物质投资增加后，人力资本如何响应？','How do skills respond to higher physical investment?','4.5 4.6 4.8'],
- ['rbcLab','冲击响应','RBC responses','创新的持久性如何影响消费反应？','How does persistence change the consumption response?','5.3 5.8 5.9 5.14 5.15'],
+ ['rbcLab','简化模型 · 冲击响应','Simplified RBC responses','创新的持久性如何影响消费反应？','How does persistence change the consumption response?','5.3 5.8 5.9'],
  ['bellmanLab','Bellman 方程','Bellman','固定储蓄、劳动中的一项，另一项如何选？','Fix saving or labor. How should the other be chosen?','bellman verify 5.11 5.12 5.13'],
  ['solowLab','索洛与黄金律','Solow','储蓄上升，何时补回最初的消费损失？','When does saving pay back the initial consumption loss?','1.3 1.5 1.6 1.8 1.12 1.13'],
  ['ramseyLab','资本税与预告','Ramsey tax','临时征税时，资本和消费何时触底？','When do capital and consumption bottom out?','2.8 2.10 2.11 2.12'],

@@ -16,7 +16,10 @@ const port={
   if(op==='backup')download('macro-progress.json',JSON.stringify(packed()),'application/json')
   if(op==='offline'){
    const doc=document.documentElement.cloneNode(true)
-   for(const el of doc.querySelectorAll('#mast,#main,#side,#dock,#dialog,#toast')){el.innerHTML='';el.removeAttribute('open');el.removeAttribute('class')}
+   for(const el of doc.querySelectorAll('#studyHeader,#studyDock,#studyPanel'))el.remove()
+   const root=doc.querySelector('body')
+   root.removeAttribute('class');root.removeAttribute('data-su-subject');root.removeAttribute('data-study-library')
+   for(const el of doc.querySelectorAll('#main,#dialog,#toast')){el.innerHTML='';el.removeAttribute('open');el.removeAttribute('class')}
    doc.removeAttribute('style');doc.lang='zh-CN';doc.querySelector('title').textContent='高级宏观经济学 · 期末复习手册'
    download('macro-study.html','<!doctype html>'+doc.outerHTML,'text/html')
   }

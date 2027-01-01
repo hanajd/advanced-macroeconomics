@@ -1,0 +1,42 @@
+/* Chapter supplements */
+.topicJump{display:flex;align-items:center;gap:8px;padding:8px 0;min-height:42px;font-size:15px;color:var(--blue);font-weight:600;text-align:left}
+.topicJump svg,.rbRow svg,.rbLinks svg,.rbTopic .primary svg{width:17px;height:17px;flex:none}
+.rbCount,.rbRow b{font:600 14px/1.4 var(--su-sans,system-ui);font-variant-numeric:tabular-nums;color:var(--blue)}
+.rbMeter{margin-top:6px;height:3px;background:var(--line)}
+.rbMeter span{display:block;height:100%;background:var(--blue)}
+.rbTopic .lead{max-width:44em;line-height:1.75;margin-bottom:20px}
+.rbIndex section{display:grid;grid-template-columns:170px 1fr;align-items:baseline;border-bottom:1px solid var(--line);padding:14px 0}
+.rbIndex section:first-child{margin-top:26px;border-top:1px solid var(--line)}
+.rbIndex section h2{grid-column:1;font-size:17px;margin:0;line-height:1.6;padding-right:10px}
+.rbRow{grid-column:2;width:100%;min-height:44px;display:flex;align-items:center;gap:17px;font-size:16px;text-align:left;line-height:1.5;padding:10px 4px}
+.rbRow span{flex:1}.rbRow svg{color:var(--dim)}
+.rbRow.here,.rbRow:hover{color:var(--blue);background:var(--pale)}
+.rbIndex.rbCompact section{display:block;margin:0;padding:14px 0}
+.rbCompact .rbRow{padding:7px 0;min-height:38px}
+.rbCompact section h2{font-size:14px;color:var(--dim)}
+.rbSource,.rbNumbers small,.rbPartial small{display:block;margin:15px 0 0;color:var(--dim);font-size:14px;line-height:1.75}
+#main .rbLesson h2{font:700 1.18em/1.55 var(--su-serif);padding-top:24px;margin:33px 0 17px;border-top:1px solid var(--line);text-wrap:pretty}
+#main .rbLesson>h2:first-child{margin-top:15px}
+.rbLesson>.eq+.eq,.rbCheck>.eq+.eq{margin-top:-.25em}
+.rbNote{margin:22px 0;padding:4px 0 4px 16px;border-left:3px solid var(--blue);font-size:.96em;line-height:1.9}
+.rbCheck{margin:20px 0;border-block:1px solid var(--line);line-height:1.78}
+.rbCheck summary{cursor:pointer;font-weight:600;color:var(--blue);padding:14px 0;list-style:revert}
+.rbCheck[open]{padding-bottom:14px}
+.rbLinks{margin:30px 0 16px;justify-content:space-between}
+.rbNumbers table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;text-align:right}
+.rbNumbers :is(th,td){padding:10px 4px;border-bottom:1px solid var(--line)}
+.rbNumbers th:first-child{text-align:left}
+.rbNumbers thead,.rbPartial{background:var(--pale)}
+.rbPartial{margin-top:24px;padding:20px;font:500 16px/1.55 var(--su-sans,system-ui)}
+.rbPartial>div,.rbPartial dl{margin:14px 0;display:flex;justify-content:space-between;gap:14px}
+.rbPartial input{flex:1;min-width:0;accent-color:var(--blue)}
+.rbPartial output{width:4em;text-align:right}
+.rbPartial dd{margin:0;color:var(--blue);font-weight:650;font-variant-numeric:tabular-nums}
+.rbPartial dt{font-size:14px;color:var(--dim)}
+@media(max-width:660px){
+ .rbIndex section{display:block}.rbIndex section h2{font-size:15px;color:var(--dim);padding:3px 0}
+ .rbRow{padding-inline:0;gap:12px}.rbNumbers table{font-size:clamp(12px,3.65vw,16px)}.rbNumbers :is(th,td){padding:8px 1px}
+ .rbPartial{padding:14px}.rbPartial dl{display:block}.rbPartial dl>div{display:flex;justify-content:space-between}
+ .rbTopic .actionbar button{max-width:67%;white-space:normal;text-align:start}
+}
+@media print{.rbLinks,.rbMeter,.topicJump{display:none}.rbLesson h2{break-after:avoid}.rbLesson .eq,.rbNumbers{break-inside:avoid}}

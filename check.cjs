@@ -6,14 +6,16 @@ assert.equal((page.match(/data:font\/woff2/g)||[]).length,20)
 
 // Exercise the same reader and term-selection logic that the bundled page uses.
 const ctx=vm.createContext({
- DB:data,katex:require('katex'),document:{querySelector:()=>null,body:{classList:{toggle(){}}}},
+ DB:data,katex:require('katex'),document:{addEventListener(){},querySelector:()=>null,body:{classList:{toggle(){}}}},
  port:{go(){},save(){return true},load(){return {
   stars:['5.11','2.17','B3','5.11'],paper:['1.1','3.1','B1','bellman'],
   status:{'3.1':'ok','1.1':'again',B2:'ok'},last:'B4',recent:['2.10','5.11']
  }}}
 })
 const read=k=>vm.runInContext(k,ctx)
-const code=['graphs','tax','solow','ramsey','dynamics','fourfive','labs','reader','app']
+ctx.window=ctx
+read(fs.readFileSync('src/study-ui.js','utf8'))
+const code=['rbc-solve','rbc-lab','rbc','school','course','graphs','tax','solow','ramsey','dynamics','fourfive','labs','reader','app']
  .map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n')
 assert(page.includes(code),'Run the build before checking the bundle')
 const stop=code.indexOf("document.addEventListener('click',e=>{",code.indexOf('function selectTerm('))
@@ -155,6 +157,10 @@ for(const mid of [false,true]){
   for(const item of q){
    const html=ctx.problem(item)
    checkJumps(html,item.id)
+   for(const key of ['su-hint','su-solution','su-save','su-add']){
+    assert.equal(html.split(key).length-1,1,item.id+' single control '+key)
+   }
+   assert(!/<details[^>]+ open/.test(html),item.id+' starts folded')
    // In 1.9 and 1.15, “undefined” is part of the economic explanation.
    clean(html.replaceAll('are undefined.','').replaceAll('is undefined.',''),item.id)
    const fold=html.indexOf('<details class="fold answer"')
@@ -243,3 +249,19 @@ for(let i=0;i<6;i++){
 }
 close(.08*(1-.03*3)/.05,1.456)
 console.log('Term isolation, bilingual content, routes, offline assets, figures and all eight labs passed.')
+
+// Reference solution from the independent nonlinear equilibrium test.
+const calc=read('rbcMath'),baseline=calc.solve()
+assert.equal(data.rbc.length,11)
+for(const id of read('[...schoolIds,...rbcIds]'))assert(valid(id)&&!belongsMid(id),id)
+for(const [k,numbers] of Object.entries({
+  C:[.594186387929,.375784467744,-.125259141995],
+  L:[-.313023665515,.349058638707,.150310970394],
+  B:[.945128909325,.083444784161,-.003994626262]
+}))numbers.forEach((v,i)=>assert(Math.abs(baseline[k][i]-v)<1e-10,k+i))
+assert(Math.max(...baseline.residuals.map(Math.abs))<1e-12)
+assert.equal(read('schoolStats(14,80).L'),6600)
+assert.equal(read('schoolStats(40,80).G'),1.075)
+assert.equal(read('schoolStats(65,65).P'),1500)
+assert.equal(read('schoolStats(65,65).L'),4900)
+console.log('RBC policy coefficients, schooling transition and retirement checks passed.')

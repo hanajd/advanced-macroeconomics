@@ -43,7 +43,7 @@ function examGuide(){
 function trackPage(i){
  const r=tracks[i],ids=trackIds(i)
  return jump('routeIndex',icon('back')+Z('复习路线','Routes'),'minor')+head(nn(i+1)+'　'+txt(r),r[3+S.lang])+'<div class="line">'+act('begin',Z('按顺序学','Study in order'),'primary',i)+act('joinRoute',Z('练习加入组卷','Add exercises to paper'),'btn',i)+'</div>'+
- noteBox(Z('闭卷检查　','Closed-book check　')+r[5])+ids.map((id,n)=>act('step','<b>'+nn(n+1)+'</b><span><small>'+studyCode(id)+'</small><strong>'+studyName(id)+'</strong></span><em>'+status(id)+'</em>'+icon('next'),'routeRow',i+'|'+id)).join('')+
+ (!midterm&&i===2?topicRow('school'):!midterm&&i===4?topicRow('rbc'):'')+noteBox(Z('闭卷检查　','Closed-book check　')+r[5])+ids.map((id,n)=>act('step','<b>'+nn(n+1)+'</b><span><small>'+studyCode(id)+'</small><strong>'+studyName(id)+'</strong></span><em>'+status(id)+'</em>'+icon('next'),'routeRow',i+'|'+id)).join('')+
  '<h2>'+Z('核对与迁移','Check and transfer')+'</h2>'+jump('traps',Z('易错点自测','Self-test'),'btn')
 }
 function stepBanner(){
@@ -169,9 +169,12 @@ function enhanceReading(){
  }
  if(via>=0&&!trackIds(via).includes(cur))via=-1
  if(via>=0){
-  main.insertAdjacentHTML('afterbegin',stepBanner())
+
   const b=main.querySelector('.actionbar')
-  if(b)b.outerHTML='<div class="actionbar seq">'+stepBanner()+'</div>'
+  if(b){
+   const marks=b.querySelector('.level')?.outerHTML||''
+   b.outerHTML=marks+'<div class="actionbar seq">'+stepBanner()+'</div>'
+  }
   else main.insertAdjacentHTML('beforeend','<div class="actionbar seq">'+stepBanner()+'</div>')
  }
  if(!P[cur]?.q&&!extraIds.includes(cur))return

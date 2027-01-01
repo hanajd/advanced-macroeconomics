@@ -1,0 +1,64 @@
+.scNav,.scSeg{display:flex;align-items:stretch;gap:18px}
+.scNav{border-bottom:1px solid var(--line);margin:0 0 18px}
+.scTab{min-height:44px;padding:4px 3px 10px;font-size:16px;color:var(--dim);border-bottom:3px solid transparent;font-weight:550}
+.scTab.current{color:var(--blue);border-color:var(--blue)}
+.scTopic .lead{line-height:1.72;margin:8px 0 20px;text-wrap:pretty}
+.scPanel{padding:22px 24px 18px;border:1px solid var(--line);border-radius:13px;background:#fff;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums;color:#193149}
+.scSeg{padding:3px;gap:3px;background:#eef3f7;border-radius:8px;margin-bottom:15px}
+.scSeg button{border-radius:6px;flex:1;font-size:15px;padding:7px 4px;min-height:38px;font-weight:590}
+.scSeg [aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 1px 3px #1b3d6822}
+.scTime,.scScrub{display:flex;align-items:center;gap:12px}
+.scScrub{flex:1;min-width:0}
+.scScrub input{flex:1;width:0;margin:0}
+.scScrub output{width:5em;text-align:right;color:var(--blue);font-weight:650}
+.scPlay{background:var(--blue);color:#fff;font-weight:600;min-width:66px;padding:8px 11px;border-radius:7px}
+.scPlay:hover{background:#164679;color:#fff}
+#scMarks{display:flex;justify-content:space-between;margin:9px 0 14px;gap:1px}
+#scMarks button{padding:6px 7px;font-size:14px;min-height:34px;min-width:31px;color:var(--dim);border-radius:6px}
+#scMarks [aria-pressed=true],#scMarks button:hover{background:var(--pale);color:var(--blue);font-weight:650}
+.scSvg{display:block;width:100%;height:auto;font:14px/1.3 var(--su-sans,system-ui);margin:14px 0 8px;overflow:visible}
+.scNow,.scGap,.scStats,.scLegend{display:flex;align-items:center;gap:6px 15px;justify-content:space-between;flex-wrap:wrap}
+.scNow{border-top:1px solid var(--line);padding:14px 0 0}
+.scNow strong{font-size:18px}
+.scNow span{font-size:15px;font-weight:560}
+.scLegend{justify-content:flex-start;margin:10px 0}
+.scLegend span,.scStats span{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#304860}
+.scLegend i,.scStats i{display:inline-block;width:12px;height:12px;border-radius:2px;box-shadow:inset 0 0 0 1px #2343591c}
+.scStats{margin:10px 0 18px;padding:11px 0;border-block:1px solid var(--line)}
+.scStats>div{flex:1}
+.scStats b{display:block;font-size:20px;line-height:1.5}
+.scGap,.scLegend{font-size:14px}
+.scYears{display:grid;gap:4px;grid-template-columns:repeat(4,1fr);margin:9px 0 0}
+.scYears>div{background:#e8eff6;position:relative;text-align:center;line-height:31px;font-size:14px}
+.scYears i{position:absolute;left:0;top:0;height:100%;background:#9ee0f2}
+.scYears span{position:relative}
+.scPanel .scExplain{margin:15px 0 0;line-height:1.72;font-size:16px}
+.scStack>div{display:flex;gap:10px;align-items:center;margin-top:8px}
+.scStack>div>div{flex:1;height:18px;display:flex;background:#eef3f7}
+.scStack b{width:1em}.scStack strong{width:4em;text-align:right}
+@media(max-width:640px){
+ .scPanel{padding:14px}.scNav{gap:8px;justify-content:space-between}.scTab{padding-inline:0;font-size:14px}
+ .scPlay{min-width:52px;padding-inline:8px}.scScrub,.scTime{gap:7px}
+ .scScrub output{width:4.4em}.scScrub,.scSeg button,.scNow span{font-size:14px}
+ .scStats{gap:8px 4px}.scStats:has(>div:nth-child(4))>div{flex-basis:42%}
+ .scStats b{font-size:17px}.scSvg{font-size:12px}.scLegend span,.scStats span{font-size:13px}
+ #scMarks button{min-width:25px;font-size:13px;padding-inline:4px}
+ .scGap,.scYears>div{font-size:13px}.scLegend{gap:7px 10px}
+}
+@media(max-width:415px){
+ .scPanel{padding:12px 10px}
+ .scTab{font-size:13px}.scNav{gap:5px}
+ .scTime .scScrub label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .scPanel .scExplain{font-size:15px}
+}
+@media print{.scPanel{break-inside:avoid}.scNav,.scPlay{display:none}}
+
+.scDensity{margin:18px 0;font-size:15px}.scDensity label{display:flex;align-items:center;gap:12px}.scDensity input{flex:1}.scDensity output{min-width:4.5em;text-align:right;color:var(--blue)}
+
+#scMarks button span+span{display:none}
+@media(max-width:380px){
+ #scMarks button{min-width:30px;min-height:36px}
+ #scMarks button span{display:none}
+ #scMarks button span+span{display:inline}
+ .scNow span{letter-spacing:-.15px}
+} 

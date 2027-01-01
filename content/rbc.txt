@@ -1,0 +1,416 @@
+@rbc-linear
+# 从切线到对数偏离 || From a tangent to a log deviation
+> 给定一条非线性关系，为什么一阶式里的系数是弹性？ || Why do elasticities appear as the coefficients of a first-order relation?
+## 先认清近似的对象 || Identify the object being approximated
+把资本提高约 1%，产出会提高多少？设 $Y=K^\alpha$，其余投入不动。$\partial Y/\partial K$ 回答「多一单位资本增加多少单位产出」。要回答百分比问题，还要把资本和产出都换算成相对变化。 || How much does output rise when capital rises by about 1%? Hold all other inputs fixed and let $Y=K^\alpha$. The derivative $\partial Y/\partial K$ gives units of output per unit of capital. To compare percentages we must rescale both changes.
+在时点 $t$，$X_t^*$ 是该期无冲击均衡增长路径的水平。以下先省略 $t$。定义水平差、相对差、对数差。 || At date $t$, $X_t^*$ is the level on the nonstochastic balanced growth path at that date. Suppress $t$ for now. Distinguish the level, relative and log differences.
+$$\Delta X=X-X^*,\qquad u_X=\frac{\Delta X}{X^*}.$$
+$$\widetilde X=\ln X-\ln X^*=\ln(1+u_X).$$
+这里的 $\Delta$ 指偏离同一期基准。跨期增长是 $\ln X_t-\ln X_{t-1}$，比较的是两个时点。$X$ 和 $X^*$ 都须为正。如果基准是零，就保留水平差或除以一个已知的正基准量。 || Here $\Delta$ measures a gap at the same date. Growth compares dates via $\ln X_t-\ln X_{t-1}$. Logs require positive levels and reference values. At a zero reference use a level difference or divide by a fixed positive scale.
+## 第一步　水平泰勒展开 || Step 1 · Taylor expansion in levels
+设 $Z=F(X)$，$Z^*=F(X^*)$。导数定义给出切线斜率。若二阶导数在附近连续，泰勒定理还给出误差项，其中 $\xi$ 介于 $X$ 和 $X^*$ 之间。 || Write $Z=F(X)$ and $Z^*=F(X^*)$. The derivative defines the slope of the tangent. With a continuous second derivative, Taylor's theorem gives a remainder at some $\xi$ between $X$ and $X^*$.
+$$F'(X^*)=\lim_{v\to0}\frac{F(X^*+v)-F(X^*)}{v}.$$
+$$Z=Z^*+F'(X^*)\Delta X+\tfrac12 F''(\xi)(\Delta X)^2.$$
+移去常数项并只留一阶项，得到 $\Delta Z\simeq F'(X^*)\Delta X$。两边除以 $Z^*$。在右边同时乘除 $X^*$，才能把单位变化换成相对变化。 || Subtract the constant and retain first-order terms to obtain $\Delta Z\simeq F'(X^*)\Delta X$. Divide by $Z^*$, then multiply and divide the right side by $X^*$ to convert units into relative changes.
+$$\frac{\Delta Z}{Z^*}\simeq\frac{F'(X^*)}{Z^*}\Delta X=\frac{X^*F'(X^*)}{Z^*}\frac{\Delta X}{X^*}.$$
+## 第二步　相对差为什么能换成对数差 || Step 2 · Why relative and log differences agree to first order
+令 $f(u)=\ln(1+u)$。有 $f(0)=0$，$f'(0)=1$，$f''(0)=-1$。在零点展开，再用指数函数做一次反向检验。 || For $f(u)=\ln(1+u)$ we have $f(0)=0$, $f'(0)=1$ and $f''(0)=-1$. Expand at zero and check the inverse transformation with the exponential function.
+$$\widetilde X=u_X-\tfrac12 u_X^2+O(u_X^3).$$
+$$X=X^*e^{\widetilde X},\qquad u_X=e^{\widetilde X}-1.$$
+$$u_X=\widetilde X+\tfrac12\widetilde X^2+O(\widetilde X^3).$$
+把上一步两边的相对差都换成对数差，只改变二阶及以上的项。因此 || Replacing both relative gaps in Step 1 by log gaps changes only second- and higher-order terms. Thus
+$$\widetilde Z\simeq \frac{X^*F'(X^*)}{Z^*}\widetilde X.$$
+! 水平提高恰好 1% 时，$\widetilde X=\ln(1.01)\simeq0.00995033$。若给的是 $\widetilde X=0.01$，水平增幅是 $e^{0.01}-1\simeq1.0050\%$。一阶计算把二者都记成约 1%。 || A level increase of exactly 1% gives $\widetilde X=\ln(1.01)\simeq0.00995033$. A log change of $0.01$ raises the level by $e^{0.01}-1\simeq1.0050\%$. Both are about 1% to first order.
+## 第三步　用链式法则直接求弹性 || Step 3 · Direct log differentiation
+令 $x=\ln X$，则 $X=e^x$，所以 $dX/dx=e^x=X$。再令 $z(x)=\ln F(e^x)$，从外向内逐层求导。 || Set $x=\ln X$. Then $X=e^x$ and $dX/dx=e^x=X$. Write $z(x)=\ln F(e^x)$ and differentiate from the outside in.
+$$\frac{dz}{dx}=\frac{1}{F(X)}F'(X)\frac{dX}{dx}=\frac{X}{Z}F'(X).$$
+在 $x^*=\ln X^*$ 展开，左边的变化是 $\widetilde Z$，右边的自变量变化是 $\widetilde X$。对 $Y=K^\alpha$，代入所得系数为 || Around $x^*=\ln X^*$ the change in the dependent variable is $\widetilde Z$ and the change in the argument is $\widetilde X$. With $Y=K^\alpha$, the coefficient is
+$$\frac{K^*}{(K^*)^\alpha}\alpha(K^*)^{\alpha-1}=\alpha.$$
+## 多个变量与全微分 || Several variables and total differentials
+记 $F_j^*$ 为固定其余变量时，$F$ 对第 $j$ 个输入的水平偏导在基准的取值。把各个方向的切线贡献相加就是全微分。 || Let $F_j^*$ be the level partial derivative with respect to input $j$ at the reference point, holding other inputs fixed. The total differential sums the contributions from the coordinate directions.
+$$dZ=\sum_j F_j^*\,dX_j.$$
+$$d\ln Z=\frac{dZ}{Z^*}=\sum_j\frac{X_j^* F_j^*}{Z^*}\frac{dX_j}{X_j^*}.$$
+把微分对应到小的有限偏离，就得到本专题反复使用的式子。 || Passing from differentials to small finite deviations gives the working formula.
+$$\widetilde Z\simeq\sum_j\frac{X_j^* F_j^*}{Z^*}\widetilde X_j.$$
+如果原式写成 $H(X,Y)=0$，不能取 $\ln 0$。对整个等式做水平全微分。若 $H_Y^*\ne0$，再解出 $\widetilde Y$。 || For an implicit equation $H(X,Y)=0$, the log of the right side is undefined. Differentiate the equation in levels. When $H_Y^*\ne0$, solve for $\widetilde Y$.
+$$0\simeq H_X^*X^*\widetilde X+H_Y^*Y^*\widetilde Y,$$
+$$\widetilde Y\simeq-\frac{H_X^*X^*}{H_Y^*Y^*}\widetilde X.$$
+## 指数代入法与二阶小量 || Exponential substitution and second-order terms
+若 $X=X^*e^u$，$Y=Y^*e^v$，令 $u=\epsilon a$、$v=\epsilon b$。固定 $a,b$ 并让 $\epsilon$ 趋于零。展开乘积的每一项。 || Write $X=X^*e^u$ and $Y=Y^*e^v$ with $u=\epsilon a$, $v=\epsilon b$. Hold $a,b$ fixed as $\epsilon$ approaches zero. Expand the product term by term.
+$$\begin{aligned}\frac{XY}{X^*Y^*}&=(1+u+\tfrac12u^2+\cdots)\\&\times(1+v+\tfrac12v^2+\cdots).\end{aligned}$$
+$$=1+(u+v)+(\tfrac12u^2+uv+\tfrac12v^2)+O(\epsilon^3).$$
+其中 $uv=\epsilon^2ab$。两个偏离同时减半，一阶项减半，交叉项只剩四分之一。只保留一阶时去掉 $u^2,uv,v^2$，但 $X^*v$ 仍是一阶，不能去掉。 || Since $uv=\epsilon^2ab$, halving both deviations halves first-order terms and quarters their product. Drop $u^2,uv,v^2$ in a first-order exercise. A constant times a deviation, such as $X^*v$, still has first order.
+? 自测　为什么不能直接用偏导作系数？ || Check · Why is a level derivative insufficient?
+设 $Z=3+2X$，$X^*=2$，则 $Z^*=7$。斜率为 2，弹性为 $2\times2/7=4/7$。若 $X$ 上升 1%，水平多 $0.02$，$Z$ 多 $0.04$，相对 $7$ 的增幅约为 $0.5714\%$，与弹性法一致。 || Let $Z=3+2X$ and $X^*=2$. Then $Z^*=7$. The slope is 2 and the elasticity is $2\times2/7=4/7$. A 1% rise in $X$ adds $0.02$ to $X$ and $0.04$ to $Z$. Relative to $7$ this is about $0.5714\%$, as predicted.
+~
+@rbc-rules
+# 乘除、幂与加减项的计算法则 || Products, ratios, powers and sums
+> 先看等式最外层的运算。乘除和幂常能精确取对数，加减项先在水平式上展开。 || Inspect the outermost operation. Products, ratios and powers often give exact log identities. Start sums and differences in levels.
+## 常数、乘积、商与倒数 || Constants, products, ratios and reciprocals
+设 $a>0$ 固定。它的基准值也是 $a$，所以 $\widetilde a=\ln a-\ln a=0$。若 $Z=aXY$，把实际式与基准式逐行相减。 || For fixed $a>0$ the baseline is also $a$, so $\widetilde a=\ln a-\ln a=0$. If $Z=aXY$, subtract the baseline log equation from the actual equation.
+$$\ln Z=\ln a+\ln X+\ln Y,$$
+$$\ln Z^*=\ln a+\ln X^*+\ln Y^*,$$
+$$\begin{aligned}\widetilde Z&=(\ln X-\ln X^*)+(\ln Y-\ln Y^*)\\&=\widetilde X+\widetilde Y.\end{aligned}$$
+只乘常数时，令 $Y=1$。这也可以直接从水平弹性核对。 || For a constant multiple set $Y=1$. Check it directly with the elasticity in levels.
+$$\begin{gathered}Z=aX\quad\Rightarrow\quad \widetilde Z=\ln\frac{aX}{aX^*}=\widetilde X,\\\frac{aX^*}{Z^*}=1.\end{gathered}$$
+若 $Z=X/Y$，分母取对数后自带负号。分子取常数 1 就是倒数。 || For $Z=X/Y$ the denominator enters with a minus sign. Set the numerator to 1 for a reciprocal.
+$$\ln\frac{Z}{Z^*}=\ln\frac{X}{X^*}-\ln\frac{Y}{Y^*}.$$
+$$\widetilde Z=\widetilde X-\widetilde Y,\qquad \widetilde{(1/Y)}=-\widetilde Y.$$
+## 固定幂及其组合 || Fixed powers and their combinations
+若 $Z=X^\alpha$，则 $Z/Z^*=(X/X^*)^\alpha$。把指数移到对数之前得到 || If $Z=X^\alpha$, divide by the reference equation to get $Z/Z^*=(X/X^*)^\alpha$. Bring the exponent in front of the log.
+$$\widetilde Z=\ln[(X/X^*)^\alpha]=\alpha\widetilde X.$$
+所以 $Z=aX^\alpha Y^\beta$ 时，$\widetilde Z=\alpha\widetilde X+\beta\widetilde Y$。这里从未删去高阶项，允许指数为负，但它们必须固定。 || Thus $Z=aX^\alpha Y^\beta$ gives $\widetilde Z=\alpha\widetilde X+\beta\widetilde Y$. No terms were discarded. Negative powers are allowed, but the exponents must be fixed.
+## 加法和减法为何要带权重 || Why sums and differences require weights
+令 $Z=aX+bY>0$，$a,b$ 是固定系数，可含负号。写出指数形式，并减去 $Z^*=aX^*+bY^*$。 || Take $Z=aX+bY>0$ with fixed, possibly signed coefficients. Use exponential substitution and subtract $Z^*=aX^*+bY^*$.
+$$Z^*e^{\widetilde Z}=aX^*e^{\widetilde X}+bY^*e^{\widetilde Y},$$
+$$Z^*(e^{\widetilde Z}-1)=aX^*(e^{\widetilde X}-1)+bY^*(e^{\widetilde Y}-1).$$
+用 $e^v-1\simeq v$ 分别替换三个括号，再除以 $Z^*$。 || Replace each bracket by its first-order term $e^v-1\simeq v$, then divide by $Z^*$.
+$$Z^*\widetilde Z\simeq aX^*\widetilde X+bY^*\widetilde Y,$$
+$$\widetilde Z\simeq\frac{aX^*}{Z^*}\widetilde X+\frac{bY^*}{Z^*}\widetilde Y.$$
+取 $a=b=1$ 是加法。取 $a=1,b=-1$ 是减法，此时若 $X^*>Y^*>0$，第一项权重会大于 1，第二项为负，二者之和仍为 1。 || Set $a=b=1$ for addition. For subtraction take $a=1,b=-1$. With $X^*>Y^*>0$ the first weight exceeds 1 and the second is negative. They still sum to 1.
+! 例　$Z=X-Y$，$X^*=100$，$Y^*=80$。若 $X$ 不动，$Y$ 上升约 1%，则 $\widetilde Z\simeq(100/20)0-(80/20)0.01=-0.04$。分母越小，差额的百分比反应越大。 || Example · Let $Z=X-Y$, $X^*=100$ and $Y^*=80$. If $X$ is unchanged and $Y$ rises by about 1%, $\widetilde Z\simeq(100/20)0-(80/20)0.01=-0.04$. A small baseline difference amplifies percentage responses.
+若 $Z=a+X$ 且 $a$ 固定，减去基准时 $a$ 完全抵消，但除以基准时仍有 $a$。 || If $Z=a+X$ and $a$ is fixed, subtraction cancels the constant. The baseline denominator still contains it.
+$$Z-Z^*=(a+X)-(a+X^*)=X-X^*,$$
+$$\begin{gathered}\frac{Z-Z^*}{Z^*}=\frac{X^*}{a+X^*}\frac{X-X^*}{X^*}\\\widetilde Z\simeq\frac{X^*}{a+X^*}\widetilde X.\end{gathered}$$
+## 闲暇、总回报与净利率 || Leisure, gross returns and net rates
+闲暇 $S=1-\ell$。固定的 1 没有偏离，故 $\Delta S=-\Delta\ell$。两边除以 $S^*=1-\ell^*$，再把 $\Delta\ell$ 写成 $\ell^*\widetilde\ell$ 的一阶近似。 || For leisure $S=1-\ell$ the constant 1 has no deviation. Thus $\Delta S=-\Delta\ell$. Divide by $S^*=1-\ell^*$ and use $\Delta\ell\simeq\ell^*\widetilde\ell$.
+$$\widetilde S\simeq-\frac{\ell^*}{1-\ell^*}\widetilde\ell.$$
+以 $\ell^*=1/3$ 为例，工作时间增加约 1%，闲暇减少约 $0.5\%$。若是 $-\ln(1-\ell)$，外层负号会把系数变为正。 || At $\ell^*=1/3$, working about 1% more reduces leisure by about $0.5\%$. A leading minus sign in $-\ln(1-\ell)$ reverses this sign.
+总回报 $R=1+r$。当 $R^*>0$ 时，$\Delta R=\Delta r$，而 $\Delta r$ 表示以小数计量的利率变化。 || For the gross return $R=1+r$, $\Delta R=\Delta r$. Assume $R^*>0$ and measure changes in the rate in decimal units.
+$$\widetilde R=\ln\left(1+\frac{\Delta r}{1+r^*}\right)\simeq\frac{\Delta r}{1+r^*}.$$
+只有当 $r,r^*>0$ 时，才可进一步写成 $[r^*/(1+r^*)]\widetilde r$。若净利率可能为负，可直接使用第一种写法。 || Only for positive $r,r^*$ can one further write $[r^*/(1+r^*)]\widetilde r$. The expression using the level change remains valid for negative net rates.
+## 含常数的分式，先拆外层 || A ratio containing sums
+设 $Z=(X+Y)/(1-\ell)$。先用商法则，再分别代入加法与闲暇法则。 || Let $Z=(X+Y)/(1-\ell)$. Use the ratio rule first, then the sum and leisure rules.
+$$\widetilde Z=\widetilde{(X+Y)}-\widetilde{(1-\ell)},$$
+$$\widetilde Z\simeq\frac{X^*\widetilde X+Y^*\widetilde Y}{X^*+Y^*}+\frac{\ell^*}{1-\ell^*}\widetilde\ell.$$
+? 随手验算　为什么净利率提高 0.1 个百分点，总回报并未提高 0.1%？ || Check · A rise of 0.1 percentage point in the net rate
+若 $r$ 从 $0.015$ 到 $0.016$，$\Delta r=0.001$。总回报从 $1.015$ 到 $1.016$。相对增幅为 $0.001/1.015\simeq0.09852\%$，而净利率相对增幅为 $0.001/0.015\simeq6.67\%$。 || If $r$ goes from $0.015$ to $0.016$, $\Delta r=0.001$. The gross return goes from $1.015$ to $1.016$. Its relative gain is $0.001/1.015\simeq0.09852\%$, whereas the net rate rises by $0.001/0.015\simeq6.67\%$.
+~
+@rbc-base
+# 定时点、写最优条件、算基准比率 || Timing, optimality and baseline ratios
+> 贯穿例题用 Romer 第五版 §5.3、§5.7 和 5.10 的季度模型。给定一个技术或政府购买创新，要求算出当季和下一季的消费、就业、产出与资本。 || Use the quarterly economy in Romer, fifth edition, §§5.3 and 5.7 and Problem 5.10. Find consumption, employment, output and capital on impact and one quarter after a technology or purchases innovation.
+## 谁在什么时候决定什么 || What is decided when?
+期初已经继承 $K_t$。观察 $A_t,G_t$ 后，家庭决定消费和工时，生产形成 $Y_t$。产出扣除消费和政府购买后是投资，投资与未折旧的资本一起成为 $K_{t+1}$。政府购买由当期总额税融资。 || The economy inherits $K_t$. Once $A_t,G_t$ are observed, households choose consumption and hours. Production yields $Y_t$. Output net of consumption and purchases becomes investment. Investment and undepreciated capital give $K_{t+1}$. Lump-sum taxes finance purchases each period.
+$$Y_t=K_t^\alpha(A_tL_t)^{1-\alpha},\qquad 0<\alpha<1.$$
+$$I_t=Y_t-C_t-G_t,$$
+$$K_{t+1}=(1-\delta)K_t+I_t.$$
+由式 (5.1) 取投入的边际产出。劳动求导时，内层 $A_tL_t$ 对 $L_t$ 的导数是 $A_t$。资本的净回报还要扣除折旧。 || Differentiate (5.1) with respect to the inputs. For labor the inner derivative of $A_tL_t$ is $A_t$. Subtract depreciation for the net return to capital.
+$$w_t=(1-\alpha)K_t^\alpha(A_tL_t)^{-\alpha}A_t=(1-\alpha)\frac{Y_t}{L_t},$$
+$$r_t=\alpha K_t^{\alpha-1}(A_tL_t)^{1-\alpha}-\delta=\alpha\frac{Y_t}{K_t}-\delta.$$
+当期新增储蓄安装为下一期的资本，因此其一单位总回报是 $1+r_{t+1}$。资本积累式中用来生产当期产出的却是 $K_t$。 || Saving today installs capital next period. One unit saved pays $1+r_{t+1}$ then. Today's output in the accumulation equation uses $K_t$.
+## 从家庭问题推出式 (5.26) || Derive the intratemporal condition (5.26)
+人口满足 $\ln N_t=\bar N+nt$，家庭数 $H$ 固定。每人消费 $c_t=C_t/N_t$，工作时间 $\ell_t=L_t/N_t$，闲暇 $1-\ell_t$。各户相同，对称配置下每户总消费为 $C_t/H$。 || Population follows $\ln N_t=\bar N+nt$ and the number of households $H$ is fixed. Per-member consumption is $c_t=C_t/N_t$, hours are $\ell_t=L_t/N_t$ and leisure is $1-\ell_t$. In a symmetric allocation a household consumes $C_t/H$ in total.
+$$E_0\sum_{t=0}^\infty e^{-\rho t}\frac{N_t}{H}\,[\ln c_t+b\ln(1-\ell_t)].$$
+内点处让每位成员多工作 $d\ell$。把新增的工资全用于消费，则 $dc=w_t\,d\ell$。三步分别是求微分、代入预算变化、令可行扰动的一阶收益为零。 || At an interior optimum let each member work an extra $d\ell$. Spend the extra earnings so $dc=w_t\,d\ell$. Differentiate utility, substitute the budget change, then set the first-order gain of this feasible variation to zero.
+$$du_t=\frac{dc}{c_t}-\frac{b}{1-\ell_t}d\ell,$$
+$$du_t=\left(\frac{w_t}{c_t}-\frac{b}{1-\ell_t}\right)d\ell,$$
+$$\frac{w_t}{c_t}=\frac b{1-\ell_t}\quad\Longrightarrow\quad \frac{c_t}{1-\ell_t}=\frac{w_t}{b}.$$
+## 从一单位储蓄推出式 (5.23) || Derive (5.23) from a unit of saving
+把本户总消费在 $t$ 期减去小量 $ds$，下一期把回报全消费。本户成员数为 $N_t/H$。先把家庭总变化分到每个成员。 || Reduce one household's total consumption by $ds$ today and consume the entire return tomorrow. Divide the total change by the membership $N_t/H$ at the relevant date.
+$$dc_t=-\frac{ds}{N_t/H},\qquad dc_{t+1}=\frac{(1+r_{t+1})ds}{N_{t+1}/H}.$$
+把两期人均效用变化乘回各期成员数，除去共同贴现因子 $e^{-\rho t}$。在 $t$ 期评价未来收益需要条件期望。 || Multiply per-member utility changes by the number of members at each date and cancel the common discount factor $e^{-\rho t}$. Evaluate future gains using information available at $t$.
+$$0=\frac{N_t}{H}\frac{dc_t}{c_t}+e^{-\rho}E_t\!\left[\frac{N_{t+1}}H\frac{dc_{t+1}}{c_{t+1}}\right],$$
+$$0=-\frac{ds}{c_t}+e^{-\rho}E_t\!\left[\frac{(1+r_{t+1})ds}{c_{t+1}}\right].$$
+$ds$ 是当期选定的，可提出期望。除以非零的 $ds$ 并移项，得 || The variation $ds$ is chosen today. Take it out of the expectation, divide by a nonzero $ds$ and rearrange.
+$$\frac1{c_t}=e^{-\rho}E_t\!\left[\frac{1+r_{t+1}}{c_{t+1}}\right].$$
+! 没有多余的 $e^n$。每期人均变化的分母与效用中成员数的权重逐期抵消。如果改写成总消费，才会从 $N_{t+1}/N_t$ 得到 $e^n$。 || There is no extra $e^n$ in the per-member equation. Membership weights cancel the per-person denominators at each date. Rewriting it in total consumption introduces $N_{t+1}/N_t=e^n$.
+把 $c_t=C_t/N_t$ 代入，两端同除以已知的 $N_t$，得到总量写法。 || Substitute $c_t=C_t/N_t$ and divide both sides by the known $N_t$ to obtain the aggregate version.
+$$\frac{N_t}{C_t}=e^{-\rho}E_t\!\left[(1+r_{t+1})\frac{N_{t+1}}{C_{t+1}}\right],$$
+$$\frac1{C_t}=e^{n-\rho}E_t\!\left[\frac{1+r_{t+1}}{C_{t+1}}\right].$$
+## 例 5.10　先把两套归一化分开 || Problem 5.10 · Separate the two normalizations
+无冲击时 $A_t^*$ 的增长因子是 $e^g$，$\ell^*$ 恒定，故 $L_t^*=\ell^*N_t$ 增长因子为 $e^n$。有效劳动 $A_t^*L_t^*$ 增长因子记作 $\Gamma=e^{n+g}$。均衡增长路径上 $K,Y,C,G$ 与有效劳动同速增长。 || Without shocks, $A_t^*$ grows by $e^g$ and hours per member $\ell^*$ are constant. Hence $L_t^*=\ell^*N_t$ grows by $e^n$. Effective labor grows by $\Gamma=e^{n+g}$. On the balanced path $K,Y,C,G$ grow at this same rate.
+带时间下标的 $C_t^*$ 是当期基准总量。5.10 的 $c^*$ 是每单位有效劳动消费，而 $c_t$ 是人均消费。按 5.10 用 $G^*$ 表示每单位有效劳动的政府购买。 || The dated $C_t^*$ is a baseline total. In 5.10, $c^*$ denotes consumption per unit of effective labor while $c_t$ denotes consumption per member. The undated $G^*$ in that problem is purchases per unit of effective labor.
+$$k^*=\frac{K_t^*}{A_t^*L_t^*},\quad y^*=\frac{Y_t^*}{A_t^*L_t^*},\quad c^*=\frac{C_t^*}{A_t^*L_t^*}.$$
+$$\frac{C_t^*}{N_t}=c^*A_t^*\ell^*,\qquad w^*=\frac{w_t^*}{A_t^*}.$$
+生产式同除以 $A_t^*L_t^*$。资本式用 $K_{t+1}^*=\Gamma K_t^*$，同除以当期有效劳动。然后依次代入两个价格和两个最优条件。 || Divide production by $A_t^*L_t^*$. Set $K_{t+1}^*=\Gamma K_t^*$ in accumulation and divide by current effective labor. Substitute in the two prices and the two optimality conditions.
+$$y^*=(k^*)^\alpha,$$
+$$\Gamma k^*=(1-\delta)k^*+y^*-c^*-G^*,$$
+$$w^*=(1-\alpha)y^*,\qquad r^*=\alpha y^*/k^*-\delta,$$
+$$\frac{c^*\ell^*}{1-\ell^*}=\frac{w^*}{b}.$$
+人均消费的增长因子是 $e^g$。确定性 Euler 式乘以 $c_t$ 得 $1=e^{-\rho}(1+r^*)e^{-g}$，所以第六个条件是 || Consumption per member grows by $e^g$. Multiplying the deterministic Euler equation by $c_t$ gives $1=e^{-\rho}(1+r^*)e^{-g}$. The sixth condition is
+$$1+r^*=e^{\rho+g}.$$
+## 逐项代入季度参数 || Substitute the quarterly calibration
+$$\begin{gathered}\alpha=\tfrac13,\quad n=0.0025,\\g=0.005,\quad \delta=0.025,\end{gathered}$$
+$$r^*=0.015,\quad \ell^*=\tfrac13,\quad (G/Y)^*=0.20,$$
+$$\rho_A=\rho_G=0.95,\quad \Gamma=e^{0.0075}\simeq1.00752820.$$
+$\rho$ 是贴现率，与冲击持续性 $\rho_A,\rho_G$ 不同。用 $s_X=(X/Y)^*$ 表示支出占比，用 $v=(Y/K)^*$ 表示产出资本比。下文计算保留未舍入值，显示值取近似。 || The discount rate $\rho$ differs from shock persistence $\rho_A,\rho_G$. Write $s_X=(X/Y)^*$ for an expenditure share and $v=(Y/K)^*$ for the output-capital ratio. Calculations use unrounded numbers throughout.
+$$r^*+\delta=\alpha v\,\Rightarrow\, v=\frac{0.015+0.025}{1/3}=0.12.$$
+$$K^*_{t+1}-(1-\delta)K_t^*=I_t^*,$$
+$$s_I=\frac{\Gamma-1+\delta}{v}=\frac{0.03252820}{0.12}\simeq0.27106830,$$
+$$s_C=1-s_I-s_G\simeq0.52893170.$$
+5.10(b) 最后问的是资本与年化产出的比值。一期是一季，按当季产出速度折成年率，分母用 $4Y_t^*$，资本是时点存量。 || Problem 5.10(b) also asks for capital relative to annualized output. Annualize the current quarterly flow as $4Y_t^*$. Capital is a stock at a date.
+$$\frac{K_t^*}{Y_t^*}=\frac{1}{v}=\frac{1}{0.12}\simeq8.333333,$$
+$$\frac{K_t^*}{4Y_t^*}=\frac{1}{4v}=\frac{1}{4(0.12)}\simeq2.083333.$$
+同一个资本存量，相当于约 8.33 季或 2.08 年的当前产出。 || The same capital stock amounts to about 8.33 quarters or 2.08 years of current output.
+恢复每单位有效劳动的水平值。先把生产函数除以 $k^*$，再取倒数次幂。 || Recover levels per unit of effective labor. Divide production by $k^*$ and raise both sides to the reciprocal power.
+$$\begin{gathered}v=(k^*)^{\alpha-1}\\k^*=v^{1/(\alpha-1)}=0.12^{-3/2}\simeq24.056261,\end{gathered}$$
+$$\begin{gathered}y^*=vk^*\simeq2.886751,\\w^*=(1-\alpha)y^*\simeq1.924501,\end{gathered}$$
+$$\begin{gathered}c^*=s_Cy^*\simeq1.526894,\\G^*=s_Gy^*\simeq0.577350.\end{gathered}$$
+代入上面的两个最优条件可倒算偏好参数。用 $c^*=s_Cy^*$ 与 $w^*=(1-\alpha)y^*$ 约去 $y^*$。 || Back out the preference parameters from the optimality conditions. Use $c^*=s_Cy^*$ and $w^*=(1-\alpha)y^*$ to cancel $y^*$.
+$$\rho=\ln(1+r^*)-g\simeq0.00988861,$$
+$$\begin{aligned}b&=\frac{w^*(1-\ell^*)}{c^*\ell^*}=\frac{(1-\alpha)(1-\ell^*)}{s_C\ell^*}\\&\simeq2.520804.\end{aligned}$$
+? 随手验算　若把当期资本取为 1，消费和投资能对上吗？ || Check · Normalize current baseline capital to one
+令 $K_t^*=1$，则 $Y_t^*=0.12$，$G_t^*=0.024$，$I_t^*=\Gamma-0.975\simeq0.03252820$。消费为 $0.12-0.024-0.03252820=0.06347180$。加回未折旧部分，得到 $K_{t+1}^*=0.975+0.03252820=1.00752820$。 || With $K_t^*=1$ we have $Y_t^*=0.12$, $G_t^*=0.024$ and $I_t^*=\Gamma-0.975\simeq0.03252820$. Consumption is $0.12-0.024-0.03252820=0.06347180$. Adding surviving capital recovers $K_{t+1}^*=0.975+0.03252820=1.00752820$.
+~
+@rbc-trend
+# 先去趋势，再写状态的转移 || Remove trends before tracking the states
+> 用 5.14 区分精确去趋势和一阶近似，并准备一般模型的两个条件预测。 || Use 5.14 to distinguish exact detrending from a first-order approximation, then forecast the two exogenous states of the general model.
+## 同一期减同一期 || Match the dates
+Romer 式 (5.6)、(5.8)、(5.10) 给出的三条趋势是 || The three trends come from Romer's (5.6), (5.8) and (5.10).
+$$\ln N_t=\bar N+nt,\quad \ln A_t^*=\bar A+gt,$$
+$$\ln G_t^*=\bar G+(n+g)t.$$
+例如 $\widetilde A_t=\ln A_t-(\bar A+gt)$。由于人口没有随机偏离，$\widetilde N_t=0$。把人均量的对数写成两个对数的差。 || For example $\widetilde A_t=\ln A_t-(\bar A+gt)$. Population has no random gap, so $\widetilde N_t=0$. Express a per-member quantity as a difference of logs.
+$$\widetilde c_t=(\ln C_t-\ln N_t)-(\ln C_t^*-\ln N_t)=\widetilde C_t,$$
+$$\widetilde\ell_t=\widetilde L_t-\widetilde N_t=\widetilde L_t.$$
+! 在同一时点，人均消费和总消费的对数偏离相同。沿趋势的增长因子仍分别是 $e^g$ 和 $e^{n+g}$。 || At a given date, per-member consumption and total consumption have identical log gaps. Their baseline growth factors are still $e^g$ and $e^{n+g}$ respectively.
+## 例 5.14　为什么滞后一期会改变截距 || Problem 5.14 · How a lag changes the intercept
+本题暂用特殊模型的 $K_t=\widehat sY_{t-1}$，$L_t=\widehat\ell N_t$，两个带帽量都是常数。代入生产函数，记 $y_t^{\log}=\ln Y_t$、$\tau=n+g$。 || In this special case only, $K_t=\widehat sY_{t-1}$ and $L_t=\widehat\ell N_t$, where both hatted quantities are constants. Substitute into production and write $y_t^{\log}=\ln Y_t$ and $\tau=n+g$.
+$$Y_t=(\widehat sY_{t-1})^\alpha(A_t\widehat\ell N_t)^{1-\alpha},$$
+$$B=\alpha\ln\widehat s+(1-\alpha)(\bar A+\ln\widehat\ell+\bar N),$$
+$$y_t^{\log}=B+\alpha y_{t-1}^{\log}+(1-\alpha)(\tau t+\widetilde A_t).$$
+令 $D_t=y_t^{\log}-\tau t$。从上式两边减去 $\tau t$，再把 $y_{t-1}^{\log}=D_{t-1}+\tau(t-1)$ 代回去。 || Let $D_t=y_t^{\log}-\tau t$. Subtract $\tau t$ and then substitute $y_{t-1}^{\log}=D_{t-1}+\tau(t-1)$.
+$$D_t=B+\alpha y_{t-1}^{\log}-\alpha\tau t+(1-\alpha)\widetilde A_t,$$
+$$\begin{aligned}D_t&=B+\alpha D_{t-1}+\alpha\tau(t-1)\\&\quad-\alpha\tau t+(1-\alpha)\widetilde A_t,\end{aligned}$$
+$$D_t=(B-\alpha\tau)+\alpha D_{t-1}+(1-\alpha)\widetilde A_t.$$
+关掉冲击，令 $D_t=D_{t-1}=D^*$。移项得到 $(1-\alpha)D^*=B-\alpha\tau$。与不动点作差后，有 $D_t-D^*=\alpha(D_{t-1}-D^*)$。逐期迭代为 $\alpha^t(D_0-D^*)$，它随 $t$ 增大而消失。因此 || With no shocks set $D_t=D_{t-1}=D^*$. Rearranging gives $(1-\alpha)D^*=B-\alpha\tau$. Subtracting the fixed point gives $D_t-D^*=\alpha(D_{t-1}-D^*)$. Iterating yields $\alpha^t(D_0-D^*)$, which vanishes over time. Therefore
+$$\ln Y_t^*=\tau t+\frac{B-\alpha\tau}{1-\alpha}.$$
+恢复冲击。用 $\widetilde Y_t=D_t-D^*$ 减去不动点方程，得到式 (5.40)。 || Restore the shock. Use $\widetilde Y_t=D_t-D^*$ and subtract the fixed-point equation to obtain (5.40).
+$$\widetilde Y_t=\alpha\widetilde Y_{t-1}+(1-\alpha)\widetilde A_t.$$
+这一步是精确相减。一般模型有未折旧资本、消费和政府购买，不能继续用本题的固定储蓄率关系。 || This is exact subtraction. In the general model, surviving capital, consumption and government purchases preclude using this constant-saving rule.
+## 回到一般模型，作条件预测 || Return to the general model and forecast
+式 (5.9)、(5.11) 将冲击写成趋势之外的偏离。令 $E_t$ 表示利用截至 $t$ 期的信息求期望。按本章预测设定，下一期的创新给定当期信息均值为零。 || Equations (5.9) and (5.11) describe gaps from trend. Let $E_t$ condition on information through $t$. As in the chapter's forecasts, take next-period innovations to have zero conditional means.
+$$\widetilde A_{t+1}=\rho_A\widetilde A_t+\varepsilon_{A,t+1},$$
+$$E_t\widetilde A_{t+1}=\rho_A E_t\widetilde A_t+E_t\varepsilon_{A,t+1}=\rho_A\widetilde A_t,$$
+$$\widetilde G_{t+1}=\rho_G\widetilde G_t+\varepsilon_{G,t+1},$$
+$$E_t\widetilde G_{t+1}=\rho_G\widetilde G_t+0.$$
+当期投资已选定后，$K_{t+1}$ 由当期资源约束确定，不再含 $t+1$ 的新信息。因此 $E_t\widetilde K_{t+1}=\widetilde K_{t+1}$，它通常既不为零，也不等于 $\widetilde K_t$。 || Once current investment is chosen, the resource identity determines $K_{t+1}$ without any new information at $t+1$. Thus $E_t\widetilde K_{t+1}=\widetilde K_{t+1}$. It is generally neither zero nor today's capital gap.
+? 例题　5.14 中技术当期高出约 1%，下一期预期产出高出多少？ || Exercise · In 5.14, how much higher is expected log output next quarter?
+取 $\widetilde Y_{-1}=0$，$\widetilde A_0=0.01$，$\rho_A=0.95$。以下数值都乘以 100，用对数百分点表示。 || Set $\widetilde Y_{-1}=0$, $\widetilde A_0=0.01$ and $\rho_A=0.95$. Multiply the log deviations by 100 to express them in log percentage points.
+$$100\widetilde Y_0=\tfrac13(0)+\tfrac23(1)=0.666667,$$
+$$\begin{aligned}100 E_0\widetilde Y_1&=\tfrac13(0.666667)+\tfrac23(0.95)\\&\simeq0.855556.\end{aligned}$$
+这是假设劳动固定的结果。后面一般模型中，劳动也会对技术变化作出反应。 || This calculation fixes labor. In the general model below, labor also responds to technology.
+~
+@rbc-labor
+# 从生产函数到三条期内限制 || From production to three intratemporal restrictions
+> 先用价格和劳动供给消去工资，再把一个函数等式拆成三个系数等式。 || Eliminate wages using production and labor supply, then turn one identity into three coefficient restrictions.
+## 产出、工资和回报 || Output, wages and returns
+生产函数只有乘积与幂。用实际值除以同一期基准，再取对数，得到精确关系。 || Production involves only products and powers. Divide by the same-date baseline and take logs for an exact identity.
+$$\frac{Y_t}{Y_t^*}=\left(\frac{K_t}{K_t^*}\right)^\alpha\left(\frac{A_t}{A_t^*}\frac{L_t}{L_t^*}\right)^{1-\alpha},$$
+$$\widetilde Y_t=\alpha\widetilde K_t+(1-\alpha)(\widetilde A_t+\widetilde L_t).$$
+劳动的边际产出是 $w_t=(1-\alpha)Y_t/L_t$。常数除掉，劳动项合并成 $(1-\alpha)-1=-\alpha$。 || The marginal product of labor is $w_t=(1-\alpha)Y_t/L_t$. The constant cancels and the labor coefficient is $(1-\alpha)-1=-\alpha$.
+$$\widetilde w_t=\widetilde Y_t-\widetilde L_t=\alpha\widetilde K_t+(1-\alpha)\widetilde A_t-\alpha\widetilde L_t.$$
+净利率满足式 (5.4)。先把折旧移回去，再求相对变化。用 $\Delta r_t=r_t-r^*$ 记相对基准的水平差。 || Use (5.4) for the net interest rate. Add depreciation back before taking ratios. Write $\Delta r_t=r_t-r^*$ for the level gap.
+$$r_t+\delta=\alpha Y_t/K_t,\quad \frac{r_t+\delta}{r^*+\delta}=e^{\widetilde Y_t-\widetilde K_t},$$
+$$\begin{aligned}\Delta r_t&=(r^*+\delta)(e^{\widetilde Y_t-\widetilde K_t}-1)\\&\simeq(r^*+\delta)(\widetilde Y_t-\widetilde K_t).\end{aligned}$$
+Euler 式用总回报。把水平差除以 $1+r^*$ 再代入产出。 || Euler uses the gross return. Divide the level change by $1+r^*$ and substitute production.
+$$\widetilde{(1+r_t)}=\ln\!\left(1+\frac{\Delta r_t}{1+r^*}\right)\simeq\frac{\Delta r_t}{1+r^*},$$
+$$\widetilde Y_t-\widetilde K_t=(1-\alpha)(\widetilde A_t+\widetilde L_t-\widetilde K_t),$$
+$$\theta\equiv\frac{(1-\alpha)(r^*+\delta)}{1+r^*}\simeq0.02627258,$$
+$$\widetilde{(1+r_t)}\simeq\theta(\widetilde A_t+\widetilde L_t-\widetilde K_t).$$
+## 闲暇的负号去了哪里 || Track the sign of leisure
+将 (5.26) 取对数并减去基准。令 $u=\ln\ell$，则 $\ln(1-\ell)=\ln(1-e^u)$。对 $u$ 求导。 || Subtract the baseline log of (5.26). Write $u=\ln\ell$ so that $\ln(1-\ell)=\ln(1-e^u)$ and differentiate with respect to $u$.
+$$\begin{gathered}\widetilde c_t-\widetilde{(1-\ell_t)}=\widetilde w_t,\\\frac{d\ln(1-e^u)}{du}=\frac{-e^u}{1-e^u}.\end{gathered}$$
+在 $e^{u^*}=\ell^*$ 处代入导数，再用 $\widetilde c_t=\widetilde C_t$ 和 $\widetilde\ell_t=\widetilde L_t$。左边减掉一个负项，右边工资的劳动项仍是负号。 || Evaluate at $e^{u^*}=\ell^*$, then use $\widetilde c_t=\widetilde C_t$ and $\widetilde\ell_t=\widetilde L_t$. Subtract a negative term on the left. The labor term in wages is still negative.
+$$\widetilde C_t+\frac{\ell^*}{1-\ell^*}\widetilde L_t\simeq\alpha\widetilde K_t+(1-\alpha)\widetilde A_t-\alpha\widetilde L_t.$$
+把最右一项移到左边。以下用 $d$ 缩写劳动的总系数，在线性近似系统内部用等号配系数。 || Move the last term to the left. Denote the total labor coefficient by $d$. In the linearized system, use equality to match coefficients.
+$$d\equiv\alpha+\frac{\ell^*}{1-\ell^*}=\frac13+\frac{1/3}{2/3}=\frac56,$$
+$$\widetilde C_t+d\widetilde L_t=\alpha\widetilde K_t+(1-\alpha)\widetilde A_t.$$
+## 为什么猜这六个系数 || Why six policy coefficients?
+看到当期状态 $(\widetilde K_t,\widetilde A_t,\widetilde G_t)$ 后，家庭选消费和劳动。在平稳的偏离变量下，将可微的消费规则 $f$ 在原点展开。无冲击基准上 $f(0)=0$，所以没有截距。 || Given $(\widetilde K_t,\widetilde A_t,\widetilde G_t)$ the household chooses consumption and labor. In stationary gap variables, expand a differentiable consumption policy $f$ at zero. Its no-shock baseline is $f(0)=0$, eliminating the intercept.
+$$f(z)\simeq f(0)+f_K(0)z_K+f_A(0)z_A+f_G(0)z_G.$$
+把三个斜率叫作 $a_{CK},a_{CA},a_{CG}$。同样处理劳动，得到 (5.43) 和 (5.44)。第一个下标指被解释的量，第二个指变动的状态。 || Name these slopes $a_{CK},a_{CA},a_{CG}$. Do the same for labor to get (5.43) and (5.44). The first subscript names the response and the second the state.
+$$\widetilde C_t=a_{CK}\widetilde K_t+a_{CA}\widetilde A_t+a_{CG}\widetilde G_t,$$
+$$\widetilde L_t=a_{LK}\widetilde K_t+a_{LA}\widetilde A_t+a_{LG}\widetilde G_t.$$
+把两行分别乘以 1 和 $d$，按状态相加，减去期内式的右边。 || Multiply the two rows by 1 and $d$, add by state and subtract the right-hand side of the intratemporal equation.
+$$\begin{aligned}0={}&(a_{CK}+da_{LK}-\alpha)\widetilde K_t\\&+[a_{CA}+da_{LA}-(1-\alpha)]\widetilde A_t\\&+(a_{CG}+da_{LG})\widetilde G_t.\end{aligned}$$
+恒等式须对原点附近每个状态成立。依次令其余两项为零，剩余状态取任意小的非零值，再除以它。得到 (5.48)–(5.50) 的三条限制。 || The identity must hold for every nearby state. Set two gaps to zero at a time and divide by any small nonzero value of the third. This gives the three restrictions in (5.48)–(5.50).
+$$\begin{gathered}a_{CK}+da_{LK}=\alpha,\\ a_{CA}+da_{LA}=1-\alpha,\\ a_{CG}+da_{LG}=0.\end{gathered}$$
+? 右边没有政府购买，为什么仍要猜两项政府系数？ || Why keep two spending coefficients if spending is absent on the right?
+政府购买改变可用于消费和投资的资源。上式只要求 $a_{CG}=-da_{LG}$。例如劳动增加 $0.15031$ 个对数百分点，消费就须减少 $(5/6)\times0.15031\simeq0.12526$ 个对数百分点，才能维持期内最优。 || Purchases absorb resources. The restriction only requires $a_{CG}=-da_{LG}$. For example, an increase of $0.15031$ log percentage points in labor requires a fall of $(5/6)\times0.15031\simeq0.12526$ in consumption to maintain the intratemporal optimum.
+~
+@rbc-capital
+# 5.15　逐项线性化资本积累式 || 5.15 · Linearize capital accumulation term by term
+> 先把其他变量固定，求一个偏导。再让各项一起变动，最后把内生决策代入。三个问题的答案分别是一个弹性、一条约束和一条转移规则。 || Hold other inputs fixed to find an elasticity. Vary all terms to get a constraint. Substitute the decisions to get a transition rule.
+## (a)　只改变当期资本 || (a) Vary current capital alone
+$$K_{t+1}=(1-\delta)K_t+K_t^\alpha(A_tL_t)^{1-\alpha}-C_t-G_t.$$
+令 $A_t,L_t,C_t,G_t$ 不动。生产项求导后，把 $K_t^{\alpha-1}$ 写成 $K_t^\alpha/K_t$。 || Hold $A_t,L_t,C_t,G_t$ fixed. In the derivative of output, write $K_t^{\alpha-1}$ as $K_t^\alpha/K_t$.
+$$\begin{aligned}\frac{\partial K_{t+1}}{\partial K_t}&=1-\delta+\alpha K_t^{\alpha-1}(A_tL_t)^{1-\alpha}\\&=1-\delta+\alpha\frac{Y_t}{K_t}.\end{aligned}$$
+$$\frac{\partial\ln K_{t+1}}{\partial\ln K_t}=\frac1{K_{t+1}}\frac{\partial K_{t+1}}{\partial K_t}K_t=(1+r_t)\frac{K_t}{K_{t+1}}.$$
+! 时点核对　5.15(a)(i) 题面写 $1+r_{t+1}$。按 (5.4)，由本期 $Y_t/K_t$ 算出的净利率记为 $r_t$。在路径外应以这里的偏导为准。路径上 $r_t=r_{t+1}=r^*$，所以 (a)(ii) 不受影响。 || Timing check · The printed 5.15(a)(i) uses $1+r_{t+1}$. Under (5.4), $Y_t/K_t$ determines $r_t$. Off the balanced path use the explicit derivative above. Both rates equal $r^*$ on the path, leaving (a)(ii) unchanged.
+$$\lambda_1=(1+r^*)\frac{K_t^*}{\Gamma K_t^*}=\frac{1+r^*}{e^{n+g}}\simeq1.00741598.$$
+::partial
+## (b)　让所有变量一起改变 || (b) Allow all variables to change
+用 $\Delta X_t=X_t-X_t^*$ 表示同一期的水平差。把资本式减去基准式，常数项正好消掉。 || Write $\Delta X_t=X_t-X_t^*$ for a same-date level gap. Subtract the baseline law of motion so the constants cancel.
+$$\Delta K_{t+1}=(1-\delta)\Delta K_t+\Delta Y_t-\Delta C_t-\Delta G_t.$$
+将每个水平差换成该项基准乘以其对数偏离。左侧是下期资本，故全式除以 $K_{t+1}^*=\Gamma K_t^*$。 || Replace each level gap by its own baseline times its log gap. Since the left side is next-period capital, divide the entire equation by $K_{t+1}^*=\Gamma K_t^*$.
+$$\begin{aligned}K_{t+1}^*\widetilde K_{t+1}\simeq{}&(1-\delta)K_t^*\widetilde K_t+Y_t^*\widetilde Y_t\\&-C_t^*\widetilde C_t-G_t^*\widetilde G_t,\end{aligned}$$
+$$\Gamma\widetilde K_{t+1}\simeq(1-\delta)\widetilde K_t+v\widetilde Y_t-s_Cv\widetilde C_t-s_Gv\widetilde G_t.$$
+代入产出式，把资本的两项合并，再两边除以 $\Gamma$。 || Substitute production, combine the two capital terms and divide through by $\Gamma$.
+$$\begin{aligned}\Gamma\widetilde K_{t+1}={}&(1-\delta+\alpha v)\widetilde K_t\\&+(1-\alpha)v(\widetilde A_t+\widetilde L_t)\\&-s_Gv\widetilde G_t-s_Cv\widetilde C_t.\end{aligned}$$
+利用 $\alpha v=r^*+\delta$，第一项给出刚才的 $\lambda_1$。另外三项分别是 || Since $\alpha v=r^*+\delta$, the first term gives the same $\lambda_1$ as before. The remaining weights are
+$$\begin{aligned}\lambda_2&=\frac{(1-\alpha)v}{\Gamma}=\frac{(1-\alpha)(r^*+\delta)}{\alpha\Gamma}\\&\simeq0.07940224,\end{aligned}$$
+$$\lambda_3=-\frac{s_Gv}{\Gamma}=-\frac{s_G(r^*+\delta)}{\alpha\Gamma}\simeq-0.02382067,$$
+$$\lambda_C\equiv-\frac{s_Cv}{\Gamma}\simeq-0.06299755.$$
+为什么题面用剩余系数写消费？把基准式除以 $K_t^*$，解出 $-s_Cv$。 || Why is consumption a residual weight in the problem? Divide the baseline equation by $K_t^*$ and isolate $-s_Cv$.
+$$\Gamma=1-\delta+v-s_Cv-s_Gv,$$
+$$-s_Cv=\Gamma-(1-\delta+\alpha v)-(1-\alpha)v+s_Gv,$$
+$$\lambda_C=1-\lambda_1-\lambda_2-\lambda_3.$$
+$\lambda_2$ 在这一步只出现一次，因为拆的是一份基准产出 $v$。在偏离式中，它乘的是有效劳动的总偏离 $\widetilde A_t+\widetilde L_t$。 || Count $\lambda_2$ once in the baseline because we split one output ratio $v$. In the gap equation it multiplies the combined effective-labor gap.
+$$\begin{aligned}\widetilde K_{t+1}={}&\lambda_1\widetilde K_t+\lambda_2(\widetilde A_t+\widetilde L_t)\\&+\lambda_3\widetilde G_t+\lambda_C\widetilde C_t.\end{aligned}$$
+## (c)　代回两条决策规则 || (c) Insert both policy rules
+先保留三项直接影响，下一行加上劳动反应，最后一行加上消费反应。 || Keep the three direct effects first. Add labor responses on the next line, followed by consumption responses.
+$$\begin{aligned}\widetilde K_{t+1}={}&\lambda_1\widetilde K_t+\lambda_2\widetilde A_t+\lambda_3\widetilde G_t\\&+\lambda_2(a_{LK}\widetilde K_t+a_{LA}\widetilde A_t+a_{LG}\widetilde G_t)\\&+\lambda_C(a_{CK}\widetilde K_t+a_{CA}\widetilde A_t+a_{CG}\widetilde G_t).\end{aligned}$$
+按列相加，得到 (5.53) 的三个系数。技术既直接进入生产，也能通过劳动进入，所以有 $1+a_{LA}$。 || Collect each column to obtain (5.53). Technology enters production directly and through labor, hence $1+a_{LA}$.
+$$\begin{aligned}b_{KK}&=\lambda_1+\lambda_2a_{LK}+\lambda_Ca_{CK},\\b_{KA}&=\lambda_2(1+a_{LA})+\lambda_Ca_{CA},\\b_{KG}&=\lambda_3+\lambda_2a_{LG}+\lambda_Ca_{CG}.\end{aligned}$$
+$$\widetilde K_{t+1}=b_{KK}\widetilde K_t+b_{KA}\widetilde A_t+b_{KG}\widetilde G_t.$$
+? 为什么 $\lambda_1$ 大于 1 还不能判定发散？ || Does $\lambda_1>1$ imply instability?
+$\lambda_1$ 固定了消费和劳动。沿最优决策路径，两者都会随资本调整，真正决定资本自身反馈的是 $b_{KK}$。下一步要从 Euler 式求出这些反应。 || The partial derivative $\lambda_1$ holds consumption and labor fixed. Both adjust under optimal policies. The feedback coefficient for capital is $b_{KK}$, which requires the responses implied by Euler.
+~
+@rbc-euler
+# 条件期望与三条跨期限制 || Conditional expectations and three Euler restrictions
+> 按 (5.23) 把未来回报和未来边际效用放在同一个期望里。下面补全第 5.6 节从 (5.51)–(5.53) 到配系数的计算。 || Keep returns and marginal utility in one expectation in (5.23). Work from (5.51)–(5.53) in §5.6 to the three restrictions.
+## 对数为什么不能直接穿过期望 || Why a log cannot pass through an expectation
+设 $X'>0$，撇号表示下一期，基准 $X^{*\prime}$ 在今天已知。写 $u=\ln(X'/X^{*\prime})$，$u$ 随小冲击同阶。提出确定的因子。 || Let $X'>0$ with a prime for next period. Its baseline $X^{*\prime}$ is known today. Write $u=\ln(X'/X^{*\prime})$ and scale it with the shock. Factor out the known baseline.
+$$\ln\frac{E_t X'}{X^{*\prime}}=\ln E_t(e^u).$$
+假设相应矩存在且可以逐项展开。先展开指数并取期望，再展开外面的对数。令 $\mu=E_tu$，$M_2=E_tu^2$，用 $\epsilon$ 标记冲击规模。 || Assume sufficient moments and regularity to expand under the expectation. Expand the exponential, take expectations, then expand the log. Write $\mu=E_tu$, $M_2=E_tu^2$ and let $\epsilon$ denote shock size.
+$$E_te^u=1+\mu+\tfrac12M_2+O(\epsilon^3),$$
+$$z=E_te^u-1,\quad z^2=\mu^2+O(\epsilon^3),$$
+$$\begin{aligned}\ln E_te^u&=z-\tfrac12z^2+O(\epsilon^3)\\&=\mu+\tfrac12(M_2-\mu^2)+O(\epsilon^3).\end{aligned}$$
+所以一阶时只保留 $E_tu$。第二项是条件方差的一半。Romer 第 5.6 节脚注 17 另讨论条件正态情形，此时均值加半个方差是精确结果，若方差固定，只多一个常数。 || At first order only $E_tu$ remains. The second term is half the conditional variance. Footnote 17 in §5.6 discusses conditional normality, where the formula with half the variance is exact. Constant variance then adds a constant.
+? 两点分布验算　平均对数为零，平均水平也回到基准吗？ || Two outcomes · Does a zero mean log gap imply a zero mean level gap?
+两种状态各一半概率，$u=0.1$ 或 $-0.1$。此时 $E_tu=0$，但两个水平值的平均比基准略高。 || Suppose $u=0.1$ or $-0.1$ with equal probabilities. Then $E_tu=0$ but the mean level exceeds its baseline.
+$$\begin{gathered}\ln\!\left(\frac{e^{0.1}+e^{-0.1}}2\right)\simeq0.004992,\\ \tfrac12\operatorname{Var}_t(u)=0.005.\end{gathered}$$
+~
+## 把 Euler 式除以它的基准 || Normalize the Euler equation
+按原书令 $Z_{t+1}=(1+r_{t+1})/c_{t+1}$。实际式与基准式相除，$e^{-\rho}$ 消去。 || As in the book let $Z_{t+1}=(1+r_{t+1})/c_{t+1}$. Divide by the baseline equation to cancel $e^{-\rho}$.
+$$\frac{1/c_t}{1/c_t^*}=\frac{e^{-\rho}E_tZ_{t+1}}{e^{-\rho}Z_{t+1}^*},\qquad e^{-\widetilde C_t}=E_t e^{\widetilde Z_{t+1}}.$$
+$$-\widetilde C_t=\ln E_te^{\widetilde Z_{t+1}}\simeq E_t\widetilde Z_{t+1}.$$
+商的对数等于分子的对数减去分母的对数。代入刚算的回报式，再将两边乘以 $-1$，让未来消费带正号。 || The log of a ratio is the difference of logs. Insert the return equation and multiply by $-1$ to give future consumption a positive sign.
+$$\widetilde Z_{t+1}=\widetilde{(1+r_{t+1})}-\widetilde C_{t+1},$$
+$$-\widetilde Z_{t+1}\simeq\widetilde C_{t+1}+\theta\widetilde K_{t+1}-\theta\widetilde A_{t+1}-\theta\widetilde L_{t+1}.$$
+## 将两条政策函数往后移一期 || Advance both policy functions one period
+用撇号缩写 $t+1$，例如 $\widetilde K'=\widetilde K_{t+1}$。规则的系数不变，右边所有状态都要换成下一期。 || A prime means $t+1$, for example $\widetilde K'=\widetilde K_{t+1}$. Keep the same policy coefficients but advance every state by one period.
+$$\widetilde C'=a_{CK}\widetilde K'+a_{CA}\widetilde A'+a_{CG}\widetilde G',$$
+$$\widetilde L'=a_{LK}\widetilde K'+a_{LA}\widetilde A'+a_{LG}\widetilde G'.$$
+$$\begin{aligned}-\widetilde Z'={}&a_{CK}\widetilde K'+a_{CA}\widetilde A'+a_{CG}\widetilde G'\\&+\theta\widetilde K'-\theta\widetilde A'\\&-\theta(a_{LK}\widetilde K'+a_{LA}\widetilde A'+a_{LG}\widetilde G').\end{aligned}$$
+现在逐列合并。以下 $m_j$ 专指负的 $\widetilde Z'$ 对状态 $j$ 的系数。 || Collect each column. Here $m_j$ is the coefficient on state $j$ in the negative of $\widetilde Z'$.
+$$\begin{aligned}m_K&=a_{CK}+\theta(1-a_{LK}),\\m_A&=a_{CA}-\theta(1+a_{LA}),\\m_G&=a_{CG}-\theta a_{LG}.\end{aligned}$$
+## 先预测，再代入资本式，最后逐列相等 || Forecast, insert capital and match columns
+$$\begin{aligned}\widetilde C_t&=E_t(-\widetilde Z')\\&=m_K E_t\widetilde K'+m_A E_t\widetilde A'+m_G E_t\widetilde G'.\end{aligned}$$
+已知的是下期资本，未知的是技术与政府购买的新冲击。用两条 AR(1) 条件均值，再用 (5.53) 消去下期资本。 || Next period's capital is known. The new technology and spending innovations are unknown. Use the two AR(1) forecasts and then (5.53).
+$$\widetilde C_t=m_K\widetilde K_{t+1}+\rho_A m_A\widetilde A_t+\rho_G m_G\widetilde G_t,$$
+$$\begin{aligned}\widetilde C_t={}&m_K(b_{KK}\widetilde K_t+b_{KA}\widetilde A_t+b_{KG}\widetilde G_t)\\&+\rho_A m_A\widetilde A_t+\rho_G m_G\widetilde G_t.\end{aligned}$$
+与 (5.43) 比较。当只有资本偏离时，后两项都为零。当只有技术偏离时，资本和技术预测都贡献一项。政府购买同理。 || Compare with (5.43). With only a capital gap the last two terms vanish. With only a technology gap both capital and forecast technology contribute. The same reasoning applies to spending.
+$$\begin{aligned}a_{CK}&=m_K b_{KK},\\a_{CA}&=m_K b_{KA}+\rho_A m_A,\\a_{CG}&=m_K b_{KG}+\rho_G m_G.\end{aligned}$$
+! 现在有三条期内式和三条跨期式。$b_{Kj}$ 和 $m_j$ 都已由六个 $a$ 表示。状态方程是一阶的，但未知系数之间有乘积，所以求解时会出现二次方程。 || Three intratemporal and three Euler equations remain. Both $b_{Kj}$ and $m_j$ depend on the six policies. The equations are linear in states but products of unknown coefficients will lead to a quadratic.
+@rbc-root
+# 待定系数法Ⅰ　解资本列，选稳定根 || Undetermined coefficients I · Capital and the stable root
+> 从六个未知数减到三个，再从资本列单独解出一个。整个过程只用代入和一元二次方程。 || Reduce six unknowns to three, then isolate one from the capital column. Only substitution and a quadratic are needed.
+## 用期内条件消去消费 || Use the intratemporal equations to eliminate consumption
+以下 $x_j,p_j,q,h$ 是为手算引入的缩写，最后都换回原书下标。令 $x_j=a_{Lj}$，其中 $j=K,A,G$。将每条期内限制中的劳动项移到右边。 || The letters $x_j,p_j,q,h$ are temporary aids. Put $x_j=a_{Lj}$ for $j=K,A,G$. Move the labor term to the right of each intratemporal restriction.
+$$\begin{gathered}a_{CK}=\alpha-dx_K,\\ a_{CA}=1-\alpha-dx_A,\\ a_{CG}=-dx_G.\end{gathered}$$
+把这三项逐一代入 (5.53) 的系数，分离常数项和 $x_j$ 项。 || Substitute into the coefficients of (5.53), separating each constant and the multiple of $x_j$.
+$$\begin{aligned}b_{KK}&=\lambda_1+\lambda_2x_K+\lambda_C(\alpha-dx_K)\\&=(\lambda_1+\alpha\lambda_C)+(\lambda_2-d\lambda_C)x_K,\\b_{KA}&=\lambda_2(1+x_A)+\lambda_C(1-\alpha-dx_A)\\&=[\lambda_2+(1-\alpha)\lambda_C]+(\lambda_2-d\lambda_C)x_A,\\b_{KG}&=\lambda_3+\lambda_2x_G-\lambda_Cdx_G\\&=\lambda_3+(\lambda_2-d\lambda_C)x_G.\end{aligned}$$
+三个常数各记为 $p_j$，共同的斜率记为 $q$，于是 $b_{Kj}=p_j+qx_j$。 || Denote the three constants by $p_j$ and the common slope by $q$. This gives $b_{Kj}=p_j+qx_j$.
+$$\begin{aligned}p_K&=\lambda_1+\alpha\lambda_C\simeq0.98641679,\\p_A&=\lambda_2+(1-\alpha)\lambda_C\simeq0.03740388,\\p_G&=\lambda_3\simeq-0.02382067,\\q&=\lambda_2-d\lambda_C\simeq0.13190020.\end{aligned}$$
+同样处理跨期式的三个 $m$。记 $h=d+\theta\simeq0.85960591$。 || Apply the same substitution to the three Euler coefficients. Define $h=d+\theta\simeq0.85960591$.
+$$\begin{aligned}m_K&=\alpha-dx_K+\theta-\theta x_K=\alpha+\theta-hx_K,\\m_A&=1-\alpha-dx_A-\theta-\theta x_A\\&=1-\alpha-\theta-hx_A,\\m_G&=-dx_G-\theta x_G=-h x_G.\end{aligned}$$
+## 为什么从资本列开始 || Why start with capital?
+第一条 Euler 限制 $a_{CK}=m_K b_{KK}$ 的每一项都只含 $x_K$。令 $x=x_K$，暂时省略下标。 || All terms in the first Euler restriction $a_{CK}=m_K b_{KK}$ depend only on $x_K$. Temporarily write $x=x_K$.
+$$\alpha-dx=(\alpha+\theta-hx)(p_K+qx).$$
+用分配律把右边乘开。常数是 $(\alpha+\theta)p_K$，一次项有两项，二次项来自 $(-hx)(qx)$。 || Distribute the product. The constant is $(\alpha+\theta)p_K$, there are two linear terms, and the quadratic comes from $(-hx)(qx)$.
+$$\begin{aligned}\alpha-dx&=(\alpha+\theta)p_K+(\alpha+\theta)qx\\&\quad-hp_Kx-hqx^2.\end{aligned}$$
+将整个右边移到左边，按 $x$ 的次数排列。 || Subtract the right side and collect in descending powers of $x$.
+$$\begin{gathered}hqx^2+[hp_K-d-(\alpha+\theta)q]x\\\quad+\alpha-(\alpha+\theta)p_K=0.\end{gathered}$$
+$$\begin{aligned}F_2&=hq\simeq0.11338219,\\F_1&=hp_K-d-(\alpha+\theta)q\simeq-0.03283572,\\F_0&=\alpha-(\alpha+\theta)p_K\simeq-0.02138798.\end{aligned}$$
+先乘 $4F_2$，再两端加上 $F_1^2$ 配方。 || Multiply by $4F_2$ and add $F_1^2$ to complete the square.
+$$4F_2^2x^2+4F_2F_1x+F_1^2=F_1^2-4F_2F_0,$$
+$$(2F_2x+F_1)^2\simeq0.010778247,$$
+$$x_{\pm}=\frac{-F_1\pm\sqrt{F_1^2-4F_2F_0}}{2F_2}.$$
+## 看资本如何传递偏离 || Test the implied capital dynamics
+将两个 $x$ 分别代回 $a_{CK}=\alpha-dx$ 和 $b_{KK}=p_K+qx$。 || Compute $a_{CK}=\alpha-dx$ and $b_{KK}=p_K+qx$ for each candidate.
+$$\begin{array}{c|rrr}&a_{LK}&a_{CK}&b_{KK}\\\hline -&-0.313024&0.594186&0.945129\\+&0.602626&-0.168855&1.065903\end{array}$$
+令两项外生偏离均为零，此后没有新冲击。反复代入 $\widetilde K_{t+1}=b_{KK}\widetilde K_t$ 得 || Set both exogenous gaps to zero with no later shocks. Iterate $\widetilde K_{t+1}=b_{KK}\widetilde K_t$.
+$$\widetilde K_{t+2}=b_{KK}^2\widetilde K_t,\qquad \widetilde K_{t+j}=b_{KK}^j\widetilde K_t.$$
+若初始偏离非零，要让偏离回到零，就要 $|b_{KK}|<1$。恢复两个外生状态后，转移矩阵是上三角的，另外两根为 $\rho_A,\rho_G$，本例都是 0.95。因此取负号分支。 || Convergence from a nonzero initial gap needs $|b_{KK}|<1$. With exogenous states restored the transition matrix is upper triangular. The two remaining roots $\rho_A,\rho_G$ both equal 0.95, so use the minus branch.
+$$\begin{aligned}m_K&=\alpha+\theta-h(-0.31302367)\\&\simeq0.62868290.\end{aligned}$$
+! 两个解都满足配系数等式。选择依据是偏离路径的稳定性。检验 $b_{KK}$，不要用劳动反应 $a_{LK}$ 的绝对值筛根。 || Both branches solve the algebra. Select by stability of the gap dynamics, checking $b_{KK}$ rather than the absolute labor response.
+@rbc-coeff
+# 待定系数法Ⅱ　解技术列和政府购买列 || Undetermined coefficients II · Technology and purchases
+> 稳定根已经确定了 $m_K$。另外两列可以各自解一条一次方程。 || The stable root fixes $m_K$. Each remaining column now requires one linear equation.
+## 技术列　先找直接项 || Technology · Keep the direct term
+从 $a_{CA}=m_K b_{KA}+\rho_A m_A$ 开始。用上一节的三组代换。 || Start from $a_{CA}=m_K b_{KA}+\rho_A m_A$. Apply the three substitutions from the last section.
+$$\begin{aligned}1-\alpha-dx_A&=m_K(p_A+qx_A)\\&\quad+\rho_A(1-\alpha-\theta-hx_A).\end{aligned}$$
+把含 $x_A$ 的两项从右侧括号中展出。右侧常数移到左边，左侧 $-dx_A$ 移到右边。 || Expand the two terms in $x_A$. Move the constants to the left and $-dx_A$ to the right.
+$$\begin{aligned}1-\alpha-dx_A={}&m_K p_A+\rho_A(1-\alpha-\theta)\\&+m_K qx_A-\rho_A h x_A,\end{aligned}$$
+$$\begin{gathered}1-\alpha-m_Kp_A-\rho_A(1-\alpha-\theta)\\=(d+m_Kq-\rho_Ah)x_A.\end{gathered}$$
+除以右边系数。分子三项分别来自期内技术项、资本反馈和下一期技术预测。 || Divide by the coefficient on the right. The numerator combines the intratemporal technology term, capital feedback and forecast technology.
+$$x_A=\frac{1-\alpha-m_Kp_A-\rho_A(1-\alpha-\theta)}{d+m_Kq-\rho_Ah},$$
+$$a_{LA}=x_A\simeq\frac{0.03477710}{0.09963112}\simeq0.34905864.$$
+回代消费、资本和下一期的边际效用与回报组合。 || Recover consumption, capital and the future return and marginal utility term.
+$$\begin{aligned}a_{CA}&=1-\alpha-dx_A\simeq0.37578447,\\b_{KA}&=p_A+qx_A\simeq0.08344478,\\m_A&=1-\alpha-\theta-hx_A\simeq0.34034122.\end{aligned}$$
+## 政府购买列　保留资源约束的负号 || Purchases · Keep the negative resource effect
+从 $a_{CG}=m_K b_{KG}+\rho_Gm_G$ 开始。这一列的期内限制右端是零，回报中也没有政府购买的直接项。 || Start with $a_{CG}=m_K b_{KG}+\rho_Gm_G$. The intratemporal right side is zero and returns have no direct spending term.
+$$-dx_G=m_K(p_G+qx_G)+\rho_G(-h x_G),$$
+$$-dx_G=m_Kp_G+(m_Kq-\rho_Gh)x_G,$$
+$$-m_Kp_G=(d+m_Kq-\rho_Gh)x_G.$$
+由于 $p_G=\lambda_3<0$，分子为正。两个分母在这里相同，原因是两种冲击的持续性刚好相等。 || Since $p_G=\lambda_3<0$, the numerator is positive. The two denominators coincide here because the two persistence parameters are equal.
+$$\begin{aligned}a_{LG}&=x_G=\frac{-m_Kp_G}{d+m_Kq-\rho_Gh}\\&\simeq\frac{0.01497565}{0.09963112}\simeq0.15031097,\end{aligned}$$
+$$\begin{aligned}a_{CG}&=-dx_G\simeq-0.12525914,\\b_{KG}&=p_G+qx_G\simeq-0.00399463,\\m_G&=-h x_G\simeq-0.12920820.\end{aligned}$$
+## 把九个数放回各自的位置 || Put the nine coefficients in place
+表中每行给出被解释变量，每列表示一个当期状态。读第三行时注意左侧是下期资本。 || Read responses by row and current states by column. The third row is capital one period ahead.
+::coef
+## 逐列代回原来的限制 || Check the original restrictions column by column
+用未舍入系数计算。期内三条按 $K,A,G$ 的次序为 || Using unrounded coefficients, the intratemporal checks in $K,A,G$ order are
+$$\begin{aligned}0.594186+\tfrac56(-0.313024)&\simeq1/3,\\0.375784+\tfrac56(0.349059)&\simeq2/3,\\-0.125259+\tfrac56(0.150311)&\simeq0.\end{aligned}$$
+跨期三条从右边重新计算消费系数。最后一项的两个加数都为负。 || Recompute consumption from the Euler right sides. Both contributions in the final row are negative.
+$$\begin{gathered}m_K b_{KK}\simeq0.628683(0.945129)\simeq0.594186,\\[5pt]m_K b_{KA}+\rho_A m_A\\\simeq0.628683(0.083445)+0.95(0.340341)\\\simeq0.375784,\\[5pt]m_K b_{KG}+\rho_G m_G\\\simeq0.628683(-0.003995)+0.95(-0.129208)\\\simeq-0.125259.\end{gathered}$$
+? 自测　用原来的资本方程独立检查政府购买列 || Check · Recompute the spending column from accumulation
+把政府购买的直接影响、劳动增加、消费减少分开加总。$\lambda_C<0$ 且 $a_{CG}<0$，最后一项是正数。 || Add the direct loss, the labor response and the consumption cut. Both $\lambda_C$ and $a_{CG}$ are negative, making the last term positive.
+$$\begin{aligned}b_{KG}&=\lambda_3+\lambda_2a_{LG}+\lambda_Ca_{CG}\\&\simeq-0.023821+0.079402(0.150311)\\&\quad+(-0.062998)(-0.125259)\\&\simeq-0.003995.\end{aligned}$$
+! 两项抵消了大部分直接挤出效应。提前把系数四舍五入到两位小数，会把这个微小但非零的资本反应写成零。 || The two responses offset much of the direct resource loss. Rounding to two decimals too early would erase this small capital response.
+~
+@rbc-irf
+# 用系数算出两组冲击响应 || Compute two impulse responses
+> 初始资本在路径上。第 0 季只有一项创新，此后创新均设为零。数值统一用对数偏离乘 100，净利率另用百分点。 || Capital starts on trend. One innovation arrives in quarter zero, followed by no further innovations. Report log gaps times 100, except net rates in percentage points.
+## 先从政策函数恢复产出 || Recover output from policies
+把劳动规则代回生产式 (5.54)，按状态合并。 || Substitute the labor rule into the production relation in (5.54) and collect by state.
+$$\begin{aligned}\widetilde Y_t={}&\alpha\widetilde K_t+(1-\alpha)\widetilde A_t\\&+(1-\alpha)(a_{LK}\widetilde K_t+a_{LA}\widetilde A_t+a_{LG}\widetilde G_t)\\={}&[\alpha+(1-\alpha)a_{LK}]\widetilde K_t\\&+(1-\alpha)(1+a_{LA})\widetilde A_t\\&+(1-\alpha)a_{LG}\widetilde G_t.\end{aligned}$$
+$$\widetilde Y_t\simeq0.124651\widetilde K_t+0.899372\widetilde A_t+0.100207\widetilde G_t.$$
+总投资 $I_t=Y_t-C_t-G_t$ 是减法。先作差，再除以 $Y_t^*$，最后除以 $s_I$。 || Gross investment $I_t=Y_t-C_t-G_t$ involves subtraction. Take differences, divide by $Y_t^*$, then divide by $s_I$.
+$$I_t^*\widetilde I_t\simeq Y_t^*\widetilde Y_t-C_t^*\widetilde C_t-G_t^*\widetilde G_t,$$
+$$\begin{gathered}s_I\widetilde I_t=\widetilde Y_t-s_C\widetilde C_t-s_G\widetilde G_t,\\\widetilde I_t=\frac{\widetilde Y_t-s_C\widetilde C_t-s_G\widetilde G_t}{s_I}.\end{gathered}$$
+## 例一　技术创新为 0.01 || Example 1 · Technology innovation of 0.01
+第 0 季的状态乘 100 后是 $(0,1,0)$，所以每条规则只有技术列留下。 || The initial state times 100 is $(0,1,0)$, leaving only the technology column of each policy.
+$$\begin{gathered}100\widetilde C_0=a_{CA}\simeq0.375784,\\ 100\widetilde L_0=a_{LA}\simeq0.349059,\end{gathered}$$
+$$100\widetilde Y_0=\tfrac23(1+0.349059)\simeq0.899372,$$
+$$\begin{aligned}100\widetilde I_0&\simeq\frac{0.899372-0.528932(0.375784)}{0.271068}\\&\simeq2.584618.\end{aligned}$$
+工资的对数偏离等于产出减劳动。净利率用水平差。 || The wage log gap is output less labor. Use a level change for the net rate.
+$$100\widetilde w_0\simeq0.899372-0.349059=0.550313,$$
+$$100\Delta r_0\simeq0.04(0.899372-0)\simeq0.035975.$$
+所以本季净利率约从 1.5% 升到 1.536%。5.14 的固定劳动例子中产出只增加约 0.666667 个对数百分点，这里的额外部分来自劳动增加。 || The quarterly net rate rises from 1.5% to about 1.536%. In the fixed-labor case in 5.14, output rises just 0.666667 log percentage points. The extra response here comes from labor.
+下一季资本用当期状态算，技术乘持续性。把得到的三个新状态重新代入。 || Compute next capital from today's states and multiply technology by its persistence. Feed the new state back in.
+$$\begin{gathered}100\widetilde K_1=b_{KA}\simeq0.083445,\\ 100\widetilde A_1=0.95,\quad\widetilde G_1=0,\end{gathered}$$
+$$\begin{gathered}100\widetilde C_1\\\simeq0.594186(0.083445)+0.375784(0.95)\\\simeq0.406577,\end{gathered}$$
+$$\begin{gathered}100\widetilde L_1\\\simeq-0.313024(0.083445)+0.349059(0.95)\\\simeq0.305486,\end{gathered}$$
+$$\begin{gathered}100\widetilde Y_1\\\simeq\tfrac13(0.083445)+\tfrac23(0.95+0.305486)\\\simeq0.864805.\end{gathered}$$
+## 例二　政府购买创新为 0.01 || Example 2 · Spending innovation of 0.01
+这次初始状态乘 100 后是 $(0,0,1)$。先读政府购买列。 || The initial state times 100 is now $(0,0,1)$. Read the spending column.
+$$100\widetilde C_0\simeq-0.125259,\quad 100\widetilde L_0\simeq0.150311,$$
+$$100\widetilde Y_0\simeq\tfrac23(0.150311)\simeq0.100207,$$
+$$\begin{aligned}s_I(100\widetilde I_0)&\simeq0.100207-0.20\\&\quad-0.528932(-0.125259)\\&\simeq-0.03353915,\\100\widetilde I_0&\simeq\frac{-0.03353915}{0.271068}\simeq-0.12373.\end{aligned}$$
+$$\begin{gathered}100\widetilde K_1\simeq-0.003995,\\ 100\widetilde G_1=0.95,\quad\widetilde A_1=0,\end{gathered}$$
+$$\begin{aligned}100\widetilde C_1&\simeq0.594186(-0.003995)\\&\quad-0.125259(0.95)\\&\simeq-0.121370.\end{aligned}$$
+? 为什么当期产出弹性约 0.10，乘数却约为 0.50？ || Why is the output elasticity about 0.10 but the impact multiplier about 0.50?
+弹性比较相对变化，乘数比较水平增加多少。把两项偏离分别乘回各自的基准。 || Elasticity compares relative changes. A multiplier compares changes in units. Multiply each gap by its own baseline.
+$$\frac{\Delta Y_0}{\Delta G_0}\simeq\frac{Y_0^*}{G_0^*}\frac{\widetilde Y_0}{\widetilde G_0}=\frac{0.100207}{0.20}\simeq0.50104.$$
+在这组参数下，当季政府多购买一单位，产出增加约半单位。这里没有累加后续各季。 || With these parameters, one extra unit of purchases raises current output by about half a unit. Later quarters are excluded.
+~
+@rbc-lab
+# 冲击实验　逐季代回决策规则 || Shock experiment · Iterate the policies
+> 先对照上一节的第 0、1 季，再改变持续性。每次调整都会重新解待定系数，然后递推 40 季。 || Check quarters 0 and 1 against the worked example. Changing persistence solves the policy coefficients again before iterating for 40 quarters.
+::lab
+## 自己复算任意一期 || Reproduce any quarter
+当期的资本、技术和政府购买分别乘以表中对应列再相加。下一步先更新资本，再把两项外生偏离乘以各自持续性。 || Multiply the three current states by their respective columns and sum. Update capital and multiply each exogenous gap by its persistence.
+$$\begin{pmatrix}\widetilde K_{t+1}\\\widetilde A_{t+1}\\\widetilde G_{t+1}\end{pmatrix}=\begin{pmatrix}b_{KK}&b_{KA}&b_{KG}\\0&\rho_A&0\\0&0&\rho_G\end{pmatrix}\begin{pmatrix}\widetilde K_t\\\widetilde A_t\\\widetilde G_t\end{pmatrix}.$$
+式中已设后续创新为零。每季读到的是该季相对自身均衡增长路径的偏离。曲线回到零表示回到趋势，经济总量仍可继续增长。 || Subsequent innovations are zero. Each gap is relative to that quarter's own balanced path. A return to zero means a return to trend, even as levels keep growing.

@@ -53,7 +53,6 @@ h3{line-height:1.5;font-size:18px;margin:15px 0 7px}
 figcaption{padding:9px 7px 4px}
 .tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0 16px}
 .tabs button{padding:8px 12px;font-size:15px;border-radius:8px}
-.tabs .active{background:var(--ink);color:white}
 .rows{background:white;padding:0 22px;border-radius:14px;border:1px solid var(--line);overflow:hidden}
 .row{display:flex;gap:12px;align-items:center;border-bottom:1px solid #e7edf5;padding:14px 0;text-align:left;line-height:1.5;width:100%;font-size:16px}
 .row:last-child{border:0}
@@ -97,8 +96,6 @@ figcaption{padding:9px 7px 4px}
 .wrong{color:var(--gold);background:#fff1e5}
 .headbar{margin:10px 0 22px}
 .noteBox{padding:15px 18px;border-radius:10px;background:#f0f5ff;color:var(--dim);line-height:1.8;margin:14px 0;font-size:15px}
-.actionbar{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
-.actionbar button{max-width:49%}
 dialog{color:var(--ink);padding:0;border:none;border-radius:16px;width:min(740px,94vw);max-width:none;max-height:88vh;box-shadow:0 12px 80px #152c4630}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:#152c4655}
@@ -158,7 +155,7 @@ h2{font-size:20px;margin-top:23px}
 .plotbox .muted{font-size:12px}}
 @media print{
 body,html{background:white}
-.actionbar,.mark,.context,.line,.icon,dialog,#toast{display:none!important}
+.mark,.context,.line,.icon,dialog,#toast{display:none!important}
 .sheet,.print main,main{max-width:none;padding:0;margin:0;border:0;display:block}
 .rich,.print main{font-size:11pt}
 h1,h2,h3{break-after:avoid}

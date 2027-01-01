@@ -1,9 +1,6 @@
 /* Concept cards, practice routes, figures and worked solutions. */
 
 :root{--paper:#fff;--blue:#394fb4;--pale:#eff2fc;--ink:#1b2e54;--dim:#546788;--line:#e0e6f3;--head:69px}
-.nav{font-size:14px;padding:10px;min-height:40px;border-radius:7px}
-.nav.active{background:#e3e9fc;color:var(--blue)}
-main#main{padding-top:29px;max-width:1180px;padding-bottom:30px}
 #main>.sheet{max-width:900px;margin-inline:auto}
 .sheet,.rows{border:0;border-radius:0;padding:0}
 h1{font-size:30px}
@@ -15,17 +12,10 @@ h1{font-size:30px}
 .routeRow b,.routeRow em{color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
 .routeRow b{align-self:flex-start}
 .routeRow em{font-size:14px;font-style:normal;white-space:nowrap}
-.trail,.figureNav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;border-bottom:1px solid var(--line);padding:8px 0 12px}
-.trail .btn{margin-left:auto}
+.figureNav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;border-bottom:1px solid var(--line);padding:8px 0 12px}
 .figureNav{margin-top:21px}
 .inlineTerm{display:inline;font:inherit;line-height:inherit;color:inherit;border-bottom:1px dashed #637cbd;vertical-align:baseline}
-.guidance{margin:8px 0}
-.guidance summary{font-size:15px;padding:10px 15px}
-.stepHint,.explain{background:#edf7f5;color:#145e58;padding:12px 17px;line-height:1.76;border-left:3px solid #56af9f;margin:13px 0;border-radius:0 6px 6px 0}
-.stepHint .rich,.stepHint p{font-size:16px;margin:0}
-.answer.workOnly .stepHint,.answer .parallel{display:none}
-.answer.parallel .parallel{display:block;border-top:1px solid var(--line);padding-top:9px;margin-top:14px;color:#3c5476}
-.answerTools button[aria-pressed=true]{background:var(--blue);color:white}
+.explain{background:#edf7f5;color:#145e58;padding:12px 17px;line-height:1.76;border-left:3px solid #56af9f;margin:13px 0;border-radius:0 6px 6px 0}
 .answer .solutionPlot,.sheet .solutionPlot{cursor:zoom-in}
 .solutionPlot{max-width:590px;padding:12px;border:1px solid #dde4f1;border-radius:8px;margin:22px auto}
 figcaption{font-size:15px;line-height:1.7;color:#3d5678;padding:12px 6px 4px}
@@ -90,7 +80,6 @@ input[type=range]{margin:2px 0;accent-color:var(--blue);cursor:pointer}
 .facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:880px){
 .twin{gap:10px}
-main#main{padding-top:21px}
 .figureGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
 .twin{grid-template-columns:minmax(0,1fr)}
@@ -119,11 +108,9 @@ main#main{padding-top:21px}
 .solutionPlot{padding:4px;margin:13px auto}
 .playstrip{padding:6px 2px;gap:2px}
 #which{display:none}
-.trail{gap:5px}
-.trail .minor{font-size:13px;flex:1;min-width:0}
 .sheet,.rows{padding:0}
 .sheet h1,h1{font-size:24px}
-.parallel .rich{line-height:1.8}}
+}
 @media(max-width:400px){
 .sheet,.rows{padding:0}
 .figureGrid{grid-template-columns:1fr}
@@ -137,7 +124,7 @@ main#main{padding-top:21px}
 .sheet,.rows,.solutionPlot{border:none}
 .solutionPlot{max-width:445px;padding:0;margin:8px auto}
 figcaption{font-size:10.5pt}
-.answerTools,.figureNav,.trail,.models{display:none!important}
+.figureNav,.models{display:none!important}
 }
 .sheet .fold{margin-inline:0}
 #instrument sub,.solutionPlot sub{vertical-align:-.22em;font-size:.74em;line-height:0}

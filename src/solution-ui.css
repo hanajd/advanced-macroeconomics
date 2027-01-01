@@ -1,0 +1,84 @@
+/* Keep the solution reader independent from the paper and the gallery dialog. */
+.solveActions.solutionShell{position:relative;margin:24px 0 12px;font-size:var(--size);--hintW:clamp(94px,30%,148px)}
+.solveActions summary{display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;font-weight:600;line-height:1.55}
+.solveActions summary::-webkit-details-marker{display:none}
+.solveActions summary svg{width:20px;height:20px;flex:none}
+.solveActions summary svg:last-child{margin-left:auto}
+.solveActions details[open]>summary svg:last-child{transform:rotate(180deg)}
+.solveActions .answer>summary{padding:14px 16px;background:#edf2ff;border-radius:8px;border:1px solid #dce5fd;color:#234593}
+.solveActions .answer:not([open])>summary{width:calc(100% - var(--hintW) - 10px)}
+.solveActions [data-sol=start]{position:absolute;inset:0 0 0 auto;width:var(--hintW);border:1px solid #efd6ad;border-radius:8px;color:#8c4b15;background:#fff8e9;font-weight:600;font-size:.96em}
+.solveActions [data-sol=start]:hover{background:#fcf0d6;color:#764110}
+.solveActions .answer[open] .whenClosed,.solveActions .answer:not([open]) .whenOpen,.solveActions .answer[open]+[data-sol=start],
+.solveActions [data-sol=reveal],.solveActions [data-mode=work] .approach,
+.solveActions [data-mode=work] .solutionIntro:not(:has(.writeup)),
+.solveActions [data-mode=guide] :is(.solutionIntro,.solutionPart):not(.revealed) .writeup,
+.solveActions [data-mode=guide]:has(:is(.solutionIntro,.solutionPart):not(.revealed)>[data-sol=reveal]) .solFigures{display:none}
+.solveActions [data-mode=guide] :is(.solutionIntro,.solutionPart):not(.revealed)>[data-sol=reveal]{display:flex;gap:5px;align-items:center;margin:12px 0 0;color:var(--blue);font-weight:600;font-size:.87em;padding:5px 0}
+.solveActions .answerText{padding:22px 0 6px}
+.solveActions :is(.answerControls,.partIndex){display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.solveActions .answerControls{margin:0 0 20px;line-height:1.4}
+.solveActions .solModes{display:flex;align-items:center;background:#edf0f7;padding:3px;gap:2px;border-radius:9px;font:560 13px/1.3 var(--sans)}
+.solveActions .solModes button{padding:8px 11px;color:#526584;border-radius:6px;white-space:nowrap}
+.solveActions .solModes [aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 1px 4px #233c721c}
+.solveActions .partIndex{margin-left:auto;gap:5px}
+.solveActions :is(.partIndex button,[data-sol=compare]){font-size:14px;line-height:1.4;color:#445578;font-weight:580;padding:6px 10px;border-radius:6px;border:1px solid #dce3f0;white-space:nowrap}
+.solveActions :is(.partIndex button:hover,[data-sol=compare]:hover,[data-sol=compare][aria-pressed=true]){background:#e8f0ff;border-color:#c0ccf2;color:#284499}
+.solveActions .partIndex [data-sol=fold]{font-weight:500;color:var(--dim);border-color:transparent}
+.solveActions [data-sol=top]{display:flex;align-items:center;gap:5px;margin:18px 0 0 auto;padding:5px 0;font-size:.8em;color:var(--dim)}
+.solveActions [data-sol=top]:hover{color:var(--blue)}
+.solveActions .solutionPart{border-top:1px solid #d5dce6}
+.solveActions .solutionPart>summary{color:#1b4c63;font-size:1.04em;padding:14px 0}
+.solveActions .solutionPart>summary:hover{color:var(--blue)}
+.solveActions :is(.solutionIntro,.solutionPart[open]){padding-bottom:18px}
+.solveActions [data-mode=work] .solutionIntro:not(:has(.writeup))+.solutionPart{border-top:0}
+.solveActions [data-mode=work] .solutionIntro:not(:has(.writeup))+.solutionPart>summary{padding-top:0}
+.solveActions .approach{background:#fffaef;padding:14px 18px 16px;border:1px solid #ead6b3;border-left:3px solid #cc8d3d;border-radius:3px 8px 8px 3px;line-height:1.78;color:#423d36}
+.solveActions :is(.approachLabel,.solutionLabel){font-size:.88em;font-weight:690;letter-spacing:.06em;line-height:1.5}
+.solveActions .approachLabel{margin:0 0 6px;color:#914f16}
+.solveActions .solutionLabel{display:flex;align-items:center;gap:13px;color:#006657;margin:0 0 13px}
+.solveActions .solutionLabel:after{content:"";height:1px;flex:1;background:#91c1b8}
+.solveActions .approach~.writeup{margin-top:23px}
+.solveActions [data-mode=work] .writeup{margin-top:0}
+.solveActions .solutionParts p{margin:8px 0 10px;line-height:1.85;line-break:strict}
+.solveActions .solutionParts p:last-child{margin-bottom:0}
+.solveActions .approachLabel+p{margin-top:0}
+.solveActions .paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:10px 0}
+.solveActions .paired>div{min-width:0;max-width:100%}
+.solveActions .paired>div+div{border-left:1px solid #dadfdf;padding-left:18px}
+.solveActions .paired p{line-height:1.78}
+.solveActions .paired [lang=en] p{font-size:.97em}
+.solveActions .paired:first-child,.solveActions .paired p:first-child{margin-top:0}
+.solveActions .paired:last-child{margin-bottom:0}
+.solveActions :is(.writeup,.answerControls):focus{outline:none}
+@media(max-width:720px){
+ .solveActions .solModes button{padding:8px}
+ .solveActions .answerControls{gap:9px 6px;margin-bottom:18px}
+ .solveActions .partIndex{margin-left:0;width:100%;gap:5px}
+ .solveActions .partIndex button{flex:1;min-height:36px;padding-inline:4px}
+ .solveActions [data-sol=compare]{font-size:13px;padding:7px 9px}
+ .solveActions .paired{display:block;margin:15px 0}
+ .solveActions .paired>div+div{padding:0;margin-top:6px;border-left:0;color:#506079}
+ .solveActions .approach{padding:12px 13px 14px}
+ .solveActions .paired p{line-height:1.72}
+ .solveActions .answer>summary{padding:13px 12px}
+}
+@media(max-width:420px){
+ .solveActions.solutionShell{--hintW:89px}
+ .solveActions .partIndex{gap:4px}
+ .solveActions .partIndex button{font-size:13px;padding-inline:3px}
+ .solveActions .partIndex [data-sol=fold]{flex:0 0 auto}
+ .solveActions .answer>summary{font-size:.93em;padding:13px 10px;gap:6px}
+ .solveActions [data-sol=start]{font-size:.91em}
+}
+@media(max-width:365px){
+ .solveActions .solModes button{padding-inline:5px}
+ .solveActions [data-sol=compare]{padding-inline:6px}
+ .solveActions .answer:not([open])>summary{font-size:min(.93em,16px)}
+ .solveActions [data-sol=start]{font-size:min(.91em,16px)}
+}
+@media print{
+ .solveActions :is([data-sol],.answerControls){display:none!important}
+ .solveActions .approach{print-color-adjust:exact}
+ .solveActions :is(summary,.solutionLabel,.approachLabel){break-after:avoid}
+}

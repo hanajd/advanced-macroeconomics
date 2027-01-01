@@ -2,6 +2,7 @@
 .topicJump{display:flex;align-items:center;gap:8px;padding:8px 0;min-height:42px;font-size:15px;color:var(--blue);font-weight:600;text-align:left}
 .topicJump svg,.rbRow svg,.rbLinks svg,.rbTopic .primary svg{width:17px;height:17px;flex:none}
 .rbCount,.rbRow b{font:600 14px/1.4 var(--su-sans,system-ui);font-variant-numeric:tabular-nums;color:var(--blue)}
+.rbTopic .around{flex-wrap:wrap;gap:6px 12px}
 .rbMeter{margin-top:6px;height:3px;background:var(--line)}
 .rbMeter span{display:block;height:100%;background:var(--blue)}
 .rbTopic .lead{max-width:44em;line-height:1.75;margin-bottom:20px}

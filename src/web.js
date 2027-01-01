@@ -1,6 +1,18 @@
 const storageKey='macro.review.1'
 const port={
- load(){try{return JSON.parse(localStorage.getItem(storageKey))||{}}catch(e){return {}}},
+ load(){
+  let data
+  try{data=JSON.parse(localStorage.getItem(storageKey))}catch{}
+  if(!data||typeof data!=='object')data={}
+  if(!Array.isArray(data.history)){
+   data.history=[]
+   for(const term of ['final','midterm'])try{
+    const items=JSON.parse(localStorage.getItem('study.ui.recent.1.macro.'+term))
+    if(Array.isArray(items))data.history.push(...items.slice(0,6).map(item=>item?.id))
+   }catch{}
+  }
+  return data
+ },
  save(data){try{localStorage.setItem(storageKey,JSON.stringify(data));return true}catch(e){return false}},
  start(last){return location.hash.slice(1)||last},
  go(id){if(location.hash.slice(1)!==id)location.hash=id;else render(id)},
@@ -16,10 +28,17 @@ const port={
   if(op==='backup')download('macro-progress.json',JSON.stringify(packed()),'application/json')
   if(op==='offline'){
    const doc=document.documentElement.cloneNode(true)
-   for(const el of doc.querySelectorAll('#studyHeader,#studyDock,#studyPanel'))el.remove()
    const root=doc.querySelector('body')
-   root.removeAttribute('class');root.removeAttribute('data-su-subject');root.removeAttribute('data-study-library')
-   for(const el of doc.querySelectorAll('#main,#dialog,#toast')){el.innerHTML='';el.removeAttribute('open');el.removeAttribute('class')}
+   root.removeAttribute('class')
+   for(const el of doc.querySelectorAll('#mast,#menu,#reader,#left,#page,#main,#dialog,#toast,#veil')){
+    for(const attr of ['style','inert','open','class','aria-modal','role'])el.removeAttribute(attr)
+   }
+   doc.querySelector('#menu').className='icon'
+   doc.querySelector('#menu').setAttribute('aria-expanded','false')
+   doc.querySelector('#veil').hidden=true
+   doc.querySelector('#toast').setAttribute('role','status')
+   for(const el of doc.querySelectorAll('#main,#dialog,#toast,#list,#railHead,#progress,#pager,#context,#tools,#sections,#brandText,#menu'))el.replaceChildren()
+   doc.querySelector('#list').removeAttribute('data-group')
    doc.removeAttribute('style');doc.lang='zh-CN';doc.querySelector('title').textContent='高级宏观经济学 · 期末复习手册'
    download('macro-study.html','<!doctype html>'+doc.outerHTML,'text/html')
   }

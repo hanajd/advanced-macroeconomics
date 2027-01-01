@@ -25,7 +25,7 @@ const supplements=[
  ['govNews','预告购买与实施时点','Anticipated purchases','2.11'],['govHigh','购买过高与可行边界','High purchases and feasibility','2.13'],['olgFiscal','财政负担如何跨代','Fiscal incidence across cohorts','2.17']
 ]
 const studioIds=studios.map(x=>x[0]),extraIds=supplements.map(x=>x[0])
-let via=-1,atlasPart=0,quizPart=0,answerMode=0,dual=false,diagramSet=[],diagramAt=0
+let via=-1,atlasPart=0,quizPart=0,diagramSet=[],diagramAt=0
 const quiz=()=>book.traps||[]
 const supplement=id=>supplements.find(s=>s[0]===id)
 const studyName=id=>P[id]?title(P[id]):modelName([...supplements,...studios].find(s=>s[0]===id))
@@ -33,24 +33,11 @@ const studyCode=id=>P[id]?code(P[id]):studioIds.includes(id)?Z('互动图','Lab'
 const trackIds=i=>tracks[i][2].split(' ')
 const tracksOf=id=>tracks.map((x,i)=>i).filter(i=>trackIds(i).includes(id))
 const routeLink=i=>jump(routeIds[i],nn(i+1)+'　'+txt(tracks[i]),'minor')
-function studies(i){
- const r=tracks[i],ids=trackIds(i),done=ids.filter(k=>S.status[k]==='ok').length
- return jump(routeIds[i],'<b>'+nn(i+1)+'</b><span><strong>'+txt(r)+'</strong><small>'+r[3+S.lang]+'</small></span><em>'+done+' / '+ids.filter(k=>P[k]?.q).length+'</em>'+icon('next'),'routeRow')
-}
-function examGuide(){
- return head(termName()+Z('专题路线',' study routes'),rangeName()+' · '+Z('选一个专题，按顺序读知识卡、做题、验证图形。右侧记录已掌握的习题数。','Choose a topic, work through its cards and problems, and test predictions in the lab. Counts show exercises mastered.'))+tracks.map((_,i)=>studies(i)).join('')
-}
 function trackPage(i){
  const r=tracks[i],ids=trackIds(i)
  return jump('routeIndex',icon('back')+Z('复习路线','Routes'),'minor')+head(nn(i+1)+'　'+txt(r),r[3+S.lang])+'<div class="line">'+act('begin',Z('按顺序学','Study in order'),'primary',i)+act('joinRoute',Z('练习加入组卷','Add exercises to paper'),'btn',i)+'</div>'+
  (!midterm&&i===2?topicRow('school'):!midterm&&i===4?topicRow('rbc'):'')+noteBox(Z('闭卷检查　','Closed-book check　')+r[5])+ids.map((id,n)=>act('step','<b>'+nn(n+1)+'</b><span><small>'+studyCode(id)+'</small><strong>'+studyName(id)+'</strong></span><em>'+status(id)+'</em>'+icon('next'),'routeRow',i+'|'+id)).join('')+
  '<h2>'+Z('核对与迁移','Check and transfer')+'</h2>'+jump('traps',Z('易错点自测','Self-test'),'btn')
-}
-function stepBanner(){
- const ids=via<0?[]:trackIds(via),n=ids.indexOf(cur)
- if(n<0)return ''
- const prev=ids[n-1],next=ids[n+1]
- return '<div class="trail">'+act('step',icon('back'),'icon',via+'|'+(prev||routeIds[via]),Z('上一步','Previous'))+jump(routeIds[via],txt(tracks[via])+'　'+(n+1)+' / '+ids.length,'minor')+act('step',next?Z('下一步','Next')+icon('next'):Z('完成','Finish'),'btn',via+'|'+(next||routeIds[via]))+'</div>'
 }
 const strongLinks={'2.10':'2.11 2.12 2.13','2.11':'2.10 2.12 2.13','2.12':'2.10 2.11 2.13','3.6':'3.3 3.4 3.5 3.7','5.11':'5.12 5.13 5.15','5.12':'5.11 5.13','1.8':'1.5 1.6 1.12 1.13','4.5':'4.6 4.8 4.9'}
 function related(x){
@@ -89,7 +76,7 @@ function quizPage(){
  const list=quiz(),x=list[quizPart]
  if(!x)return ''
  return head(Z('易错点 · 先判断再解释','Misconceptions · predict first'),Z('先写下判断成立所需的假设，再选对错。读完反例后试着回答追问。','State the assumptions, then choose true or false. Try the follow-up before revealing its answer.'))+
- '<div class="sheet"><div class="around"><span class="crumb">'+x.id+' / '+list.length+'</span><b>'+txt(x.topic)+'</b></div><div class="rich">'+rich(txt(x.ask))+'</div><div class="line">'+act('judge',Z('正确','True'),'btn',1)+act('judge',Z('错误','False'),'btn',0)+'</div><div id="reason"></div><div class="actionbar">'+act('quiz',icon('back')+Z('上一题','Previous'),'minor',(quizPart+list.length-1)%list.length)+act('quiz',Z('下一题','Next')+icon('next'),'minor',(quizPart+1)%list.length)+'</div></div><div class="line">'+list.map((q,j)=>act('quiz',q.id+'　'+txt(q.topic),j===quizPart?'btn active':'btn',j)).join('')+'</div>'
+ '<div class="sheet"><div class="around"><span class="crumb">'+x.id+' / '+list.length+'</span><b>'+txt(x.topic)+'</b></div><div class="rich">'+rich(txt(x.ask))+'</div><div class="line">'+act('judge',Z('正确','True'),'btn',1)+act('judge',Z('错误','False'),'btn',0)+'</div><div id="reason"></div></div>'
 }
 function answerQuiz(answer){
  const x=quiz()[quizPart]
@@ -112,32 +99,6 @@ function termMarkup(s){
   return act('peek',w,'inlineTerm',id)
  })
 }
-function renderHints(x){
- const steps=book.coaching[x.id]
- return '<div class="rich">'+rich(txt(x.hint))+'</div>'+(steps?Object.keys(steps).map(k=>fold(Z('第 ('+k+') 问思路','Hint ('+k+')'),'<div class="rich">'+rich(txt(steps[k]))+'</div>','guidance')).join(''):'')
-}
-function splitAnswer(x){
- const parse=s=>{
-  const groups=[]
-  for(const part of s.split(/\n+(?=\([a-h]\))/)){
-   const tag=part.match(/^(\([a-h]\)(?:[、, ]*\([a-h]\))*)/)?.[1]||''
-   const last=groups[groups.length-1]
-   if(last&&last.tag===tag)last.body+='\n\n'+part
-   else groups.push({tag,body:part})
-  }
-  return groups
- }
- const parts=parse(txt(x.a)),other=parse(x.a[1-S.lang])
- const match=parts.length===other.length&&parts.every((p,i)=>p.tag.replace(/[^a-h]/g,'')===other[i].tag.replace(/[^a-h]/g,''))
- const body=(s)=>'<div class="rich">'+rich(s)+'</div>'
- const pieces=parts.map(({tag,body:s},i)=>{
-  const hints=Array.from(tag.matchAll(/\(([a-h])\)/g),m=>book.coaching[x.id]?.[m[1]]).filter(Boolean)
-  const aid=hints.length?'<div class="stepHint">'+hints.map(v=>body(txt(v))).join('')+'</div>':''
-  const z=aid+body(s)+(match?'<div class="parallel">'+body(other[i].body)+'</div>':'')
-  return tag&&parts.length>1?fold(Z('第 '+tag+' 问','Part '+tag),z,'part'):z
- })
- return '<div class="line answerTools">'+act('workOnly',Z('只看作答','Answers only'),'chip')+act('parallel',Z('中英对照','Compare EN / 中'),'chip')+(pieces.length>1?act('unfold',Z('展开所有小问','Open parts'),'chip')+act('fold',Z('收起小问','Close parts'),'chip'):'')+'</div>'+pieces.join('')+(!match?'<div class="parallel">'+body(x.a[1-S.lang])+'</div>':'')
-}
 function bindReading(){
  document.addEventListener('keydown',e=>{
   if(!dlg.open||!dlg.classList.contains('gallery'))return
@@ -149,16 +110,12 @@ function bindReading(){
   const {op,id}=el.dataset
   if(op==='begin'||op==='step'){via=+id.split('|')[0];port.go(op==='begin'?trackIds(via)[0]:id.split('|')[1])}
   if(op==='joinRoute'){add(trackIds(+id).filter(k=>P[k]?.q));render(localId(cur),true)}
-  if(op==='atlasSelect'){atlasPart=+id;render(localId(cur),true)}
+  if(op==='atlasSelect'){atlasPart=+id;render(localId(cur))}
   if(op==='quiz'){quizPart=+id;render(localId(cur))}
   if(op==='judge')answerQuiz(!!+id)
   if(op==='diagrams')openDiagram(id,0)
   if(op==='figMove')openDiagram($('.bigPlot').dataset.item,diagramAt+Number(id))
   if(op==='zoomFig')$('.bigPlot').classList.toggle('large')
-  if(op==='parallel'||op==='workOnly'){
-   el.setAttribute('aria-pressed',String($('.answer').classList.toggle(op)))
-   fit($('.answer'))
-  }
  })
 }
 function enhanceReading(){
@@ -168,14 +125,10 @@ function enhanceReading(){
   if(sel)sel.parentElement.scrollLeft=Math.max(0,sel.offsetLeft-sel.parentElement.offsetLeft-30)
  }
  if(via>=0&&!trackIds(via).includes(cur))via=-1
+ if(inPlan)main.insertAdjacentHTML('afterbegin',hrefFor('plan',sign('back')+termName()+Z('复习计划',' study plan')+' · '+planLength()+'　'+(planIds().indexOf(cur)+1)+' / '+planItems().length,'shortcut returnToRoute'))
  if(via>=0){
-
-  const b=main.querySelector('.actionbar')
-  if(b){
-   const marks=b.querySelector('.level')?.outerHTML||''
-   b.outerHTML=marks+'<div class="actionbar seq">'+stepBanner()+'</div>'
-  }
-  else main.insertAdjacentHTML('beforeend','<div class="actionbar seq">'+stepBanner()+'</div>')
+  const t=trackIds(via),i=t.indexOf(cur)
+  main.insertAdjacentHTML('afterbegin',hrefFor(routeIds[via],sign('back')+txt(tracks[via])+'　'+(i+1)+' / '+t.length,'shortcut returnToRoute'))
  }
  if(!P[cur]?.q&&!extraIds.includes(cur))return
  main.querySelectorAll('.solutionPlot').forEach((f,j)=>{

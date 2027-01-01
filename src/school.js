@@ -51,8 +51,7 @@ const schoolUI=(()=>{
   return '<article class="sheet scTopic">'+jump('ch4',icon('back')+Z('第 4 章 · 跨国收入差异','Ch. 4 · Income differences'),'crumb')+'<h1>'+schoolName()+'</h1><nav class="scNav" aria-label="'+schoolName()+'">'+schoolIds.map((k,i)=>jump(k,schoolTabs()[i],'scTab'+(id===k?' current':''))).join('')+'</nav><p class="lead">'+lead+'</p>'+
   '<section class="scPanel" id="scPanel">'+(compare?seg('choice',[['E',Z('多读一年','School +1')],['R',Z('晚退一年','Work +1')],['T',Z('多活一年','Life +1')]],state.choice):scMode())+
   (age?slider('age',0,79,1,state.age,Z('年龄','Age')):compare?'':yearControls())+
-  '<div id="scViz"></div></section><div id="scRead" class="rich rbLesson"></div><div class="line rbLinks">'+jump('4.1',Z('4.1 · 教育黄金律','4.1 · Golden rule'),'minor')+jump('4.2',Z('4.2 · 工资现值','4.2 · Wage value'),'minor')+'</div>'+
-  '<div class="actionbar">'+jump(schoolIds[index-1]||'ch4',icon('back')+(index?schoolTabs()[index-1]:Z('第 4 章','Ch. 4')),'btn')+jump(schoolIds[index+1]||'4.1',(schoolTabs()[index+1]||Z('练习 4.1','Problem 4.1'))+icon('next'),'btn')+'</div></article>'
+  '<div id="scViz"></div></section><div id="scRead" class="rich rbLesson"></div><div class="line rbLinks">'+jump('4.1',Z('4.1 · 教育黄金律','4.1 · Golden rule'),'minor')+jump('4.2',Z('4.2 · 工资现值','4.2 · Wage value'),'minor')+'</div></article>'
  }
  function ageChart(w){
   const {age:a,R}=state,x=v=>12+(w-24)*v/80

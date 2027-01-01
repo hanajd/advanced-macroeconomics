@@ -1,0 +1,84 @@
+#dialog.paperDlg{
+ width:min(1100px,95vw);height:min(850px,92dvh);max-height:92dvh;
+ margin:auto;border-radius:14px;overflow:hidden
+}
+#dialog.paperDlg .dlgHead{padding:14px 20px 14px 25px}
+#dialog.paperDlg .dlgBody{padding:22px 26px 28px;flex:1;min-height:0}
+#dialog.paperDlg .paperEditor,
+#dialog.paperDlg .paperPool,
+#dialog.paperDlg .paperCart{display:flex;flex-direction:column;min-width:0;min-height:0}
+#dialog.paperDlg .paperEditor{height:100%;min-height:350px}
+#dialog.paperDlg .paperTools,
+#dialog.paperDlg .pickTools,
+#dialog.paperDlg .paperTotals,
+#dialog.paperDlg .paperConfirm:not([hidden]){display:flex;align-items:center;gap:8px;flex:none}
+#dialog.paperDlg .paperTools{flex-wrap:wrap;margin-bottom:20px}
+#dialog.paperDlg button{font-size:14px}
+#dialog.paperDlg .btn svg,#dialog.paperDlg .primary svg{width:17px;height:17px}
+#dialog.paperDlg .icon{border:0;color:var(--dim);background:transparent}
+#dialog.paperDlg .icon:hover:enabled{color:var(--blue);background:var(--pale)}
+#dialog.paperDlg .paperGrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:30px;min-height:0;flex:1}
+#dialog.paperDlg .pickTools+.pickTools{margin-top:10px}
+#dialog.paperDlg .pickTools :is(input,select){
+ height:41px;max-width:100%;border:1px solid #cfd9eb;border-radius:7px;padding:8px 10px;font-size:14px
+}
+#dialog.paperDlg .pickTools select{flex:1;text-overflow:ellipsis}
+#dialog.paperDlg .pickTools [data-paper=chapter]{flex:1.4}
+#dialog.paperDlg .pickTools input[type=search]{flex:1;width:0;font-size:16px}
+#dialog.paperDlg .pickTools input[type=number]{width:62px}
+#dialog.paperDlg .paperTotals{justify-content:space-between;color:var(--dim);font-size:13px}
+#dialog.paperDlg .paperTotals strong{color:var(--ink);font-size:15px}
+#dialog.paperDlg .paperTotals .minor{white-space:nowrap;font-size:13px}
+#dialog.paperDlg .paperConfirm{flex-wrap:wrap;padding:8px;background:var(--pale);border-radius:7px;font-size:14px}
+#dialog.paperDlg .paperConfirm span{margin-right:auto}
+#dialog.paperDlg .paperConfirm .primary{background:#ad3931}
+#dialog.paperDlg .paperCandidates,
+#dialog.paperDlg .paperChosen{overflow:auto;overscroll-behavior:contain;padding:0 5px 5px 1px}
+#dialog.paperDlg .paperCandidate,
+#dialog.paperDlg .paperSelected{
+ display:grid;align-items:center;gap:9px;line-height:1.5;font-size:14px;
+ grid-template-columns:20px 42px minmax(0,1fr);
+ border-bottom:1px solid var(--line);padding:12px 5px;overflow-wrap:anywhere
+}
+#dialog.paperDlg .paperCandidate{cursor:pointer}
+#dialog.paperDlg .paperCandidate:hover{background:#f5f7fc}
+#dialog.paperDlg .paperCandidate:has(:checked){background:var(--pale)}
+#dialog.paperDlg .paperCandidate input{width:16px;height:16px;margin:0;padding:0;cursor:pointer;accent-color:var(--blue)}
+#dialog.paperDlg .paperCandidate span:first-of-type,
+#dialog.paperDlg .paperSelected b{color:var(--dim);font-variant-numeric:tabular-nums}
+#dialog.paperDlg .paperSelected{grid-template-columns:19px minmax(0,1fr) auto;padding:7px 2px}
+#dialog.paperDlg .paperSelected span{display:flex}
+#dialog.paperDlg .paperLink{color:var(--blue);text-align:left;padding:4px 0}
+#dialog.paperDlg .paperLink:hover{text-decoration:underline}
+#dialog.paperDlg .paperSelected .icon{padding:5px;min-height:32px;min-width:30px}
+#dialog.paperDlg .paperSelected svg{width:17px;height:17px}
+#dialog.paperDlg.paperPreview .rich{max-width:900px;margin:auto}
+#dialog.paperDlg.paperPreview .paperTools{position:sticky;top:-22px;z-index:3;background:#fff;padding:10px 0;margin-top:-10px}
+#dialog.paperDlg.paperPreview .sheetPage h2{margin:5px 0}
+@media(max-width:740px){
+ #dialog.paperDlg{width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+ #dialog.paperDlg .dlgHead{padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
+ #dialog.paperDlg .dlgHead h2{font-size:17px}
+ #dialog.paperDlg .dlgBody{padding:15px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+ #dialog.paperDlg .paperEditor{height:auto;min-height:0}
+ #dialog.paperDlg .paperGrid{display:flex;flex-direction:column-reverse;gap:14px}
+ #dialog.paperDlg .paperEditor .paperTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:15px}
+ #dialog.paperDlg :is(.btn,.primary){font-size:13px;padding:8px 9px}
+ #dialog.paperDlg .pickTools :is(input,select){font-size:16px;padding:7px}
+ #dialog.paperDlg .pickTools input[type=number]{width:50px}
+ #dialog.paperDlg .paperCandidates{max-height:48dvh;overscroll-behavior:auto}
+ #dialog.paperDlg .paperChosen{max-height:24dvh;overscroll-behavior:auto;padding-right:0}
+ #dialog.paperDlg .paperSelected .icon{min-width:34px;min-height:40px}
+ #dialog.paperDlg.paperPreview .paperTools{top:-15px;gap:6px}
+}
+@media(min-width:356px) and (max-width:740px){
+ html[lang=zh-CN] #dialog.paperDlg .paperEditor .paperTools{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ html[lang=zh-CN] #dialog.paperDlg .paperEditor .paperTools button{padding:8px 2px}
+ html[lang=zh-CN] #dialog.paperDlg .paperEditor .paperTools svg{display:none}
+}
+@media(max-width:420px){
+ #dialog.paperDlg .paperTools svg{display:none}
+ #dialog.paperDlg .pickTools select{font-size:14px}
+ #dialog.paperDlg .paperCandidate{grid-template-columns:20px 36px minmax(0,1fr)}
+ #dialog.paperDlg .paperSelected{gap:5px}
+}

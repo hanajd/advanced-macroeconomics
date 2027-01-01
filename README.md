@@ -2,12 +2,21 @@
 
 [期末第 3–5 章](https://hanajd.github.io/advanced-macroeconomics/#final) · [期中第 1–2 章](https://hanajd.github.io/advanced-macroeconomics/#midterm) · [下载离线版 HTML](https://github.com/hanajd/advanced-macroeconomics/raw/refs/heads/main/index.html)
 
-参考 David Romer 的 *Advanced Macroeconomics* 第五版。习题按教材编号重述，题面、思路、作答和图解可中英切换。首次打开进入期末。用首页的「期末 / 期中」或内页顶栏切换范围。直接打开题号或图形链接也会显示对应范围。
+参考 David Romer 的 *Advanced Macroeconomics* 第五版。习题按教材编号重述，题面、思路、作答和图解可中英切换。首次打开进入期末。用首页的学期选项或目录中的「期末 / 期中」切换范围。直接打开题号或图形链接也会显示对应范围。
 
 | 范围 | 章节 | 习题 | 知识卡 | 习题图解 |
 | --- | --- | ---: | ---: | ---: |
 | **期末** | [3 内生增长](https://hanajd.github.io/advanced-macroeconomics/#ch3)、[4 跨国收入差异](https://hanajd.github.io/advanced-macroeconomics/#ch4)、[5 实际经济周期](https://hanajd.github.io/advanced-macroeconomics/#ch5) | 43 | 28 | 58 |
 | **期中** | [1 Solow 增长](https://hanajd.github.io/advanced-macroeconomics/#ch1)、[2 Ramsey 与世代交叠](https://hanajd.github.io/advanced-macroeconomics/#ch2) | 38 | 22 | 89 |
+
+## 阅读与导航
+
+本手册采用[高级计量经济学复习手册](https://hanajd.github.io/advanced-econometrics/)的阅读布局。
+
+- 在电脑上，左侧常驻目录，中央显示正文，较宽的窗口在右侧显示相关知识、习题和路线。窗口宽度不超过 980 像素时，从左上角打开同一份目录。点遮罩、关闭按钮或按 Esc 收起。
+- 顶部从左到右依次是复习路线、知识卡片、专题刷题、分章练习、计算方法、互动图解、易错点和图解速查。右上角提供组卷、收藏夹、字号和语言切换。小屏幕缩短文字，位置和顺序保持一致。
+- 底栏用于翻页和学习进度。进入路线或限时计划后，左右箭头按当前练习顺序翻页。点击正文上方的路线名或计划名可返回。习题、知识卡均可标记「再看」与「掌握」，目录中的进度只统计习题。
+- 期末首页可以直达 RBC 计算、Bellman 方法和教育与退休专题。深色题号表示自己已掌握的习题，同一题可以出现在多条路线中。
 
 ## 期末怎么练
 
@@ -53,12 +62,10 @@
 使用 Node.js 22。首次运行 npm ci，修改后执行 npm test 重建 index.html，并检查公式、双语字段、题号、分区、图形和数值例子。
 
 - content/ch1.json 至 ch5.json 存放各章题面与双语解答。期中辅助资料在 content/midterm.json，期末知识卡、关联、提示、自测和方法分别在 cards、links、coaching、traps 和 lessons 中。
-- src/app.js、reader.js 和 web.js 管理阅读、复习路线、存储与组卷。
+- `src/frame.html`、`src/study-ui.js` 和 `src/study-ui.css` 统一定义顶栏、目录、正文、相关链接和底栏。每个全局控件只有一个位置。窄屏复用同一目录，底栏不另设目录入口。
+- `src/course.js` 提供栏目、目录内容、考试范围和翻页顺序。`src/desk.css` 调整本课程的排版。增加专题时，将其注册到当前栏目和翻页序列。
+- `src/app.js`、`src/reader.js` 和 `src/web.js` 管理路由、练习计划、图解、存储和离线下载。`src/solution-ui.js` 管理分问与中英对照，`src/paper-ui.js` 管理组卷与预览。
 - src/graphs.js、tax.js、solow.js、ramsey.js、dynamics.js 和 fourfive.js 绘制各章图解，labs.js 提供互动图。
-- src/frame.html 和样式表定义桌面、移动与打印布局。数学排版使用 KaTeX，许可见 [KaTeX-LICENSE.txt](KaTeX-LICENSE.txt)。
+- 数学排版使用 KaTeX，许可见 [KaTeX-LICENSE.txt](KaTeX-LICENSE.txt)。
 
-## 页面和构建
-
-页面顶部的「习题、知识、组卷」在窄屏会移至底栏。阅读时用左上角的目录选题。「更多」收录收藏、专题路线、限时计划、自测、互动图、图解库和最近练习。期末首页还设有 Bellman 方法、RBC 计算和受教育、工作与退休三个入口。
-
-共用首页、导航和最近练习在 `src/study-ui.js` 与 `src/study-ui.css` 中。高宏的考试范围与目录由 `src/course.js` 提供，习题和路由在 `src/app.js`，双语分问与图解在 `src/reader.js`。题库在 `content/`。用 Node.js 22 运行 `npm test` 会重建并检查单文件。首次从独立仓库构建时使用 `npm ci` 安装锁定的 KaTeX 版本。
+可选浏览器测试使用 Playwright 与 Chromium。开发环境准备好后，运行 `node tests/navigation.cjs`。如使用本机 Chrome，运行 `CHROME_CHANNEL=chrome node tests/navigation.cjs`。测试直接读取已构建的单文件，覆盖中英文、22 种屏宽、目录开合、键盘翻页、学习计划、返回原题、组卷与无记录的离线导出。

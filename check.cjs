@@ -4,6 +4,10 @@ const data=JSON.parse(page.split('const DB=')[1].split(';\n')[0])
 assert(!/<script[^>]+src=|<iframe|@import |url\(fonts\//i.test(page))
 assert.equal((page.match(/data:font\/woff2/g)||[]).length,20)
 
+for(const id of ['mast','menu','left','sections','pager','tools','reader']){
+ assert.equal(page.split('id="'+id+'"').length-1,1,'A single '+id)
+}
+assert(!page.includes('id="studyDock"'))
 // Exercise the same reader and term-selection logic that the bundled page uses.
 const ctx=vm.createContext({
  DB:data,katex:require('katex'),document:{addEventListener(){},querySelector:()=>null,body:{classList:{toggle(){}}}},
@@ -15,7 +19,7 @@ const ctx=vm.createContext({
 const read=k=>vm.runInContext(k,ctx)
 ctx.window=ctx
 read(fs.readFileSync('src/study-ui.js','utf8'))
-const code=['rbc-solve','rbc-lab','rbc','school','course','graphs','tax','solow','ramsey','dynamics','fourfive','labs','reader','app']
+const code=['rbc-solve','rbc-lab','rbc','school','course','graphs','tax','solow','ramsey','dynamics','fourfive','labs','reader','solution-ui','paper-ui','app']
  .map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n')
 assert(page.includes(code),'Run the build before checking the bundle')
 const stop=code.indexOf("document.addEventListener('click',e=>{",code.indexOf('function selectTerm('))
@@ -138,6 +142,30 @@ for(const mid of [false,true]){
  const plotIds=[...questionIds,...(mid?extras:[])]
  for(const lang of [0,1]){
   read('S.lang='+lang)
+  const sections=['focus','cards','plan','bank','methods','labs','traps','atlas']
+  const pages=['home','focus','routeIndex','saved','bank','cards','plan','traps','atlas','labs',
+   ...chapters.map(([n])=>'ch'+n),...routes,...inScope,
+   ...(mid?['midpaths']:['methods',...read('rbcIds'),...read('schoolIds')])]
+  for(const id of pages){
+   read('cur='+JSON.stringify(id))
+   const active=ctx.currentTab(),tabs=ctx.courseTabs()
+   assert.deepEqual(Array.from(tabs,t=>t.key),sections)
+   assert(sections.includes(active))
+   const footer=ctx.pageTurns(active)
+   const html=[ctx.directoryFor(active),ctx.contextFor(active),footer,id==='home'?ctx.home():''].join('')
+   clean(html,id+' navigation')
+   assert(!/\b0 \/ [1-9]/.test(footer),id+' missing page')
+   for(const dest of [...tabs.map(t=>t.id),...Array.from(html.matchAll(/href="#([^"]+)"/g),m=>m[1])]){
+    assert(valid(dest)&&belongsMid(dest)===mid,id+' → '+dest)
+   }
+   checkJumps(html,id)
+   if(itemIds.has(id))assert(html.includes('href="#'+id+'" aria-current="page"'),id+' directory marker')
+   if(questionIds.includes(id)){
+    for(const op of ['ok','again'])assert.deepEqual(linksIn(footer,op),[id])
+   }
+   if(id==='rbc-lab')assert(footer.includes('11 / 11'))
+   if(id==='school-retire')assert(footer.includes('4 / 4'))
+  }
   for(const [i,id] of routes.entries())clean(ctx.trackPage(i),id)
   for(const id of plotIds){
    const svg=ctx.graphs(id)
@@ -155,15 +183,16 @@ for(const mid of [false,true]){
    checkJumps(html,'Atlas tab '+tab)
   }
   for(const item of q){
-   const html=ctx.problem(item)
+   read('cur='+JSON.stringify(item.id));const html=ctx.problem(item)
    checkJumps(html,item.id)
-   for(const key of ['su-hint','su-solution','su-save','su-add']){
+   for(const key of ['data-sol="start"','class="answer"','su-save']){
     assert.equal(html.split(key).length-1,1,item.id+' single control '+key)
    }
-   assert(!/<details[^>]+ open/.test(html),item.id+' starts folded')
+   assert(!/<details class="answer"[^>]* open/.test(html),item.id+' starts folded')
+   assert.equal(ctx.contextFor('bank').split('su-add').length-1,1,item.id+' add to paper')
    // In 1.9 and 1.15, “undefined” is part of the economic explanation.
    clean(html.replaceAll('are undefined.','').replaceAll('is undefined.',''),item.id)
-   const fold=html.indexOf('<details class="fold answer"')
+   const fold=html.indexOf('<details class="answer"')
    assert(fold>=0&&html.indexOf('<figure')>fold,item.id+' answer visibility')
    assert.equal(indexOfGraph(html),count[item.id],item.id)
   }

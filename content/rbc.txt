@@ -376,7 +376,7 @@ $$\begin{aligned}b_{KG}&=\lambda_3+\lambda_2a_{LG}+\lambda_Ca_{CG}\\&\simeq-0.02
 ## 先从政策函数恢复产出 || Recover output from policies
 把劳动规则代回生产式 (5.54)，按状态合并。 || Substitute the labor rule into the production relation in (5.54) and collect by state.
 $$\begin{aligned}\widetilde Y_t={}&\alpha\widetilde K_t+(1-\alpha)\widetilde A_t\\&+(1-\alpha)(a_{LK}\widetilde K_t+a_{LA}\widetilde A_t+a_{LG}\widetilde G_t)\\={}&[\alpha+(1-\alpha)a_{LK}]\widetilde K_t\\&+(1-\alpha)(1+a_{LA})\widetilde A_t\\&+(1-\alpha)a_{LG}\widetilde G_t.\end{aligned}$$
-$$\widetilde Y_t\simeq0.124651\widetilde K_t+0.899372\widetilde A_t+0.100207\widetilde G_t.$$
+$$\begin{aligned}\widetilde Y_t\simeq{}&0.124651\widetilde K_t+0.899372\widetilde A_t\\&+0.100207\widetilde G_t.\end{aligned}$$
 总投资 $I_t=Y_t-C_t-G_t$ 是减法。先作差，再除以 $Y_t^*$，最后除以 $s_I$。 || Gross investment $I_t=Y_t-C_t-G_t$ involves subtraction. Take differences, divide by $Y_t^*$, then divide by $s_I$.
 $$I_t^*\widetilde I_t\simeq Y_t^*\widetilde Y_t-C_t^*\widetilde C_t-G_t^*\widetilde G_t,$$
 $$\begin{gathered}s_I\widetilde I_t=\widetilde Y_t-s_C\widetilde C_t-s_G\widetilde G_t,\\\widetilde I_t=\frac{\widetilde Y_t-s_C\widetilde C_t-s_G\widetilde G_t}{s_I}.\end{gathered}$$

@@ -293,11 +293,57 @@ assert.equal(read('schoolStats(14,80).L'),6600)
 assert.equal(read('schoolStats(40,80).G'),1.075)
 assert.equal(read('schoolStats(65,65).P'),1500)
 assert.equal(read('schoolStats(65,65).L'),4900)
+// A fixed survey date samples ages 0..79, across both schooling and exit rules.
+const life=read('schoolLife')
+for(const R of [65,80])for(let a=0;a<80;a++){
+ const old=life(a,12,R),young=life(a,16,R)
+ for(const {E,study,work,retired,phase} of [old,young]){
+  assert.equal(study+work+retired,a)
+  assert(Math.min(study,work,retired)>=0&&study<=E&&work<=R-E&&retired<=80-R)
+  assert.equal(phase,a<E?'school':a>=R?'retired':'work')
+  if(a){
+   const prev=life(a-1,E,R)
+   assert.equal(work-prev.work,Number(prev.phase==='work'))
+   assert.equal(study-prev.study,Number(prev.phase==='school'))
+   assert.equal(retired-prev.retired,Number(prev.phase==='retired'))
+  }
+ }
+ assert.equal(old.work-young.work,a<12?0:a<16?a-12:4)
+}
 console.log('RBC policy coefficients, schooling transition and retirement checks passed.')
 
 // Validate every complete case in both languages, including the two RBC paths.
 const solve=read('Solve')
 const modes=['rbc','rbc-exact','rbc-general']
+// The two entry points for 5.11 must expose the same six derivations.
+const fullDep=data.guides.find(g=>g.key==='rbc-exact')
+const planner=data.questions.find(q=>q.id==='5.11')
+assert.equal(fullDep.paths.bellman.length,6)
+assert.equal(fullDep.bellmanAsks.length,8)
+for(const lang of [0,1]){
+ const answer=fullDep.paths.bellman.map((step,i)=>{
+  const prefix='('+String.fromCharCode(97+i)+') '
+  assert(planner.q[lang].includes(prefix+fullDep.bellmanAsks[i][lang]))
+  return prefix+step.blocks.filter(b=>!b.ask).map(b=>b.m?'$$'+b.m+'$$':b.p[lang]).join('\n\n')
+ }).join('\n\n')
+ assert.equal(answer,planner.a[lang])
+}
+// Verify the value, both partial derivatives and policy shares at distinct
+// states. A symmetric innovation lets us average the two continuations.
+for(const [alpha,d,b,rhoA] of [[1/3,.9,1,.8],[.27,.96,2,-.5],[.49,.82,.5,0]]){
+ const s=alpha*d,l=(1-alpha)/(1-alpha+b*(1-s))
+ const k=alpha/(1-s),h=1+d*k,z=(1-alpha)*h/(1-d*rhoA)
+ const log=Math.log
+ const intercept=(log(1-s)+d*k*log(s)+b*log(1-l)+h*(1-alpha)*log(l))/(1-d)
+ const V=(K,A)=>intercept+k*log(K)+z*log(A)
+ for(const [K,A] of [[.2,1.1],[1,1],[4.8,.7]]){
+  const Y=K**alpha*(A*l)**(1-alpha),C=(1-s)*Y,next=s*Y
+  const continuation=[-.2,.2].map(e=>V(next,Math.exp(rhoA*log(A)+e)))
+  assert(Math.abs(log(C)+b*log(1-l)+d*(continuation[0]+continuation[1])/2-V(K,A))<1e-10)
+  assert(Math.abs(1/C-d*k/next)<1e-10)
+  assert(Math.abs(b/(1-l)-d*k/next*(1-alpha)*Y/l)<1e-10)
+ }
+}
 assert.deepEqual(data.guides.filter(g=>g.paths).map(g=>g.key),modes)
 assert.equal(new Set(solve.routes).size,data.guides.length+modes.length)
 for(const mid of [false,true]){

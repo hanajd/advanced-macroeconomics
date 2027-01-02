@@ -19,17 +19,16 @@ M \begin{aligned}E_tC_{t+1}&=\alpha+\beta E_tK_{t+1}+\gamma E_te_{t+1},\\E_te_{t
 H “对所有 $K_t,e_t$ 成立”提醒你这是一条恒等式。在纸上分三行写常数、资本和冲击的系数。先找哪一行只出现一个未知量，再回代其他两行。 || “For all $K_t,e_t$” signals an identity. Write one row each for the constant, capital and the shock. Start with the row containing only one unknown, then substitute back.
 P 为什么能逐项相等？暂时固定 $e_t$，让 $K_t$ 多一单位。等式左右必须增加同样多，故资本系数相等。反过来固定 $K_t$ 改变 $e_t$，就得到冲击系数相等。扣去这两项，只剩常数。 || Why match terms? Hold $e_t$ fixed and raise $K_t$ by one. Both sides must rise by the same amount. Repeat with capital fixed and the shock changing. Subtract the matched terms to isolate the constants.
 M \beta=\beta(1+A-\beta)\;\Longrightarrow\;0=\beta A-\beta^2.
-H 先遮住无穷求和号。把今天的效用单独拿出来，剩下的部分从明天开始。到明天时，哪些信息足以让家庭重新做同一个决定？这就决定了 $V$ 括号里写什么。 || Cover the infinite sum. Separate today’s utility. What information will let the household solve the same problem tomorrow? Those variables belong inside $V$.
-P 记 $R=1+\rho$。把未来每一项共同的 $1/R$ 提出后，括号里恰好又是一道从零开始计时的终身选择题。明天的冲击现在还不知道，所以续值外面有条件期望。 || Let $R=1+\rho$. Factor a common $1/R$ out of future terms. The remaining problem restarts the clock tomorrow. Tomorrow’s shock is unknown, so take a conditional expectation over continuation values.
-M u(C_t)+\frac1R E_t\!\left[\sum_{j=0}^{\infty}R^{-j}u(C_{t+1+j})\right].
-H 一阶条件里多了一个看不见的量 $V_K(K',e')$。问题变为，今天期初多带来一单位资本，对最优价值有多大影响？先求今天的价值导数，最后再把日期往后移。 || The first-order condition introduces $V_K(K',e')$. Ask what one extra unit of beginning-of-period capital adds to optimized utility today. Find today’s derivative first, then advance the date.
-P 设最优消费写成 $C^*(K,e)$。如果坚持把它也求导，链式法则会多出一个括号。括号里的两项恰好是选消费时相等的边际收益和边际成本。 || Write optimal consumption as $C^*(K,e)$. Differentiating it explicitly adds a bracket. Its terms are precisely the marginal benefit and cost equated by optimal consumption.
-M \begin{aligned}V_K={}&R^{-1}E_t[V_K'R]\\&+\underbrace{[u'(C^*)-R^{-1}E_tV_K']}_{=\,0}\frac{\partial C^*}{\partial K}.\end{aligned}
-H 两个状态都能提供资源。资本已经是存量，$e_t$ 却是一串收入的开头。先把这串收入折成等价的期初资本，看看能否只跟踪一个数。 || Both states provide resources. Capital is a stock and $e_t$ starts a stream of income. Convert that stream into beginning capital and see if a single number suffices.
-P 一单位期初资本到消费时可以变成 $R$ 单位资源。因此今天收到的 $e$ 只值 $e/R$ 单位期初资本。明天预计收到 $\phi e$，要再多折一期。 || A unit of beginning capital supplies $R$ units by the time consumption occurs. Income $e$ today is therefore worth $e/R$ in beginning capital. Expected income $\phi e$ tomorrow faces one more discount.
-M \frac eR+\frac{\phi e}{R^2}+\frac{\phi^2e}{R^3}+\cdots.
-H 为什么猜二次函数？当期效用是二次式，财富运动式是一次式。把一次式代入二次式，取期望后最高仍是二次。先对猜测求导，利用一阶条件求政策，再回到原方程核对常数。 || Why try a quadratic? Utility is quadratic and wealth moves linearly. Composing and taking expectations leaves degree at most two. Differentiate the guess to find the policy, then return to Bellman to verify the constant.
-P 先把两种价值函数的写法对上。因为 $W=K+e/(R-\phi)$，在保持 $e$ 不变时 $\partial W/\partial K=1$，所以原来的 $V_K$ 就是现在的 $v'(W)$。 || Connect the two notations first. With $W=K+e/(R-\phi)$, its derivative in $K$ at fixed $e$ is one. Hence the old $V_K$ equals the new $v'(W)$.
+H 把无穷和拆出今天这一项。从明天起，家庭凭哪两个量就能重新决定消费？其中哪个量在今天选完消费后仍不确定？ || Separate today’s term from the infinite sum. Which two variables let the household choose again tomorrow? Which remains uncertain after today’s choice?
+H 把 $V$ 的两个自变量分开看。固定明天同一个创新，今天多消费一单位，哪个自变量会变？方向如何？ || Consider each argument of $V$ separately. For the same innovation tomorrow, which argument changes with extra consumption today, and in what direction?
+H 先在预算里把 $C$ 当常数，再把它写成 $C^*(K,e)$。两次求导差了哪一项？这项对当期效用和续值各有什么影响？ || First treat $C$ as fixed in the budget, then write it as $C^*(K,e)$. What extra term appears in the derivative? How does it affect current utility and continuation value?
+H 把一阶条件中带撇号的导数圈起来。刚求出的包络式要在哪一期使用，才能替换这个导数？ || Circle the primed derivative in the first-order condition. At what date should you apply the envelope to replace it?
+H 先问一单位期初资本能供今天消费多少，再反过来把今天的收入换算成期初资本。明天的收入要再多折几期？ || How much consumption today does a unit of beginning capital buy? Invert this to value today’s income in capital units. How much further must tomorrow’s income be discounted?
+H 把明天的财富拆成资本和收入现值。两项里都带今天的 $e$，通分后分子会留下什么？ || Split tomorrow’s wealth into capital and the present value of income. Both contain today’s $e$. What remains in the numerator after combining them?
+H 二次式求导只剩一次式。把今天的导数和明天导数的条件均值并排写出，哪一项可以直接抵消？ || Differentiating a quadratic leaves an affine function. Write today’s derivative beside the expected derivative tomorrow. Which term cancels immediately?
+H 导数能告诉你斜率和曲率。要找价值的水平，先展开 $(W+\eta')^2$。哪一项在取期望后仍能反映风险？ || Derivatives give the slope and curvature. To recover the value level, expand $(W+\eta')^2$. Which term still captures risk after averaging?
+H 题目若只问哪些参数满足一阶条件，先把猜测代回鞅条件。若想约去一个未知系数，先检查它能否取零。 || If the question asks only which parameters satisfy the first-order condition, insert the guess in the martingale equation. Before cancelling an unknown coefficient, test whether it could be zero.
+H 两户家庭财富不同，若永远消费同一个常数，能否都恰好用完终身资源？把剩余财富折回今天看看。 || Two households start with different wealth. Can both exhaust their resources by consuming the same constant forever? Discount their remaining wealth to today.
 H 题目说“一次创新”，被改动的是 $\varepsilon_t$。先分清它与 $e_t$，再按当期、下一期、任意第 $j$ 期排三列。第一笔要填的是冲击发生前已经决定的变量。 || A one-time innovation changes $\varepsilon_t$. Distinguish it from $e_t$ and draw columns for impact, next period and horizon $j$. Start with the variable fixed before the shock.
 H 把题干中出现冲击的那一行圈起来。偏好冲击改变今天消费的价值，但没有直接给家庭增加一分钱。重算边际效用，重新检查预算中哪些项还在。 || Circle the line containing the new shock. Tastes change the value of consumption without adding resources. Recalculate marginal utility and check which budget terms survive.
 
@@ -38,20 +37,24 @@ N 完全折旧 RBC || full-depreciation RBC
 L 偏好 || Preferences <> $\ln C_t+b\ln(1-\ell_t)$ <> 消费与闲暇各求一次偏导。 || Differentiate in consumption and leisure.
 L 生产函数 || Production <> $Y_t=K_t^\alpha(A_t\ell_t)^{1-\alpha}$ <> 分别找资本和劳动的边际产出。 || Find both marginal products.
 L 资源约束 || Resource constraint <> $K_{t+1}=Y_t-C_t$ <> 检查储蓄是否等于下期资本。 || Check what saving carries over.
-L 技术过程 || Technology <> $\ln A_{t+1}=\rho_A\ln A_t+\varepsilon_{t+1}$ <> 预测的是对数技术。 || Forecast log productivity.
+L 技术过程 || Technology <> $\ln A_{t+1}=\rho_A\ln A_t+\varepsilon_{A,t+1}$ <> 预测的是对数技术。 || Forecast log productivity.
 A 状态变量（State variables） || State variables <> $K_t,A_t$
 A 控制变量（Control variables） || Control variables <> $C_t,\ell_t$
+A 当期产出 || Current output <> $Y_t$ 随 $\ell_t$ 变化。 || $Y_t$ varies with $\ell_t$.
+A 下期状态 || Next state <> $K_{t+1}=Y_t-C_t$ 由今天的选择决定，$A_{t+1}$ 仍含创新。 || Today’s choices determine $K_{t+1}=Y_t-C_t$. The innovation in $A_{t+1}$ has yet to arrive.
 W 旧资本虽然会全部折旧，但在本期生产时仍能使用。先接收资本和技术信息，再决定工作多久。工作时间决定产出，消费多少又决定能留下多少资本。 || Old capital is still available for current production before it wears out. Observe capital and technology and choose hours. Hours determine output, then consumption determines what is carried forward.
 W 储蓄率 $s_t$ 也可以代替消费作为控制。工时给定后，$Y_t$ 已知，选 $s_t$ 就等于选 $C_t=(1-s_t)Y_t$。 || Saving can replace consumption as a control. Given hours, output is known. Choosing $s_t$ sets $C_t=(1-s_t)Y_t$.
 H 看到“完全折旧”，先把毛回报的一般式写成 $1-\delta+F_K$，再令 $\delta=1$。如果下期还把本金加回去，会多算什么？ || For full depreciation start from gross return $1-\delta+F_K$ and set $\delta=1$. What would counting the principal again add incorrectly?
 H 两个地方都有明天的产出。生产的边际回报含 $Y_{t+1}$，消费边际效用含 $1/C_{t+1}$。若明天消费与产出成比例，随机项能否在取期望之前消掉？ || Tomorrow’s return contains output and marginal utility contains inverse consumption. Could proportional consumption cancel the uncertainty before expectations?
 H 储蓄率已知只解决了如何分蛋糕。工时决定蛋糕有多大。让工时多一点而保持储蓄额不变，新增的一点产出值多少效用？ || The saving share divides output but hours determine its size. Hold the amount saved fixed and value the extra output from a little more work.
-H 把今天的效用原样保留，在续值函数里列出明天依然需要知道的量。谁能被今天的决策改变，谁只能按外生规律转移？ || Retain today’s utility and list what will matter tomorrow. Which state can choices change and which evolves exogenously?
-H 生产是幂函数，效用取对数。把乘积拆成对数的和，再判断明天技术的哪一个矩会进入续值。 || Log utility turns a product of powers into a sum of logs. Which moment of future technology does the continuation value require?
-H 求消费偏导时固定工时，求工时偏导时固定消费。分别在 $Y_t-C_t$ 下面写出两个内层导数，能避免搞反正负号。 || Hold hours fixed for consumption and consumption fixed for hours. Write both inner derivatives of $Y_t-C_t$ to see the signs.
-M \frac{\partial K'}{\partial C}=-1,\qquad\frac{\partial K'}{\partial\ell}=(1-\alpha)\frac{Y}{\ell}.
-H 现在储蓄率里还有未知的 $\beta_K$。把最优选择代回递推式后，左右必须是同一个价值函数。先找哪些项含 $\ln K$，再看哪些项含 $\ln A$。 || Saving still depends on $\beta_K$. Substitute the optimal choices back. Both sides must coincide as functions. Collect log capital and then log technology.
-H 每次只改一个假设。人口增长先改变人均消费的分母，闲暇曲率先进入劳动偏导。沿着这两条线追踪变化，找出前面约掉产出的那一步是否还成立。 || Change one assumption at a time. Population alters per-person quantities and leisure curvature alters the labor derivative. Trace each change and recheck the cancellation of output.
+H 先把当期选择圈出来，再分别把 $K_{t+1}$ 和 $\ln A_{t+1}$ 写到下一行。哪一行还含未知的创新？ || Circle today’s choices. Write the formulas for $K_{t+1}$ and $\ln A_{t+1}$ on separate lines. Which still contains an unknown innovation?
+H 用手遮住与消费无关的项。固定工时，先对括号内的 $Y_t-C_t$ 求导，再处理外层对数。 || Cover all terms unrelated to consumption. Hold hours fixed, differentiate $Y_t-C_t$ first, then handle the outer logarithm.
+H 在草稿纸上画出两条路径。一条从工时到闲暇，另一条依次经过产出、资本、续值。每条路径的导数符号是什么？ || Trace two paths from hours. One goes to leisure. The other goes through output and capital to continuation value. What is the sign on each path?
+H 先分别展开 $\ln C_t$ 与 $\ln K_{t+1}$。哪些项含有 $\ln Y_t$？合并后再找常数、资本项和技术项。 || Expand $\ln C_t$ and $\ln K_{t+1}$ separately. Where does $\ln Y_t$ appear? Collect it before separating the constant, capital and technology terms.
+H 若等式在所有状态都成立，固定技术只改变资本，两边的变化量应当有什么关系？先解只含一个未知数的方程。 || If the identity holds in every state, vary capital alone. How must the two changes compare? Solve the equation with one unknown first.
+H 把 $1+d\beta_K$ 的值分别代回消费份额和工时。再用普通方法检查，约去明天产出需要哪条假设？ || Substitute $1+d\beta_K$ in the consumption share and hours. Check by the direct method. Which assumption makes tomorrow’s output cancel?
+H 先在每个消费符号下标注总量还是人均。人口增长后，明天每人分到的消费要除以今天的人数还是明天的人数？ || Label every consumption term as total or per person. Which date’s population divides tomorrow’s consumption?
+H 只改闲暇偏好。把竞争性工资除以人均消费，找出约去人口和产出后剩下的工时函数。 || Change only leisure preferences. Divide the competitive wage by per capita consumption and look for the function of hours left after population and output cancel.
 
 ## rbc-general
 N 一般 RBC || general RBC
@@ -68,8 +71,11 @@ W 人口沿已知路径增长，给定日期就知道 $N_t$。用带日期下标
 H 有两个独立选择，就要做两次不同的比较。先在今天内部比较消费和闲暇，再让今天少消费一点、明天多消费一点。每次都写出什么保持不变。 || With two choices, compare consumption and leisure within today, then consumption across dates. State what stays fixed in each experiment.
 P 若今天总劳动增加 $dL$，人均工时多 $dL/N_t$，总产出多 $w_t dL$。固定下期资本后，人均消费增加 $w_t dL/N_t$。 || Raising aggregate labor by $dL$ adds $dL/N_t$ to hours per person and $w_t dL$ to output. With next capital fixed, consumption per person rises by $w_t dL/N_t$.
 M N_t\!\left[\frac{w_t}{c_t}\frac{dL}{N_t}-\frac{b}{1-\ell_t}\frac{dL}{N_t}\right]=0.
-H 先选总量或人均量中的一种写预算。这里状态用总资本，控制用总消费和劳动，故效用要按人数加权。把本期不能选择的 $G_t$ 放在哪里？ || Choose aggregate or per-person units for the budget. With aggregate capital, consumption and labor, weight utility by population. Where does exogenous $G_t$ enter?
-H 消费和劳动改变了明天的资本，所以两个偏导里出现同一个续值导数。今天额外一单位期初资本能产生多少明天的资本？写出这个乘数就能消掉续值导数。 || Both choices affect tomorrow’s capital and share a continuation derivative. How much next capital does an extra unit of current capital produce? That multiplier closes the envelope.
+H 在纸上把总量和人均量分成两列。哪一列可以直接扣掉政府购买？另一列进入效用后，怎样把全体家庭的效用加起来？ || Give aggregates and per capita quantities separate columns. Which one lets you subtract government purchases directly? How do you add up utility across people using the other column?
+H 把总消费增量设为一单位，固定总劳动。每人多消费多少？明天全社会合计少带去多少资本？ || Raise aggregate consumption by one with labor fixed. How much more does each person consume? How much less capital does society carry into tomorrow?
+H 保持消费不动，劳动多一点。先在闲暇前标出负号，再看新增产出流向哪里。它和上一步损失的资本能否用同一个价格衡量？ || Hold consumption fixed and raise labor. Mark the minus sign on leisure, then track the extra output. Can you value it at the same price as the capital lost in the last step?
+H 把最优消费、劳动都看成资本的函数。求导时分别圈出两个政策导数前的系数，回头找哪两行能让它们为零。 || Treat both optimal choices as functions of capital. Circle the coefficients on their derivatives. Which two earlier equations make them vanish?
+H 今天留下的资本在哪一期生产？把包络式里每个日期一起前移，再看哪些量还取决于明天才知道的消息。 || When does capital saved today produce? Advance every date in the envelope equation, then identify what still depends on tomorrow’s news.
 H 题目给净利率却没给产出资本比。先从企业资本需求反推这个比率。再问，维持增长路径不仅要补足折旧，还要让资本跟上谁的增长？ || Use the given net return to infer output per unit of capital. Besides replacing depreciation, what growth must investment finance?
 H 在零冲击世界猜一条直线时，必须同时定斜率和截距。别直接删除时间项，滞后一期的趋势会留下一个常数。 || A no-shock log trend needs a slope and an intercept. A lagged trend leaves a constant after time terms cancel.
 H 分别圈出生产式与资源式里的运算符。幂和乘法可以用对数精确拆开。资源式碰到加减项时，先算每一项的水平变化，最后统一除以基准值。 || Identify the operators in each equation. Products and powers permit exact logs. For sums and differences first find changes in levels and divide them all by the baseline.

@@ -463,8 +463,8 @@
       "Identify what is known today. After inserting resources into continuation value, which of $\\ln K_{t+1}$ and $\\ln A_{t+1}$ still contains tomorrow’s innovation?"
     ],
     "b": [
-      "固定工时，多消费一单位挤掉多少下期资本？对 $\\ln(Y_t-C_t)$ 用链式法则，再将等式两边同乘产出。",
-      "Hold hours fixed. How much next-period capital does one extra unit of consumption displace? Apply the chain rule to $\\ln(Y_t-C_t)$ and multiply both sides by output."
+      "固定工时，多消费一单位挤掉多少下期资本？对 $\\ln(Y_t-C_t)$ 用链式法则，再乘 $C_t(Y_t-C_t)$ 消去分母。",
+      "Hold hours fixed. How much next-period capital does one extra unit of consumption displace? Apply the chain rule to $\\ln(Y_t-C_t)$ and clear denominators with $C_t(Y_t-C_t)$."
     ],
     "c": [
       "固定消费，沿工时、产出、下期资本逐层求导。与上一问比较，能否用消费边际效用换掉含 $\\beta_K$ 的公共因子？",
@@ -479,8 +479,8 @@
       "Equate each primed coefficient to its conjectured value. Solve the equation with only one unknown first, then trace which term carries $\\rho_A$."
     ],
     "f": [
-      "代回后，用下期包络条件独立写一次消费 Euler 方程。看哪些随机量能逐状态约去，再核对期内劳动条件。",
-      "After substitution, rederive the consumption Euler equation using next period’s envelope condition. Cancel common terms state by state and check the intratemporal labor choice."
+      "代回后，直接考察多留一单位资本的成本与收益，独立写出消费 Euler 方程。看哪些随机量能逐状态约去，再核对期内劳动条件。",
+      "After substitution, derive the consumption Euler equation directly by considering one extra unit of saving. Cancel common terms state by state and check the intratemporal labor choice."
     ]
   },
   "5.13": {

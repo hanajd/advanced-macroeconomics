@@ -31,6 +31,7 @@ const Solve=(()=>{
  }
  function crossLink(id){
   const g=find(id)
+  if(id==='5.11'&&g)return go(g,sign('bulb')+'<b>how to solve</b><span>'+Z('Bellman 逐问带练','Bellman walkthrough')+'</span>'+sign('right'),'solveRelated','bellman')
   return g?go(g,sign('bulb')+'<b>how to solve</b><span>'+Z('同模型综合题','Model walkthrough')+'</span>'+sign('right'),'solveRelated'):''
  }
  const feature=()=>visible().find(g=>g.key===(midterm?'solow-golden':'rbc'))||visible()[0]
@@ -118,8 +119,11 @@ const Solve=(()=>{
   return '<section class="solveTemplate"><h2>'+Z('通用分析模板','General method')+'</h2><ol class="solveRecipe">'+g.template.map(t=>'<li><div>'+text(t)+'</div></li>').join('')+'</ol></section>'
  }
  function prompt(m){
+  const detailed=m.mode==='bellman'&&m.g.bellmanAsks
+  const asks=detailed||m.g.asks
   return '<div class="solveCase"><h2>'+Z('完整例题','Complete problem')+'</h2>'+paragraphs(m.g.setup)+
-   '<ol class="solveAsks">'+m.g.asks.map((a,i)=>'<li><b>('+String.fromCharCode(i+97)+')</b><span>'+text(a)+'</span></li>').join('')+'</ol></div>'
+   (detailed?'<p>'+Z('先按 5.11 的 (a)–(f) 求解。最后两问再分别改变人口、技术过程与闲暇偏好。','Solve 5.11 (a)–(f) first. The last two questions extend the model to changes in population, technology and leisure preferences.')+'</p>':'')+
+   '<ol class="solveAsks">'+asks.map((a,i)=>'<li><b>('+String.fromCharCode(i+97)+')</b><span>'+text(a)+'</span></li>').join('')+'</ol></div>'
  }
  function reading(g){
   const title=g.paths?Z('拿到一道 RBC 题，先找什么？','What should you identify in an RBC problem?'):

@@ -46,7 +46,8 @@ RBC 每道综合题使用同一份题设，在标题下切换解法。
 ## 计算与图解专题
 
 - [RBC 计算专题](https://hanajd.github.io/advanced-macroeconomics/#rbc) 从一阶展开、对数偏离与加减项权重开始。5.10 计算均衡增长路径，5.14 展示精确去趋势，5.15 推出资本转移式。接着配齐六条限制，选稳定根并代回核验。[冲击实验](https://hanajd.github.io/advanced-macroeconomics/#rbc-lab) 沿用第 5.7 节的季度参数。
-- [受教育、工作与退休](https://hanajd.github.io/advanced-macroeconomics/#school) 以 12 年变 16 年学制为例。分别读[年龄与出生年](https://hanajd.github.io/advanced-macroeconomics/#school-age)、[工人更替](https://hanajd.github.io/advanced-macroeconomics/#school-skill)和[提前退休](https://hanajd.github.io/advanced-macroeconomics/#school-retire)，后者将原题的工作终点与寿命分开。
+- [年龄与出生年](https://hanajd.github.io/advanced-macroeconomics/#school-age) 可以播放，也能拖动年龄、学制色带和反向的出生年轴。先看 14 岁时谁已毕业，再选 26 岁比较已工作的年数。切换到 65 岁退休，观察此后哪一段仍在累积。再看[毕业空档](https://hanajd.github.io/advanced-macroeconomics/#school)、[工人更替](https://hanajd.github.io/advanced-macroeconomics/#school-skill)和[提前退休](https://hanajd.github.io/advanced-macroeconomics/#school-retire)。
+- [第 5.11 题](https://hanajd.github.io/advanced-macroeconomics/#5.11)和 [Bellman 逐问带练](https://hanajd.github.io/advanced-macroeconomics/#solve-rbc-exact-bellman) 共用 (a)–(f) 的推导。按题意先认清偏导时固定的量，求出消费和劳动条件，再将政策代回、比较系数并用 Euler 方程复算。带练另有五次自测和两个扩展。
 - 双语正文位于 `content/rbc.txt`，由 `rbc-content.cjs` 校验。`src/rbc-solve.js` 计算政策系数和响应，`src/rbc-lab.js` 与 `src/school.js` 实现互动图。
 
 ## 互动图
@@ -90,3 +91,7 @@ RBC 每道综合题使用同一份题设，在标题下切换解法。
 可选浏览器测试使用 Playwright 与 Chromium。开发环境准备好后，运行 `node tests/navigation.cjs`。如使用本机 Chrome，运行 `CHROME_CHANNEL=chrome node tests/navigation.cjs`。测试直接读取已构建的单文件，覆盖中英文、22 种屏宽、目录开合、键盘翻页、学习计划、返回原题、组卷与无记录的离线导出。
 
 运行 `node tests/solve.cjs` 可检查两种语言的全部综合题、RBC 方法切换、系数填空、冲击图、草稿隔离和期中期末切换。
+
+在 `content/solve5.txt` 里，`X 5.11 c` 表示直接引用第 5.11 题 (c) 的双语题面和作答。修改推导时只需更新 `content/ch5.json`，构建时会检查段落和公式的对应关系。
+
+运行 `node tests/school-age.cjs` 可检查年龄、出生年与累计工龄的联动，覆盖鼠标、触摸、键盘、暂停、重播和跨页切换。

@@ -62,3 +62,91 @@
  #scMarks button span+span{display:inline}
  .scNow span{letter-spacing:-.15px}
 } 
+
+/* A fixed observation date. The two age bars fill rightward, birth dates leftward. */
+.scAgeTime .scPlay{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:85px}
+.scAgeTime .scPlay:hover:not(:disabled){color:white}
+.scAgeTime .scPlay:before{content:"";border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+.scAgeTime .scPlay[data-running=true]:before{border-block:0;border-inline:3px solid currentColor;width:3px;height:12px}
+.scAgeTime .scScrub output{font-size:20px;width:3.5em}
+.scAgeTools,.scJumps,.scShadeKey,.scShadeKey span,.scLifeTitle,.scBirthTicks{display:flex;align-items:center}
+.scAgeTools,.scBirthTicks{justify-content:space-between}
+.scAgeTools{margin:9px 0 17px;padding-bottom:11px;border-bottom:1px solid var(--line);font-size:14px;color:var(--dim);gap:8px;flex-wrap:wrap}
+.scJumps{gap:4px}
+.scJumps>span{margin-right:6px}
+.scJumps button{min-height:34px;padding:4px 10px;border-radius:6px;white-space:nowrap}
+.scJumps button:hover,.scJumps [aria-pressed=true]{background:var(--pale);color:var(--blue)}
+.scJumps [aria-pressed=true]{font-weight:650}
+.scShadeKey{gap:16px}
+.scShadeKey b{display:none}
+.scShadeKey span{gap:7px}
+.scShadeKey span:before{content:"";width:18px;height:11px;border-radius:2px;background:#6482d3}
+.scShadeKey span+span:before{background:#dce4f5}
+.scAgeChart{--cursor:#314eb9;--wash:.77}
+.scLife{margin-bottom:15px}
+.scLifeTitle{gap:14px;line-height:1.4;margin-bottom:11px}
+.scLifeTitle b{font-size:16px;font-weight:620}
+.scLifeTitle strong{color:var(--blue);font-size:19px;font-weight:680}
+.scLife[data-phase=school] strong{color:#096a86}
+.scLife[data-school="12"][data-phase=work] strong{color:#97530e}
+.scLife[data-school="16"][data-phase=work] strong{color:#006a50}
+.scLife[data-phase=retired] strong{color:#7042a0}
+.scLifeTitle .scStage{margin-left:auto;color:var(--dim);font-size:14px}
+.scLifeTrack,.scBirthTrack{position:relative;cursor:ew-resize;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.scLifeBar{display:flex;height:30px;border-radius:5px;overflow:hidden;position:relative}
+.scLifeBar i+i{border-left:1px solid #fff}
+.scLifeBar:after{content:"";position:absolute;inset:0 0 0 var(--age);background:rgba(255,255,255,var(--wash))}
+.scCursor,.scBirthLine i{position:absolute;left:var(--age);top:-4px;width:3px;transform:translateX(-50%);height:38px;background:var(--cursor);border-radius:2px;box-shadow:0 0 0 1.5px #fff}
+.scCursor:before,.scBirthLine i:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;left:50%;top:0;background:var(--cursor);box-shadow:0 0 0 2px white;transform:translate(-50%,-50%)}
+.scTicks,.scBirthTicks{position:relative;line-height:1.45;font-size:13px;color:var(--dim)}
+.scTicks{margin-top:5px}
+.scTicks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.scTicks span:last-child{right:0;transform:none}
+.scBirthTrack{padding-top:35px}
+.scBirthLine{height:6px;background:#e1e7f4;border-radius:3px;position:relative}
+.scBirthLine:before{content:"";position:absolute;inset:0 0 0 calc(100% - var(--age));background:#637dd2;border-radius:3px}
+.scBirthLine i{left:calc(100% - var(--age));height:0;top:50%}
+.scBirthLine i:before{width:13px;height:13px}
+.scBirthLine b{position:absolute;left:clamp(33px,100% - var(--age),100% - 33px);bottom:13px;transform:translateX(-50%);text-align:center;border-radius:5px;background:var(--cursor);color:#fff;padding:2px 5px;width:66px;line-height:1.45}
+.scBirthTicks{margin-top:9px}
+.scBirthTicks span:nth-child(2){font-size:14px;font-weight:600;color:var(--ink)}
+.scAgeRead{padding:13px 16px;background:#f3f6fd;border-radius:8px;margin-top:16px;line-height:1.65}
+.scAgeRead strong{display:block;color:var(--blue);font-size:16px;margin-bottom:2px}
+.scAgeRead>span{display:block;text-wrap:balance}
+.scAgeRead em{white-space:nowrap;font:inherit}
+@media(max-width:700px){
+ .scAgeTime .scPlay{min-width:72px;gap:5px;font-size:14px}
+ .scAgeTime .scScrub output{font-size:17px}
+ .scAgeTools{margin-bottom:13px;font-size:13px}
+ .scJumps{flex:1;justify-content:space-between;gap:0}
+ .scJumps button{padding-inline:6px}
+ .scShadeKey{gap:12px}
+ .scLifeTitle{gap:10px;flex-wrap:wrap;margin-bottom:10px}
+ .scLifeTitle b{font-size:14px}
+ .scLifeTitle strong{font-size:16px}
+ .scLifeTitle .scStage{font-size:13px}
+ .scLife{margin-bottom:12px}
+ .scTicks,.scBirthTicks{font-size:12px}
+ .scAgeRead{padding:10px 12px;margin-top:13px;font-size:14px}
+ .scAgeRead strong{font-size:15px}
+}
+@media(max-width:540px){
+ .scShadeKey{flex-basis:100%;justify-content:flex-end;margin-top:3px}
+ .scShadeKey b{display:block;margin-right:auto;color:var(--ink);font-weight:600}
+ .scAgeTools{gap:4px}
+ .scLifeTitle{display:grid;grid-template-columns:1fr auto;gap:1px 6px}
+ .scLifeTitle strong{grid-area:1/2/3/3;text-align:right;font-size:17px}
+ html[lang=en] .scLifeTitle strong{font-size:15px}
+ .scLifeTitle .scStage{grid-area:2/1;margin:0;font-size:12px}
+ .scLifeTitle b{grid-area:1/1}
+ .scLifeBar i+i{border-left:0}
+ .scCursor{width:2px;box-shadow:1px 0 0 white}
+ .scAgeRead strong{text-wrap:balance}
+}
+@media(prefers-reduced-motion:no-preference){
+ .scPlaying .scLifeBar:after,.scPlaying .scCursor,.scPlaying .scBirthLine:before,.scPlaying .scBirthLine i,.scPlaying .scBirthLine b{transition:left .22s linear}
+}
+@media print{
+ .scAgeTools .scJumps{display:none}
+ .scAgeChart,.scShadeKey{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

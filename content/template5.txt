@@ -7,7 +7,9 @@ T Bellman 方法先把未来写成 $dE_tV(s')$。求控制的一阶条件和状�
 ## rbc-exact
 T 先查三条假设。资本是否完全折旧？有无政府购买？消费效用是否为对数？前两条决定能否写 $K'=sY$ 和 $C=(1-s)Y$，最后一条决定边际效用里能否出现产出的倒数。 || Check depreciation, government purchases and log utility. The first two determine whether $K'=sY$ and $C=(1-s)Y$ apply. The last tells you whether inverse output appears in marginal utility.
 T 普通方法先将常数份额作为猜测放进 Euler 方程。检查未来的产出能否在每种状态下消掉，再用闲暇与消费的边际替代率等于工资来求工时。 || Direct method. Try a constant share in Euler. Check whether next output cancels state by state. Then equate the leisure-consumption marginal rate of substitution to wages.
-T Bellman 方法看生产函数取对数后的形式。幂函数配对数偏好时，试用对数状态的线性组合作价值函数。先求消费和工时，再代回去配系数。 || Bellman method. Inspect log production. With powers and log preferences, try a value affine in log states. Optimize consumption and hours before matching coefficients.
+T Bellman 方法用猜测与验证（guess and verify）。先用约束消去消费、劳动和下一期资本中的一个量，列明两个控制。猜对数价值函数，移到明天，区分已知的下一期资本与仍随机的技术。 || For Bellman, use guess and verify. Eliminate one of consumption, labor and next capital with the constraint. Identify the two controls. Guess a log value function, move it forward, and distinguish predetermined next capital from random technology.
+T 逐个控制求偏导。固定劳动时，消费只挤掉储蓄。固定消费时，劳动同时减少闲暇、增加产出。先把两条一阶条件各自写完，再消去共同的资本边际价值。 || Differentiate one control at a time. At fixed hours, consumption displaces saving. At fixed consumption, work reduces leisure and raises output. Write both conditions before eliminating the common marginal value of capital.
+T 把策略放回原方程。分别记下当期效用和未来价值中产出对数的系数，合并后再展开生产函数。按常数、资本对数、技术对数三列配对，解出系数，写回三条决策规则。 || Put the policies into the original equation. Track the log output terms in current utility and future value separately. Combine them before expanding production. Match the constant, log capital and log technology. Solve the coefficients and recover the three rules.
 T 换设定时分别检查储蓄与工时。技术预测规律改变后，如果它不再出现在化简的最优条件里，原政策仍有机会成立。还要核实内点、期望和终值。 || With changed assumptions recheck saving and hours separately. The original policy may survive a new technology law if the forecast disappears from the reduced conditions. Check interiority, expectations and terminal behavior.
 
 ## rbc-general

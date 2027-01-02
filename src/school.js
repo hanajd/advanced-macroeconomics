@@ -7,6 +7,11 @@ const schoolState={year:14,R:80,age:14,choice:'E',n:1}
 let schoolDispose=null
 function stopSchool(){if(schoolDispose)schoolDispose();schoolDispose=null}
 function schoolOutline(){pop(schoolName(),schoolIds.map((k,i)=>jump(k,nn(i+1)+'　'+schoolTabs()[i]+icon('next'),'topicJump')).join(''))}
+// Years completed by age a. The worker interval is [E,R), even at its endpoints.
+function schoolLife(a,E,R){
+ const study=Math.min(a,E),work=Math.max(0,Math.min(a,R)-E),retired=Math.max(0,a-R)
+ return {E,study,work,retired,phase:a<E?'school':a<R?'work':'retired'}
+}
 function schoolStats(u,R){
  const old=100*Math.max(0,R-Math.max(12,u)),young=100*Math.max(0,Math.min(R,u)-16)
  const L=old+young,H=old+young*1.2,P=100*(80-R),S=8000-P-L
@@ -43,40 +48,126 @@ const schoolUI=(()=>{
  function page(id){
   const index=schoolIds.indexOf(id),age=index===0,compare=index===3
   const lead=[
-   Z('同样的年龄，按旧制和新制分别看是否已经毕业。把观察日固定，拖动年龄，看出生年怎样反向移动。','Compare the two rules at the same age. Fix today and move age to see the birth date go the other way.'),
+   Z('拖动年龄、色带或出生年，比较同龄人的工龄。固定今天 t，年龄越大，出生年越靠左。','Drag the slider, a bar or the birth year to compare years worked at the same age. With today t fixed, older ages correspond to earlier births on the left.'),
    Z('改革日起出生的孩子读 16 年，此前出生的仍读 12 年。每年出生 100 人，寿命 80 年。','Children born from the reform date study for 16 years instead of 12. There are 100 births a year and life lasts 80 years.'),
    Z('每年出生 100 人，旧制每人提供 1 单位劳动，新制为 1.2。拖到第 40 年，区分人数和劳动服务。','With 100 births per year, old and new workers supply 1 and 1.2 units of labor. Compare people with services at year 40.'),
    Z('同样多一年，分别加在学校、职场和寿命上。比较它挤掉了哪一年，又改变了哪个分母。','Add a year of school, work or life. Compare the displaced year and the denominator in each case.')
   ][index]
   return '<article class="sheet scTopic">'+jump('ch4',icon('back')+Z('第 4 章 · 跨国收入差异','Ch. 4 · Income differences'),'crumb')+'<h1>'+schoolName()+'</h1><nav class="scNav" aria-label="'+schoolName()+'">'+schoolIds.map((k,i)=>jump(k,schoolTabs()[i],'scTab'+(id===k?' current':''))).join('')+'</nav><p class="lead">'+lead+'</p>'+
   '<section class="scPanel" id="scPanel">'+(compare?seg('choice',[['E',Z('多读一年','School +1')],['R',Z('晚退一年','Work +1')],['T',Z('多活一年','Life +1')]],state.choice):scMode())+
-  (age?slider('age',0,79,1,state.age,Z('年龄','Age')):compare?'':yearControls())+
+  (age?ageControls():compare?'':yearControls())+
   '<div id="scViz"></div></section><div id="scRead" class="rich rbLesson"></div><div class="line rbLinks">'+jump('4.1',Z('4.1 · 教育黄金律','4.1 · Golden rule'),'minor')+jump('4.2',Z('4.2 · 工资现值','4.2 · Wage value'),'minor')+'</div></article>'
  }
- function ageChart(w){
-  const {age:a,R}=state,x=v=>12+(w-24)*v/80
-  let body=text(12,17,Z('年龄  a','Age  a'),'start',true)+text(w-12,17,Z('越往右越年长 →','Older →'),'end')
-  for(const [row,E,kind] of [[0,12,'old'],[1,16,'young']]){
-   const y=59+row*83
-   
-   body+=text(12,y-10,(row?Z('新制入学','New rule'):Z('旧制入学','Old rule'))+' · E = '+E,'start',true)
-    +text(w-12,y-10,a<E?Z('在校','In school'):a>=R?Z('已退休','Retired'):Z('工作中','Working'),'end',true)
-   for(const [k,l,r] of [['S',0,E],[kind,E,R],['P',R,80]])if(l<r){
-    body+=bar(x(l),y,x(r)-x(l),30,k)+text((x(l)+x(r))/2,y+20,(w>455?({S:Z('上学 ','Study '),P:Z('退休 ','Retired ')})[k]||Z('工作 ','Work '):'')+(r-l)+Z('年','y'),'middle',true)
-   }
-   for(const v of [...new Set([0,E,R,80])])body+=text(x(v),y+48,v)
-   body+=line(x(a),y-5,x(a),y+5,colors.ink)+line(x(a),y+25,x(a),y+32,colors.ink)+dot(x(a),y-3,colors.ink)
+ function ageControls(){
+  const jumps=[12,14,16,26,65].map(a=>`<button type="button" data-sc="age" data-value="${a}">${a}${Z(' 岁','')}</button>`).join('')
+  return `<div class="scTime scAgeTime"><button type="button" class="scPlay" data-sc="play"></button>${slider('age',0,79,1,state.age,Z('年龄 a','Age a'))}</div>
+   <div class="scAgeTools"><div class="scJumps"><span>${Z('跳到','Go to')}</span>${jumps}</div>
+   <div class="scShadeKey"><b>${Z('年龄 a →','Age a →')}</b><span>${Z('已过','Elapsed')}</span><span>${Z('未来','Future')}</span></div></div>`
+ }
+ // Build once per retirement rule. Moving the cursor changes the fill, not the
+ // widths of the school, work and retirement intervals.
+ function ageChart(){
+  const R=state.R
+  function row(E,kind,title){
+   const segment=(key,years)=>`<i style="width:${years*100/80}%;background:${colors[key]}"></i>`
+   const tick=(a,name)=>`<span style="left:${a*100/80}%">${a}${Z(' 岁','')}${name}</span>`
+   return `<div class="scLife" data-school="${E}">
+    <div class="scLifeTitle"><b>${title}</b><span class="scStage"></span><strong></strong></div>
+    <div class="scLifeTrack" data-axis="age" aria-hidden="true">
+     <div class="scLifeBar">${segment('S',E)}${segment(kind,R-E)}${R<80?segment('P',80-R):''}</div>
+     <i class="scCursor"></i>
+     <div class="scTicks">0${tick(E,Z('毕业',' · start'))}${R<80?tick(R,Z('退休',' · retire')):''}<span>80</span></div>
+    </div>
+   </div>`
   }
-  body+=text(12,219,Z('出生年  τ','Birth date  τ'),'start',true)+text(w-12,219,Z('越往右越年轻 →','Younger →'),'end')
-  body+=line(x(0),252,x(80),252)+text(12,273,'t − 80','start')+text(w-12,273,Z('今天 t','Today t'),'end')
-  const pos=x(80-a)
-  body+=line(pos,244,pos,258,colors.ink)+tag(pos,240,'t − '+a,w,true)+dot(pos,252,colors.ink)
-  return box(w,281,Z('旧制与新制的同龄人，以及倒转的出生年轴','A comparison at the same age and a reversed birth axis'),body)+
-  '<div class="scLegend">'+['S','old','young',...(R<80?['P']:[])].map(k=>key(k,label(k))).join('')+'</div>'+
-  '<p class="scExplain">'+Z('现在 '+a+' 岁，出生于观察日前 '+a+' 年。旧制工作 '+(R-12)+' 年，新制工作 '+(R-16)+' 年。','At age '+a+', birth was '+a+' years ago. The old and new rules allow '+(R-12)+' and '+(R-16)+' working years.')+'</p>'
+  return `<div class="scAgeChart">
+   ${row(12,'old',Z('旧制 · 上学 12 年','Old · 12y of school'))}
+   ${row(16,'young',Z('新制 · 上学 16 年','New · 16y of school'))}
+   <div class="scBirthTrack" data-axis="birth">
+    <div class="scBirthLine"><b></b><i></i></div>
+    <div class="scBirthTicks"><span>t − 80</span><span>${Z('出生年 τ →','Birth year τ →')}</span><span>${Z('今天 t','Today t')}</span></div>
+   </div>
+   <div class="scAgeRead"><strong></strong><span></span></div>
+  </div>`
+ }
+ function updateAge(viz){
+  const {age:a,R}=state
+  const old=schoolLife(a,12,R),young=schoolLife(a,16,R),gap=old.work-young.work
+  viz.style.setProperty('--age',a*100/80+'%')
+  viz.querySelector('.scBirthLine b').textContent=a?'t − '+a:'t'
+  for(const life of [old,young]){
+   const {E,phase,study,work,retired}=life
+   const row=viz.querySelector('[data-school="'+E+'"]')
+   let status,detail
+   if(phase==='school'){
+    status=Z(`已读 ${study} 年`,`${study}y in school`)
+    detail=Z(`还差 ${E-a} 年毕业`,`${E-a}y to go`)
+   }else if(phase==='work'){
+    status=work?Z(`已工作 ${work} 年`,`${work}y worked`):Z('刚开始工作','Starting work')
+    detail=Z(`共可工作 ${R-E} 年`,`${R-E}y total`)
+   }else{
+    status=retired?Z(`已退休 ${retired} 年`,`${retired}y retired`):Z('刚退休','Just retired')
+    detail=Z(`共工作 ${work} 年`,`${work}y worked`)
+   }
+   row.dataset.phase=phase
+   row.querySelector('.scStage').textContent=detail
+   row.querySelector('strong').textContent=status
+  }
+  let headline,reason
+  if(a<12){
+   headline=Z('两种学制下都还没毕业','Both are still in school')
+   reason=Z(`旧制再读 ${12-a} 年就能工作，新制还要读 ${16-a} 年。`,`Years until work starts are ${12-a} under the old rule and ${16-a} under the new one.`)
+  }else if(a<16){
+   headline=a===12?Z('旧制刚毕业，新制还要读 4 年','Work starts now under the old rule'):Z(`新制还在上学，旧制已工作 ${gap} 年`,`Still in school under the new rule`)
+   reason=Z(`旧制已工作 ${a} − 12 = ${gap} 年。新制还要读 16 − ${a} = ${16-a} 年。`,`Years worked under the old rule equal ${a} − 12 = ${gap}. School years left under the new rule equal 16 − ${a} = ${16-a}.`)
+  }else if(a<R){
+   headline=a===16?Z('新制刚毕业，旧制已工作 4 年','Work begins four years later under the new rule'):Z(`新制多读 4 年，至今少工作 ${gap} 年`,`Four more years in school, ${gap} fewer at work`)
+   reason=Z(`旧制 ${a} − 12 = ${old.work} 年，新制 ${a} − 16 = ${young.work} 年。${R<80?'离退休还有':'还能工作'} ${R-a} 年。`,`Old rule ${a} − 12 = ${old.work} years, new rule ${a} − 16 = ${young.work}. Working years left under either rule equal ${R-a}.`)
+  }else{
+   headline=Z('65 岁起，两人的工作年数都不再增加','Years worked stop increasing at 65')
+   reason=Z(`旧制 ${R} − 12 = ${old.work} 年，新制 ${R} − 16 = ${young.work} 年。退休至今 ${a} − ${R} = ${old.retired} 年。`,`Old rule ${R} − 12 = ${old.work} years, new rule ${R} − 16 = ${young.work}. Time in retirement is ${a} − ${R} = ${old.retired} years.`)
+  }
+  viz.querySelector('.scAgeRead strong').textContent=headline
+  // Keep each subtraction together when the explanation wraps on a phone.
+  viz.querySelector('.scAgeRead span').innerHTML=esc(reason).replace(/\d+ − \d+ = \d+(?: 年)?/g,'<em>$&</em>')
+ }
+ // The native range is the keyboard control for all three draggable tracks.
+ function bindAgeTracks(viz,seek){
+  let drag=null
+  function move(e){
+   if(!drag||drag.id!==e.pointerId)return
+   if(drag.touch){
+    const dx=Math.abs(e.clientX-drag.x),dy=Math.abs(e.clientY-drag.y)
+    if(dy>dx&&dy>5){drag=null;return}
+    if(dx<5&&e.type!=='pointerup')return
+    drag.touch=false
+   }
+   const bounds=drag.track.getBoundingClientRect()
+   const x=(e.clientX-bounds.left)/bounds.width
+   const a=Math.round(80*(drag.track.dataset.axis==='birth'?1-x:x))
+   seek(Math.min(79,Math.max(0,a)))
+  }
+  viz.onpointerdown=e=>{
+   const track=e.target.closest('[data-axis]')
+   if(!track||drag||!e.isPrimary||e.button!==0)return
+   drag={track,id:e.pointerId,x:e.clientX,y:e.clientY,touch:e.pointerType==='touch'}
+   viz.setPointerCapture(e.pointerId)
+   // Let a vertical swipe scroll the page without changing the chosen age.
+   if(!drag.touch)move(e)
+  }
+  viz.onpointermove=move
+  viz.onpointerup=e=>{move(e);if(drag?.id===e.pointerId)drag=null}
+  viz.onpointercancel=viz.onlostpointercapture=e=>{
+   if(drag?.id===e.pointerId)drag=null
+  }
  }
  function ageNote(){
-  return heading('把年龄条件翻译成出生日期','Convert age limits to birth dates')+
+  return heading('怎样算出已经工作了几年？','How many years of work have elapsed?')+
+   para('模型中的寿命为 80 年。横轴的 80 是寿命终点，所以能选择的整岁是 0 到 79。固定观察日时，每换一个年龄，就是在看另一个出生年份的人。','Life lasts 80 years. The endpoint is 80, so the selectable ages are 0 to 79. At a fixed date, a different age selects a different birth cohort.')+
+   para('从出生开始算，读 $E$ 年书，工作到 $R$ 岁。问一个 $a$ 岁的人已经工作了几年，先把计时终点定在今天和退休时点中较早的那个，再减去上学时间。还没毕业时，工龄记作零。','School lasts $E$ years from birth and work ends at age $R$. Count only up to the earlier of age $a$ and retirement. Subtract schooling, with a floor of zero for anyone still in school.')+
+   math(D`W(a)=\max\{0,\min(a,R)-E\}.`)+
+   para('例如 26 岁的旧制工人已经工作 $26-12=14$ 年。若 65 岁退休，一生的工作年数才是 $65-12=53$ 年。恰好毕业的人已进入劳动力队伍，工龄仍为零。','At 26, a worker under the old rule has worked $26-12=14$ years. Retiring at 65 gives a lifetime total of $65-12=53$. New graduates count as workers even with zero completed years of work.')+
+   heading('把年龄条件翻译成出生日期','Convert age limits to birth dates')+
    para('令出生时点为 $\\tau$，今天为 $t$，年龄为 $a=t-\\tau$。先按同一学制 $E$ 计算。工作者已经毕业，又未到退出年龄 $R$。','With birth date $\\tau$ and today $t$, age is $a=t-\\tau$. Under a common school length $E$, workers have graduated but have yet to reach exit age $R$.')+
    math(D`E\le t-\tau<R,`,D`\begin{gathered}t-\tau\ge E\iff\tau\le t-E,\\t-\tau<R\iff\tau>t-R,\end{gathered}`,D`t-R<\tau\le t-E.`)+
    para('除以负数时不等号反向。越早出生的人在左边，所以积分从较早的 $t-R$ 到较晚的 $t-E$。原题取 $R=T$，提前退休时改用 $R<T$。','Dividing by a negative reverses the inequality. Earlier births are on the left. Integrate from $t-R$ to $t-E$. The textbook assumes $R=T$, with $R<T$ in the retirement extension.')+
@@ -248,21 +339,29 @@ const schoolUI=(()=>{
  function bind(id){
   const root=$('#scPanel'),viz=$('#scViz'),read=$('#scRead'),slider=$('#scSlider'),age=id==='school-age',compareOnly=id==='school-retire'
   const live=id==='school'||id==='school-skill',play=$('.scPlay')
-  let frame=0,last=0,running=false,signature='',lastDraw=0
+  let frame=0,last=0,running=false,signature='',lastDraw=0,dwell=0
   function renderPlot(){
-   const w=Math.max(255,Math.round(viz.getBoundingClientRect().width)),s=schoolStats(Math.round(state.year*10)/10,state.R)
+   const w=age?0:Math.max(255,Math.round(viz.getBoundingClientRect().width)),s=live?schoolStats(Math.round(state.year*10)/10,state.R):null
    if(slider){
     const value=age?state.age:s.u
     slider.value=value
     $('#scValue').textContent=age?value+Z(' 岁',' y'):(value<0?'−':'')+Math.abs(value).toFixed(1)+Z(' 年',' y')
-    slider.setAttribute('aria-valuetext',$('#scValue').textContent)
+    if(!age)slider.setAttribute('aria-valuetext',$('#scValue').textContent)
    }
    if(live){
     for(const el of root.querySelectorAll('[data-sc=to]'))el.setAttribute('aria-pressed',Number(el.dataset.value)===s.u)
     play.textContent=running?Z('暂停','Pause'):state.year>=88?Z('重播','Replay'):state.year===14&&root.dataset.touched!=='1'?Z('看全程','Replay'):Z('播放','Play')
    }
-   viz.innerHTML=age?ageChart(w):compareOnly?compare(w):id==='school'?gapChart(w,s):paths(w,s)
    const newSig=id+state.R+(id==='school'?'-'+s.stage:'')
+   if(age){
+    if(signature!==newSig)viz.innerHTML=ageChart()
+    updateAge(viz)
+    for(const el of root.querySelectorAll('button[data-sc=age]'))el.setAttribute('aria-pressed',Number(el.dataset.value)===state.age)
+    play.textContent=running?Z('暂停','Pause'):state.age===79?Z('重播','Replay'):Z('播放','Play')
+    play.dataset.running=String(running)
+    viz.classList.toggle('scPlaying',running)
+    slider.setAttribute('aria-valuetext',$('#scValue').textContent+' · '+viz.querySelector('.scAgeRead span').textContent)
+   }else viz.innerHTML=compareOnly?compare(w):id==='school'?gapChart(w,s):paths(w,s)
    if(signature!==newSig){
     const open=[...read.querySelectorAll('details')].map(d=>d.open)
     read.innerHTML=age?ageNote():compareOnly?retirementNote():id==='school'?timingNote(s):skillsNote(s)
@@ -281,7 +380,15 @@ const schoolUI=(()=>{
   function tick(stamp){
    if(!running)return
    if(!last)last=stamp
-   if(stamp-lastDraw>37){
+   if(age){
+    if(stamp-last>=dwell){
+     state.age++
+     dwell=[12,14,16,26,state.R].includes(state.age)?1350:[13,15].includes(state.age)?700:240
+     last=stamp
+     if(state.age===79)pause()
+     renderPlot()
+    }
+   }else if(stamp-lastDraw>37){
     const u=state.year,pace=u>=11&&u<17?1:u<11?3:5
     const next=u+Math.min(.12,(stamp-last)/1000)*pace
     const mark=[0,12,16,40,state.R,80,88].find(t=>u<t&&t<=next)
@@ -292,12 +399,25 @@ const schoolUI=(()=>{
    if(running)frame=requestAnimationFrame(tick)
   }
   if(live)$('#scMarks').innerHTML=marks()
-  if(slider)slider.oninput=()=>{root.dataset.touched='1';pause();state[slider.dataset.sc]=Number(slider.value);renderPlot()}
+  function seek(value){
+   root.dataset.touched='1'
+   pause()
+   state[slider.dataset.sc]=value
+   renderPlot()
+  }
+  if(slider)slider.oninput=()=>seek(Number(slider.value))
+  if(age){
+   bindAgeTracks(viz,v=>{if(running||state.age!==v)seek(v)})
+   slider.onpointerdown=()=>{if(running){pause();renderPlot()}}
+  }
   root.addEventListener('click',e=>{
    const b=e.target.closest('button[data-sc]');if(!b)return
    const {sc,value}=b.dataset
    if(sc==='play'&&!running){
-    if(state.year>=88||state.year===14&&last===0&&root.dataset.touched!=='1')state.year=-4
+    if(age){
+     dwell=220
+     if(state.age===79)state.age=0
+    }else if(state.year>=88||state.year===14&&last===0&&root.dataset.touched!=='1')state.year=-4
     running=true;last=0;frame=requestAnimationFrame(tick)
    }else{
     pause()
@@ -307,6 +427,7 @@ const schoolUI=(()=>{
      if(live)$('#scMarks').innerHTML=marks()
     }
     if(sc==='to')state.year=Number(value)
+    if(sc==='age')state.age=Number(value)
    }
    root.dataset.touched='1'
    renderPlot()

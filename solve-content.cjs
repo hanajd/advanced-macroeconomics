@@ -27,6 +27,29 @@ module.exports=function parse(text,chapter,questions,reading,template,asks){
  function finishQuiz(){
   check(!quiz,'missing feedback')
  }
+ // X inserts an entire worked exercise part. The guide and the exercise use
+ // the same bilingual paragraphs and display equations, including on export.
+ function exercisePart(value){
+  const [id,letter]=value.split(' ')
+  const q=questions.find(q=>q.id===id)
+  check(q&&model.examples.includes(id)&&steps===model.paths?.bellman,'unrelated exercise')
+  const get=s=>{
+   const part=s.split(/\n+(?=\([a-h]\) )/).find(p=>p.startsWith('('+letter+') '))
+   check(part,'missing '+value)
+   return part.slice(4).trim()
+  }
+  model.bellmanAsks??=[]
+  check(letter===String.fromCharCode(97+model.bellmanAsks.length),'out-of-order part')
+  model.bellmanAsks.push(q.q.map(get))
+  const [zh,en]=q.a.map(s=>get(s).split(/\n\n/))
+  check(zh.length===en.length,'bilingual paragraphs do not match')
+  zh.forEach((p,i)=>{
+   if(p.startsWith('$$')){
+    check(p===en[i]&&p.endsWith('$$'),'bilingual equations do not match')
+    step.blocks.push({m:p.slice(2,-2)})
+   }else step.blocks.push({p:pair(p+' || '+en[i])})
+  })
+ }
  function finish(){
   finishQuiz()
   if(!model)return
@@ -77,7 +100,8 @@ module.exports=function parse(text,chapter,questions,reading,template,asks){
   else if(tag==='E')model.end=pair(value)
   else{
    check(step,'missing step')
-   if(tag==='G'){
+   if(tag==='X')exercisePart(value)
+   else if(tag==='G'){
     check(model.examples.includes(value)&&!step.figure,'unrelated or repeated figure '+value)
     step.figure=value
    }else if(tag==='P')step.blocks.push({p:pair(value)})
@@ -156,5 +180,8 @@ module.exports=function parse(text,chapter,questions,reading,template,asks){
   }
   check(idx===models.length&&models.every(g=>g[field].length>=min),'incomplete '+label)
  }
+ // The first two tasks of the direct case are replaced by 5.11 (a)–(f).
+ // The population and preference extensions belong to both paths.
+ for(const g of models)if(g.bellmanAsks)g.bellmanAsks.push(...g.asks.slice(2))
  return models
 }

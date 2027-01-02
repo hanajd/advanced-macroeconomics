@@ -19,7 +19,7 @@ const ctx=vm.createContext({
 const read=k=>vm.runInContext(k,ctx)
 ctx.window=ctx
 read(fs.readFileSync('src/study-ui.js','utf8'))
-const code=['rbc-solve','rbc-lab','rbc','school','course','graphs','tax','solow','ramsey','dynamics','fourfive','labs','reader','solution-ui','paper-ui','solve','app']
+const code=['rbc-solve','rbc-lab','rbc','school','course','graphs','tax','solow','ramsey','dynamics','fourfive','labs','reader','solution-ui','paper-ui','methods','solve','app']
  .map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n')
 assert(page.includes(code),'Run the build before checking the bundle')
 const stop=code.indexOf("document.addEventListener('click',e=>{",code.indexOf('function selectTerm('))

@@ -1,34 +1,57 @@
 ## rbc
+H 找出偏好、生产、预算与冲击 || Identify preferences, technology, resources and shocks
 T 拿到一道 RBC 题，先在草稿纸上留四行。写偏好 $u$、生产函数 $F$、资源约束和冲击过程。它们分别告诉你多消费一单位值多少、多留一单位资本能得到多少、今天的选择怎样改变明天，以及明天还有什么不知道。 || Reserve four lines for preferences, technology, the budget and the shock law. Read off the value of consumption, the payoff to capital, how choices move resources across dates and what remains uncertain.
+H 区分状态与独立控制 || Separate states from controls
 T 把时间停在做选择的前一秒。上期带来的存量和今天已观察到的外生冲击通常是状态。问自己“我还能独立改动哪几个量？”用预算删掉重复的控制。 || Freeze time just before the decision. Inherited stocks and observed shocks usually form the state. Ask what you can still change independently. Use the budget to remove redundant controls.
+H 普通方法 · 推导 Euler 方程 || Direct method · Derive the Euler equation
 T 普通方法从跨期交换入手。少消费一单位换来 $R_{t+1}=1-\delta+F_{K,t+1}$，写成 $u'_t=dE_t[R_{t+1}u'_{t+1}]$，其中 $d$ 是贴现因子。若回报有风险，先把它留在期望内。 || Direct method. Forgo a unit for $R_{t+1}=1-\delta+F_{K,t+1}$. Write $u'_t=dE_t[R_{t+1}u'_{t+1}]$ with discount factor $d$. Keep risky returns inside the expectation.
+H Bellman 方法 · 用包络条件消元 || Bellman · Use the envelope condition
 T Bellman 方法先把未来写成 $dE_tV(s')$。求控制的一阶条件和状态的包络条件，消去价值导数。若边际效用与转移方程都线性，可先试线性政策或二次价值函数。最后用预算、终值和冲击当期的存量验算。 || Bellman method. Write the future as $dE_tV(s')$. Combine control and envelope conditions. Linear marginal utility and an affine transition suggest an affine policy or a quadratic value. Verify the budget, terminal condition and predetermined capital.
 
 ## rbc-exact
+H 核对折旧、政府购买与效用 || Check depreciation, government purchases and utility
 T 先查三条假设。资本是否完全折旧？有无政府购买？消费效用是否为对数？前两条决定能否写 $K'=sY$ 和 $C=(1-s)Y$，最后一条决定边际效用里能否出现产出的倒数。 || Check depreciation, government purchases and log utility. The first two determine whether $K'=sY$ and $C=(1-s)Y$ apply. The last tells you whether inverse output appears in marginal utility.
+H 普通方法 · 试用固定储蓄份额 || Direct method · Test a constant saving share
 T 普通方法先将常数份额作为猜测放进 Euler 方程。检查未来的产出能否在每种状态下消掉，再用闲暇与消费的边际替代率等于工资来求工时。 || Direct method. Try a constant share in Euler. Check whether next output cancels state by state. Then equate the leisure-consumption marginal rate of substitution to wages.
+H Bellman 方法 · 猜测价值函数 || Bellman · Guess the value function
 T Bellman 方法用猜测与验证（guess and verify）。先用约束消去消费、劳动和下一期资本中的一个量，列明两个控制。猜对数价值函数，移到明天，区分已知的下一期资本与仍随机的技术。 || For Bellman, use guess and verify. Eliminate one of consumption, labor and next capital with the constraint. Identify the two controls. Guess a log value function, move it forward, and distinguish predetermined next capital from random technology.
+H 分别求消费与劳动条件 || Differentiate consumption and labor choices
 T 逐个控制求偏导。固定劳动时，消费只挤掉储蓄。固定消费时，劳动同时减少闲暇、增加产出。先把两条一阶条件各自写完，再消去共同的资本边际价值。 || Differentiate one control at a time. At fixed hours, consumption displaces saving. At fixed consumption, work reduces leisure and raises output. Write both conditions before eliminating the common marginal value of capital.
+H 匹配资本与技术系数 || Match capital and technology coefficients
 T 把策略放回原方程。分别记下当期效用和未来价值中产出对数的系数，合并后再展开生产函数。按常数、资本对数、技术对数三列配对，解出系数，写回三条决策规则。 || Put the policies into the original equation. Track the log output terms in current utility and future value separately. Combine them before expanding production. Match the constant, log capital and log technology. Solve the coefficients and recover the three rules.
+H 复查新设定下的政策 || Recheck policies under changes
 T 换设定时分别检查储蓄与工时。技术预测规律改变后，如果它不再出现在化简的最优条件里，原政策仍有机会成立。还要核实内点、期望和终值。 || With changed assumptions recheck saving and hours separately. The original policy may survive a new technology law if the forecast disappears from the reduced conditions. Check interiority, expectations and terminal behavior.
 
 ## rbc-general
+H 写出资源约束，区分总量与人均量 || Write the constraint in consistent units
 T 若资源式同时出现未折旧资本、消费和政府购买，先列水平式。不要直接取整式的对数。标清总量、人均量与每单位有效劳动量。 || When the budget mixes surviving capital, consumption and government spending, start in levels. Label aggregate, per-person and effective-labor units before taking logs.
+H 求消费与劳动的最优条件 || Derive the consumption and labor conditions
 T 普通方法做两次边际调整，分别得到劳动供给和消费 Euler 方程。Bellman 方法把约束写入续值，对控制求偏导、对资本用包络。两条路都要补资源约束。 || Direct perturbations give labor supply and Euler. With Bellman substitute the budget into continuation, differentiate controls and take the capital envelope. Both methods require the resource constraint.
+H 确定增长路径，再做线性化 || Find the growth path and linearize
 T 先令随机偏离为零求增长路径，再写 $X_t=X_t^*e^{\widetilde X_t}$。幂和乘积可以精确取对数，加减项用一阶展开。跨期方程先在线性化后再取条件期望。 || Set random deviations to zero and solve the growth path. Write $X_t=X_t^*e^{\widetilde X_t}$. Log products and powers exactly, expand sums to first order and take conditional expectations of the linearized terms.
+H 解出待定系数，推算冲击响应 || Solve the coefficients and trace the shock
 T 每个状态占一列，每个待求政策占一行。把猜测代回方程，按状态配对。筛根要查状态转移是否稳定，最后给某一个创新加一单位，按时间逐期递推。 || Assign states to columns and policies to rows. Substitute and match by state. Select the stable state transition, then move one innovation and iterate.
 
 ## work
+H 将闲暇计入现值预算 || Price leisure in the budget
 T 把一天分成工时和闲暇。若多休息一小时，就少挣一小时的工资。用这个机会成本把闲暇写进现值预算。 || Split time between labor and leisure. Valuing each hour off at the foregone wage puts leisure in the present-value budget.
+H 比较期内与跨期条件 || Compare within and across dates
 T 同期内比较消费和闲暇，跨期比较同一商品。分别相除一阶条件，分清利率折现和主观贴现。 || Compare leisure and consumption within dates and like goods across dates. Divide first-order conditions, distinguishing market and subjective discounting.
+H 区分工资变化的价格效应与财富效应 || Separate price and wealth effects
 T 工资改变时分清相对价格和总财富。所有工资同比例提高时，检查非劳动收入能否同步放大。有风险时按状态计算明天可以买到的闲暇。 || Separate relative prices from lifetime wealth. If wages scale together, check nonlabor income. Under risk compute future affordable leisure by state.
 
 ## rate-risk
+H 画出收入储蓄时间线 || Date income and saving
 T 先画收入和决策的时间线，把第二期消费写成“第二期收入加第一期净储蓄的本息”。记录净储蓄的正负号。 || Date income and choices. Tomorrow's consumption equals tomorrow's income plus principal and interest on net saving. Record the sign of saving.
+H 将随机回报代入效用 || Substitute risky returns into utility
 T 只保留一个当前决策。把随机回报代入效用后求导，先看回报是否还能从决策项中分离。 || Keep one current control. Substitute the risky return into utility, differentiate and check whether the return separates from the choice.
+H 用曲率判断风险效应 || Use curvature to assess risk
 T 保持平均回报不变，把原最优消费放回新条件。先查可行性，再对边际损益关于回报的曲率用 Jensen 不等式，从导数符号判断调整方向。 || Keep the mean return fixed. Check feasibility at the old optimum. Apply Jensen to the marginal tradeoff as a function of the return and infer the direction from the objective derivative.
 
 ## cycle-data
+H 确定观测单位与分母 || Define observations and denominators
 T 先写清一行数据代表一个季度、一次衰退还是一个国家。给出起止时点、分母和单位后再比较。 || Define a row as a quarter, a recession or a country. Specify endpoints, denominators and units before comparing.
+H 区分增长率与百分点 || Distinguish growth and point changes
 T 水平量的相对变动用终值除以初值减一，比例的绝对变动用百分点。做跨期汇总时保留同一组可比观测。 || For levels use final over initial minus one. For rate differences use percentage points. Aggregate comparable observations.
+H 检验动态回归的系数和 || Test sums of lag coefficients
 T 对动态回归先写目标是当期系数还是系数之和。检验后者必须计入协方差。对照滞后长度和样本，另行讨论冲击能否视作外生。 || Decide between an impact coefficient and a sum of lags. Testing a sum needs covariances. Compare lag and sample choices, then assess exogeneity separately.

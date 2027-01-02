@@ -1,10 +1,10 @@
 /* Shared case reader. The handbook supplies the rail, header and fixed pager. */
 #railHead .shortcut[href$="how-to-solve"],.solveEntry,.solveRelated,.solveStart{background:#edf8f5;color:#096c5d}
 #railHead .shortcut[href$="how-to-solve"]:hover,.solveEntry:hover,.solveRelated:hover,.solveStart:hover{background:#dff2ed;color:#044d42}
-.solveEntry,.solveRelated,.solveStart,.solveMeta,.solveMeta>a,.solveToggle,.solveBar,.solveSearch,.solveQuestions button,.solveWork>summary,.solveRecall>summary,.solveOutline button,.solveOptions button{display:flex;align-items:center;gap:9px}
+.solveEntry,.solveRelated,.solveStart,.solveMeta,.solveMeta>a,.solveToggle,.solveBar,.solveSearch,.solveQuestions button,.solveWork>summary,.solveOutline button,.solveOptions button{display:flex;align-items:center;gap:9px}
 .solveEntry,.solveRelated,.solveStart{padding:12px 15px;border-radius:9px;margin:16px 0;font-size:14px;line-height:1.55}
 .solveEntry strong,.solveRelated b{white-space:nowrap;font-size:15px}
-.solveEntry .ic:last-child,.solveRelated .ic:last-child,.solveStart>.ic,.solveRecall .ic,.solveWork>summary>.ic:last-child,.solveQuestions button .ic,.solveOptions button .ic{margin-left:auto}
+.solveEntry .ic:last-child,.solveRelated .ic:last-child,.solveStart>.ic,.solveWork>summary>.ic:last-child,.solveQuestions button .ic,.solveOptions button .ic{margin-left:auto}
 .solveRelated{padding:9px 12px;font-size:13px}
 .solveStart{padding:16px 20px;font-size:17px}
 .solveStart small,.solveRow span small{display:block;margin-top:3px;font-size:14px;font-weight:400}
@@ -21,13 +21,12 @@
 .solveMeta>a{font-weight:630;gap:5px}
 .solveSources{line-height:1.8;font-size:13px}
 .solveSources a{font-variant-numeric:tabular-nums;padding-inline:2px;text-decoration:underline;text-underline-offset:3px}
-#reading .solvePage h1{font-size:clamp(23px,2vw,30px);margin:14px 0 18px;line-height:1.45}
+#reading .solvePage h1{font-size:clamp(23px,2vw,30px);margin:10px 0 15px;line-height:1.45}
 .solveMethods.seg{width:fit-content;font-size:15px;max-width:100%}
 .solveMethods a{padding:9px 18px;color:var(--soft);border-radius:7px;text-align:center}
 .solveMethods a[aria-current]{background:var(--blue);color:white}
-.solveBar{margin:13px 0;justify-content:space-between;padding:0 0 14px;border-bottom:1px solid var(--line)}
-#solveStep{flex:1;min-width:0;text-overflow:ellipsis;white-space:nowrap;color:var(--blue);font-size:14px;border-color:#cbd6eb;padding:10px 8px}
-.solveToggle{font-size:14px;color:var(--blue);white-space:nowrap;gap:5px;font-weight:570;min-height:40px;padding:6px}
+.solveBar{margin:0 0 22px;gap:12px;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.solveToggle{font-size:14px;color:var(--blue);white-space:nowrap;gap:5px;font-weight:540;min-height:34px;padding:3px 0 3px 8px}
 #reading .solveBody h2{font:650 1.13em/1.6 var(--sans);letter-spacing:0;margin:1.4em 0 .7em;color:var(--ink)}
 #reading .solveBody h3{font:620 1em/1.65 var(--sans);margin:0 0 .55em;color:var(--ink)}
 .solveQuestions{border-top:1px solid var(--line)}
@@ -47,13 +46,12 @@
 .solveCue li{margin-bottom:.65em;padding-left:5px}
 .solveCue li::marker{color:var(--blue);font-weight:590}
 .solvePad{margin:12px 0 16px}
-.solvePad summary,.solveRecall>summary{color:var(--blue);font:560 15px/1.65 var(--sans);padding:9px 0}
+.solvePad summary{color:var(--blue);font:560 15px/1.65 var(--sans);padding:9px 0}
 .solvePad summary::before{content:'+';margin-right:8px}
 .solvePad[open] summary::before{content:'−'}
 .solvePad textarea{width:100%;resize:vertical;min-height:7em;border:1px solid #bccae2;border-radius:9px;padding:11px;font:16px/1.8 var(--sans);color:var(--ink)}
-.solveRecall{border-bottom:1px solid var(--line);padding-bottom:4px}
 .solveWork>summary{background:var(--lite);color:var(--blue);font:600 16px/1.6 var(--sans);border-radius:8px;padding:11px 14px}
-.solveWork[open]>summary>.ic:last-child,.solveRecall[open]>summary>.ic{transform:rotate(180deg)}
+.solveWork[open]>summary>.ic:last-child{transform:rotate(180deg)}
 .solveWork[open]>div{padding-top:8px}
 .solveQuiz,.solvePlot{border:1px solid #d9e3f3;border-radius:12px;background:#f7f9fe;padding:clamp(12px,1.4vw,20px);margin:1.3em 0}
 .solveQuiz{scroll-margin-top:10px}
@@ -93,7 +91,6 @@
  .solveMethods.seg{width:100%;font-size:14px}
  .solveMethods a{flex:1;padding:10px 4px}
  #reading .solveBody{font-size:calc(var(--size) - 1px)}
- #solveStep,.solveToggle{font-size:13px}
  .solveFields{grid-template-columns:1fr;gap:8px}
  .solveFields label{display:grid;grid-template-columns:100px 1fr;align-items:center}
  .solveOptions button{padding-inline:10px;gap:8px}
@@ -151,7 +148,6 @@
 .solveHint{border-left:3px solid var(--mint);padding:9px 14px;color:#185b54;background:#f4faf8}
 .solvePart{min-width:0}
 #reading .solvePart>h2{margin:18px 0 14px}
-.solvePage .solveBar{gap:6px}
 @media(max-width:720px){
  .solveRecipe li{padding-left:1.95em}
  .solveRoles>div{display:block;margin:0 0 7px;padding:0}
@@ -167,11 +163,57 @@
  .solvePhase{flex-wrap:wrap}
  .solvePhase:has(.solveMethods){font-size:0;gap:0}
  .solveAnchors{gap:1px}
- .solveAnchors button,.solveToggle{font-size:13px;padding:6px}
+ .solveAnchors button{font-size:13px;padding:6px}
  .solveRecipe li,.solveAsks li{line-height:1.76}
  .solveBackToCase{font-size:12px;padding:6px}
 }
 @media(max-width:390px){
- .solveAnchors button,.solveToggle{font-size:12px;padding:4px}
- .solveToggle .ic{display:none}
+ .solveAnchors button{font-size:12px;padding:4px}
 }
+
+/* One stage at a time. The compact picker replaces the right rail on phones. */
+.solveMeta>.solveToggle .ic{display:block;width:17px;height:17px}
+.solveBar .solveSources{margin-left:auto}
+.solveJump{display:none;align-items:center;position:relative;flex-shrink:0;gap:5px;min-height:40px;color:var(--blue);font-size:14px;font-weight:550;white-space:nowrap}
+.solveJump .ic{width:16px;height:16px}
+.solveJump:focus-within{outline:3px solid #88a6fc;outline-offset:3px;border-radius:4px}
+#solveStep{min-width:0;position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px;padding:0;cursor:pointer}
+.solveGroup{color:var(--text)}
+.solveGroup summary{display:flex;align-items:center;gap:7px;padding:10px 6px;font:560 14px/1.5 var(--sans);color:var(--ink)}
+.solveGroup>summary>.ic{margin:0;transform:rotate(-90deg)}
+.solveGroup[open]>summary>.ic{transform:none}
+.solveGroup summary small{font-weight:450;color:var(--dim);margin-left:auto}
+.solveGroup>button{padding-left:15px}
+.solveGroup .ic{color:var(--dim)}
+.solveOutline{padding:6px 0}
+.solveOutline>button{padding-block:10px}
+.solveBar+.solveAnchors{margin-top:-12px}
+#reading .solveBody>section>h2:first-child{margin-top:0}
+@media(max-width:1130px){
+ .solveJump{display:flex}
+ .solveBar .solveSources{margin-left:0}
+ .solveBar:has(.solveJump) .solveMethods~.solveSources{display:none}
+ .solveBar .solveJump{margin-left:auto}
+ .solveBar>.solveMethods{width:auto;max-width:100%;flex-shrink:1}
+ .solveBar .solveMethods a{white-space:nowrap;padding:9px 12px}
+}
+@media(max-width:720px){
+ #reading .solvePage h1{margin:7px 0 13px}
+ .solveBar .solveMethods a{font-size:14px;padding:8px 11px}
+ .solvePage .solveBar{padding-bottom:12px;margin-bottom:17px}
+ .solveBar .solveSources{font-size:12px;min-width:0}
+ .solveBar:not(:has(.solveJump)){flex-wrap:wrap}
+ .solveToggle,.solveMeta{font-size:13px}
+ .solveJump{font-size:13px}
+ .solveJump .ic:first-child{display:none}
+}
+@media(max-width:365px){
+ .solveBar .solveMethods a{font-size:13px;padding-inline:7px}
+ .solvePage .solveBar{gap:5px}
+}
+@media screen{
+ .solveFull>.solveMeta{position:sticky;top:var(--bar);z-index:2;background:#fff;min-height:44px}
+ .solveFull .solveChunk{scroll-margin-top:38px}
+}
+.solveCaseSource{display:none}
+@media(max-width:1130px){.solveCaseSource{display:block;margin-top:24px;color:var(--soft)}}

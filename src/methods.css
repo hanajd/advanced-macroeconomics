@@ -1,0 +1,44 @@
+/* Numbered sections for the two method readers and the case templates. */
+.methodGroup{margin:18px 0 24px;border-bottom:1px solid var(--line)}
+.methodPart{border-top:1px solid var(--line)}
+.methodPart>summary,.methodTools,.methodTools button{display:flex;align-items:center}
+.methodPart>summary{gap:15px;color:var(--ink);font:570 1em/1.55 var(--sans);min-height:57px;padding:14px 4px;scroll-margin-top:12px}
+.methodPart>summary small{min-width:2ch;color:var(--soft);font:560 .81em/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.methodPart>summary span{min-width:0}
+.methodPart>summary>.ic,.solveGroup>summary>.ic{width:16px;height:16px;flex:none;margin-left:auto;color:var(--soft)}
+.methodPart[open]>summary>.ic{transform:rotate(180deg)}
+.methodPart[open]>summary,.methodPart[open]>summary small,.methodPart>summary:hover,.methodPart>summary:hover small{color:var(--mint)}
+.methodPart[open]>summary{font-weight:650}
+.methodText{display:flow-root;min-width:0;padding:0 3px 19px}
+#reading .methodText>p:first-child{margin-top:0}
+#reading .methodText>p:last-child{margin-bottom:0}
+.methodTools{justify-content:flex-end;margin-bottom:5px}
+.methodTools button{gap:6px;min-height:37px;color:var(--blue);font:570 14px/1.6 var(--sans);padding:4px}
+.methodTools .ic{width:17px;height:17px}
+.solveTemplate .methodText{padding:0 28px 20px 2.15em}
+#reading .solveTemplate .methodText p{line-height:1.82;color:#3d5375;font-size:.96em}
+.solveTemplate .methodGroup{margin-top:12px}
+.methodText .eq+.eq{margin-top:-.25em}
+@media(max-width:690px){
+ .methodGroup{margin:10px 0 18px}
+ .methodPart>summary{min-height:52px;gap:10px;padding:12px 1px}
+ .methodText{padding:0 0 14px}
+ .solveTemplate .methodText{padding:0 0 15px 1.8em}
+}
+@media print{
+ .methodTools,.methodPart>summary .ic{display:none}
+ .methodPart::details-content{content-visibility:visible!important}
+ .methodPart>.methodText{display:block!important}
+}
+.methodSwitch{display:none}
+@media(max-width:980px){
+ .methodSwitch{display:flex;gap:22px;align-items:center;border-bottom:1px solid var(--line);margin:-5px 0 17px}
+ .methodSwitch a{padding:6px 2px 9px;color:var(--soft);font:580 14px/1.6 var(--sans);border-bottom:2px solid transparent}
+ .methodSwitch [aria-current]{color:var(--blue);border-color:var(--blue)}
+}
+#solveRows .methodPart summary small{font-weight:450;color:var(--soft);margin-left:4px}
+#solveRows .methodText{padding:0}
+#solveRows .solveRow:last-child{border-bottom:0}
+.methodRefs>summary{justify-content:space-between;min-height:38px}
+.methodRefs>summary .ic{width:16px;height:16px}
+.methodRefs[open]>summary .ic{transform:rotate(180deg)}

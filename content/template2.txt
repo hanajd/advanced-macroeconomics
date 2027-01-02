@@ -1,57 +1,95 @@
 ## firm-scale
+H 统一工资与劳动单位 || Align wages and labor units
 T 给定产量时，先把劳动质量和工资换到同一单位。令有效劳动 $X=AL$，每单位有效劳动成本为每名工人工资除以 $A$。 || For a fixed output, express labor and wages in matching units. Let $X=AL$ be effective labor and divide pay per worker by $A$ for the unit price.
+H 按投入比例最小化成本 || Minimize cost over input ratios
 T 规模报酬不变时写 $Y=Xf(k)$、$k=K/X$。设单位有效劳动价格为 $w$、资本租价为 $r$，将 $rK+wX$ 除以 $Y$ 后只对比例求最小值。 || With constant returns write $Y=Xf(k)$ and $k=K/X$. At effective wage $w$ and rent $r$, divide $rK+wX$ by $Y$ and minimize over the ratio.
+H 检查唯一性与厂商加总 || Check uniqueness and aggregation
 T 要求唯一性时检查导数变号及边界。要求加总时先算各厂商的最优比例，只有沿相同投入比例扩大规模，才能直接用规模报酬不变。 || For uniqueness, check derivative signs and boundaries. For aggregation, find each firm's optimal mix. Applying constant returns directly requires scaling along a common input ratio.
 
 ## household-pv
+H 辨认现值价格与财富 || Identify prices and wealth units
 T 先辨认价格、偏好权重和财富的单位。若 $p_t$ 是现值价格、$a_t$ 是效用权重，逐期写 $a_tu'(C_t)=\lambda p_t$。 || Identify prices, preference weights and wealth units. With present prices $p_t$ and utility weights $a_t$, write $a_tu'(C_t)=\lambda p_t$ at each date.
+H 相除求跨期消费比 || Derive consumption ratios
 T 将两个时点的条件相除，消去财富乘子，求消费比。连续时间也可取对数求导，利率变化时用 $p_t=e^{-\int_0^t r(s)ds}$。 || Divide conditions across dates to eliminate the wealth multiplier and obtain a consumption ratio. In continuous time use log differentiation and $p_t=e^{-\int_0^t r(s)ds}$ for varying rates.
+H 代回预算求消费水平 || Recover levels from the budget
 T 把相对路径代回现值预算求水平。若 $W$ 是家庭总财富、$m_t$ 是每户人数，预算要计入 $m_tC_t$，无限期先查积分是否收敛。 || Substitute relative demand into the present budget to find levels. If $W$ is household wealth and $m_t$ its size, budget for $m_tC_t$. Check convergence over infinite horizons.
 
 ## ramsey-root
+H 统一有效劳动计量单位 || Normalize by effective labor
 T 先统一为单位有效劳动，记 $k=K/(AL)$、$c=C/A$。资源方程写 $\dot k=f(k)-(n+g+\delta)k-c-G$，其中 $G$ 也要换成相同单位。 || Use quantities per effective worker, $k=K/(AL)$ and $c=C/A$. Write $\dot k=f(k)-(n+g+\delta)k-c-G$, measuring purchases $G$ in the same units.
+H 写出消费与资本零线 || Derive consumption and capital nullclines
 T 由家庭实际拿到的净回报 $r_h$ 写 $\dot c=c(r_h-\rho-\theta g)/\theta$。分别令两式为零求交点，再试两侧的运动方向。 || Use the household net return $r_h$ to write $\dot c=c(r_h-\rho-\theta g)/\theta$. Set each equation to zero, find the intersection and check motion on both sides.
+H 线性化求稳定支方向 || Linearize the stable arm
 T 在线性化前确认两条方程都是水平变化量。若雅可比矩阵行列式为负，取负根和对应方向画稳定支，正的收敛速度是负根的相反数。 || Linearize changes in levels. A negative Jacobian determinant implies a saddle. Use the negative root and its direction to draw the stable arm. Its negative gives the positive speed of convergence.
+H 定位冲击后的消费跳跃 || Locate consumption after shocks
 T 有永久冲击时，先判断状态是否连续，再由新稳定支在冲击时资本处的高度确定消费。长期方向单独比较两个稳态。 || After a permanent shock, check state continuity first. Read consumption on the new stable arm at impact capital. Compare the steady states separately for the long run.
 
 ## ramsey-bellman
+H 辨认幂次与恒定比例 || Identify powers and constant ratios
 T 先看生产函数和边际效用的幂次。对可能恒定的比例取对数微分，如 $x=c/k$ 给出 $\dot x/x=\dot c/c-\dot k/k$，检查哪些项会消掉。 || Inspect powers in production and marginal utility. Log-differentiate a candidate constant ratio, for example $\dot x/x=\dot c/c-\dot k/k$ for $x=c/k$, and check for cancellations.
+H 代回策略求资本路径 || Solve capital under the policy
 T 猜出消费策略后代回 $\dot k=F(k)-c$，其中 $F$ 是扣掉稀释和折旧的净产出。优先尝试将幂函数变成线性方程，再用初值定常数。 || Insert the policy into $\dot k=F(k)-c$, with $F$ net of dilution and depreciation. Try a power transformation to obtain a linear equation and use initial capital to fix the constant.
+H 积分边际效用构造价值 || Integrate marginal utility for value
 T 连续时间用 $\beta V(k)=\max_c\{u(c)+V'(k)[F(k)-c]\}$。内点时由 $V'(k)=u'(c)$ 积分，再把含常数的候选函数代回原式。 || In continuous time use $\beta V(k)=\max_c\{u(c)+V'(k)[F(k)-c]\}$. At an interior choice integrate $V'(k)=u'(c)$ and substitute the candidate, including its constant, back into the equation.
+H 验证策略与折现终值 || Verify feasibility and terminal value
 T 验算时逐项比较常数和各个幂次，检查策略真能达到最大值、状态可行，最后用折现终值说明为何没有更好的路径。 || Match constants and powers, check maximization and feasibility, then use the discounted terminal value to rule out superior paths.
 
 ## ramsey-tax
+H 标出税收制度切换日期 || Date the tax regimes
 T 先标出消息到达、开征、退出三个日期，注明征的是收入流还是财富存量、税款返还还是用于购买。 || Mark news, implementation and expiry. Identify the tax base as a flow or a stock, and trace revenue to rebates or purchases.
+H 更新资源式与消费零线 || Update resources and consumption nullclines
 T 把实际消耗的商品记入资源式。将税后净收益 $r_h(t)$ 放入 $\dot c/c=[r_h(t)-\rho-\theta g]/\theta$，逐段重画零增长线。 || Put actual goods absorbed in the resource equation. Insert the after-tax net return $r_h(t)$ into $\dot c/c=[r_h(t)-\rho-\theta g]/\theta$ and redraw each regime's nullclines.
+H 衔接预告征税前后消费 || Match consumption across anticipated taxes
 T 预告的存量征收要算边际财富留存率 $m$，用 $u'(C_-)=m u'(C_+)$ 衔接。预定的有限流量税切换要检查水平和斜率各自是否连续。 || For an anticipated stock levy find the marginal retention factor $m$ and match $u'(C_-)=m u'(C_+)$. At scheduled finite flow-tax changes check levels and slopes separately.
+H 沿最终稳定支倒推 || Trace backward from the stable arm
 T 从最终制度的稳定支倒推到给定初始资本。临时政策要穿过退出接点，永久政策直接接新稳定支。转折点在相应运动方程为零时寻找。 || Trace backward from the final regime's stable arm to initial capital. Temporary policies must meet an exit point, permanent ones join the new stable arm. Locate turns using the relevant zero-motion condition.
 
 ## ramsey-public-goods
+H 区分政府购买与筹资渠道 || Identify public spending channels
 T 先分清政府购买是否消耗商品、是否直接进入家庭效用、筹资是否改变边际回报。这三处分别影响资源、偏好和储蓄激励。 || Check whether purchases absorb goods, enter household utility or change marginal returns through finance. These affect resources, preferences and saving incentives separately.
+H 写出资源与消费零线 || Set resource and consumption nullclines
 T 把净产出记作 $h(k)$，先写 $\dot k=h(k)-G-c$。总额税筹资且效用只取决于私人消费时，另由原 Euler 方程求正消费的零增长线。 || Write net output as $h(k)$ and start with $\dot k=h(k)-G-c$. Under lump-sum finance and utility from private consumption alone, use the original Euler equation for the positive-consumption nullcline.
+H 检查稳态消费是否为正 || Check steady consumption feasibility
 T 计算交点上的 $h(k^*)-G$。若不为正，先比较 $G$ 和净产出峰值，再求 $h(k)=G$ 的所有可行根。 || Evaluate $h(k^*)-G$ at the intersection. If it is nonpositive, compare $G$ with peak net output and find the feasible roots of $h(k)=G$.
+H 检验端点与终值条件 || Test limits and terminal conditions
 T 对每个候选端点先检查购买能否一直维持，再用 $p=e^{-\beta t}u'(c)$ 检查 $pk$ 的极限，最后沿稳定支回到给定初值。 || For each candidate limit, check whether purchases remain feasible, use $p=e^{-\beta t}u'(c)$ to test the limit of $pk$, then follow the stable arm back to initial capital.
 
 ## diamond-capital
+H 写出同代两期预算 || Write cohort lifetime budgets
 T 沿同一代写两期预算。只有工资和资本资产时，$C_{1,t}=A_tw_t-S_t$，$C_{2,t+1}=R_{t+1}S_t$。把折旧和税收计入适当的毛回报。 || Write both budgets for the same cohort. With only wage income and capital, $C_{1,t}=A_tw_t-S_t$ and $C_{2,t+1}=R_{t+1}S_t$. Include depreciation and taxes in the appropriate gross return.
+H 求储蓄并令资本出清 || Solve saving and capital clearing
 T 家庭给定价格求最优储蓄。若青年持有全部资本，用 $K_{t+1}=L_tS_t$ 出清，再除以下期的有效劳动。 || Households optimize at given prices. When the young own all capital, impose $K_{t+1}=L_tS_t$ and divide by next period's effective labor.
+H 代入工资与资本回报 || Substitute wages and returns
 T 把工资和回报换成生产函数的表达式。若储蓄率仍含下期回报，保留隐式映射，比较静态时两侧都要求导。 || Substitute production-based wages and returns. If the saving rate still depends on the future return, retain the implicit map and differentiate both sides for comparative statics.
+H 求不动点并检查收敛 || Find and test fixed points
 T 令 $k_{t+1}=k_t$ 求不动点。局部检查映射斜率的绝对值是否小于一，若要证明全局收敛，还要检查轨迹会不会越过交点。 || Set $k_{t+1}=k_t$ to find fixed points. Test whether the absolute local slope is below one. For global convergence, also check whether iterates can overshoot the crossing.
 
 ## diamond-pensions
+H 列出缴费、待遇与储蓄 || Account for contributions, benefits and saving
 T 先沿同一代记账。若缴费为 $T_t$、退休待遇为 $B_{t+1}$，写 $C_{1,t}=W_t-T_t-S_t$ 和 $C_{2,t+1}=R_{t+1}S_t+B_{t+1}$。 || Follow one cohort. With contributions $T_t$ and benefits $B_{t+1}$, write $C_{1,t}=W_t-T_t-S_t$ and $C_{2,t+1}=R_{t+1}S_t+B_{t+1}$.
+H 区分现收现付与积累 || Balance alternative pension systems
 T 现收现付按同一期的缴费人数和退休人数配平，完全积累则按缴费人的资产回报计算。求完私人储蓄，只把实际投资的公共缴费计入资本。 || Balance current contributors and retirees under pay-as-you-go. Under funding, use the return on invested contributions. After solving private saving, count only actual public investment in capital.
+H 求养老金的稳态效应 || Differentiate steady capital with contributions
 T 将资本关系写成 $k_{t+1}=\Phi(k_t,T)$。稳态比较用 $dk^*/dT=\Phi_T/(1-\Phi_k)$，并检查私人储蓄是否碰到下限。 || Write $k_{t+1}=\Phi(k_t,T)$. Use $dk^*/dT=\Phi_T/(1-\Phi_k)$ at a regular steady state and check lower bounds on private saving.
+H 分代核算福利变化 || Compute welfare by birth cohort
 T 福利按出生代分开算。除了缴费和待遇，还要计入年轻时的工资变化与退休时的资本收益变化，再用家庭最优条件消去私人储蓄的边际调整。 || Evaluate welfare by birth cohort. Include wage changes when young and return changes when retired alongside contributions and benefits. Use household optimality to cancel marginal private saving adjustments.
 
 ## storage-efficiency
+H 列出各代可用资产 || Identify available cohort assets
 T 先列每代在原制度下真正能选的资产。若禀赋为 $A$、储存毛回报为 $x$，个人预算从 $C_1=A-S$、$C_2=xS$ 写起。 || Identify the assets each cohort can actually use. With endowment $A$ and gross storage return $x$, start from $C_1=A-S$ and $C_2=xS$.
+H 按当期人数核算转移 || Balance transfers by cohort size
 T 评价代际转移时，按日历期数人数。若每名青年交出 $b_t$，每位老人收到 $(L_t/L_{t-1})b_t$。再沿出生代比较两期消费，包括最早的老人。 || Count people at each date. A payment $b_t$ per young person gives $(L_t/L_{t-1})b_t$ per retiree. Then compare lifetime consumption by cohort and include the initial old.
+H 比较储存的现值收益 || Compare present returns to storage
 T 若引入日期市场，比较 $Q_t$ 与 $xQ_{t+1}$，判断储存的现值净收益，随后逐期验算商品出清。 || With dated markets compare $Q_t$ with $xQ_{t+1}$ to assess the present return to storage, then check goods clearing date by date.
+H 检查转移链的终端条件 || Check transfer chain endpoints
 T 先查转移链能否延续到最后一代。若使用加总现值的效率证明，还要检查终端储存与无限级数是否收敛。 || Check whether transfers can continue through the final cohort. For a present-value efficiency proof, inspect terminal storage and convergence of infinite sums.
 
 ## olg-money
+H 确认商品与货币价格单位 || Identify the price convention
 T 确认价格单位。若 $P_t$ 是商品的货币价格，则一单位商品换币后下期买回 $R_t=P_t/P_{t+1}$ 单位，与其他资产的商品回报同口径比较。 || Check price units. If $P_t$ is money per good, selling a good for money buys $R_t=P_t/P_{t+1}$ goods next period. Compare this with the goods return on other assets.
+H 先求养老投入总额 || Solve total retirement investment
 T 先定养老投入总额，再比较资产组合。若收益相同，要保留各种组合的可能性，并检查偏好变化是否使总投入随回报调整。 || Separate total retirement saving from portfolio choice. At equal returns allow a mix, and check whether the preference specification makes total saving respond to returns.
+H 用货币需求求价格路径 || Clear the money market
 T 记青年用于换币的商品为 $h_t$，把个人需求代入 $L_tP_th_t=\mathcal M_t$。比较相邻两期，求出回报或价格的递推式。 || Let $h_t$ denote goods spent on money by one worker. Insert demand into $L_tP_th_t=\mathcal M_t$ and compare neighboring dates for a price or return recursion.
+H 检验各期资产组合可行性 || Verify portfolio path feasibility
 T 对每条候选路径逐期检查需求非负、没有超过禀赋且资产选择最优。货币无价值或存在最后一期时，单独检验是否有人愿意继续接手。 || For each path verify nonnegative demand within the endowment and optimal asset choice at every date. For worthless money or a terminal date, check separately whether anyone will accept the currency.

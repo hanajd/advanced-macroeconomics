@@ -15,7 +15,7 @@ const Solve=(()=>{
  const handles=(id=cur)=>id===directory||catalog.has(id)
  const current=()=>catalog.get(cur)
  const state=(key=cur)=>{
-  if(!sessions.has(key))sessions.set(key,{step:0,all:true,choices:{},opened:{},notes:{},fields:['','',''],checked:false,phi:0.6,j:3})
+  if(!sessions.has(key))sessions.set(key,{step:0,all:false,choices:{},opened:{},notes:{},fields:['','',''],checked:false,phi:0.6,j:3})
   return sessions.get(key)
  }
  const text=a=>inline(txt(a))
@@ -60,16 +60,20 @@ const Solve=(()=>{
  }
  function indexRows(query){
   const all=visible()
-  const rows=nums.map((ch,i)=>{
+  const groups=nums.map((ch,i)=>{
    const cases=all.filter(g=>g.ch===ch&&matches(g,query))
    if(!cases.length)return ''
-   return '<section><h2 class="rrPhase">'+groupLabel(i)+'</h2>'+cases.map(g=>{
+   return [groupLabel(i)+' <small>('+cases.length+')</small>',cases.map(g=>{
     const n=g.asks.length
     const caption=g.paths?Z('普通方法 / Bellman 方法','Direct / Bellman'):count(n)
     return go(g,'<small>'+nn(all.indexOf(g)+1)+'</small><span><strong>'+name(g)+'</strong><small>Romer '+g.examples.join(' · ')+'</small></span><em>'+caption+'</em>'+sign('right'),'solveRow')
-   }).join('')+'</section>'
-  }).join('')
-  return rows||'<p class="muted">'+Z('当前范围未匹配。试试模型名、英文关键词或题号。','No match in this scope. Try a model, keyword or exercise number.')+'</p>'
+   }).join('')]
+  }).filter(Boolean)
+  if(groups.length){
+   if(query.trim())return groups.map(([h,b])=>'<section><h2 class="rrPhase">'+h+'</h2>'+b+'</section>').join('')
+   return MethodSections.group(groups,{key:localId(directory),bulk:false,numbered:false,initial:nums.indexOf(feature().ch)})
+  }
+  return '<p class="muted">'+Z('当前范围未匹配。试试模型名、英文关键词或题号。','No match in this scope. Try a model, keyword or exercise number.')+'</p>'
  }
  function index(){
   const g=feature(),intro=midterm?Z('从 Solow 开始，推稳态、黄金律与消费过渡。','Start with the Solow steady state, golden rule and transition.'):Z('从加性冲击出发，对照 Euler 与 Bellman 两种解法。','Compare Euler and Bellman on the same additive shock.')
@@ -95,12 +99,21 @@ const Solve=(()=>{
    m.mode===mode?'aria-current="page"':'')).join('')+'</div>'
  }
  function outline(m){
-  return '<div class="solveOutline">'+titles(m).map((t,i)=>btn('step',sign(i===0?'list':i===1?'book':i===2?'bulb':i===m.steps.length+3?'check':'right')+'<span>'+stepTitle(m,i)+'</span>','',i,state().step===i?'aria-current="step"':'')).join('')+'</div>'
+  const last=m.steps.length+3,step=state().step
+  const row=i=>btn('step',sign(i===0?'list':i===1?'book':i===2?'bulb':i===last?'check':'right')+'<span>'+stepTitle(m,i)+'</span>','',i,step===i?'aria-current="step"':'')
+  const group=(title,start,end)=>{
+   if(start>=end)return ''
+   const here=step>=start&&step<end
+   return `<details class="solveGroup"${here?' open':''}><summary>${sign('down')}<span>${title}</span><small>${end-start}</small></summary>${Array.from({length:end-start},(_,k)=>row(k+start)).join('')}</details>`
+  }
+  const split=m.g.paths?3+m.g.paths[m.mode].length:last
+  const name=m.g.paths?(m.mode==='ordinary'?Z('普通方法','Direct method'):Z('Bellman 推导','Bellman steps')):Z('分步推导','Derivation')
+  return '<div class="solveOutline">'+[0,1,2].map(row).join('')+group(name,3,split)+group(Z('共同推导','Shared steps'),split,last)+row(last)+'</div>'
  }
  function context(){
   const m=current()
   if(!m)return '<div class="routeTip"><b>'+Z('怎么练','Using the cases')+'</b><p>'+Z('先读完整题设，自己写出第一行。每次只推一问，卡住时再看提示。最后回原题独立重做。','Read the setup and write the first line. Try one part at a time and use hints when stuck. Then revisit the original problems.')+'</p></div>'+shortcut('bank',Z('回到教材习题','Textbook problems'),'book')
-  return '<section class="links"><div class="cap">'+Z('本题步骤','In this case')+'</div>'+outline(m)+'</section>'+referenceList(Z('对应教材题','Related exercises'),m.g.examples)
+  return '<section class="links"><div class="cap">'+Z('本题步骤','In this case')+'</div>'+outline(m)+'</section>'
  }
  function diagrams(g){
   const related=new Map()
@@ -116,7 +129,9 @@ const Solve=(()=>{
  }
  function template(m){
   const g=m.g
-  return '<section class="solveTemplate"><h2>'+Z('通用分析模板','General method')+'</h2><ol class="solveRecipe">'+g.template.map(t=>'<li><div>'+text(t)+'</div></li>').join('')+'</ol></section>'
+  const recipe=state().all?'<ol class="solveRecipe">'+g.template.map(t=>'<li><div>'+text(t)+'</div></li>').join('')+'</ol>':
+   MethodSections.group(g.template.map((t,i)=>[text(g.headings[i]),'<p>'+text(t)+'</p>']),{key:'recipe-'+g.key,bulk:false})
+  return '<section class="solveTemplate"><h2>'+Z('通用分析模板','General method')+'</h2>'+recipe+'</section>'
  }
  function prompt(m){
   const detailed=m.mode==='bellman'&&m.g.bellmanAsks
@@ -241,13 +256,13 @@ const Solve=(()=>{
  }
  function part(m,i){
   if(i===0)return template(m)
-  if(i===1)return prompt(m)
+  if(i===1)return prompt(m)+(m.g.paths&&!state().all?'<div class="solveCaseSource">'+source(m.g)+'</div>':'')
   if(i===2)return setup(m)
   if(i===m.steps.length+3)return finish(m)
   const s=m.steps[i-3],all=state().all
   const split=m.g.paths&&i===m.g.paths[m.mode].length+3
   const name=m.mode==='ordinary'?Z('普通方法','Direct method'):Z('Bellman 方法','Bellman')
-  const caption=i===3?(m.g.paths?name:Z('逐步带练','Worked solution')):split?Z('两种方法的共同推导','Shared derivation'):''
+  const caption=!all?'':i===3?(m.g.paths?name:Z('逐步带练','Worked solution')):split?Z('两种方法的共同推导','Shared derivation'):''
   return (caption?'<div class="solvePhase">'+caption+(i===3&&m.g.paths&&all?tabs(m):'')+'</div>':'')+
     '<section class="solvePart"><h2>'+stepTitle(m,i)+'</h2>'+
     '<p class="solveHint">'+text(s.hint)+'</p>'+(all?'':pad(i))+
@@ -258,24 +273,24 @@ const Solve=(()=>{
   const m=current()
   if(!m)return index()
   const {step,all}=state(),ts=titles(m)
-  const top='<div class="solveMeta">'+hrefFor(directory,sign('back')+'how to solve')+source(m.g)+'</div><h1>'+name(m.g).split(' · ').join('<span class="solveSep"> · </span><wbr>')+'</h1>'+tabs(m)
-  const select='<select id="solveStep" aria-label="'+Z('本题步骤','Steps')+'">'+ts.map((t,i)=>'<option value="'+i+'"'+(step===i?' selected':'')+'>'+(i+1)+' / '+ts.length+'　'+esc(plain(t))+'</option>').join('')+'</select>'
+  const mode=btn('view',sign(all?'list':'book')+Z(all?'分步阅读':'阅读全文',all?'One step':'Read all'),'solveToggle')
+  const top='<div class="solveMeta">'+hrefFor(directory,sign('back')+'how to solve')+mode+'</div><h1>'+name(m.g).split(' · ').join('<span class="solveSep"> · </span><wbr>')+'</h1>'
+  const select=`<label class="solveJump">${sign('list')}${Z('步骤目录','Steps')}${sign('down')}<select id="solveStep" aria-label="${Z('本题步骤','Steps')}">${ts.map((t,i)=>'<option value="'+i+'"'+(step===i?' selected':'')+'>'+(i+1)+' / '+ts.length+'　'+esc(plain(t))+'</option>').join('')}</select></label>`
   const segments=[Z('通用模板','Method'),Z('完整例题','Problem'),Z('逐步分析','Analysis')]
   const anchors='<div class="solveAnchors">'+segments.map((t,i)=>btn('step',t,'',i,Math.min(2,step)===i?'aria-current="location"':'')).join('')+'</div>'
-  const bar='<div class="solveBar">'+(all?anchors:select)+btn('view',sign(all?'list':'book')+Z(all?'分步练习':'连续阅读',all?'Practice':'Read all'),'solveToggle')+'</div>'
-  const body=all?ts.map((_,i)=>'<div class="solveChunk" data-chunk="'+i+'">'+part(m,i)+'</div>').join(''):
-    (step>1?'<details class="solveRecall"><summary>'+Z('回看完整题目','Review full problem')+sign('down')+'</summary>'+prompt(m)+'</details>':'')+part(m,step)
-  return '<article class="solvePage">'+top+bar+'<div class="solveBody rich">'+body+'</div></article>'
+  const bar='<div class="solveBar">'+tabs(m)+source(m.g)+(all?'':select)+'</div>'+(all?anchors:'')
+  const body=all?ts.map((_,i)=>'<div class="solveChunk" data-chunk="'+i+'">'+part(m,i)+'</div>').join(''):part(m,step)
+  return '<article class="solvePage'+(all?' solveFull':'')+'">'+top+bar+'<div class="solveBody rich">'+body+'</div></article>'
  }
  function pager(){
   const m=current(),next=sign('next')
   const back=(id,label)=>hrefFor(id,sign('back')+'<span>'+label+'</span>','move','aria-label="'+label+'"')
   if(!m)return back('focus',Z('复习路线','Routes'))+'<div>'+termName()+' · '+visible().length+Z(' 题',' cases')+'</div>'+go(feature(),'<span>'+Z('开始练习','Start')+'</span>'+next,'move next planStart')
-  const {step,all,returnTo}=state(),last=m.steps.length+3
+  const {step,returnTo}=state(),last=m.steps.length+3
   const previous=!step?back(directory,Z('全部模型','Models')):btn('step',sign('back')+'<span>'+Z('上一步','Back')+'</span>','move',step-1,'aria-label="'+Z('上一步','Back')+'"')
   const label=step===last?Z('回到模板','Restart'):step===0?Z('看例题','Problem'):step===1?Z('开始读题','Analyze'):step===last-1?Z('验算','Verify'):Z('下一步','Next')
   const count=(step+1)+' / '+(last+1)
-  const middle=all&&step>1?btn('recall',Z('回看题目','Problem')+' · '+count,'solveBackToCase',1):all&&step===1&&returnTo?btn('recall',Z('返回讲解','Resume'),'solveBackToCase',returnTo):count
+  const middle=step>1?btn('recall',Z('回看题目','Problem')+' · '+count,'solveBackToCase',1):step===1&&returnTo?btn('recall',Z('返回讲解','Resume'),'solveBackToCase',returnTo):count
   return previous+'<div>'+middle+'</div>'+
    btn('step','<span>'+label+'</span>'+next,'move next planStart',step===last?0:step+1,'aria-label="'+label+'"')
  }
@@ -287,6 +302,7 @@ const Solve=(()=>{
    if(+b.dataset.v===(menu?Math.min(2,i):i))b.setAttribute('aria-current',menu?'location':'step')
    else b.removeAttribute('aria-current')
   }
+  for(const group of document.querySelectorAll('.solveGroup'))group.open=!!group.querySelector('[aria-current="step"]')
   $('#pager').innerHTML=pager()
  }
  function stepTo(i){
@@ -322,7 +338,19 @@ const Solve=(()=>{
   if(method&&current()&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
    const id=method.hash.slice(1)
    jumpOnOpen=!!method.closest('.solvePhase')
-   if(id!==cur)state(id).all=state().all
+   if(id!==cur){
+    const from=current(),into=catalog.get(id),s=state(),fresh=!sessions.has(id),target=state(id)
+    target.all=s.all
+    // The first three stages and the steps after the two derivations
+    // coincide. The method-specific steps can have different lengths.
+    const split=3+from.g.paths[from.mode].length
+    if(jumpOnOpen)target.step=3
+    else if(fresh){
+     if(s.step<3)target.step=s.step
+     else if(s.step<split)target.step=3
+     else target.step=3+into.g.paths[into.mode].length+(s.step-split)
+    }
+   }
   }
   const el=e.target.closest('button[data-guide]')
   if(!el||!current())return
@@ -331,7 +359,7 @@ const Solve=(()=>{
    s.returnTo=+v===1?s.step:0
    return stepTo(+v)
   }
-  if(guide==='step')return stepTo(+v)
+  if(guide==='step'){s.returnTo=0;return stepTo(+v)}
   if(guide==='view'){s.all=!s.all;render(localId(cur));return}
   const [id,pick]=v.split('|').map(Number)
   if(guide==='choice'){
@@ -367,7 +395,7 @@ const Solve=(()=>{
  })
  document.addEventListener('change',e=>{
   const el=e.target
-  if(el.id==='solveStep')stepTo(+el.value)
+  if(el.id==='solveStep'){state().returnTo=0;stepTo(+el.value)}
   if(el.hasAttribute('data-field')){
    state().fields[el.dataset.field]=el.value
    el.classList.remove('isWrong','isRight')

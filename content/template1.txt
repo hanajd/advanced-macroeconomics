@@ -1,35 +1,59 @@
 ## log-growth
+H 辨认变量的增长口径 || Identify the growth measure
 T 先分清给的是水平、增长率还是对数水平。正变量在可微区间内满足 $g_X=\dot X/X=d\ln X/dt$。 || Identify whether you have a level, growth rate or log level. For a positive variable on a smooth interval, $g_X=\dot X/X=d\ln X/dt$.
+H 对水平取对数求导 || Log differentiate the levels
 T 从水平求增速时，先对乘积、商和幂取对数，再对时间求导。若指数也随时间变，记得对指数和底数都求导。 || To obtain growth from levels, take logs of products, ratios and powers before differentiating in time. Differentiate both the exponent and base when both vary.
+H 积分还原变量水平 || Integrate growth into levels
 T 从增速还原水平时，在连续且分段光滑的区间写 $\ln X(t)-\ln X(s)=\int_s^t g_X(u)\,du$。若水平本身跳跃，另加跳前跳后比值的对数。 || To recover levels along a continuous piecewise smooth path, use $\ln X(t)-\ln X(s)=\int_s^t g_X(u)\,du$. For a jump in the level, separately add the log of the ratio of post-jump to pre-jump values.
+H 比较斜率与累计缺口 || Compare slopes and accumulated gaps
 T 把两条增长路径画在同一时间轴上。比较当前斜率判断差距还在怎样变，比较累计面积判断过去的缺口补回了多少。 || Put both growth paths on one time axis. Compare current slopes of the log paths to see how the gap is changing, and cumulative areas under the growth paths to see how much has been recovered.
 
 ## solow-golden
+H 写出资本积累方程 || Set up capital accumulation
 T 先找资本积累式和分母。令 $B=AL$、$k=K/B$，在连续变化的区间写 $\dot k=\dot K/B-g_Bk$，再代入投资与折旧规则。 || Locate the accumulation law and the denominator. For $B=AL$ and $k=K/B$, write $\dot k=\dot K/B-g_Bk$ between jumps, then substitute investment and depreciation.
+H 求稳态与黄金律 || Find steady states and golden rules
 T 将运动方程写成 $\dot k=H(k)$，找正根并检查两侧符号。问黄金律时，将可持续消费写成产出减持平投资，再比较各稳态的消费。 || Write $\dot k=H(k)$, find positive roots and check the signs on both sides. For the golden rule, compare sustainable consumption across steady states by deducting break-even investment from output.
+H 定位冲击后的资本 || Locate capital after the shock
 T 遇到冲击，依次判断当期哪些存量和分母能跳、哪些投资线移动、当前点在新交点哪一侧。最后把单位有效劳动量换回题目要求的人均量或总量。 || For a shock, check which stocks and denominators can jump, which schedules move and where the current point lies relative to the new intersection. Convert back to per capita or aggregate quantities as requested.
+H 计算收敛速度与追平时间 || Calculate convergence and catch-up
 T 问速度时，在稳定根附近检查 $\lambda=-H'(k^*)$ 是否为正。问追平日期时，先列同一日期的两条水平路径相等，再选择精确解或局部近似。 || For speed near a stable root, check whether $\lambda=-H'(k^*)$ is positive. For a catch-up date, equate levels on the two paths at the same date before choosing an exact solution or a local approximation.
 
 ## factor-shares
+H 求生产要素的边际报酬 || Derive marginal factor prices
 T 先写 $Y=F(K,B)$ 并标明有效劳动 $B$ 与人数 $L$ 的关系。按边际产品定价时，求每种要素的报酬都要固定另一种投入。 || Write $Y=F(K,B)$ and specify how effective labor $B$ relates to employment $L$. Under marginal-product pricing, hold the other input fixed when finding each factor price.
+H 还原收入分配与积累 || Recover income allocation and accumulation
 T 从收入分配规则还原消费与投资，代入 $\dot K=Y-C-\delta K$。若规模报酬不变，可用 $Y=KF_K+BF_B$ 检查收入是否加总到产出。 || Recover consumption and investment from the income allocation rule and substitute into $\dot K=Y-C-\delta K$. Under constant returns, check exhaustion of output with $Y=KF_K+BF_B$.
+H 追踪资本产出比增速 || Track growth in the capital-output ratio
 T 讨论资本产出比时先写 $g_{K/Y}=g_K-g_Y$。初始符号决定眼前的方向，长期是否有界还要追踪资本强度及边际产品的变化。 || For the capital-output ratio start with $g_{K/Y}=g_K-g_Y$. The initial sign gives the immediate direction. To assess long-run bounds, track capital intensity and marginal product.
+H 推导净资本收入份额 || Differentiate the net capital share
 T 讨论净份额时先写 $\eta_K=K(F_K-\delta)/(Y-\delta K)$。求导要保留 $F_K$ 的变化，利用替代弹性改写该项，并核对净产出的符号。 || Start the net share calculation with $\eta_K=K(F_K-\delta)/(Y-\delta K)$. Retain the response of $F_K$ when differentiating, express it using substitution elasticity and check the sign of net output.
 
 ## embodied-technology
+H 定位技术进入的环节 || Locate technology in production
 T 先圈出技术变量出现的位置。进入生产函数时检查旧资本服务如何变化，乘在新增投资上时检查同一笔投资能换来多少有效资本。 || Locate technology in the equations. If it enters production, examine the services of installed capital. If it multiplies investment, ask how much effective capital each unit of investment buys.
+H 统一有效资本的投资单位 || Normalize effective capital units
 T 若有效资本满足 $\dot J=q(t)I-\delta J$，可试用 $X=J/q(t)$ 统一投资单位。对 $X$ 求导时，把换算因子自身的增长也计入。 || If effective capital obeys $\dot J=q(t)I-\delta J$, try $X=J/q(t)$ to express investment in common units. Account for growth of the conversion factor when differentiating $X$.
+H 消去资本与产出的趋势 || Remove aggregate growth trends
 T 为资本与产出选取候选趋势，将总量写成趋势乘平稳部分，再代回生产和积累方程。选择能让方程中显含的时间趋势同时消失的指数。 || Choose candidate trends for capital and output. Substitute each aggregate as its trend times a stationary component into both production and accumulation. Choose exponents that eliminate explicit time trends in both equations.
+H 检查标准化稳态与稳定性 || Check normalized steady states
 T 检查标准化方程的正根和稳定性。还原总量时逐一加回被除掉的趋势增速，比较模型时先说明保持哪些外生路径相同。 || Check positive roots and stability in the normalized law. Restore each removed trend growth rate when returning to aggregates. Specify which exogenous paths are held fixed across models.
 
 ## growth-resources
+H 列出投入及计量单位 || List inputs and units
 T 先列出所有投入及其单位，区分总使用量、人均量和剩余存量。对可微生产函数 $Y=F(X_1,\ldots,X_m)$，可写 $g_Y=\sum_j(F_{X_j}X_j/Y)g_{X_j}$。 || List the inputs and their units, distinguishing aggregate use, use per person and the remaining stock. For differentiable $Y=F(X_1,\ldots,X_m)$, write $g_Y=\sum_j(F_{X_j}X_j/Y)g_{X_j}$.
+H 区分总量与人均增速 || Convert aggregate and per capita growth
 T 用 $g_{X/L}=g_X-g_L$ 统一口径。若约束给出的是资源存量的变化，先从存量运动方程找出投入生产的资源流量。 || Use $g_{X/L}=g_X-g_L$ to express quantities on a common basis. If a resource constraint describes a stock, use its law of motion to identify the flow entering production.
+H 联立资本增速与平衡条件 || Solve balanced growth jointly
 T 将给定的投入增速代入核算式，保留未知的资本增速。再从积累方程和恒定增长条件中寻找必须固定的比值，并联立求解。 || Substitute the prescribed input growth rates while keeping capital growth unknown. Use accumulation and constant growth to identify ratios that must stay fixed, then solve the equations jointly.
+H 分解资源路径的增长贡献 || Decompose resource growth contributions
 T 比较不同资源路径时，既要计算资源本身的贡献，也要检查资本积累随之改变了多少。各投入贡献之和应复原同一口径的产出增速。 || When comparing resource paths, calculate both the direct resource contribution and the induced change in capital accumulation. Contributions should add up to output growth measured in the same units.
 
 ## convergence-regression
+H 写出真实与观测回归 || Specify true and observed regressions
 T 写出真实关系和实际回归的两个坐标。凡是用期末减初期构造增长的回归，都要检查初期观测量是否也在右端出现。 || Write the true relationship and both observed regression coordinates. For growth formed as the final minus the initial observation, check whether the initial observation is also a regressor.
+H 展开观测误差与残差 || Express errors in the regression
 T 将每个观测量写成真实值加误差，整理成 $y=a+bx+\xi$。用同一个符号追踪每笔误差在左右两侧的系数和符号。 || Write each observation as truth plus error and collect terms into $y=a+bx+\xi$. Track each error with the same symbol on both sides, retaining its coefficient and sign.
+H 用协方差分析斜率偏误 || Use covariance to explain slope bias
 T 含截距的单变量回归满足 $b_{\rm OLS}-b=\operatorname{Cov}(x,\xi)/\operatorname{Var}(x)$。展开协方差，只删去由假设保证为零的项。 || In a simple regression with an intercept, $b_{\rm OLS}-b=\operatorname{Cov}(x,\xi)/\operatorname{Var}(x)$. Expand the covariance and drop only terms that the assumptions make zero.
+H 比较两期误差的影响 || Compare errors across dates
 T 分开检查只有初期误差、只有期末误差以及两期误差相关的情形。总体斜率的计算依赖矩条件，有限样本无偏性需要进一步检查条件期望。 || Check initial error alone, terminal error alone and errors correlated across dates separately. Population slopes use moment conditions. Finite-sample unbiasedness requires further examination of conditional expectations.

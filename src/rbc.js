@@ -25,9 +25,13 @@ function topicHits(term,hit){
  }
  return hits.slice(0,5).join('')
 }
+const rbcGroups=()=>[[0,2,Z('线性化工具','Linearization')],[2,5,Z('基准、趋势与选择','Baseline and choices')],[5,9,Z('待定系数法','Undetermined coefficients')],[9,11,Z('冲击响应','Impulse responses')]]
 function rbcNav(){
- const groups=[[0,2,Z('线性化工具','Linearization')],[2,5,Z('基准、趋势与选择','Baseline and choices')],[5,9,Z('待定系数法','Undetermined coefficients')],[9,11,Z('冲击响应','Impulse responses')]]
- return '<div class="rbIndex">'+groups.map(([a,b,name])=>'<section><h2>'+name+'</h2>'+DB.rbc.slice(a,b).map((p,i)=>jump(p.id,'<b>'+nn(a+i+1)+'</b><span>'+title(p)+'</span>'+icon('next'),'rbRow'+(p.id===cur?' here':''))).join('')+'</section>').join('')+'</div>'
+ const groups=rbcGroups().map(([a,b,name])=>[
+  '<small>'+nn(a+1)+'–'+nn(b)+'</small><span>'+name+'</span>',
+  DB.rbc.slice(a,b).map((p,i)=>jump(p.id,'<b>'+nn(a+i+1)+'</b><span>'+title(p)+'</span>'+icon('next'),'rbRow')).join('')
+ ])
+ return '<div class="rbIndex">'+MethodSections.group(groups,{bulk:false,numbered:false})+'</div>'
 }
 function rbcPartial(){
  return '<div class="rbPartial"><label for="rbInput">'+Z('固定其他变量，改变当期资本的对数偏离','Vary the capital gap with all other inputs fixed')+'</label><div><input type="range" id="rbInput" min="-20" max="20" value="10" step="1"><output for="rbInput" id="rbK"></output></div><dl>'+[Z('精确值','Exact'),Z('一阶近似','Linear'),Z('精确减近似','Difference')].map((s,i)=>'<div><dt>'+s+'</dt><dd id="rbDiff'+i+'"></dd></div>').join('')+'</dl><small>'+Z('下期资本偏离乘 100。把偏离从 10 调到 5，看误差如何变化。','Next capital gap times 100. Move from 10 to 5 and compare the errors.')+'</small></div>'+
@@ -51,13 +55,13 @@ function rbcBlock(b){
 }
 function rbcPage(id){
  const i=rbcIds.indexOf(id),n=DB.rbc.length
- if(!i)return '<article class="sheet rbTopic">'+jump('ch5',icon('back')+Z('第 5 章 · 实际经济周期','Ch. 5 · Real business cycles'),'crumb')+head(rbcName(),Z('用同一组季度参数，算出消费、劳动和下期资本对三种状态的反应。','Use one quarterly calibration to solve the responses of consumption, labor and next-period capital to three states.'))+
- '<div class="line">'+jump('rbc-linear',Z('从线性化开始','Start with linearization')+icon('next'),'primary')+jump('rbc-lab',Z('试算冲击响应','Try a shock'),'btn')+'</div>'+hrefFor('solve-rbc-general',sign('compare')+Z('普通方法与 Bellman 方法 · 同题推导','Same case, direct and Bellman methods')+sign('right'),'solveRelated')+rbcNav()+
+ if(!i)return MethodSections.switcher()+'<article class="sheet rbTopic">'+jump('ch5',icon('back')+Z('第 5 章 · 实际经济周期','Ch. 5 · Real business cycles'),'crumb')+head(rbcName(),Z('用同一组季度参数，算出消费、劳动和下期资本对三种状态的反应。','Use one quarterly calibration to solve the responses of consumption, labor and next-period capital to three states.'))+
+ '<div class="line">'+jump('rbc-linear',Z('从线性化开始','Start with linearization')+icon('next'),'primary')+'</div>'+rbcNav()+hrefFor('solve-rbc-general',sign('compare')+Z('普通方法与 Bellman 方法 · 同题推导','Same case, direct and Bellman methods')+sign('right'),'solveRelated')+
  '<p class="rbSource">David Romer · <i>Advanced Macroeconomics</i> · 5e · §§5.3–5.7<br>'+Z('5.10、5.14 和 5.15 按题意重述。第 5.6 节后的消元、数值验算和互动实验为配套推导。','Exercises are restated. Elimination steps, numerical checks and simulations extend the approach in §5.6.')+'</p></article>'
  const p=DB.rbc[i-1],other=rbcProblem[i-1]
  return '<article class="sheet rbTopic"><div class="around">'+jump('rbc',icon('back')+rbcName(),'crumb')+'<span class="rbCount">'+nn(i)+' · '+rbcTitles()[i-1]+'</span></div>'+
  '<div class="rbMeter" aria-hidden="true"><span style="width:'+100*i/n+'%"></span></div>'+head(title(p),inline(txt(p.intro)))+
- '<div class="rich rbLesson">'+p.blocks.map(rbcBlock).join('')+'</div>'+
+ '<div class="rich rbLesson">'+(id==='rbc-lab'?p.blocks.map(rbcBlock).join(''):MethodSections.calculation(p))+'</div>'+
  '<div class="line rbLinks">'+jump('rbc',Z('全部章节','All lessons'),'minor')+jump(other,(P[other].q?'Romer '+other:title(P[other]))+icon('next'),'minor')+'</div></article>'
 }
 function bindRbc(id){

@@ -173,12 +173,17 @@ module.exports=function parse(text,chapter,questions,reading,template,asks){
     guide=models[idx++]
     check(guide?.key===line.slice(3).trim(),'model order')
     guide[field]=[]
+    if(field==='template')guide.headings=[]
+   }else if(field==='template'&&line.startsWith('H ')){
+    check(guide&&guide.template.length===guide.headings.length,'misplaced template heading')
+    guide.headings.push(pair(line.slice(2)))
    }else{
     check(guide&&line.startsWith(marker+' '),'unexpected marker')
+    if(field==='template')check(guide.headings.length===guide.template.length+1,'missing template heading')
     guide[field].push(pair(line.slice(2)))
    }
   }
-  check(idx===models.length&&models.every(g=>g[field].length>=min),'incomplete '+label)
+  check(idx===models.length&&models.every(g=>g[field].length>=min&&g.headings.length===g.template.length),'incomplete '+label)
  }
  // The first two tasks of the direct case are replaced by 5.11 (a)–(f).
  // The population and preference extensions belong to both paths.

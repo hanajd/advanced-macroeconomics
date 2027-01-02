@@ -93,7 +93,10 @@ function directoryFor(key){
   '<button class="item" data-op="planStep" data-id="'+id+'"'+(id===cur?' aria-current="page"':'')+'><small class="num">'+id+'</small><span>'+title(P[id])+'</span>'+mark(id)+'</button>').join('')
  if(key==='methods'){
   if(midterm)return row('midpaths',Z('增长模型解题方法','Growth models'),'',true)+midMethods().map(([id,name],i)=>row(id,name,nn(i+1))).join('')
-  return row('rbc',rbcName(),'',true)+rbcTitles().map((t,i)=>row(rbcIds[i+1],t,nn(i+1))).join('')+titleBar(Z('动态规划','Dynamic programming'))+row('methods',Z('Bellman 方法','Bellman method'),'',true)+entries(L)
+  const hubs=row('rbc',rbcName(),'',true)+row('methods',Z('Bellman 方法','Bellman method'),'',true)
+  if(!rbcIds.includes(cur))return hubs+titleBar(Z('动态规划','Dynamic programming'))+entries(L)
+  const idx=rbcIds.indexOf(cur)-1
+  return hubs+rbcGroups().map(([a,b,name])=>group('rb'+a,name,rbcTitles().slice(a,b).map((t,i)=>row(rbcIds[a+i+1],t,nn(a+i+1))),idx>=a&&idx<b)).join('')
  }
  if(key==='labs')return row('labs',Z('全部互动图','All interactive figures'),'',true)+
   activeStudios().map((s,i)=>row(s[0],modelName(s),nn(i+1))).join('')+
@@ -102,12 +105,14 @@ function directoryFor(key){
  const items=key==='traps'?quiz().map(q=>[q.id,txt(q.topic)]):nums.map((n,i)=>[nn(n),txt(chapters[i])]).concat(midterm?[['+',Z('政策专题','Policy studies')]]:[])
  return items.map(([n,label],i)=>`<button class="item" data-act="${key==='traps'?'quiz':'atlas'}" data-value="${i}"${(key==='traps'?quizPart:atlasPart)===i?' aria-current="page"':''}><small class="num">${n}</small><span>${label}</span></button>`).join('')
 }
-function referenceList(name,ids){
+function referenceList(name,ids,fold=false){
  if(!ids.length)return ''
- return '<section class="links"><div class="cap">'+name+'</div>'+ids.map(id=>{
+ const links=ids.map(id=>{
   const it=P[id],label=it?title(it):txt(tracks[routeIds.indexOf(id)])
   return hrefFor(id,'<small>'+(it?it.q?id:code(it):nn(routeIds.indexOf(id)+1))+'</small><span>'+label+'</span>'+sign('right'),'rel')
- }).join('')+'</section>'
+ }).join('')
+ if(fold)return '<details class="methodRefs links"'+(window.innerWidth<=1130?'':' open')+'><summary class="cap">'+name+' ('+ids.length+')'+sign('down')+'</summary>'+links+'</details>'
+ return '<section class="links"><div class="cap">'+name+'</div>'+links+'</section>'
 }
 function contextFor(key){
  if(Solve.handles())return Solve.context()
@@ -128,8 +133,11 @@ function contextFor(key){
   referenceList(Z('同类练习','Similar problems'),related(x).map(i=>i.id))+
   quiz().map((q,i)=>q.ref===cur?act('openTrap',sign('bulb')+txt(q.topic),'shortcut',i):'').join('')
  if(x)return referenceList(Z('对应练习与延伸','Related exercises'),x.kind?Q.filter(q=>book.links[q.id].includes(x.id)).map(q=>q.id):x.related)+referenceList(Z('专题路线','Study routes'),tracksOf(cur).map(i=>routeIds[i]))
- if(key==='methods'&&!midterm)return shortcut(cur==='methods'?'rbc':'methods',cur==='methods'?rbcName():Z('Bellman 方法','Bellman method'),'book')+
-  referenceList(Z('相关练习','Related exercises'),cur==='methods'?['5.11','5.12','5.13','3.10']:['5.10','5.14','5.15'])+shortcut('rbc-lab',Z('冲击实验','Shock experiment'),'chart')
+ if(key==='methods'&&!midterm){
+  const bellman=cur==='methods'
+  return referenceList(Z('相关练习','Related exercises'),bellman?['5.11','5.12','5.13','3.10']:['5.10','5.14','5.15'],true)+
+   (bellman?shortcut('bellmanLab',Z('Bellman 互动图','Bellman figure'),'chart'):shortcut('rbc-lab',Z('冲击实验','Shock experiment'),'chart'))
+ }
  if(schoolIds.includes(cur))return referenceList(Z('课本与延伸','Textbook and extensions'),['4.1','4.2','4-school','4-schoolopt'])+shortcut('path03',Z('教育与人力资本','Education and skills'),'book')
  if(key==='traps')return referenceList(Z('对照练习','Check the exercise'),[quiz()[quizPart].ref])+recent
  return (cur!=='plan'?planLink:shortcut('bank',Z('分章练习','Chapters'),'book'))+shortcut('saved',Z('收藏与复习','Saved and review'),'saved')+chaptersBox+recent

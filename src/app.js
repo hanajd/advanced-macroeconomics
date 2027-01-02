@@ -80,7 +80,7 @@ function fit(root){
   if(!el.offsetWidth)continue
   const parent=el.parentElement,k=el.firstElementChild
   let width=parent.clientWidth
-  if(parent.closest('.solveBody')&&k&&k.getBoundingClientRect().width>width-62){
+  if(parent.closest('.solveBody,.methodText')&&k&&k.getBoundingClientRect().width>width-62){
    const style=getComputedStyle(parent)
    width-=parseFloat(style.paddingLeft)+parseFloat(style.paddingRight)
   }
@@ -127,10 +127,11 @@ function tabs(op,names,current){
 function cardPage(){return head(Z('知识卡','Concept cards'),Z('按章查条件和公式。每张卡下方都有相关题目。','Look up conditions and formulas. Each card links to exercises.'))+tabs('cardTab',[Z('全部','All'),...nums.map(i=>Z('第 '+i+' 章','Ch. '+i))],cardFilter==='0'?0:nums.indexOf(+cardFilter)+1)+rows(C.filter(x=>cardFilter==='0'||x.id[0]===cardFilter))}
 function knowledge(x){
  const isCard=!!x.kind
- return '<div class="sheet"><div class="topline"><div class="meta">'+hrefFor(isCard?'cards':'methods','<b class="cardKind">'+(isCard?Z('知识卡','Card'):Z('方法专题','Method'))+'</b>'+(isCard?txt(x.kind):Z('动态规划','Dynamic programming')))+'</div>'+star(x)+'</div><h1><span class="cardNumber">'+code(x)+'</span> '+title(x)+'</h1><div class="rich">'+rich(txt(x.text),true,true)+'</div>'+(['bellman','verify'].includes(x.id)?Solve.crossLink('5.11'):'')+expLink(x.id)+topicBar(x.id)+'</div>'
+ return '<div class="sheet"><div class="topline"><div class="meta">'+hrefFor(isCard?'cards':'methods','<b class="cardKind">'+(isCard?Z('知识卡','Card'):Z('方法专题','Method'))+'</b>'+(isCard?txt(x.kind):Z('动态规划','Dynamic programming')))+'</div>'+star(x)+'</div><h1><span class="cardNumber">'+code(x)+'</span> '+title(x)+'</h1><div class="rich">'+(isCard?rich(txt(x.text),true,true):MethodSections.lesson(x))+'</div>'+(['bellman','verify'].includes(x.id)?Solve.crossLink('5.11'):'')+expLink(x.id)+topicBar(x.id)+'</div>'
 }
 function methods(){
- return head(Z('用 Bellman 方程解题','Solving with Bellman equations'),Z('先列状态和控制，写出递推式，再用包络条件验证最优政策。第 5.11 题把这三步用于随机技术与劳动选择。','List states and controls, write the recursion and use the envelope condition to verify the policy. Apply these steps in 5.11.'))+hrefFor('solve-rbc-exact-bellman',sign('compare')+Z('同题对照 · 普通方法与 Bellman 方法','One model, direct and Bellman methods')+sign('right'),'solveRelated')+rows(L)+'<div class="line">'+jump('5.11',Z('从 5.11 开始','Start at 5.11'),'primary')+expLink('5.11')+'</div><h2>'+Z('相关习题','Related problems')+'</h2>'+rows(['5.12','5.13','3.10'].map(k=>P[k]))
+ return MethodSections.switcher()+head(Z('用 Bellman 方程解题','Solving with Bellman equations'),Z('先找状态和控制，再验证政策是否最优。','Start with states and controls, then verify the candidate policy.'))+
+  rows(L)+hrefFor('solve-rbc-exact-bellman',sign('compare')+Z('5.11 带练 · 普通方法与 Bellman 方法','5.11 walkthrough · Direct and Bellman methods')+sign('right'),'solveRelated')
 }
 function solutionBody(x){
  return '<h3 class="stage">'+Z('思路','Approach')+'</h3>'+rich(txt(x.hint))+'<h3 class="stage">'+Z('作答','Solution')+'</h3>'+rich(txt(x.a))+graphs(x.id)
@@ -267,7 +268,7 @@ document.addEventListener('click',e=>{
  }
  case 'close':dlg.close();return
  case 'search':search();return
- case 'peek':pop(title(x),'<div class="rich">'+rich(txt(x.text))+'</div><div class="line">'+jump(id,Z('查看相关题目','See related exercises'))+'</div>');return
+ case 'peek':pop(title(x),'<div class="rich">'+rich(txt(x.text).replace(/^## /gm,''))+'</div><div class="line">'+jump(id,Z('查看相关题目','See related exercises'))+'</div>');return
  case 'size':S.size=[16,18,20,22][+id];render(localId(cur),true);settings();return
  case 'star':toggle('stars',id);toast(S.stars.includes(id)?Z('已收藏','Saved'):Z('已取消收藏','Removed from saved'));break
  case 'pick':toggle('paper',id);if(!P[cur]?.q)toast(S.paper.includes(id)?Z('已加入组卷，当前 ','Added to paper · ')+S.paper.length+Z(' 题',' selected'):Z('已从试卷移除','Removed'));break
@@ -299,4 +300,8 @@ document.addEventListener('keydown',e=>{
 let resizeTimer
 window.addEventListener('scroll',Solve.onScroll,{passive:true})
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{fit(main);if(dlg.open)fit(dlg)},100)})
-selectTerm(false);bindReading();connectLabs();port.listen();render(port.start('focus'));if(document.fonts)document.fonts.ready.then(()=>fit(main))
+selectTerm(false);bindReading();connectLabs();port.listen();render(port.start('focus'))
+if(document.fonts){
+ document.fonts.ready.then(()=>fit(main))
+ document.fonts.addEventListener('loadingdone',()=>{if(main.querySelector('.methodGroup'))fit(main)})
+}

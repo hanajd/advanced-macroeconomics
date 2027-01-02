@@ -1,0 +1,335 @@
+## firm-scale
+T 厂商成本与加总 || Firm costs and aggregation
+I $N$ 家企业共用技术 $Y=ALf(k)$，$k=K/(AL)$，$f(0)=0$，$f'>0$，$f''<0$。技术 $A$、资本租价 $r$ 与每名工人的工资 $wA$ 都为正且各家相同。 || Each of $N$ firms uses $Y=ALf(k)$ with $k=K/(AL)$, $f(0)=0$, $f'>0$ and $f''<0$. Technology $A$, capital rental $r$ and the wage $wA$ are positive and common to all firms.
+I 每家必须以最低成本完成给定的正产量，假定最优投入在内部。求最优资本密度的条件，判断扩大生产及合并企业的影响。 || Each firm minimizes cost for a positive output target. Assume an interior optimum. Find the optimal capital intensity condition and examine expansion and mergers.
+Q 2.1
+R 产量已定，企业选择的是 $K,L$。若超额生产，就能把两项投入按比例缩小来节约成本。 || Output is fixed and the firm chooses $K,L$. Excess production allows a proportional input cut that saves costs.
+R 工人拿到的工资是 $wA$，所以每单位有效劳动的价格是 $w$。 || A worker earns $wA$, so one unit of effective labor costs $w$.
+F 选好比例 $k$ 后，产量约束恰好告诉你需要多大规模。 || Once you pick the ratio $k$, the output requirement pins down scale.
+M AL=\frac{Y}{f(k)},\qquad K=\frac{kY}{f(k)}.
+S 目标产量翻倍，最优投入比例会变吗？ || Does doubling target output change the best input ratio?
+P 把刚才两个投入量代进资本租金与工资之和。 || Substitute both inputs into the rental and wage bill.
+M rK+wAL=Y\frac{rk+w}{f(k)}.
+? 产量翻倍后要最小化的单位成本是多少？ || Which unit cost should you minimize after output doubles?
+- $2(rk+w)/f(k)$
++ $(rk+w)/f(k)$
+- $(rK+w)/f(k)$
+! 产量和总成本同时翻倍，单位成本保持不变。每单位有效劳动搭配的资本是 $k$。所以选择比例时可以约掉 $Y$。 || Output and total cost both double. Each unit of effective labor uses $k$ units of capital. Thus unit cost is unchanged and $Y$ drops out of the choice of ratio.
+S 为什么各家只会选同一个比例？ || Why do all firms choose the same ratio?
+G 2.1
+P 用商法则求导。分母为正，只需看分子 $N(k)$ 的符号。 || Differentiate by the quotient rule. The denominator is positive, so only the sign of the numerator $N(k)$ matters.
+M \begin{gathered}\frac{d}{dk}\frac{rk+w}{f(k)}=\frac{N(k)}{f(k)^2},\\ N(k)=rf(k)-(rk+w)f'(k),\\ N'(k)=-(rk+w)f''(k)>0.\end{gathered}
+P 两个 $rf'(k)$ 正好抵消。因此 $N$ 只能从负到正穿过零一次。给定内点存在，最优 $k^*$ 由 $r[f(k^*)-k^*f'(k^*)]=wf'(k^*)$ 唯一确定。 || The two terms in $rf'(k)$ cancel. Hence $N$ can cross zero only once, from below. Given interior existence, $r[f(k^*)-k^*f'(k^*)]=wf'(k^*)$ uniquely determines $k^*$.
+S 合并全部投入会损失产出吗？ || Does pooling all inputs cost any output?
+P 每家都有 $K_i=k^*AL_i$。把等式求和后再除以总有效劳动，合并后的资本密度仍为 $k^*$。因此 || Each firm has $K_i=k^*AL_i$. Sum and divide by total effective labor. The pooled capital intensity is still $k^*$, so
+M \begin{aligned}&F\!\left(\sum_iK_i,A\sum_iL_i\right)\\ &\quad=A\sum_iL_i\,f(k^*)=\sum_iY_i.\end{aligned}
+E 先问投入比例是否相同。规模报酬不变允许把同一比例的投入放大，不能单靠它把任意两组投入的产出直接相加。 || Check that factor proportions agree. Constant returns let you scale up one input mix. They do not give additivity for arbitrary mixes.
+
+## household-pv
+T 跨期消费与财富现值 || Consumption and lifetime wealth
+I 家庭有现值财富 $W>0$，人均消费 $C>0$ 的边际效用是 $u'(C)=C^{-\theta}$，$\theta>0$，$\rho>0$。先让一人家庭在两期价格 $P_1,P_2>0$ 下最大化 $u(C_1)+u(C_2)/(1+\rho)$。 || A household has wealth $W>0$ in present value. Consumption per person $C>0$ gives $u'(C)=C^{-\theta}$, with $\theta>0$ and $\rho>0$. First let one person maximize $u(C_1)+u(C_2)/(1+\rho)$ at prices $P_1,P_2>0$.
+I 再把同一选择推广到连续时间。每户有 $L(t)/H=L(0)e^{nt}/H$ 人，$L(0),H>0$，$\rho>n$。最大化从零到无穷的全户效用流现值，效用按 $\rho$ 折现，商品按常利率 $r$ 折现。最后改取对数效用与时变利率 $r(t)$。假定目标有限且可自由借贷，求消费比和消费路径。 || Extend this choice to continuous time. Each household has $L(t)/H=L(0)e^{nt}/H$ members, with $L(0),H>0$ and $\rho>n$. Maximize the integral of household utility from zero to infinity, discounting utility at $\rho$ and goods at constant $r$. Finally use log utility and a variable $r(t)$. Assume finite utility and free borrowing and lending. Find consumption ratios and paths.
+Q 2.5
+Q 2.2
+Q 2.4
+R 固定财富，今天多买一个单位就挤掉将来的消费。用价格比计算这个机会成本。 || With wealth fixed, buying one more unit today displaces future consumption. The price ratio measures this cost.
+R 连续时间里 $r$ 折现商品，$\rho$ 折现效用。家庭支出和效用都要乘人数。 || In continuous time $r$ discounts goods and $\rho$ discounts utility. Multiply both spending and utility by household size.
+F 边际效用为正，最优时花完财富。先从预算求出增加 $C_1$ 要牺牲多少 $C_2$。 || Positive marginal utility makes the budget bind. Find how much $C_2$ is sacrificed to raise $C_1$.
+M P_1C_1+P_2C_2=W,\qquad \frac{dC_2}{dC_1}=-\frac{P_1}{P_2}.
+S 两期分别买多少，替代弹性是多少？ || How much is bought at each date and what is the substitution elasticity?
+G 2.2
+P 多买一单位 $C_1$ 的边际效用，等于少买 $P_1/P_2$ 单位 $C_2$ 的折现边际损失。把消费项移到同一侧，再开 $\theta$ 次方。 || Equate the marginal utility of one extra $C_1$ to the discounted loss on $P_1/P_2$ units of $C_2$. Collect consumption terms and take the power $1/\theta$.
+M \begin{aligned} C_1^{-\theta}&=\frac{P_1 C_2^{-\theta}}{(1+\rho)P_2},\\ q=\frac{C_2}{C_1}&=\left[\frac{P_1}{(1+\rho)P_2}\right]^{1/\theta},\\ C_1&=\frac W{P_1+P_2q},\\ C_2&=qC_1.\end{aligned}
+P 对 $\ln(C_1/C_2)=-\ln q$ 关于 $\ln(P_1/P_2)$ 求导，斜率是 $-1/\theta$，取相反数即得弹性 $1/\theta$。 || Differentiate $\ln(C_1/C_2)=-\ln q$ with respect to $\ln(P_1/P_2)$. The slope is $-1/\theta$, so the elasticity is $1/\theta$.
+S 换成连续时间，消费怎样增长？ || How does consumption grow in continuous time?
+P 设财富的影子价格为 $\lambda$。多消费一点的折现效用增量等于现值支出增量乘以 $\lambda$。等式两边的家庭人数相消。 || Let $\lambda$ be the shadow value of wealth. The discounted utility gain equals the increase in present cost times $\lambda$. Household size cancels.
+M \begin{aligned} e^{-\rho t}C(t)^{-\theta}&=\lambda e^{-rt},\\ \lambda&=C(0)^{-\theta},\\ \left[\frac{C(t)}{C(0)}\right]^{-\theta}&=e^{(\rho-r)t}.\end{aligned}
+P 取 $-1/\theta$ 次幂，得到 $C(t)=C(0)e^{bt}$，其中 $b=(r-\rho)/\theta$。 || Raise both sides to $-1/\theta$ to get $C(t)=C(0)e^{bt}$ with $b=(r-\rho)/\theta$.
+S 满足现值预算的初始消费是多少？ || What initial spending satisfies the budget?
+? 将 $C(0)e^{bt}$ 代回全户预算，积分里的时间因子是哪一个？ || Which time factor remains in the household budget integral after substituting $C(0)e^{bt}$?
+- $e^{(b-r)t}$
+- $e^{(b+n-\rho)t}$
++ $e^{(b+n-r)t}$
+! 全户支出要乘人口增长因子 $e^{nt}$，按利率 $r$ 折现。$\rho$ 已通过 $b$ 影响消费增长。 || Household spending includes population growth $e^{nt}$ and is discounted at $r$. Utility discounting already affects growth through $b$.
+M W=\frac{L(0)C(0)}H\int_0^\infty e^{-(r-n-b)t}\,dt.
+P 记 $d=r-n-b$。若 $d\le0$，任何正的 $C(0)$ 都会导致这条路径的支出现值发散。若 $d>0$，积分为 $1/d$，所以 $C(0)=WHd/L(0)$。 || Set $d=r-n-b$. If $d\le0$, any positive $C(0)$ on this path has infinite present cost. For $d>0$, the integral is $1/d$, so $C(0)=WHd/L(0)$.
+S 时变利率怎样进入对数消费路径？ || How do variable rates enter the log-utility solution?
+G 2.4
+P 令 $R(t)=\int_0^t r(s)\,ds$。边际条件变成 $e^{-\rho t}/C(t)=\lambda e^{-R(t)}$。将消费乘以商品贴现因子，利率项正好消去。 || Set $R(t)=\int_0^t r(s)\,ds$. The condition becomes $e^{-\rho t}/C(t)=\lambda e^{-R(t)}$. Multiplying consumption by its discount factor cancels the rate term.
+M \begin{aligned} e^{-R(t)}C(t)&=C(0)e^{-\rho t},\\ W&=\frac{L(0)C(0)}{H(\rho-n)},\\ C(t)&=\frac{WH(\rho-n)}{L(0)}e^{R(t)-\rho t}.\end{aligned}
+E 在常利率解中令 $\theta=1$ 应得 $d=\rho-n$。若初始消费系数中还留有 $r$，检查两项指数是否相消。 || Set $\theta=1$ in the constant-rate solution to get $d=\rho-n$. If $r$ remains in the initial spending coefficient, check the cancellation.
+
+## ramsey-root
+T Ramsey 稳态与鞍路径 || Ramsey steady state and saddle path
+I 人口和技术以常数 $n,g\ge0$ 增长。单位有效劳动产出 $f(k)=k^\alpha$，$0<\alpha<1$。资本折旧率 $\delta\ge0$，时间偏好率 $\rho>0$，CRRA 曲率 $\theta>0$。令 $\beta=\rho+\theta g-(n+g)>0$。 || Population and technology grow at constant $n,g\ge0$. Output per effective worker is $f(k)=k^\alpha$, with $0<\alpha<1$. Depreciation is $\delta\ge0$, time preference is $\rho>0$, CRRA curvature is $\theta>0$ and $\beta=\rho+\theta g-(n+g)>0$.
+I 家庭面对净回报 $r=f'(k)-\delta$，人均消费满足 $\dot C/C=(r-\rho)/\theta$。无税无政府购买，初始资本给定。以 $k=K/(AL)$、$c=C/A$ 画相图，求稳态、稳定根和永久参数变化的影响。 || Households earn $r=f'(k)-\delta$ and consumption per person satisfies $\dot C/C=(r-\rho)/\theta$. There are no taxes or public purchases. Initial capital is given. Use $k=K/(AL)$ and $c=C/A$ to draw the phase diagram, find the steady state and stable root, and study permanent parameter changes.
+Q 2.8
+Q 2.6
+Q 2.7
+R $k$ 由已有资本决定，$c$ 可以在新消息到来时调整。作图时横轴放 $k$，纵轴放 $c$。 || Existing capital pins down $k$. Consumption $c$ can adjust to news. Plot $k$ horizontally and $c$ vertically.
+R $k$ 的分母按 $n+g$ 增长，$c$ 的分母只按 $g$ 增长。 || The denominator of $k$ grows at $n+g$, while that of $c$ grows at $g$.
+F 从总投资中扣掉折旧与资本稀释，再从人均消费增长率中减去 $g$。记 $D=n+g+\delta$，$B=\rho+\theta g+\delta$。 || Deduct depreciation and dilution from investment. Subtract $g$ from consumption growth per person. Write $D=n+g+\delta$ and $B=\rho+\theta g+\delta$.
+M \begin{aligned}\dot k&=f(k)-Dk-c,\\ \dot c&=c[f'(k)-B]/\theta.\end{aligned}
+S 两条零增长线在哪里，箭头朝哪边？ || Where are the nullclines and which way do arrows point?
+G 2.7
+P 资源线 $c=f(k)-Dk$ 上方消费过多，资本向左走，下方向右走。正消费时，Euler 线满足 $f'(k)=B$。边际产出递减，所以左侧消费向上，右侧向下。 || Above $c=f(k)-Dk$ consumption is high and capital moves left. Below it capital moves right. For $c>0$, the Euler line satisfies $f'(k)=B$. Diminishing marginal product makes consumption rise on its left and fall on its right.
+M \begin{aligned}\alpha(k^*)^{\alpha-1}&=B,\\ k^*&=(\alpha/B)^{1/(1-\alpha)},\\ \frac{c^*}{k^*}&=(k^*)^{\alpha-1}-D\\&=B/\alpha-D.\end{aligned}
+S 哪一项必须先乘回 $c$ 才能求导？ || Which equation must be multiplied back by $c$ before differentiation?
+P 对两条水平运动方程按 $(k,c)$ 求偏导。第一行是 $(f'(k^*)-D,-1)=(\beta,-1)$。 || Differentiate the two laws of motion in levels in the order $(k,c)$. The first row is $(f'(k^*)-D,-1)=(\beta,-1)$.
+? 稳态处 $\dot c$ 对 $k$ 的偏导是什么？ || At the steady state, what is the derivative of $\dot c$ with respect to $k$?
++ $c^* f''(k^*)/\theta$
+- $f''(k^*)/\theta$
+- $0$
+! 对 $\dot c/c$ 求导会漏掉 $c^*$。括号为零只让 $\dot c$ 对 $c$ 的偏导为零。 || Differentiating $\dot c/c$ would omit $c^*$. The zero bracket makes only the derivative of $\dot c$ with respect to $c$ vanish.
+M J=\begin{pmatrix}\beta&-1\\ c^*f''(k^*)/\theta&0\end{pmatrix}.
+S 如何只用参数写出稳定根？ || How do we write the stable root using only parameters?
+G 2.8
+P 令 $H=-c^*f''(k^*)/\theta$。由 $f''(k^*)=-(1-\alpha)B/k^*$ 消掉稳态量。展开 $\det(\mu I-J)$ 并令它为零。 || Let $H=-c^*f''(k^*)/\theta$. Use $f''(k^*)=-(1-\alpha)B/k^*$ to eliminate steady-state quantities. Expand $\det(\mu I-J)$ and set it to zero.
+M \begin{aligned}H&=\frac{(1-\alpha)B}{\theta}(B/\alpha-D)>0,\\ 0&=\mu^2-\beta\mu-H,\\ \mu_1&=\frac{\beta-\sqrt{\beta^2+4H}}2<0.\end{aligned}
+P 两根异号。发散项的系数必须为零，故沿稳定支有 $\dot k\simeq\mu_1(k-k^*)$。与第一行的线性式相等，得鞍路径斜率 $m=\beta-\mu_1>0$。 || The roots have opposite signs. Set the explosive component to zero, giving $\dot k\simeq\mu_1(k-k^*)$ on the stable branch. Equating this with the first linearized equation gives slope $m=\beta-\mu_1>0$.
+S 折旧上升或技术增速放缓时，什么先动？ || What moves first when depreciation rises or technology growth slows?
+P 对 $f'(k^*)=B$ 和 $c^*=f(k^*)-Dk^*$ 微分。前者给资本变化，后者要同时计入维持投资的变化。 || Differentiate $f'(k^*)=B$ and $c^*=f(k^*)-Dk^*$. The first gives the capital response. The second also includes the change in break-even investment.
+M dk^*=\frac{dB}{f''(k^*)},\qquad dc^*=\beta\,dk^*-k^*dD.
+P $\delta$ 上升时两条线分别下移和左移，$k^*,c^*$ 都下降。$g$ 下降时两条线分别上移和右移，$k^*,c^*$ 都上升。技术水平连续时 $k$ 当期不跳，故减速当期 $r-g$ 增加，长期则用 $r^*-g=\rho+(\theta-1)g$ 判断。 || Higher $\delta$ moves the resource curve down and the Euler line left, reducing both steady-state values. Lower $g$ moves them up and right, increasing both values. With continuous technology, $k$ cannot jump. A slowdown raises $r-g$ immediately, while its long-run effect follows from $r^*-g=\rho+(\theta-1)g$.
+P 小冲击时，在原资本处看新稳定支的高度，$dc(0^+)\simeq dc^*-m\,dk^*$。因此不能直接把长期消费变化当作当期跳跃。 || For small shocks, evaluate the new stable branch at the original capital stock. Then $dc(0^+)\simeq dc^*-m\,dk^*$. A long-run consumption change alone cannot determine the jump.
+E $\mu_1$ 是负根，正的收敛速度是 $-\mu_1$。令 $\delta=0$ 后应回到无折旧公式，且 $B-D$ 始终等于 $\beta$。 || The stable root $\mu_1$ is negative and the positive convergence speed is $-\mu_1$. Setting $\delta=0$ recovers the no-depreciation case. Always check $B-D=\beta$.
+
+## ramsey-bellman
+T Ramsey 闭式解与 Bellman 验证 || A closed-form Ramsey policy and Bellman verification
+I 无折旧，单位有效劳动产出 $y=k^\alpha$，偏好曲率 $\theta=\alpha\in(0,1)$。人口和技术以 $n,g\ge0$ 增长，$\rho>0$，$\beta=\rho-n-(1-\alpha)g>0$。 || With no depreciation, output per effective worker is $y=k^\alpha$ and preference curvature is $\theta=\alpha\in(0,1)$. Population and technology grow at $n,g\ge0$, with $\rho>0$ and $\beta=\rho-n-(1-\alpha)g>0$.
+I 从 $k(0)>0$ 出发，选择 $c\ge0$ 最大化 $\int_0^\infty e^{-\beta t}c^{1-\alpha}/(1-\alpha)\,dt$，满足 $\dot k=k^\alpha-(n+g)k-c$ 和 $k\ge0$。求精确路径并用连续时间 Bellman 方程核验。 || Starting from $k(0)>0$, choose $c\ge0$ to maximize $\int_0^\infty e^{-\beta t}c^{1-\alpha}/(1-\alpha)\,dt$ subject to $\dot k=k^\alpha-(n+g)k-c$ and $k\ge0$. Find the exact path and verify it with the continuous-time Bellman equation.
+Q 2.9
+R 资本 $k$ 是状态，消费 $c$ 是控制。两者的增长率里恰好都有 $k^{\alpha-1}$。 || Capital $k$ is the state and consumption $c$ the control. Both growth rates contain $k^{\alpha-1}$.
+R 令 $x=c/k$，$z=k/y=k^{1-\alpha}$。两个增长率相减会消掉 $1/z$。 || Set $x=c/k$ and $z=k/y=k^{1-\alpha}$. Subtracting the growth rates cancels $1/z$.
+F 先将资源方程除以 $k$，并在 Ramsey 消费 Euler 方程中代入 $\theta=\alpha$。 || Divide the resource equation by $k$ and substitute $\theta=\alpha$ in the Ramsey consumption Euler equation.
+M \begin{aligned}\dot k/k&=1/z-(n+g)-x,\\ \dot c/c&=1/z-\rho/\alpha-g.\end{aligned}
+S 猜测 $c$ 与 $k$ 成比例时，比例是多少？ || If $c$ is proportional to $k$, what is the ratio?
+P 对 $x=c/k$ 取对数微分。 || Take the log derivative of $x=c/k$.
+? $\dot c/c-\dot k/k$ 化简后还剩什么？ || What remains after simplifying $\dot c/c-\dot k/k$?
+- $x-n-\rho/\alpha$
++ $x+n-\rho/\alpha$
+- $x+n+g-\rho/\alpha$
+! 减去资本增长率时 $-n$ 变成 $+n$，两处 $-g$ 正好相消。令 $\dot x=0$ 得 $x=\rho/\alpha-n>0$。 || Subtracting capital growth changes $-n$ to $+n$, and both $-g$ terms cancel. Setting $\dot x=0$ gives $x=\rho/\alpha-n>0$.
+S 如何求出任意时刻的资本和产出？ || How can we recover capital and output at any date?
+G 2.9
+P 对 $z=k^{1-\alpha}$ 求导，再代入常数 $x$。设 $\lambda=(1-\alpha)(\rho/\alpha+g)$。 || Differentiate $z=k^{1-\alpha}$ and insert the constant $x$. Set $\lambda=(1-\alpha)(\rho/\alpha+g)$.
+M \begin{aligned}\dot z&=(1-\alpha)z\,\dot k/k\\&=(1-\alpha)[1-(\rho/\alpha+g)z],\\ z^*&=\frac{\alpha}{\rho+\alpha g},\\ \dot z&=-\lambda(z-z^*).\end{aligned}
+P 偏差每单位时间按 $\lambda$ 衰减。用初始资本解常数，再把 $z$ 换回原变量。 || The deviation decays at rate $\lambda$. Use initial capital to pin down the constant and recover the original variables.
+M \begin{aligned}z(t)&=z^*+[k(0)^{1-\alpha}-z^*]e^{-\lambda t},\\ k(t)&=z(t)^{1/(1-\alpha)},\\ c(t)&=xk(t),\\ y(t)&=z(t)^{\alpha/(1-\alpha)}.\end{aligned}
+P 将 $z(t)$ 换成 $z^*$ 就得到稳态。非稳态时只有 $\alpha=1/2$ 使产出偏差全程按同一比率衰减，因为此时 $y=z$。 || Replacing $z(t)$ by $z^*$ gives the steady state. Away from it, only $\alpha=1/2$ gives constant proportional decay of the output gap throughout, since then $y=z$.
+S 怎样从最优消费反推出价值函数？ || How can we recover the value function from the policy?
+P 写出 HJB。多消费一单位会减少一单位资本积累，所以内点条件是 $c^{-\alpha}=V'(k)$。 || Write the HJB. One more unit of consumption reduces capital accumulation by one, so the interior condition is $c^{-\alpha}=V'(k)$.
+M \begin{aligned}&\beta V(k)=\max_{c\ge0}\Big\{\frac{c^{1-\alpha}}{1-\alpha}\\ &\quad+V'(k)[k^\alpha-(n+g)k-c]\Big\}.\end{aligned}
+P 代入 $c=xk$ 后对 $k$ 积分。积分常数 $D$ 也要保留，因为 $V'(k)k^\alpha$ 是常数。 || Substitute $c=xk$ and integrate in $k$. Retain the integration constant $D$, since $V'(k)k^\alpha$ is constant.
+M V(k)=x^{-\alpha}\frac{k^{1-\alpha}}{1-\alpha}+D.
+S 如何确认猜测真的最优？ || How can we verify optimality?
+P 将猜测代回 HJB。常数项给 $\beta D=x^{-\alpha}$。比较 $k^{1-\alpha}$ 的系数并约去 $x^{-\alpha}$，得到 || Substitute into the HJB. Constants give $\beta D=x^{-\alpha}$. Match the coefficients of $k^{1-\alpha}$ and cancel $x^{-\alpha}$ to get
+M \begin{aligned}\frac{\beta}{1-\alpha}&=\frac{x}{1-\alpha}-(n+g)-x,\\ \alpha x&=\beta+(1-\alpha)(n+g)\\&=\rho-\alpha n.\end{aligned}
+P 这正是先前求得的 $x$。任意可行路径上，HJB 给出 $e^{-\beta t}u(c)\le-d[e^{-\beta t}V(k)]/dt$。积分后因 $V\ge0$，终身效用至多为 $V(k(0))$。候选路径处处取等且资本有界，折现终值趋零，恰好达到上界。 || This recovers the same $x$. For any feasible path, the HJB gives $e^{-\beta t}u(c)\le-d[e^{-\beta t}V(k)]/dt$. Integration and $V\ge0$ bound lifetime utility by $V(k(0))$. The candidate attains equality with bounded capital and vanishing discounted terminal value.
+E 比例策略对 $g$ 不敏感，但 $z^*$ 和收敛速度仍含 $g$。把 $c=xk$ 代回第一组式子，两条增长率必须相同。 || The ratio is independent of $g$, but $z^*$ and the convergence speed still depend on it. Substituting $c=xk$ must give equal growth rates in the first two equations.
+
+## ramsey-tax
+T 资本税的公告、开征与撤销 || Announcing, imposing and removing a capital tax
+I 无折旧的 Ramsey 经济原处于无税稳态。$k,c$ 为单位有效劳动资本与消费，生产函数 $f$ 递增、严格凹，人口和技术增长率 $n,g$ 满足 $\rho+\theta g>n+g>0$，$\rho$ 是时间偏好率，$\theta>0$ 是 CRRA 曲率。 || A Ramsey economy without depreciation starts in a tax-free steady state. Capital $k$ and consumption $c$ are per effective worker. Production $f$ is increasing and strictly concave. Population and technology growth $n,g$ satisfy $\rho+\theta g>n+g>0$, where $\rho$ is time preference and $\theta>0$ is CRRA curvature.
+I 在 $0$ 时刻意外宣布从 $t_1>0$ 到 $t_2>t_1$ 征收资本收益税 $0<\tau<1$，税收总额返还。画出相图和时间路径，比较即刻开征、永久征税，以及预告一次性征收个人财富一半的情况。假定相关正稳态存在。 || At date zero an unexpected announcement imposes a capital income tax $0<\tau<1$ from $t_1>0$ to $t_2>t_1$, rebated lump sum. Draw phase and time paths. Compare immediate implementation, a permanent tax and a preannounced one-time levy on half of personal wealth. Assume the relevant positive steady states exist.
+Q 2.12
+Q 2.10
+Q 2.11
+Q 2.3
+R 返还给家庭的税收没有消耗产品。个体把返还视为给定，多存一单位仍要缴收益税。 || Rebates use no goods. A household takes transfers as given, so the marginal return to saving is still taxed.
+R 用 $O$ 表示无税，用 $N$ 表示持续征税。预告与开征之间，经济仍按无税方程运动。 || Use $O$ for no tax and $N$ for sustained taxation. Untaxed dynamics apply between announcement and implementation.
+F 记 $h(k)=f(k)-(n+g)k$，$B=\rho+\theta g$。令税期内 $\tau(t)=\tau$，其他时间为零，分别写资源与激励。 || Write $h(k)=f(k)-(n+g)k$ and $B=\rho+\theta g$. Set $\tau(t)=\tau$ during taxation and zero elsewhere. Write resources and incentives separately.
+M \begin{aligned}\dot k&=h(k)-c,\\ \dot c/c&=[(1-\tau(t))f'(k)-B]/\theta.\end{aligned}
+S 哪条零增长线会移动？ || Which nullcline moves?
+P 资源线仍为 $c=h(k)$。税后回报要达到同一门槛 $B$，征税时所需税前回报更高。 || The resource curve stays at $c=h(k)$. To deliver the same after-tax return $B$, taxation requires a higher pretax return.
+M f'(k_N^*)=\frac{B}{1-\tau}>B=f'(k_O^*).
+P 边际产出递减，故 Euler 线左移，$k_N^*<k_O^*$。两条竖线各自左侧消费上升，右侧消费下降。资源线上方资本下降，下方资本上升。 || Diminishing marginal product shifts the Euler line left, giving $k_N^*<k_O^*$. Consumption rises left of the relevant vertical line and falls right of it. Capital falls above the resource curve and rises below it.
+S 哪个日期消费可以跳？ || On which date can consumption jump?
+? 公告后再没有新消息。预定的 $t_1$ 开征时，哪一个量发生跳跃？ || There is no further news after the announcement. Which quantity jumps when the tax starts at $t_1$?
+- $k$
+- $c$
++ $\dot c$
+! 资本积累需要时间。有限税率跨越极短区间的累计影响趋于零，故两侧边际效用相等，$c$ 连续。把两侧消费方程相减，$\dot c$ 跳变 $-\tau f'(k)c/\theta$。 || Accumulation takes time. A finite flow tax has vanishing cumulative effect over a shrinking interval, so marginal utility and $c$ are continuous. Subtract the two consumption equations to get a jump in $\dot c$ of $-\tau f'(k)c/\theta$.
+P 若政策换成扣除个人财富的一半，跨过征收日每多存一单位只能带走半单位，故 $C_-^{-\theta}=\tfrac12 C_+^{-\theta}$，人均消费满足 $C_+=2^{-1/\theta}C_-$。按平均财富收固定额则边际留存率为一，消费连续。 || A levy on half of personal wealth leaves only half of each extra unit saved across the date. Thus $C_-^{-\theta}=\tfrac12 C_+^{-\theta}$ and per capita consumption obeys $C_+=2^{-1/\theta}C_-$. A fixed levy tied to average wealth leaves the marginal unit intact and consumption continuous.
+S 从撤税日倒推，公告时该往哪跳？ || Working back from expiry, which way does consumption jump at the announcement?
+G 2.12
+P 撤税后必须接回旧稳定支。从接点沿征税方程倒推至 $t_1$，再沿无税方程倒推到 $k(0)=k_O^*$。若接点在旧稳态或其右支，沿征税方程反推会走到资源线上方且资本继续增大，无法回到给定初值。因此接点在旧左支，$k(t_2)<k_O^*$。 || After expiry the path must join the original stable arm. Trace the taxed dynamics backward to $t_1$, then use untaxed dynamics to reach $k(0)=k_O^*$. Starting at or to the right of the old steady state would lead backward above the resource curve with increasing capital, missing the initial stock. Thus the join is on the old left arm with $k(t_2)<k_O^*$.
+P 若公告日 $c$ 没有上跳，经济会停在旧稳态或走向右下，征税只会进一步压低消费增长，接不上这个左支。因此公告时 $c$ 上跳。等待期资本下降，旧 Euler 线左侧的消费继续上升。 || Without an upward jump at announcement the economy would stay put or move southeast, and taxation would further reduce consumption growth. It could not join that left arm. Consumption therefore jumps up. While waiting, capital falls and consumption rises to the left of the old Euler line.
+S 资本谷底发生在撤税当天吗？ || Does capital reach its minimum at expiry?
+P 税期内若资本向左越过 $k_N^*$，消费就会升、资本继续降，无法接上旧稳定支的左支。因此税期内消费下降。开征时资本在降，撤税时旧左支要求资本在升，且 $\dot k$ 连续，所以谷底在税期内。 || If capital crossed $k_N^*$ from the right during taxation, consumption would start rising while capital kept falling, missing the old left arm. Thus consumption falls during taxation. Capital falls at implementation and must rise on the old left arm at expiry. Continuity of $\dot k$ puts its minimum inside the tax period.
+M \begin{aligned}\dot k=0\ \Longrightarrow\ \ddot k&=h'(k)\dot k-\dot c\\&=-\dot c>0.\end{aligned}
+P 每个转折都是谷底，因此只有一个。撤税后 $k,c$ 一起回升。若公告时立即开征，删掉等待阶段，消费在上跳后立刻转为下降。 || Every turning point is a minimum, so there is just one. After expiry both $k,c$ rise. Immediate implementation removes the waiting period, so consumption falls right after its initial upward jump.
+S 如果永不撤税，接点和长期结果怎样改？ || What changes if the tax never expires?
+G 2.11
+P 从开征日起就要接上新稳定支。立即永久征税时 $k_O^*>k_N^*$，必须沿右支降资本，所以 $c(0^+)>h(k_O^*)$，随后 $k,c$ 一起下降。若预告后开征，公告时仍上跳，等待期 $k$ 降、$c$ 升，到开征日连续接入新支，消费斜率改变。 || The path must join the new stable arm at implementation. Under an immediate permanent tax, $k_O^*>k_N^*$ requires falling capital along the right arm, so $c(0^+)>h(k_O^*)$. Both then fall. With notice, consumption jumps up at announcement, then rises as capital falls until implementation, where the path joins continuously with a change in consumption slope.
+P 因 $h'(k_O^*)=B-n-g>0$ 且 $h$ 严格凹，$h(k_N^*)<h(k_O^*)$。长期消费下降与公告时消费上跳完全相容。 || Since $h'(k_O^*)=B-n-g>0$ and $h$ is strictly concave, $h(k_N^*)<h(k_O^*)$. Lower long-run consumption is consistent with the upward announcement jump.
+E 看税款去向。若政府用全部税收买商品，资源线也要扣掉 $\tau kf'(k)$，不能直接照搬返还时消费上跳的结论。 || Check where the tax revenue goes. If it buys goods, deduct $\tau kf'(k)$ from the resource curve as well. The rebate case no longer settles the jump direction.
+
+## ramsey-public-goods
+T Ramsey 政府购买与可行边界 || Public purchases and feasibility in Ramsey
+I 无折旧，按有效劳动计，$h(k)=f(k)-(n+g)k$，$f(0)=0$，$f$ 严格递增、严格凹，满足 Inada 条件，$n+g>0$。从黄金律资本 $k_{\rm GR}$ 出发，$h'(k_{\rm GR})=0$。 || With no depreciation, net output per effective worker is $h(k)=f(k)-(n+g)k$. Production $f$ is increasing, strictly concave, satisfies the Inada conditions and $f(0)=0$, with $n+g>0$. Start from golden-rule capital $k_{\rm GR}$ where $h'(k_{\rm GR})=0$.
+I 家庭效用满足 $u'(c)=c^{-\theta}$，$\theta>0$，有效贴现率 $\beta=\rho+\theta g-(n+g)>0$。政府以总额税筹资，每期消耗固定资源 $G$，不影响效用。先求 $G=0$ 的稳态资本 $k^*$，再令 $h(k^*)<G<h(k_{\rm GR})$，求资本和消费的去向。 || The household has $u'(c)=c^{-\theta}$ with $\theta>0$ and effective discount rate $\beta=\rho+\theta g-(n+g)>0$. Lump-sum taxes fund constant purchases $G$ that yield no utility. Find steady capital $k^*$ at $G=0$, then study capital and consumption for $h(k^*)<G<h(k_{\rm GR})$.
+Q 2.13
+R 总额税不改变多存一单位的边际回报。政府购买直接减少可以消费或积累的商品。 || Lump-sum taxes leave the marginal return to saving unchanged. Purchases take goods away from consumption or accumulation.
+R $k(0)=k_{\rm GR}$ 只给出横坐标，起点消费要由能一直走下去的最优路径决定。 || The initial $k_{\rm GR}$ fixes only the horizontal coordinate. Initial consumption must place the economy on an optimal path that can last forever.
+F 把资源方程和家庭 Euler 方程并排写。净边际资源是 $h'(k)=f'(k)-n-g$。 || Write resources next to the household Euler equation. Marginal net output is $h'(k)=f'(k)-n-g$.
+M \begin{aligned}\dot k&=h(k)-G-c,\\ \frac{\dot c}{c}&=\frac{h'(k)-\beta}{\theta}.\end{aligned}
+S 没有政府购买时，为什么资本会下降？ || Why does capital fall without public purchases?
+P 正稳态要求 $h'(k^*)=\beta>0=h'(k_{\rm GR})$。由严格凹性，$k^*<k_{\rm GR}$。起点在稳态右侧，沿右稳定支消费与资本一起下降，故 $c(0)>h(k_{\rm GR})$，最终 $c^*=h(k^*)$。 || A positive steady state requires $h'(k^*)=\beta>0=h'(k_{\rm GR})$. Strict concavity implies $k^*<k_{\rm GR}$. The right stable arm has falling capital and consumption, so $c(0)>h(k_{\rm GR})$, with eventual $c^*=h(k^*)$.
+S 购买增加后，还能沿用这个稳态吗？ || Does this steady state survive the increase in purchases?
+? 已知 $G>h(k^*)$。若坚持让资本停在原来的 $k^*$，可持续消费是多少？ || Given $G>h(k^*)$, what consumption would hold capital fixed at the original $k^*$?
+- $h(k^*)$
++ $h(k^*)-G<0$
+- $0$
+! 令 $\dot k=0$ 得 $c=h(k)-G$，在 $k^*$ 代入便是负数。即使把消费降至零，资本仍会减少。 || Setting $\dot k=0$ gives $c=h(k)-G$, which is negative at $k^*$. Even zero consumption would allow capital to fall there.
+P 在 $h$ 图上画水平线 $G$。它低于峰值而高于 $h(k^*)$，因而左右各有一个根。 || Draw a horizontal line at $G$. It lies below the peak but above $h(k^*)$, giving one root on either side of the peak.
+M \begin{gathered}h(k_a)=h(k_b)=G,\\ k^*<k_a<k_{\rm GR}<k_b.\end{gathered}
+S 两个零消费端点该选哪一个？ || Which zero-consumption limit should we use?
+P 跌破 $k_a$ 连零消费也维持不了购买。检验右根时用影子价格 $p=e^{-\beta t}c^{-\theta}$。把消费增长率代入它的对数导数。 || Falling below $k_a$ makes purchases unsustainable even at zero consumption. To test the right root, take the shadow price $p=e^{-\beta t}c^{-\theta}$. Substitute consumption growth into its log derivative.
+M \frac{\dot p}p=-\beta-\theta\frac{\dot c}{c}=-h'(k).
+P 右根 $h'(k_b)<0$，所以若趋向它，$p$ 最终指数增长，违反 $p(t)k(t)\to0$。左根 $a=h'(k_a)\in(0,\beta)$，影子价格最终衰减，满足横截条件。 || At the right root $h'(k_b)<0$, so convergence there makes $p$ grow exponentially, violating $p(t)k(t)\to0$. At the left root $a=h'(k_a)\in(0,\beta)$, so the shadow price decays and transversality holds.
+S 通往左根的路径在资源线上方还是下方？ || Is the path to the left root above or below the resource curve?
+G 2.13
+P 记 $v=k-k_a$，$\zeta=(\beta-a)/\theta>0$。在左根附近，消费按 $\zeta$ 衰减，设稳定支切线为 $c=mv$。 || Let $v=k-k_a$ and $\zeta=(\beta-a)/\theta>0$. Near the left root consumption decays at rate $\zeta$. Write the stable tangent as $c=mv$.
+M \begin{aligned}\dot v&\simeq av-c=(a-m)v,\\ a-m&=-\zeta.\end{aligned}
+P 因 $m=a+\zeta>a$，右侧稳定支高于资源线。向起点反推时也不能穿过它，因为相交处 $\ddot k=-\dot c>0$ 只允许资本由降转升。故 $c(0)>h(k_{\rm GR})-G$，随后 $k,c$ 一起下降，趋向 $(k_a,0)$。 || Since $m=a+\zeta>a$, the stable branch on the right lies above the resource curve. Tracing back cannot cross it, since $\ddot k=-\dot c>0$ at a crossing would only allow a switch from falling to rising capital. Thus $c(0)>h(k_{\rm GR})-G$, and $k,c$ fall together toward $(k_a,0)$.
+E 消费趋零与某个有限时刻消费等于零不同。沿正消费路径 $\dot c/c$ 有限，有限期内消费始终为正。 || Consumption approaches zero only in the limit. With finite $\dot c/c$ along the path it stays positive at every finite date.
+
+## diamond-capital
+T Diamond 储蓄与资本映射 || Diamond saving and the capital map
+I 每代活两期，年轻时工作获得 $A_tw_t$，$w_t=f(k_t)-k_tf'(k_t)$，$f(k)=Bk^\alpha$，$B>0$，$0<\alpha<1$。$k_t=K_t/(A_tL_t)$，技术和年轻人口的毛增长因子分别为 $1+g>0$ 与 $1+n>0$。 || Each generation lives two periods. The young earn $A_tw_t$ with $w_t=f(k_t)-k_tf'(k_t)$, $f(k)=Bk^\alpha$, $B>0$ and $0<\alpha<1$. Capital is $k_t=K_t/(A_tL_t)$. Technology and the young population have positive gross growth factors $1+g,1+n$.
+I 家庭最大化 $u(C_{1,t})+u(C_{2,t+1})/(1+\rho)$，$u'(C)=C^{-\theta}$，$\theta>0,\rho>-1$。折旧率 $0\le\delta\le1$，资本是唯一资产。求储蓄和资本映射，考察对数情形的稳态、稳定性及与离散 Solow 的关系。 || Households maximize $u(C_{1,t})+u(C_{2,t+1})/(1+\rho)$ with $u'(C)=C^{-\theta}$, $\theta>0$ and $\rho>-1$. Depreciation is $0\le\delta\le1$. Capital is the only asset. Derive saving and the capital map, then study the log case, stability and its link to discrete Solow.
+Q 2.16
+Q 2.14
+Q 2.15
+R 给定今天的资本和工资，年轻人选储蓄 $S_t$。养老要用明天的毛回报 $R=1-\delta+f'(k_{t+1})$。 || Given today's capital and wage, the young choose saving $S_t$. Retirement spending uses tomorrow's gross return $R=1-\delta+f'(k_{t+1})$.
+R 家庭把 $R$ 当作给定价格。等家庭行为求出来，才让 $R$ 随均衡资本变化。 || A household takes $R$ as given. Only after solving its choice do we impose the equilibrium dependence on capital.
+F 先把两期消费都写成储蓄的函数。今天多存一单位，明天就能多花 $R$ 单位。 || Express both consumption levels through saving. Each extra unit saved today buys $R$ units tomorrow.
+M C_{1,t}=A_tw_t-S_t,\qquad C_{2,t+1}=RS_t.
+S 家庭究竟存下工资的几成？ || What share of wages is saved?
+P 令 $W=A_tw_t$。把少消费的边际损失与退休时的折现边际收益相等，再将 $S_t$ 移到左边。 || Set $W=A_tw_t$. Equate today's marginal loss with the discounted retirement gain and collect the saving terms.
+M \begin{aligned}(W-S_t)^{-\theta}&=\frac{R}{1+\rho}(RS_t)^{-\theta},\\ \left(\frac{S_t}{W-S_t}\right)^\theta&=\frac{R^{1-\theta}}{1+\rho}.\end{aligned}
+P 记 $q=[R^{1-\theta}/(1+\rho)]^{1/\theta}$。展开 $S_t=q(W-S_t)$，工资储蓄率为 $s(R)=q/(1+q)$。 || Define $q=[R^{1-\theta}/(1+\rho)]^{1/\theta}$. Expanding $S_t=q(W-S_t)$ gives the wage saving rate $s(R)=q/(1+q)$.
+S 下期总资本等于哪一笔储蓄？ || Which saving finances next period's aggregate capital?
+? 年轻人买下全部下期资本，市场出清条件是哪一条？ || The young purchase the entire next capital stock. Which market-clearing condition applies?
+- $K_{t+1}=(1-\delta)K_t+L_t S_t$
++ $K_{t+1}=L_tS_t$
+- $K_{t+1}=L_{t+1}S_t$
+! 当期有 $L_t$ 名年轻人。老人的未折旧资本也由年轻人买下，另加一次会重复计算。折旧已进入 $R$。 || There are $L_t$ young buyers today. Their purchases include the old generation's undepreciated capital, so adding it again double counts. Depreciation already enters $R$.
+P 令 $M=(1+n)(1+g)$，两侧除以 $A_{t+1}L_{t+1}=MA_tL_t$。 || Write $M=(1+n)(1+g)$ and divide both sides by $A_{t+1}L_{t+1}=MA_tL_t$.
+M k_{t+1}=\frac{s(1-\delta+f'(k_{t+1}))\,w_t}{M}.
+S 对数偏好为什么让映射变得显式？ || Why does log utility give an explicit map?
+P 令 $\theta=1$，于是 $R^{1-\theta}=1$，$s=1/(2+\rho)$。再由 $kf'(k)=\alpha f(k)$ 得 $w_t=(1-\alpha)Bk_t^\alpha$。 || At $\theta=1$, $R^{1-\theta}=1$ and $s=1/(2+\rho)$. Since $kf'(k)=\alpha f(k)$, wages are $w_t=(1-\alpha)Bk_t^\alpha$.
+M \begin{aligned}k_{t+1}&=\Phi(k_t)=Dk_t^\alpha,\\ D&=\frac{(1-\alpha)B}{(2+\rho)M}.\end{aligned}
+P $n$ 上升或 $B$ 下降会把整条曲线下移。固定单位和 $B$，$\partial\ln\Phi/\partial\alpha=\ln k-1/(1-\alpha)$，提高 $\alpha$ 的效应随资本而变。 || Higher $n$ or lower $B$ shifts the curve down. Holding units and $B$ fixed, $\partial\ln\Phi/\partial\alpha=\ln k-1/(1-\alpha)$, so the effect of raising $\alpha$ depends on capital.
+S 在 $45^\circ$ 线附近怎样判断收敛？ || How do we read convergence at the 45-degree line?
+G 2.14
+P 取正不动点 $k^*=D(k^*)^\alpha$，两边除以 $(k^*)^\alpha$。再把不动点条件代入导数。 || Divide the positive fixed-point equation $k^*=D(k^*)^\alpha$ by $(k^*)^\alpha$. Substitute it into the derivative.
+M \begin{aligned}k^*&=D^{1/(1-\alpha)},\\ \Phi'(k^*)&=\alpha D(k^*)^{\alpha-1}=\alpha.\end{aligned}
+P $0<\alpha<1$，小偏差下一期约剩原来的 $\alpha$。全局看，$k_{t+1}/k^*=(k_t/k^*)^\alpha$，所以任意正初值都逐步靠近稳态。 || Since $0<\alpha<1$, a small gap retains about the fraction $\alpha$ next period. Globally $k_{t+1}/k^*=(k_t/k^*)^\alpha$, so any positive initial stock converges monotonically.
+S 什么条件下两种模型给出同一条映射？ || When do the two models give the same map?
+P 离散 Solow 直接给定产出储蓄率 $s_Y$。用下期有效劳动除总资本积累式，得到 || Discrete Solow specifies an output saving rate $s_Y$. Divide aggregate accumulation by next period's effective labor to get
+M k_{t+1}=\frac{(1-\delta)k_t+s_YBk_t^\alpha}{M}.
+P 全折旧时取 $s_Y=(1-\alpha)/(2+\rho)$，两式相同。一般折旧下，稳态所需投资是 $(M-1+\delta)k^*$，从产出中扣掉它，再对稳态消费求最大值得 $f'(k_{\rm GR})=M-1+\delta$。 || With full depreciation, set $s_Y=(1-\alpha)/(2+\rho)$ to match the maps. In general steady investment is $(M-1+\delta)k^*$. Subtract it from output and maximize steady consumption to get $f'(k_{\rm GR})=M-1+\delta$.
+E 检查两个分母。工资储蓄率要乘工资份额才能变成产出储蓄率，离散稀释项 $M-1=n+g+ng$ 要保留乘积项。 || Check both denominators. Multiply the wage saving rate by labor's share to get the output saving rate. Keep the product term in discrete dilution $M-1=n+g+ng$.
+
+## diamond-pensions
+T 养老金与代际福利 || Pensions and intergenerational welfare
+I Diamond 经济中 $A=1$，无技术增长与折旧，每代人数增长因子为 $1+n>0$，$f(k)=k^\alpha$，$0<\alpha<1$。年轻人赚取工资 $w_t=f(k_t)-k_tf'(k_t)$，储蓄 $S_t$，下一期每单位资本的毛回报为 $R_{t+1}=1+f'(k_{t+1})$。 || In a Diamond economy set $A=1$ with no technical progress or depreciation. Cohorts grow by $1+n>0$ and $f(k)=k^\alpha$ with $0<\alpha<1$. The young earn $w_t=f(k_t)-k_tf'(k_t)$, save $S_t$ and receive $R_{t+1}=1+f'(k_{t+1})$ per unit of capital next period.
+I 效用为 $\ln C_{1,t}+\ln C_{2,t+1}/(1+\rho)$，$\rho>-1$。政府向每名青年征收 $T\ge0$，或立即分给老人，或投资后按实际资本回报返还。比较两种制度下的稳态与现收现付缴费永久小幅上调时各代的福利。假设内点且原稳态局部稳定。 || Utility is $\ln C_{1,t}+\ln C_{2,t+1}/(1+\rho)$ with $\rho>-1$. Each young person contributes $T\ge0$. Government either pays the old immediately or invests and returns the proceeds to contributors. Compare steady states and study a marginal permanent rise in pay-as-you-go contributions at an interior locally stable steady state.
+Q 2.17
+R 现收现付下，每名老人对应 $1+n$ 名年轻人，因此收到 $(1+n)T$。 || With pay-as-you-go pensions there are $1+n$ young contributors per retiree, giving a benefit of $(1+n)T$.
+R 完全积累下，自己的缴费被投资，退休时拿回 $R_{t+1}T$。 || With funding, each person's contribution is invested and returns $R_{t+1}T$ at retirement.
+F 从现收现付开始。沿同一代写两期预算，年轻时扣缴费，老年时加下一代缴的养老金。 || Start with pay-as-you-go. Follow one generation, subtracting its contribution when young and adding the next cohort's payment when old.
+M \begin{aligned}C_{1,t}&=w_t-T-S_t,\\ C_{2,t+1}&=R_{t+1}S_t+(1+n)T.\end{aligned}
+S 储蓄怎样随养老金调整？ || How does private saving respond?
+P 暂记 $R=R_{t+1}$。多存一单位的边际成本与折现收益相等，得到消费比。代入两期预算并收集 $S_t$。 || Write $R=R_{t+1}$. Equate the cost of saving an extra unit to its discounted gain. Substitute both budgets into the resulting consumption ratio and collect $S_t$.
+M \begin{gathered}\frac1{C_{1,t}}=\frac R{(1+\rho)C_{2,t+1}},\\ (1+\rho)[S_t+(1+n)T/R]\\ =w_t-T-S_t,\\ S_t=\frac{w_t-T-(1+\rho)(1+n)T/R}{2+\rho}.\end{gathered}
+S 哪些钱变成了资本？ || Which payments become capital?
+? 在现收现付制度下，哪一个等式给出下期资本？ || Under pay-as-you-go, which equation gives next period's capital?
+- $(1+n)k_{t+1}=S_t+T$
++ $(1+n)k_{t+1}=S_t$
+- $k_{t+1}=S_t/(1+R)$
+! 缴费已经由本期老人领取。形成资本的只有私人储蓄，且要按下一代人数折算。 || Current retirees already received the contributions. Only private saving forms capital, divided by the size of the next cohort.
+P 用 $(1+n)k_{t+1}$ 替换 $S_t$，把 $R$ 换成 $1+f'(k_{t+1})$。这样可以直接看出为什么映射是隐式的。 || Replace $S_t$ by $(1+n)k_{t+1}$ and $R$ by $1+f'(k_{t+1})$. This shows why the map is implicit.
+M \begin{aligned}&(2+\rho)(1+n)k_{t+1}\\ &\quad+\frac{(1+\rho)(1+n)T}{1+f'(k_{t+1})}=w_t-T.\end{aligned}
+P 左边随 $k_{t+1}$ 增大而上升。提高 $T$ 使左边升、右边降，所以下期资本下降。记映射 $\Phi(k_t,T)$ 的偏导为 $\lambda=\Phi_k\in(0,1)$，$b=\Phi_T<0$。对 $k^*=\Phi(k^*,T)$ 求导得 $dk^*/dT=b/(1-\lambda)<0$。 || The left side rises with $k_{t+1}$. Higher $T$ raises the left side and lowers the right, reducing next capital. Denote the map derivatives by $\lambda=\Phi_k\in(0,1)$ and $b=\Phi_T<0$. Differentiating $k^*=\Phi(k^*,T)$ gives $dk^*/dT=b/(1-\lambda)<0$.
+S 完全积累会给出同样的结果吗？ || Does a funded pension produce the same outcome?
+P 此时用合计储蓄 $U=S_t+T$ 写两期消费，分别为 $w_t-U$ 和 $RU$。在内点上，前面的消费比直接给 $(1+\rho)U=w_t-U$。 || With total saving $U=S_t+T$, consumption is $w_t-U$ and $RU$. At an interior choice the previous ratio gives $(1+\rho)U=w_t-U$.
+M (1+n)k_{t+1}=U=\frac{w_t}{2+\rho}.
+P 私人储蓄恰好减少缴费增加的数额，映射与稳态不变。若禁止负储蓄且强制缴费高于原储蓄，私人储蓄就无法充分调整。 || Private saving falls one for one with contributions, leaving the map and steady state unchanged. If borrowing is barred and the mandated contribution exceeds original saving, full adjustment fails.
+S 现收现付上调时，怎样逐代判断福利？ || How do we check welfare for each cohort under pay-as-you-go?
+G 2.17
+P 当前老人每人多得 $(1+n)dT$。对仍年轻或尚未出生的代际，设 $\kappa_t=dk_t/dT$，$d=(1+n)/R^*$。初始资本不变，因此 $\kappa_0=0$，递推得 $\kappa_{t+1}=\lambda\kappa_t+b$，即 $\kappa_t=b(1-\lambda^t)/(1-\lambda)$。 || Current retirees each gain $(1+n)dT$. For current and future young cohorts define $\kappa_t=dk_t/dT$ and $d=(1+n)/R^*$. Initial capital is fixed, so $\kappa_0=0$. The recursion $\kappa_{t+1}=\lambda\kappa_t+b$ gives $\kappa_t=b(1-\lambda^t)/(1-\lambda)$.
+P 将第 $t$ 代的效用记作 $U_t$。用最优消费比折算老年消费变化，私人储蓄变化在两期相消。 || Let $U_t$ be lifetime utility of cohort $t$. Convert old-age consumption changes using the optimal ratio. Changes in private saving cancel.
+M \begin{aligned}C_1^*\frac{dU_t}{dT}&=\frac{dC_{1,t}}{dT}+\frac{1}{R^*}\frac{dC_{2,t+1}}{dT}\\ &=d-1+w'(k^*)\kappa_t\\ &\quad+\frac{S^*}{R^*}f''(k^*)\kappa_{t+1}.\end{aligned}
+P 用 $w'=-kf''$ 和 $S^*=(1+n)k^*$，合并价格变化两项。 || Use $w'=-kf''$ and $S^*=(1+n)k^*$ to combine the two price effects.
+M \begin{aligned}&C_1^*\frac{dU_t}{dT}=d-1\\&\quad-k^*f''(k^*)(\kappa_t-d\kappa_{t+1}).\end{aligned}
+P 若 $R^*<1+n$，则 $d>1$ 且 $\kappa_{t+1}<\kappa_t\le0$，两部分都为正。若 $R^*>1+n$，则 $d<1$，长期两项均为负，足够晚的世代受损。较早世代还须把对应的 $\kappa_t$ 代回。 || If $R^*<1+n$, then $d>1$ and $\kappa_{t+1}<\kappa_t\le0$, making both parts positive. If $R^*>1+n$, then $d<1$ and both parts are negative in the limit. Sufficiently late generations lose. Earlier cohorts require their own $\kappa_t$.
+E 比较毛回报 $R^*$ 与 $1+n$，或等价地比较净利率 $r^*$ 与 $n$。当前老人、当前青年和长期稳态的福利不能混算。 || Compare gross $R^*$ with $1+n$, or equivalently net $r^*$ with $n$. Keep current retirees, current workers and the long run separate.
+
+## storage-efficiency
+T 储存、代际转移与动态效率 || Storage, transfers and dynamic efficiency
+I 每期有 $L_t=(1+n)L_{t-1}$ 名年轻人，每人有禀赋 $A>0$，只活两期，效用为 $\ln C_{1,t}+\ln C_{2,t+1}$。初始老人每人有 $Z>0$ 且只活当期。没有货币，起初只能储存，一单位商品下期变成 $0<x<1+n$ 单位。 || Each cohort has $L_t=(1+n)L_{t-1}$ members, each endowed with $A>0$ when young and living two periods with utility $\ln C_{1,t}+\ln C_{2,t+1}$. The initial old live one period with $Z>0$ each. There is no money. Initially only storage is available, returning $0<x<1+n$ units per good.
+I 求分散均衡，构造一项让各代受益的转移。再令 $n=0$，比较引入完全日期市场和设定有限终点 $T$ 的影响，最后一代仅活一期。 || Find the decentralized equilibrium and a transfer that benefits all generations. Then put $n=0$ and compare complete date markets with a finite terminal date $T$ where the last cohort lives only once.
+Q 2.18
+Q 2.20
+R 个人选择储存 $S$ 以供自己退休消费。规划者可以让同一时点的年轻人直接把商品交给老人。 || Individuals store $S$ for their own retirement. A planner can have today's young transfer goods directly to today's old.
+R 每名老人对应 $1+n$ 名年轻人。这是代际转移的毛回报。 || Each retiree is matched with $1+n$ workers. This gives the gross payoff to a transfer scheme.
+F 把储存量作为唯一选择，写出今明两期可以消费多少。 || Use storage as the sole choice and write consumption at both dates.
+M \max_{0<S<A}\{\ln(A-S)+\ln(xS)\}.
+S 为什么储存回报很低时个人仍会存一半？ || Why is half the endowment stored even at low returns?
+P 对 $\ln(xS)$ 求导得到 $x/(xS)=1/S$。边际成本与收益相等时 || The derivative of $\ln(xS)$ is $x/(xS)=1/S$. Equating marginal cost and benefit gives
+M \frac1{A-S}=\frac1S\ \Longrightarrow\ S=\frac A2.
+P 两期分别消费 $A/2,xA/2$。没有转移渠道，储存是个人获得老年消费的唯一办法。 || Consumption is $A/2,xA/2$. Without transfers, storage is the only individual route to retirement consumption.
+S 让一代少存一点，怎样保证每代都受益？ || How can less storage benefit every generation?
+G 2.20
+P 从今天起，每名青年少存 $\varepsilon\in(0,A/2]$，把少存的商品全部交给当期老人。青年消费不变。 || Starting today, each worker reduces storage by $\varepsilon\in(0,A/2]$ and passes the entire saving to current retirees. Young consumption is unchanged.
+? 这名青年到老年时，消费净增加多少？ || How much does this worker's retirement consumption increase?
+- $(1+n)\varepsilon$
+- $(x-1-n)\varepsilon$
++ $(1+n-x)\varepsilon$
+! 下一代交来 $(1+n)\varepsilon$，自己的储存产出损失 $x\varepsilon$。前者更大。初始老人无需付出，直接得到 $(1+n)\varepsilon$，所以有可行的帕累托改进。 || The next cohort delivers $(1+n)\varepsilon$ and lost storage costs $x\varepsilon$. The transfer is larger. The initial old simply gain $(1+n)\varepsilon$, giving a feasible Pareto improvement.
+S 完全日期市场能排除原来的储存均衡吗？ || Can complete date markets eliminate the storage equilibrium?
+P 令 $n=0$。按现值价格 $Q_t>0$ 写第 $t$ 代财富。取 $Q_{t+1}=Q_t/x$，储存的现值净收益恰为零。 || Set $n=0$. Write wealth of cohort $t$ at date prices $Q_t>0$. Taking $Q_{t+1}=Q_t/x$ gives storage zero net present return.
+M W_t=Q_tA+(xQ_{t+1}-Q_t)S_t=Q_tA.
+P 对数偏好把现值各花一半，得到原消费。每人仍取 $S_t=A/2$ 就能出清。即使开放所有日期的交易，原均衡和刚才的改进仍同时存在。 || Log preferences split present spending equally, recovering the original consumption. Storage of $A/2$ clears markets. With all dates tradable, both the original equilibrium and the feasible improvement persist.
+S 为什么有限终点会改变福利判断？ || Why does a finite horizon change the welfare conclusion?
+P 最后一代没有下一代接手。用同一组正价格加总有限个日期的资源约束，$Q_tS_t$ 与 $Q_{t+1}xS_t$ 两两抵消，最后一代不储存，全部消费 $A$。 || No generation follows the last one. Sum the finite resource constraints at the same positive prices. Each $Q_tS_t$ cancels $Q_{t+1}xS_t$. The last cohort stores nothing and consumes $A$.
+P 每户原来都在自己的预算下最优。若要所有人不变差且有人严格受益，合计现值就必须超过全部禀赋现值，违反资源约束。因此有限期原配置有效。 || Each household already optimizes within its budget. Making everyone weakly better off and someone strictly better off would require more present value than the total endowment. Thus the finite allocation is efficient.
+E $n=0$ 时 $x<1$，故 $Q_t=Q_0/x^t$ 随时间增长。无限期禀赋总现值发散，不能把有限的求和证明直接搬过来。 || At $n=0$, $x<1$ and $Q_t=Q_0/x^t$ grows over time. Infinite-horizon endowment value diverges, invalidating the finite-sum proof.
+
+## olg-money
+T 世代交叠中的货币价值 || Money in overlapping generations
+I 每代年轻人 $L_t=(1+n)L_{t-1}$，每人有 $A>0$ 件商品，偏好 $\ln C_{1,t}+\ln C_{2,t+1}$，储存毛回报 $0<x<1+n$。设 $n>0$。初始老人只活当期，每人持有商品 $Z>0$ 和货币 $M>0$，货币总量 $\mathcal M=L_{-1}M$ 固定，无内在效用。 || Each cohort has $L_t=(1+n)L_{t-1}$ young people with $A>0$ goods each, utility $\ln C_{1,t}+\ln C_{2,t+1}$ and gross storage return $0<x<1+n$. Take $n>0$. The initial old live one period with $Z>0$ goods and $M>0$ units of money each. Money supply $\mathcal M=L_{-1}M$ is fixed and money yields no direct utility.
+I $P_t$ 是一件商品的货币价格。求纯持币、混合和无价值货币均衡。再取消储存、固定人数，并令两期边际效用均为 $C^{-\theta}$，$0<\theta<1$，判断物价能否持续爆炸。 || Let $P_t$ be money per good. Find pure money, mixed and valueless money equilibria. Then remove storage, fix cohort size and set marginal utility in both periods to $C^{-\theta}$ with $0<\theta<1$. Can prices explode indefinitely?
+Q 2.19
+Q 2.21
+R 今天卖一件商品拿到 $P_t$ 单位货币，明天能买到 $R_t=P_t/P_{t+1}$ 件商品。 || Selling one good today yields $P_t$ units of money. Tomorrow they buy $R_t=P_t/P_{t+1}$ goods.
+R $h_t$ 是年轻人用来换币的商品量，$S_t$ 是储存的商品量。货币有价值时，年轻人必须买下全部货币。 || A worker spends $h_t$ goods on money and stores $S_t$ goods. When money has value the young must acquire the entire stock.
+F 先记下个人怎么花、退休怎么消费、名义货币由谁持有。 || Write spending when young, consumption in retirement and nominal market clearing.
+M \begin{aligned} C_{1,t}&=A-S_t-h_t,\\ C_{2,t+1}&=xS_t+R_th_t,\\ L_tP_th_t&=\mathcal M.\end{aligned}
+S 年轻人会选择哪一种资产？ || Which asset does the worker choose?
+P 给定总投入 $I=S_t+h_t$，把钱投给回报较高的一项。两项相等时可任意混合。目标写成 $\ln(A-I)+\ln I+\ln\max(x,R_t)$，求导得 $1/(A-I)=1/I$，即 $I=A/2$。 || Given investment $I=S_t+h_t$, choose the higher return or mix freely at a tie. Utility is $\ln(A-I)+\ln I+\ln\max(x,R_t)$. Differentiating gives $1/(A-I)=1/I$, hence $I=A/2$.
+S 所有人都持币，价格路径能支持这个选择吗？ || Do prices support a portfolio consisting only of money?
+G 2.19
+P 试取 $h_t=A/2$，由货币出清得到 $P_t=2\mathcal M/(AL_t)$。 || Try $h_t=A/2$. Market clearing gives $P_t=2\mathcal M/(AL_t)$.
+? 把相邻两期价格相除，货币毛回报是多少？ || Taking the ratio of consecutive prices, what is the gross return on money?
++ $1+n$
+- $1/(1+n)$
+- $x/(1+n)$
+! $P_t/P_{t+1}=L_{t+1}/L_t=1+n>x$。纯持币确实最优，零实物储存避免了低回报技术的损失。 || Clearing gives $P_t/P_{t+1}=L_{t+1}/L_t=1+n>x$. Holding only money is optimal and zero physical storage avoids the low-return technology.
+S 若两种回报相同，是否还有其他均衡？ || Are there other equilibria when returns coincide?
+P 令 $R_t=x$，于是 $P_t=P_0/x^t$。用出清式除以初期出清式，得到 || Set $R_t=x$, hence $P_t=P_0/x^t$. Divide the clearing equation by its initial value to obtain
+M \begin{aligned}h_t&=h_0\left(\frac{x}{1+n}\right)^t,\\ S_t&=A/2-h_t.\end{aligned}
+P 只要 $0<h_0\le A/2$，取 $P_0=\mathcal M/(L_0h_0)$，两种持有量永远非负。若所有人都拒绝以商品买币，货币也可一直无价值，此时每人储存 $A/2$。 || For $0<h_0\le A/2$, choose $P_0=\mathcal M/(L_0h_0)$. Both positions remain nonnegative. If nobody accepts money for goods it can also stay worthless, with each person storing $A/2$.
+S 没有储存、人口固定时，CRRA 如何改变货币需求？ || With no storage and constant population, how does CRRA change money demand?
+P 年轻、老年消费变成 $A-h,Rh$。多卖一件商品换币，退休多得 $R$ 件。令边际损益相等，取 $\eta=(1-\theta)/\theta>0$。 || Consumption becomes $A-h,Rh$. Selling one more good for money yields $R$ goods in retirement. Equate marginal cost and benefit and set $\eta=(1-\theta)/\theta>0$.
+M \begin{aligned}(A-h)^{-\theta}&=R^{1-\theta}h^{-\theta},\\ \frac h{A-h}&=R^\eta,\\ h(R)&=\frac{AR^\eta}{1+R^\eta}.\end{aligned}
+P 回报越高，青年越愿意卖出商品，但卖出的量小于 $A$。人数固定，今天的青年明天买回的量恰好等于明天的青年卖出的量。 || Higher returns induce larger sales, always below $A$. With constant cohorts, tomorrow's young must sell exactly what today's young buy in retirement.
+M h(R_{t+1})=R_t h(R_t).
+S 哪些初始回报能让每期都出清？ || Which initial returns allow clearing at every date?
+G 2.21
+P 若 $0<R_0<1$，由 $h$ 递增，有 $0<R_{t+1}<R_t<1$。若极限正，极限方程要求回报等于一，与单调下降矛盾。因此 $R_t\to0$，$h(R_t)\to0$，$P_t=M/h(R_t)\to\infty$。每个有限日期的货币都仍有价值。 || If $0<R_0<1$, increasing $h$ implies $0<R_{t+1}<R_t<1$. A positive limit would have to equal one, contradicting the decrease. Thus $R_t\to0$, $h(R_t)\to0$ and $P_t=M/h(R_t)\to\infty$. Money retains value at every finite date.
+P 若 $R_0>1$，回报逐期上升，$h(R_t)\ge R_0^t h(R_0)$ 很快超过 $A$，路径不可行。$R_0=1$ 则支持价格恒定。 || If $R_0>1$, returns rise and $h(R_t)\ge R_0^t h(R_0)$ eventually exceeds $A$, which is infeasible. At $R_0=1$ the price can stay constant.
+E 用单位查错。$P_t h_t$ 是每人持有的货币，乘以年轻人数才是总量。货币无价值时直接检查没人愿意接手，避免对两个无穷价格取比。 || Check units. $P_t h_t$ is money per young person. Multiply by the number of young people to obtain total supply. For worthless money, check refusal to accept it directly and avoid a ratio of infinite prices.

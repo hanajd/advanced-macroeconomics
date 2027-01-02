@@ -1,0 +1,234 @@
+## log-growth
+T 增长率运算与对数路径 || Growth rates and log paths
+I 设 $X(t)>0$ 连续，初值为 $X_0$。其增长率在 $0\le t<t_1$ 为 $a>0$，在 $t_1$ 突降到零，再线性回升至 $t_2$ 时的 $a$，此后不变。 || Let $X(t)>0$ be continuous with initial value $X_0$. Its growth rate is $a>0$ for $0\le t<t_1$, drops to zero at $t_1$, rises linearly back to $a$ at $t_2$ and stays there.
+I 另有正变量 $Y(t)$，增长率恒为 $b$。令 $Z(t)=c[X(t)/Y(t)]^\alpha$，其中 $c,\alpha$ 为正常数。用两幅图和对数求导说明这一冲击如何传递。 || Another positive variable $Y(t)$ grows at a constant rate $b$. Define $Z(t)=c[X(t)/Y(t)]^\alpha$ with positive constants $c,\alpha$. Use two graphs and log differentiation to trace the shock.
+Q 1.2
+Q 1.1
+R 先画增长率，再画对数水平。把两图的 $t_1,t_2$ 上下对齐。 || Draw growth first, then the log level. Align $t_1,t_2$ vertically on the growth and log-level graphs.
+R $X$ 连续且为正，所以 $\ln X$ 也连续。允许在 $t_1$ 有折角。 || Positive, continuous $X$ makes $\ln X$ continuous. A kink at $t_1$ is allowed.
+F 链式法则把两幅图连在一起。要把斜率还原成高度，就从初值开始累积面积。 || The chain rule links the graphs. Recover the height from the slope by adding the area since the initial date.
+M \begin{aligned}g_X(t)&=\frac{\dot X(t)}{X(t)}=\frac{d\ln X(t)}{dt},\\\ln X(t)&=\ln X(0)+\int_0^t g_X(u)\,du.\end{aligned}
+S 增长率图的三段怎么画？ || How do the three segments of the growth graph look?
+G 1.2
+P 先画高度为 $a$ 的水平线。到 $t_1$ 直接落到零，再逐渐升到 $t_2$ 的 $a$，此后水平。中间用直线连接两个端点。 || Start with a horizontal line at $a$. Drop to zero at $t_1$, climb back to $a$ by $t_2$, then stay flat. Connect the two endpoints with a straight line.
+M g_X(t)=a\frac{t-t_1}{t_2-t_1},\quad t_1\le t\le t_2.
+S 对数水平在冲击时跳跃吗？ || Does the log level jump on impact?
+P 第一段面积是矩形，故 $\ln X(t_1)=\ln X(0)+at_1$。从这个点继续画。 || The first area is a rectangle, so $\ln X(t_1)=\ln X(0)+at_1$. Continue from that point.
+? 在 $t_1$，下图应该怎样接上去？ || How should the log path join at $t_1$?
+- 跳到零再增长 || Jump to zero and then rise
++ 高度连续，右斜率为零 || Stay continuous with zero right slope
+- 高度连续，右斜率仍为 $a$ || Stay continuous with right slope $a$
+! 上图跌到零表示右斜率降到零。$X$ 没跳，所以高度不动。若仍按斜率 $a$ 画，就抹掉了增长率冲击。 || Zero growth gives a zero right slope. Continuity keeps the height unchanged. Keeping slope $a$ would erase the growth shock.
+S 增速恢复后，水平能追上原趋势吗？ || Does the level catch up when growth recovers?
+G 1.2
+P 中段截至 $t$ 的三角形底为 $t-t_1$，高为 $g_X(t)$。增长率逐渐提高，对数曲线向上弯。 || The recovery triangle through date $t$ has base $t-t_1$ and height $g_X(t)$. The rising growth rate makes the log path convex.
+M \ln X(t)-\ln X(t_1)=\frac{a(t-t_1)^2}{2(t_2-t_1)}.
+P 到 $t_2$，原趋势增加了 $a(t_2-t_1)$，实际只增加一半。其后两条线都以 $a$ 为斜率，垂直差固定。 || By $t_2$ the old trend has gained $a(t_2-t_1)$ and the actual path has gained half of that. Both have slope $a$ thereafter, so their vertical gap stays fixed.
+S 比值的幂如何传递这次冲击？ || How does the shock pass through a power of a ratio?
+P 先将乘法化为加法、幂化为倍数、除法化为减法。常数项的导数为零。 || Turn products into sums, powers into multiples and division into subtraction. The constant term has zero derivative.
+M \begin{aligned}\ln Z&=\ln c+\alpha(\ln X-\ln Y),\\g_Z&=\alpha(g_X-b).\end{aligned}
+P 所以 $t_1$ 前 $g_Z=\alpha(a-b)$，冲击后立刻变为 $-\alpha b$。与无冲击路径相比，$Y$ 的路径相同，故 $t_2$ 后 $\ln Z$ 的缺口为 $\alpha a(t_2-t_1)/2$。 || Thus $g_Z=\alpha(a-b)$ before $t_1$ and drops to $-\alpha b$ on impact. The path of $Y$ is unchanged, so after $t_2$ the shortfall in $\ln Z$ is $\alpha a(t_2-t_1)/2$.
+E 把下图各段斜率读回上图。恢复到原增速时，两条趋势平行。缺口恰好等于三角形面积只适用于线性恢复。 || Read each slope back into the growth graph. Restoring the old growth rate makes the trends parallel. The triangular gap applies only to a linear recovery.
+
+## solow-golden
+T Solow 稳态、黄金律与冲击 || Solow steady state, golden rule and shocks
+I 设 $Y=K^\alpha(AL)^{1-\alpha}$、$\dot K=sY-\delta K$、$C=(1-s)Y$，$0<\alpha,s<1$，$\dot A/A=g$、$\dot L/L=n$，$D=n+g+\delta>0$。初始资本为正，经济已在平衡增长路径上。 || Let $Y=K^\alpha(AL)^{1-\alpha}$, $\dot K=sY-\delta K$, $C=(1-s)Y$, $0<\alpha,s<1$, $\dot A/A=g$, $\dot L/L=n$ and $D=n+g+\delta>0$. Start on a balanced growth path with positive capital.
+I 比较三次相互独立的变化。劳动人数一次变为 $mL$ 且 $m>1$，或人口增速永久下降，或储蓄率由 $s_0=0.15$ 永久升至 $s_1=0.18$。每次都从原路径重新出发。 || Compare three separate changes, each starting on the old path. Employment jumps once to $mL$ with $m>1$, population growth falls permanently, or saving rises permanently from $s_0=0.15$ to $s_1=0.18$.
+I 数值计算取 $\alpha=1/3$，原来每年 $n=0.02$、$g=0.02$、$\delta=0.03$。人口增速实验中 $n$ 降至 $0.01$。 || For numerical calculations use $\alpha=1/3$ and initial annual rates $n=0.02$, $g=0.02$, $\delta=0.03$. The population growth experiment lowers $n$ to $0.01$.
+Q 1.5
+Q 1.3
+Q 1.4
+Q 1.6
+Q 1.7
+Q 1.8
+Q 1.13
+R 先统一单位。令 $k=K/(AL)$、$y=Y/(AL)=k^\alpha$、$c=C/(AL)$。$s$ 外生给定，求黄金律时再反推实现它的 $s$。 || Use common units. Write $k=K/(AL)$, $y=Y/(AL)=k^\alpha$ and $c=C/(AL)$. Saving is exogenous until we ask which $s$ implements the golden rule.
+R 抓住两个不同的动词。求稳态要让资本停止变化，求黄金律要在可持续的资本水平中选消费最高的一个。 || Separate the two tasks. A steady state keeps normalized capital constant. The golden rule selects the sustainable capital stock with the highest consumption.
+F 分母 $AL$ 按 $n+g$ 增长。对 $K/(AL)$ 求导时，要扣掉这部分稀释。 || The denominator $AL$ grows at $n+g$. Differentiating $K/(AL)$ subtracts this dilution.
+M \begin{aligned}\dot k&=\frac{\dot K}{AL}-(n+g)k\\&=sk^\alpha-(n+g+\delta)k.\end{aligned}
+S 正稳态在哪里，如何判断运动方向？ || Where is the positive steady state and which way does capital move?
+G 1.3
+P 暂记 $D=n+g+\delta>0$。令 $\dot k=0$，求正稳态时可除以 $(k^*)^\alpha$。 || Write $D=n+g+\delta>0$. Set $\dot k=0$. For the positive steady state we can divide by $(k^*)^\alpha$.
+M \begin{aligned}s(k^*)^\alpha&=Dk^*,\\(k^*)^{1-\alpha}&=s/D,\\k^*&=(s/D)^{1/(1-\alpha)}.\end{aligned}
+P 先代回生产函数，再取没有用于投资的部分。 || Substitute into production, then keep the fraction of output left for consumption.
+M y^*=(s/D)^{\alpha/(1-\alpha)},\quad c^*=(1-s)y^*.
+P 画出凹曲线 $sk^\alpha$ 和直线 $Dk$。在正的交点左侧实际投资较高，$k$ 向右走，右侧则向左。若折旧下降，直线变平。若只提高 $\alpha$，实际投资的变化由 $sk^\alpha\ln k$ 的符号决定，曲线在 $k=1$ 处不动。 || Draw the concave curve $sk^\alpha$ and the line $Dk$. To the left of the positive intersection, actual investment is higher and $k$ moves right. To the right, it moves left. Lower depreciation flattens the line. Increasing $\alpha$ moves investment according to the sign of $sk^\alpha\ln k$, leaving the point at $k=1$ fixed.
+S 哪个资本水平和储蓄率使长期消费最高？ || Which capital stock and saving rate maximize steady consumption?
+G 1.5
+P 每维持一单位 $k$ 都要投入 $D$。维持给定 $k$ 后，还剩 $c(k)=k^\alpha-Dk$ 可消费。现在可以比较不同稳态。 || Each unit of $k$ requires $D$ units of investment. Maintaining $k$ leaves $c(k)=k^\alpha-Dk$ to consume. We can now compare steady states.
+? 多维持一小单位资本时，长期消费的边际变化是多少？ || What is the marginal change in sustained consumption from maintaining a little more capital?
++ $\alpha k^{\alpha-1}-D$
+- $sk^\alpha-Dk$
+- $\alpha k^{\alpha-1}-\delta$
+! 对 $k^\alpha-Dk$ 求导得到第一项边际产出减去 $D$。$sk^\alpha-Dk$ 是资本的变化量，只减折旧会漏掉劳动与效率增长所需的投资。 || Differentiate $k^\alpha-Dk$ to obtain marginal output less $D$. The expression $sk^\alpha-Dk$ measures capital accumulation. Subtracting depreciation alone misses investment for labor and efficiency growth.
+P 由于 $c''(k)=\alpha(\alpha-1)k^{\alpha-2}<0$，边际变化为零给出唯一最大值。 || Since $c''(k)=\alpha(\alpha-1)k^{\alpha-2}<0$, a zero marginal change gives the unique maximum.
+M \begin{aligned}\alpha k_{\mathrm{GR}}^{\alpha-1}&=D,\\k_{\mathrm{GR}}&=(\alpha/D)^{1/(1-\alpha)}.\end{aligned}
+P 回到正稳态的等式，把 $k^*$ 换成目标资本，就能读出实现它的储蓄率。 || Return to the positive steady-state equation and plug in the target stock to recover its saving rate.
+M s_{\mathrm{GR}}=D k_{\mathrm{GR}}^{1-\alpha}=\alpha.
+S 劳动人数跳升与人口增速下降各改变什么？ || How do a jump in employment and a fall in population growth differ?
+G 1.4
+P 若 $L$ 跳到原来的 $m$ 倍，$K,A$ 来不及变，故 $k$ 立刻变为 $k^*/m$，$y$ 降至原来的 $m^{-\alpha}$ 倍。此后 $n$ 不变，正的交点没动，$k,y$ 从左边回到原稳态。 || If $L$ jumps by a factor $m$, fixed $K,A$ imply that $k$ jumps to $k^*/m$ and $y$ falls to $m^{-\alpha}$ times its old level. Growth $n$ is unchanged afterward. The intersection stays put and $k,y$ recover from below.
+P 若只有 $n$ 降低，$L$ 连续，所以 $k$ 不跳。持平线变平，代入旧根得 $\dot k(0^+)=(n_0-n_1)k_0^*>0$。因此 $y,c$ 一起升向更高的稳态。 || If only $n$ falls, $L$ is continuous and $k$ cannot jump. The break-even line flattens. At the old root $\dot k(0^+)=(n_0-n_1)k_0^*>0$, so $y,c$ rise toward a higher steady state.
+P 给 $y^*$ 的公式取对数。固定 $s$，对 $n$ 求导时 $dD=dn$。 || Take logs of steady output. Holding $s$ fixed gives $dD=dn$ when $n$ varies.
+M \begin{aligned}\ln y^*&=\frac{\alpha}{1-\alpha}(\ln s-\ln D),\\\frac{d\ln y^*}{dn}&=-\frac{\alpha}{(1-\alpha)D},\\\frac{d\ln y^*}{d\ln n}&=-\frac{\alpha n}{(1-\alpha)D}.\end{aligned}
+P 代入两组 $D$，长期 $y^*$ 提高 $(0.07/0.06)^{1/2}-1\simeq8.01\%$。总量 $Y=ALy$ 的长期增速却从 $n_0+g$ 降到 $n_1+g$。 || The two values of $D$ imply a long-run rise of $(0.07/0.06)^{1/2}-1\simeq8.01\%$ in $y^*$. Aggregate output $Y=ALy$ has a lower long-run growth rate, falling from $n_0+g$ to $n_1+g$.
+S 储蓄率提高时，消费为什么先降后升？ || Why does consumption initially fall and then rise after higher saving?
+G 1.8
+P 这次回到原来的 $D=0.07$。储蓄率改变时，资本、技术和劳动都连续，所以 $y$ 当期不跳。长期产出对储蓄率的弹性从上式读得 $\alpha/(1-\alpha)=1/2$。 || Return to the original $D=0.07$. Capital, technology and labor remain continuous when saving changes, so $y$ cannot jump. The formula above gives the long-run output elasticity of saving as $\alpha/(1-\alpha)=1/2$.
+? 在新资本还没有形成时，消费与原路径的比值是多少？ || Before additional capital has accumulated, what is the ratio of consumption to its old path?
+- $0.18/0.15$
+- $(0.18/0.15)^{1/2}$
++ $0.82/0.85$
+! 今天只能分配给定的产出。$0.18/0.15$ 比较的是投资份额，开平方后是长期产出比。今天消费比取决于剩下的份额。 || Today's output is given. The ratio $0.18/0.15$ compares investment shares, and its square root compares long-run output levels. Impact consumption depends on the shares left over.
+M \begin{aligned}\frac{c(0^+)}{c_0^*}&=\frac{0.82}{0.85}\simeq0.9647,\\\frac{y_1^*}{y_0^*}&=(0.18/0.15)^{1/2}\simeq1.0954,\\\frac{c_1^*}{c_0^*}&=\frac{0.82}{0.85}\frac{y_1^*}{y_0^*}\simeq1.0568.\end{aligned}
+P 起初消费少约 $3.53\%$。新投资使资本和产出逐渐增加，两种储蓄率又都低于黄金律，最终消费高约 $5.68\%$。 || Consumption initially falls by about $3.53\%$. Investment then raises capital and output. Both saving rates are below the golden rule, and long-run consumption rises by about $5.68\%$.
+S 为什么产出与资本的局部收敛速度相同？ || Why do output and capital converge at the same local rate?
+G 1.13
+P 记新运动方程为 $\dot k=H(k)=s_1k^\alpha-Dk$。在新根 $k_1^*$ 附近做一阶展开，常数项为零。用 $s_1(k_1^*)^{\alpha-1}=D$ 消掉 $s_1$。 || Write the new law as $\dot k=H(k)=s_1k^\alpha-Dk$. Expand near $k_1^*$. The constant is zero and $s_1(k_1^*)^{\alpha-1}=D$ eliminates $s_1$.
+M \begin{aligned}H'(k_1^*)&=\alpha D-D=-(1-\alpha)D,\\\lambda&=-H'(k_1^*)=(1-\alpha)D,\\\dot k&\simeq-\lambda(k-k_1^*).\end{aligned}
+P 解得资本缺口近似按 $e^{-\lambda t}$ 衰减。由于 $y-y_1^*\simeq f'(k_1^*)(k-k_1^*)$，两个缺口只差常数倍，指数相同。 || The capital gap decays approximately as $e^{-\lambda t}$. Since $y-y_1^*\simeq f'(k_1^*)(k-k_1^*)$, the two gaps differ by a constant factor and have the same exponent.
+S 消费多久能追上原路径？ || When does consumption catch up with the original path?
+P 本题的幂函数允许精确求解。令 $x=k^{1-\alpha}$，它的导数正好消去运动方程中的 $k^\alpha$。 || The power technology allows an exact solution. Set $x=k^{1-\alpha}$ so differentiation cancels $k^\alpha$ in the law of motion.
+M \begin{aligned}\dot x&=(1-\alpha)k^{-\alpha}\dot k\\&=(1-\alpha)(s_1-Dx),\\x(t)-s_1/D&=[x(0)-s_1/D]e^{-\lambda t}.\end{aligned}
+P 旧稳态给出 $Dx(0)=s_0$。又因 $\alpha=1/3$，产出为 $\sqrt{x}$。在追平时点 $T$，两条路径上的 $A,L$ 相同，可以直接比较标准化消费。 || The old steady state gives $Dx(0)=s_0$. With $\alpha=1/3$, output is $\sqrt{x}$. Since $A,L$ follow identical paths, compare normalized consumption at the crossing date $T$.
+M \begin{aligned}Dx(T)&=0.18-0.03e^{-\lambda T},\\0.82\sqrt{x(T)}&=0.85\sqrt{x(0)},\\Dx(T)&=0.15(0.85/0.82)^2.\end{aligned}
+P 将两种 $Dx(T)$ 相等、解出指数，再取对数。 || Equate the two expressions for $Dx(T)$, isolate the exponential and take logs.
+M T=\frac{\ln\!\dfrac{0.03}{0.18-0.15(0.85/0.82)^2}}{(2/3)\times0.07}\simeq 9.99.
+E 这里约 10 年用的是题设每年 $D=0.07$。对照 1.8 的示意图时，图取 $D=0.06$，时间变为约 11.65 年。若只知道储蓄率和资本份额，可以算消费比，却不能唯一确定日历时间。 || The estimate of about 10 years uses the stated annual $D=0.07$. The figure in 1.8 uses $D=0.06$, which gives about 11.65 years. Saving rates and the capital share determine the consumption ratios but do not pin down time in years.
+
+## factor-shares
+T 资本收入储蓄与替代弹性 || Saving capital income and factor substitution
+I 设 $B=AL$、$k=K/B$、$Y=Bf(k)$，$A,L$ 分别按 $g,n$ 增长。$f(0)=0$、$f'>0$、$f''<0$，$f'$ 从无穷降至零。要素按边际产品定价，记 $w=F_L$，$r=F_K-\delta$。 || Let $B=AL$, $k=K/B$, $Y=Bf(k)$, with $A,L$ growing at $g,n$. Assume $f(0)=0$, $f'>0$, $f''<0$ and $f'$ falling from infinity to zero. Competitive factor prices are $w=F_L$ and $r=F_K-\delta$.
+I 消费全部劳动收入，$C=wL$，$\dot K=Y-C-\delta K$。初始 $K>0$ 且 $F_K>D=n+g+\delta>0$。考察 $Y-\delta K>0$ 的区间，定义替代弹性 $\sigma=d\ln k/d\ln(F_B/F_K)$。 || Households consume all labor income, $C=wL$, and $\dot K=Y-C-\delta K$. Initially $K>0$ and $F_K>D=n+g+\delta>0$. Consider positive net output $Y-\delta K>0$ and let $\sigma=d\ln k/d\ln(F_B/F_K)$.
+I 对净份额作数值判断时，取 $K/Y=3$、$\delta=0.03$、$r=0.05$。 || For the numerical share calculation use $K/Y=3$, $\delta=0.03$ and $r=0.05$.
+Q 1.11
+Q 1.9
+Q 1.10
+Q 1.12
+R 消费由劳动收入决定。要找投资，先看劳动拿走收入以后还剩多少。 || Consumption equals labor income. Find investment by asking what remains after paying labor.
+R 判断资本净份额时，分子和分母都要扣除折旧。还要追踪资本增加时边际产品下降的幅度。 || Deduct depreciation from both numerator and denominator of the net share. Track how fast the marginal product falls as capital grows.
+F 固定 $K$ 增加 $B$ 会降低 $k$。先对内层的比值求导，才算得对工资。 || Raising $B$ with $K$ fixed lowers $k$. Differentiate the inner ratio before computing the wage.
+M \frac{\partial k}{\partial B}=-\frac{k}{B},\qquad\frac{\partial k}{\partial K}=\frac1B.
+S 工资、资本回报和投资各是多少？ || What are the wage, capital return and investment?
+P 对 $Bf(k)$ 使用乘积法则。由于一单位劳动提供 $A$ 单位有效劳动，$w=AF_B$。 || Apply the product rule to $Bf(k)$. Each labor unit supplies $A$ effective units, so $w=AF_B$.
+M \begin{aligned}F_B&=f(k)-kf'(k),\qquad F_K=f'(k),\\wL&=Bf(k)-Bkf'(k)\\&=Y-KF_K.\end{aligned}
+P 将工资收入从产出扣掉，得到总投资 $Y-C=KF_K$。再扣折旧，净投资是 $\dot K=K(F_K-\delta)=Kr$。所以 $wL+rK=Y-\delta K$。 || Subtract wages from output to obtain gross investment $Y-C=KF_K$. After depreciation, net investment is $\dot K=K(F_K-\delta)=Kr$. Hence $wL+rK=Y-\delta K$.
+S 为什么经济恰好收敛到黄金律？ || Why does the economy converge to the golden rule?
+G 1.12
+P 由 $\dot K/K=r$ 减去有效劳动增速，得到资本强度的增长率。 || Subtract effective labor growth from $\dot K/K=r$ to find the growth of capital intensity.
+M \dot k/k=f'(k)-D.
+P $f'$ 严格递减，故 $f'(k^*)=D$ 有唯一正根。左边 $\dot k>0$，右边 $\dot k<0$。任何正初值都趋向该根。可持续消费 $f(k)-Dk$ 的导数也是 $f'(k)-D$，且二阶导为负，故这就是黄金律。 || Strictly decreasing $f'$ gives a unique positive root of $f'(k^*)=D$. Capital rises below it and falls above it. Every positive initial stock converges there. Sustainable consumption $f(k)-Dk$ has the same derivative $f'(k)-D$ and negative curvature, so this root is the golden rule.
+S 初期 $r>g_Y$ 会使资本产出比无限增长吗？ || Does initial $r>g_Y$ make the capital-output ratio grow without bound?
+P 令 $z=K/Y=k/f(k)$、$\alpha_K=kf'/f$。取对数的时间导数得 || Let $z=K/Y=k/f(k)$ and $\alpha_K=kf'/f$. Log differentiation in time gives
+M g_z=g_K-g_Y=r-g_Y=(1-\alpha_K)g_k.
+P 初始 $k<k^*$，正工资意味着 $\alpha_K<1$。于是 $z$ 上升，极限却是有限的 $k^*/f(k^*)$。随着 $k$ 靠近根，$r$ 和 $g_Y$ 都趋近 $n+g$。 || Initially $k<k^*$, and positive wages imply $\alpha_K<1$. Thus $z$ rises to the finite value $k^*/f(k^*)$. As $k$ approaches the root, both $r$ and $g_Y$ approach $n+g$.
+S 替代弹性怎样约束边际产品的下降？ || How does substitution govern the fall in marginal product?
+P 固定 $B$，让 $K$ 小幅增加。因 $dF_B/dk=-kf''$，将相对价格的对数拆成两项可得 || Hold $B$ fixed and raise $K$ marginally. Since $dF_B/dk=-kf''$, splitting the log relative price yields
+M \begin{aligned}\frac1\sigma&=\frac{d\ln(F_B/F_K)}{d\ln k}\\&=-\frac{k^2f''}{f-kf'}-\frac{kf''}{f'}\\&=-\frac{kf''}{f'(1-\alpha_K)}.\end{aligned}
+P 由 $d\ln F_K/d\ln k=kf''/f'$ 和 $d\ln z/d\ln k=1-\alpha_K$，两式相除，得 $d\ln F_K/d\ln z=-1/\sigma$。 || Divide $d\ln F_K/d\ln k=kf''/f'$ by $d\ln z/d\ln k=1-\alpha_K$ to get $d\ln F_K/d\ln z=-1/\sigma$.
+? 将最后一个弹性还原成 $dF_K/dz$，结果是什么？ || What is $dF_K/dz$ in levels?
+- $-\sigma F_K/z$
++ $-F_K/(\sigma z)$
+- $-1/\sigma$
+! 对数导数等于普通导数乘 $z/F_K$。移项要乘 $F_K/z$，$\sigma$ 仍在分母。 || The log derivative equals the ordinary derivative times $z/F_K$. Multiply by $F_K/z$ and keep $\sigma$ in the denominator.
+S 增加资本在什么条件下会提高资本净份额？ || When does adding capital raise the net capital share?
+G 1.11
+P 分子分母同除以 $Y$，得 $\eta_K=(F_K-\delta)z/(1-\delta z)$。设分子为 $N$，分母为 $H$。上一步给出 $N'=F_K-\delta-F_K/\sigma$，且 $H'=-\delta$。 || Divide both amounts by $Y$ to obtain $\eta_K=(F_K-\delta)z/(1-\delta z)$. Call the numerator $N$ and denominator $H$. The previous step gives $N'=F_K-\delta-F_K/\sigma$, with $H'=-\delta$.
+M \begin{aligned}H^2\frac{d\eta_K}{dz}&=N'H+\delta N\\&=F_K-\delta-\frac{F_K}{\sigma}H.\end{aligned}
+P 因为 $z$ 随 $K$ 上升且 $H^2>0$，右边的符号就是答案。净回报为正时，份额上升要求 $\sigma>F_KH/(F_K-\delta)$。代入 $F_K=0.05+0.03$ 和 $H=1-0.03\times3$。 || Since $z$ rises with $K$ and $H^2>0$, the right side gives the sign. With a positive net return, the share rises if $\sigma>F_KH/(F_K-\delta)$. Use $F_K=0.05+0.03$ and $H=1-0.03\times3$.
+M \sigma>\frac{0.08\times0.91}{0.05}=1.456.
+E 用 Cobb–Douglas 的 $\sigma=1$ 验算。在这组数值下，资本产出比增加时，资本总份额不变而净份额下降。 || Check Cobb–Douglas with $\sigma=1$. At these values, a rising capital-output ratio leaves the gross capital share fixed and lowers the net share.
+
+## embodied-technology
+T 资本增强型与体现型技术进步 || Capital-augmenting and embodied technology
+I 两个经济的 $A,L$ 分别按常数 $\mu>0,n\ge0$ 增长。初始资本为正，$0<\alpha,s<1$，折旧率 $\delta\ge0$。第一种技术作用于现有资本，$Y=(AK)^\alpha L^{1-\alpha}$，$\dot K=sY-\delta K$。 || In both economies $A,L$ grow at constant rates $\mu>0,n\ge0$. Capital starts positive, $0<\alpha,s<1$ and depreciation is $\delta\ge0$. In the first economy technology augments installed capital, with $Y=(AK)^\alpha L^{1-\alpha}$ and $\dot K=sY-\delta K$.
+I 第二种技术只作用于新增投资，$Y=J^\alpha L^{1-\alpha}$，$\dot J=sAY-\delta J$。比较两者的平衡增长、储蓄弹性与收敛速度。 || In the second economy technology enters only new investment, with $Y=J^\alpha L^{1-\alpha}$ and $\dot J=sAY-\delta J$. Compare balanced growth, saving elasticities and convergence rates.
+Q 1.14
+R 第一种经济中 $A$ 出现在生产函数内。第二种经济中 $A$ 乘在新投资 $sY$ 上。 || In the first economy $A$ enters production. In the second it multiplies new investment $sY$.
+R 想把两种情况放在同一张图里，就要找到共同的资本计量单位和趋势。 || To compare the economies in a single diagram, put capital in comparable units and identify a common trend.
+F 将体现型资本按当前技术重新计量。对商求导时，分母本身也在增长。 || Measure embodied capital in units of current technology. The denominator itself grows, so use the quotient rule.
+M \bar J=J/A,\quad\dot{\bar J}=\dot J/A-\mu\bar J.
+S 新技术进入投资时，多出的成本来自哪里？ || Where does the extra cost of embodied progress come from?
+P 代入 $\dot J$，再利用 $J=A\bar J$ 改写产出。 || Substitute $\dot J$ and use $J=A\bar J$ to rewrite output.
+M \begin{aligned}\dot{\bar J}&=sY-\delta J/A-\mu\bar J\\&=sY-(\delta+\mu)\bar J,\\Y&=(A\bar J)^\alpha L^{1-\alpha}.\end{aligned}
+P 旧资本按新技术计价时每年还会相对贬值。记 $X=K$ 或 $\bar J$，相应的折旧项系数 $d$ 分别为 $\delta$ 或 $\delta+\mu$。 || Installed capital loses value relative to newer technology. Write $X=K$ or $\bar J$ and use the corresponding effective depreciation coefficient $d=\delta$ or $\delta+\mu$.
+S 分母中 $A$ 的幂次怎样求？ || Which power of technology removes the trend?
+P 试写 $x=X/(A^\phi L)$、$\widetilde y=Y/(A^\phi L)$。用 $X=xA^\phi L$ 代入共同的生产函数。 || Try $x=X/(A^\phi L)$ and $\widetilde y=Y/(A^\phi L)$. Substitute $X=xA^\phi L$ into the common production function.
+M \widetilde y=A^{\alpha(1+\phi)-\phi}x^\alpha.
+? 要让标准化产出只取决于 $x$，应取哪个 $\phi$？ || Which $\phi$ makes normalized output depend only on $x$?
+- $\alpha$
++ $\alpha/(1-\alpha)$
+- $1/(1-\alpha)$
+! 令指数 $\alpha+\alpha\phi-\phi=0$，得到 $(1-\alpha)\phi=\alpha$。最后一个选项是 $1+\phi$，适用于还原原始的 $J$。 || Zeroing the exponent gives $\alpha+\alpha\phi-\phi=0$, hence $(1-\alpha)\phi=\alpha$. The last choice is $1+\phi$, used when recovering the original $J$.
+S 两种经济能否收敛，各总量按多快速率增长？ || Do both economies converge and how fast do the aggregates grow?
+G 1.14
+P 由于分母按 $n+\phi\mu$ 增长，令 $D_d=n+\phi\mu+d$，得到同一个形式的积累方程。 || The denominator grows at $n+\phi\mu$. Set $D_d=n+\phi\mu+d$ to obtain a common accumulation equation.
+M \dot x=sx^\alpha-D_dx,\qquad x^*=(s/D_d)^{1/(1-\alpha)}.
+P 对正的 $x$，$\dot x/x=sx^{\alpha-1}-D_d$ 从正无穷降至 $-D_d$，唯一正根两侧的箭头都指向它。在根处 $x,\widetilde y$ 固定，故两种经济都有 $g_Y=g_X=n+\phi\mu$。 || For positive $x$, $\dot x/x=sx^{\alpha-1}-D_d$ decreases from infinity to $-D_d$. Both sides point to its unique positive root. There $x,\widetilde y$ are fixed, so both economies have $g_Y=g_X=n+\phi\mu$.
+P 第一种经济中 $X=K$。第二种经济中 $J=A\bar J$，还要把技术增长加回来。 || In the first economy $X=K$. In the second, restore technology growth because $J=A\bar J$.
+M g_K=n+\phi\mu,\qquad g_J=n+(1+\phi)\mu.
+S 储蓄弹性和局部收敛速度是否相同？ || Are the saving elasticities and local convergence rates equal?
+P 代入正根，$\widetilde y^*=(s/D_d)^{\alpha/(1-\alpha)}$。保持 $A,L$ 路径不变，对 $\ln s$ 求导得两者的产出弹性均为 $\alpha/(1-\alpha)$。 || At the positive root, $\widetilde y^*=(s/D_d)^{\alpha/(1-\alpha)}$. Holding the paths of $A,L$ fixed, differentiation in $\ln s$ gives the same output elasticity $\alpha/(1-\alpha)$ in both models.
+P 运动方程在正根处的斜率为 $\alpha s(x^*)^{\alpha-1}-D_d=-(1-\alpha)D_d$。取相反数就是收敛速度。 || At the root the slope is $\alpha s(x^*)^{\alpha-1}-D_d=-(1-\alpha)D_d$. Negate it to obtain the convergence rate.
+M \lambda_{\bar J}-\lambda_K=(1-\alpha)\mu>0.
+E 两个经济的人均产出都以 $\phi\mu$ 增长，体现型模型收敛更快。若把 $J$ 和 $\bar J$ 的增速写成相同，检查是否漏了 $J=A\bar J$ 里的 $A$。 || Both economies have per capita output growth $\phi\mu$. The embodied model converges faster. If $J$ and $\bar J$ grow at the same rate in your answer, check the factor $A$ in $J=A\bar J$.
+
+## growth-resources
+T 增长核算、资源与土地 || Growth accounting, resources and land
+I 设 $Y=K^\alpha R^\beta T^\gamma(AL)^{1-\alpha-\beta-\gamma}$，$R$ 为资源流量，$T$ 为土地投入。各投入为正，$0<\alpha<1$、$\beta,\gamma\ge0$、$\alpha+\beta+\gamma<1$。 || Let $Y=K^\alpha R^\beta T^\gamma(AL)^{1-\alpha-\beta-\gamma}$ with resource flow $R$ and land input $T$. Inputs are positive, $0<\alpha<1$, $\beta,\gamma\ge0$ and $\alpha+\beta+\gamma<1$.
+I 资本满足 $\dot K=sY-\delta K$，$s>0$、$\delta\ge0$ 为常数，$g_A=g>0$、$g_L=n\ge0$。假定下述正平衡增长路径存在。比较人均资源和土地恒定的经济与 $g_R=-b<0$、$g_T=0$ 的经济，并回看 $\beta=\gamma=0$ 的标准模型。 || Capital follows $\dot K=sY-\delta K$ with constant $s>0$, $\delta\ge0$, and $g_A=g>0$, $g_L=n\ge0$. Assume positive balanced growth paths exist. Compare constant resources and land per person with $g_R=-b<0$, $g_T=0$, then revisit the standard case $\beta=\gamma=0$.
+Q 1.17
+Q 1.15
+R 题目要求人均增长。每个变量除以 $L$ 后，其增长率都要减 $n$。 || The target is per capita growth. Dividing any variable by $L$ subtracts $n$ from its growth rate.
+R 资本可以积累。它在产出核算中有独立的一项，却会随其他投入的变化而调整。 || Capital accumulates. It has a separate accounting contribution and responds to changes in the other inputs.
+F 记 $\omega=1-\alpha-\beta-\gamma$。对总量生产函数取对数，乘积化为求和，每个幂次给出一个权重。 || Write $\omega=1-\alpha-\beta-\gamma$. Taking logs turns the product into a sum with the exponents as weights.
+M g_Y=\alpha g_K+\beta g_R+\gamma g_T+\omega(n+g).
+S 如何把增长核算式改成人均口径？ || How do we rewrite growth accounting per person?
+P 两边同减 $n$。因为 $\alpha+\beta+\gamma+\omega=1$，可把右侧的 $n$ 按各项权重分摊。 || Subtract $n$ from both sides. Since $\alpha+\beta+\gamma+\omega=1$, distribute the subtraction according to those weights.
+M \begin{aligned}g_{Y/L}&=\alpha(g_K-n)+\beta(g_R-n)\\&\quad+\gamma(g_T-n)+\omega g.\end{aligned}
+S 如何消去未知的资本增速？ || How can we eliminate the unknown capital growth rate?
+P 平衡增长路径要求 $g_K$ 恒定。用积累方程除以资本，就知道什么比例必须固定。 || Balanced growth requires constant $g_K$. Divide capital accumulation by capital to find the ratio that must stay fixed.
+M g_K=sY/K-\delta.
+? $s>0$ 和 $\delta$ 都是常数，哪条增长率限制一定成立？ || Given constants $s>0$ and $\delta$, which growth restriction must hold?
+- $g_K=0$
+- $g_K=n$
++ $g_K=g_Y$
+! 由 $Y/K=(g_K+\delta)/s$ 恒定，得 $g_Y-g_K=0$。资本水平可以变化，人均资本也可以增长。 || A constant $Y/K=(g_K+\delta)/s$ implies $g_Y-g_K=0$. Both aggregate capital and capital per person can grow.
+P 令 $h=g_{Y/L}=g_K-n$。将 $\alpha h$ 移到左边得到 || Write $h=g_{Y/L}=g_K-n$. Moving $\alpha h$ to the left gives
+M (1-\alpha)h=\beta(g_R-n)+\gamma(g_T-n)+\omega g.
+S 保持人均资源和土地不变能多增长多少？ || How much growth is gained by holding resources and land per person fixed?
+G 1.17
+P 人均投入不变要求 $g_R=g_T=n$，右侧只剩 $\omega g$。另一种经济中，人均资源以 $-(b+n)$ 变化，人均土地以 $-n$ 变化。 || Constant per capita inputs require $g_R=g_T=n$, leaving only $\omega g$ on the right. In the other economy, resources per person grow at $-(b+n)$ and land per person at $-n$.
+M \begin{aligned}\widetilde h&=\frac{\omega g}{1-\alpha},\\h&=\frac{\omega g-\beta(b+n)-\gamma n}{1-\alpha},\\\widetilde h-h&=\frac{\beta b+(\beta+\gamma)n}{1-\alpha}.\end{aligned}
+S 在标准模型中，资本深化贡献了多少增长？ || In the standard model, how much growth comes from capital deepening?
+P 取 $\beta=\gamma=0$，则 $\omega=1-\alpha$。平衡增长限制变为 $(1-\alpha)h=(1-\alpha)g$，所以 $h=g$。代回人均核算式。 || With $\beta=\gamma=0$, we have $\omega=1-\alpha$. The restriction becomes $(1-\alpha)h=(1-\alpha)g$, giving $h=g$. Substitute into the per capita accounting equation.
+M g_{Y/L}=\alpha g+(1-\alpha)g.
+P 第一项来自资本深化，占 $\alpha$，第二项来自技术的直接作用，占 $1-\alpha$。资本随劳动效率增长，因此长期增速仍由 $g$ 决定。 || Capital deepening contributes the fraction $\alpha$ and the direct effect of technology contributes $1-\alpha$. Capital per worker keeps pace with efficiency, so $g$ still determines long-run growth.
+E 若把 $g_R=g_T=0$ 当成人均投入不变，人口增长时就会多扣一次稀释。验算时令 $\beta=\gamma=0$，两种经济的增长差必须消失。 || If population grows, setting $g_R=g_T=0$ wrongly introduces dilution into the constant per capita benchmark. Set $\beta=\gamma=0$ to verify that the growth gap vanishes.
+
+## convergence-regression
+T 收敛回归与收入测量误差 || Convergence regressions with income measurement error
+I 令 $x_i^*,v_i$ 分别为真实初期和期末对数人均收入，满足 $v_i-x_i^*=a+bx_i^*+\varepsilon_i$。观测初值 $x_i=x_i^*+u_i$、末值 $v_i^{\rm obs}=v_i+e_i$。 || Let $x_i^*,v_i$ be initial and terminal true log incomes per capita, with $v_i-x_i^*=a+bx_i^*+\varepsilon_i$. We observe $x_i=x_i^*+u_i$ and $v_i^{\rm obs}=v_i+e_i$.
+I $x_i^*,u_i,e_i,\varepsilon_i$ 两两不相关，方差有限，$\operatorname{Var}(x_i^*)>0$。用观测收入的对数差对常数与观测初值做总体回归。比较只有初值误差、只有末值误差和两者同时存在三种情况。 || The variables $x_i^*,u_i,e_i,\varepsilon_i$ are pairwise uncorrelated with finite variances and $\operatorname{Var}(x_i^*)>0$. Regress observed log income growth on an intercept and observed initial income in the population. Compare initial, terminal and simultaneous errors.
+Q 1.16
+R 观测初值既是解释变量，又在因变量中被减掉。请在纸上把这两个位置同时圈出。 || Observed initial income is the regressor and is also subtracted in the dependent variable. Mark both occurrences.
+R 有常数项，求总体斜率可以直接用协方差除以方差。题目只假设不相关，结论限于总体斜率。 || An intercept lets us compute the population slope as covariance over variance. Pairwise orthogonality suffices for this population result.
+F 先按实际观测量写出回归左边，暂时保留真实初值。 || Write the measured dependent variable first, retaining true initial income for now.
+M \begin{aligned}v_i^{\rm obs}-x_i&=(v_i-x_i^*)+e_i-u_i\\&=a+bx_i^*+\varepsilon_i+e_i-u_i.\end{aligned}
+S 把右边换成观测初值后，误差项是什么？ || What is the regression disturbance in terms of measured initial income?
+P 由 $x_i^*=x_i-u_i$，把右边的 $bx_i^*$ 拆开。 || Use $x_i^*=x_i-u_i$ to expand $bx_i^*$.
+? 合并两处初值误差后，$u_i$ 的系数是多少？ || After combining both occurrences, what is the coefficient on $u_i$?
++ $-(1+b)$
+- $-b$
+- $1-b$
+! 右侧替换带来 $-bu_i$，左侧观测增长已含 $-u_i$。漏掉后者会得到 $-b$，错把它加回会得到 $1-b$。 || The right-hand substitution contributes $-bu_i$ and observed growth already contains $-u_i$. Omitting the latter gives $-b$, and reversing its sign gives $1-b$.
+M \begin{aligned}v_i^{\rm obs}-x_i&=a+bx_i+\xi_i,\\\xi_i&=\varepsilon_i+e_i-(1+b)u_i.\end{aligned}
+S 初期误差怎样改变总体斜率？ || How does initial error alter the population slope?
+G 1.16
+P 把 $x_i=x_i^*+u_i$ 代入协方差，展开后交叉项全部为零，只有 $u_i$ 与自身的协方差留下。记 $V_x=\operatorname{Var}(x_i^*)$、$V_u=\operatorname{Var}(u_i)$。 || Insert $x_i=x_i^*+u_i$ into the covariance. All cross terms vanish, leaving only the covariance of $u_i$ with itself. Set $V_x=\operatorname{Var}(x_i^*)$ and $V_u=\operatorname{Var}(u_i)$.
+M \begin{aligned}\operatorname{Cov}(x_i,\xi_i)&=-(1+b)V_u,\\\operatorname{Var}(x_i)&=V_x+V_u,\\b_{\rm OLS}&=b+\frac{\operatorname{Cov}(x_i,\xi_i)}{\operatorname{Var}(x_i)}\\&=b-(1+b)\frac{V_u}{V_x+V_u}.\end{aligned}
+S 为什么 $b=-1$ 时初期误差恰好抵消？ || Why does the initial error cancel when $b=-1$?
+P 取 $e_i=0$。此时 $-(1+b)u_i=0$，故总体斜率仍为 $-1$。也可直接看真实期末收入 $v_i=a+(1+b)x_i^*+\varepsilon_i$，它在 $b=-1$ 时与观测初值不相关，减去 $x_i$ 后恰好产生斜率 $-1$。 || Set $e_i=0$. The term $-(1+b)u_i$ vanishes, leaving the slope at $-1$. Equivalently, $v_i=a+(1+b)x_i^*+\varepsilon_i$ is uncorrelated with observed initial income when $b=-1$. Subtracting $x_i$ then gives slope $-1$.
+S 只有期末误差，或两期都有误差，结论怎样变？ || What changes with terminal error alone or errors at both dates?
+P 若 $u_i=0$，则 $V_u=0$，总体斜率等于 $b$。两期都有误差时，$e_i$ 与 $x_i^*,u_i$ 均不相关，对斜率没有额外贡献，仍用上式。 || With $u_i=0$, we have $V_u=0$ and the population slope is $b$. With both errors, $e_i$ is uncorrelated with $x_i^*,u_i$ and adds no slope bias, so the same formula applies.
+E 将回归式改写为 $b_{\rm OLS}+1=(1+b)V_x/(V_x+V_u)$。增大初值噪声会把斜率拉向 $-1$。若两期误差相关，须重新计算 $\operatorname{Cov}(x_i,e_i)$。 || Rewrite the result as $b_{\rm OLS}+1=(1+b)V_x/(V_x+V_u)$. More initial noise pulls the slope toward $-1$. If the two errors are correlated, recompute $\operatorname{Cov}(x_i,e_i)$.

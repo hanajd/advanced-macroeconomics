@@ -1,0 +1,120 @@
+## rbc
+N RBC || RBC
+L 偏好 || Preferences <> $u(C_t)=C_t-\theta C_t^2$ <> 求边际效用 || Find marginal utility
+L 生产函数 || Production <> $Y_t=AK_t+e_t$ <> 确定资本回报 || Find the return on capital
+L 资源约束 || Resource constraint <> $K_{t+1}=K_t+Y_t-C_t$ <> 确定资本如何变化 || Track capital accumulation
+L 随机过程 || Shock process <> $e_t=\phi e_{t-1}+\varepsilon_t$ <> 计算未来的条件期望 || Forecast next period’s shock
+A 状态变量（State variables） || State variables <> $K_t,e_t$
+A 控制变量（Control variable） || Control variable <> $C_t$
+W 站在第 $t$ 期做决定的那一刻。资本是上期留下的，今天的技术冲击也已经实现。你知道手上有多少资源，要决定的是吃掉多少、留给明天多少。 || Stand at the instant of choice in period $t$. Capital was inherited and today’s shock has already been observed. You know your resources and must decide how much to consume and how much to carry forward.
+W 那为什么不把 $K_{t+1}$ 也列成第二个控制？假设手上有 100，今天消费 70，剩下的只能是 30。可以改用 $K_{t+1}$ 作控制，此时消费就是剩余，两者只有一个能独立选。 || Why not include $K_{t+1}$ as a second control? With 100 available, consuming 70 leaves exactly 30. You can choose next capital instead and let consumption be the residual. There is just one independent choice.
+H 看到“联系今天消费与明天预期消费的一阶条件”，先别碰 $\alpha,\beta,\gamma$。这一问要比较的是两种用途的边际价值。今天把一小笔资源从消费挪到资本，要放弃什么，明天又得到什么？ || When asked for a first-order condition linking consumption across dates, leave $\alpha,\beta,\gamma$ aside. Compare the marginal values of two uses of the same resources. What do you give up by investing a little today, and what do you get tomorrow?
+P 为什么只比较两期就够了？设想我多存一点，明天把这笔储蓄连本带息全部消费掉。这样后天起的资本和消费都能保持原样，终身效用的变化只剩今天与明天两项。 || Why can we isolate two periods? Save a little more now and consume both principal and proceeds tomorrow. Capital and consumption from the day after tomorrow can then stay fixed. Only two terms in lifetime utility change.
+M u'(C_t)=\frac{dC_t}{dC_t}-\theta\frac{dC_t^2}{dC_t}=1-2\theta C_t.
+H 这一问只要把下期资本写成今天两个状态的函数。草稿上圈出右边唯一还没换掉的选择变量 $C_t$。题目给了它的猜测式，拿来替换就行。 || The question wants tomorrow’s capital as a function of today’s two states. Circle the only choice left on the right, $C_t$. The proposed rule tells you exactly what to substitute.
+H Euler 方程里是 $E_tC_{t+1}$，手里却是 $C_t$ 的公式。缺的就是一座桥。将规则整体前移一期，再逐项问“今天是否已经知道它？” || Euler contains $E_tC_{t+1}$, but your rule gives $C_t$. Advance the entire rule one period. Ask of each term whether you know it today.
+M C_{t+1}=\alpha+\beta K_{t+1}+\gamma e_{t+1}.
+P 条件期望中的下标 $t$ 表示用今天的信息。所有系数都是常数，先把它们提出去，剩下两项分开算。 || The subscript $t$ tells you whose information to use. Pull out the constant coefficients, then evaluate the two forecasts separately.
+M \begin{aligned}E_tC_{t+1}&=\alpha+\beta E_tK_{t+1}+\gamma E_te_{t+1},\\E_te_{t+1}&=E_t(\phi e_t+\varepsilon_{t+1})\\&=\phi e_t+0.\end{aligned}
+H “对所有 $K_t,e_t$ 成立”提醒你这是一条恒等式。在纸上分三行写常数、资本和冲击的系数。先找哪一行只出现一个未知量，再回代其他两行。 || “For all $K_t,e_t$” signals an identity. Write one row each for the constant, capital and the shock. Start with the row containing only one unknown, then substitute back.
+P 为什么能逐项相等？暂时固定 $e_t$，让 $K_t$ 多一单位。等式左右必须增加同样多，故资本系数相等。反过来固定 $K_t$ 改变 $e_t$，就得到冲击系数相等。扣去这两项，只剩常数。 || Why match terms? Hold $e_t$ fixed and raise $K_t$ by one. Both sides must rise by the same amount. Repeat with capital fixed and the shock changing. Subtract the matched terms to isolate the constants.
+M \beta=\beta(1+A-\beta)\;\Longrightarrow\;0=\beta A-\beta^2.
+H 先遮住无穷求和号。把今天的效用单独拿出来，剩下的部分从明天开始。到明天时，哪些信息足以让家庭重新做同一个决定？这就决定了 $V$ 括号里写什么。 || Cover the infinite sum. Separate today’s utility. What information will let the household solve the same problem tomorrow? Those variables belong inside $V$.
+P 记 $R=1+\rho$。把未来每一项共同的 $1/R$ 提出后，括号里恰好又是一道从零开始计时的终身选择题。明天的冲击现在还不知道，所以续值外面有条件期望。 || Let $R=1+\rho$. Factor a common $1/R$ out of future terms. The remaining problem restarts the clock tomorrow. Tomorrow’s shock is unknown, so take a conditional expectation over continuation values.
+M u(C_t)+\frac1R E_t\!\left[\sum_{j=0}^{\infty}R^{-j}u(C_{t+1+j})\right].
+H 一阶条件里多了一个看不见的量 $V_K(K',e')$。问题变为，今天期初多带来一单位资本，对最优价值有多大影响？先求今天的价值导数，最后再把日期往后移。 || The first-order condition introduces $V_K(K',e')$. Ask what one extra unit of beginning-of-period capital adds to optimized utility today. Find today’s derivative first, then advance the date.
+P 设最优消费写成 $C^*(K,e)$。如果坚持把它也求导，链式法则会多出一个括号。括号里的两项恰好是选消费时相等的边际收益和边际成本。 || Write optimal consumption as $C^*(K,e)$. Differentiating it explicitly adds a bracket. Its terms are precisely the marginal benefit and cost equated by optimal consumption.
+M \begin{aligned}V_K={}&R^{-1}E_t[V_K'R]\\&+\underbrace{[u'(C^*)-R^{-1}E_tV_K']}_{=\,0}\frac{\partial C^*}{\partial K}.\end{aligned}
+H 两个状态都能提供资源。资本已经是存量，$e_t$ 却是一串收入的开头。先把这串收入折成等价的期初资本，看看能否只跟踪一个数。 || Both states provide resources. Capital is a stock and $e_t$ starts a stream of income. Convert that stream into beginning capital and see if a single number suffices.
+P 一单位期初资本到消费时可以变成 $R$ 单位资源。因此今天收到的 $e$ 只值 $e/R$ 单位期初资本。明天预计收到 $\phi e$，要再多折一期。 || A unit of beginning capital supplies $R$ units by the time consumption occurs. Income $e$ today is therefore worth $e/R$ in beginning capital. Expected income $\phi e$ tomorrow faces one more discount.
+M \frac eR+\frac{\phi e}{R^2}+\frac{\phi^2e}{R^3}+\cdots.
+H 为什么猜二次函数？当期效用是二次式，财富运动式是一次式。把一次式代入二次式，取期望后最高仍是二次。先对猜测求导，利用一阶条件求政策，再回到原方程核对常数。 || Why try a quadratic? Utility is quadratic and wealth moves linearly. Composing and taking expectations leaves degree at most two. Differentiate the guess to find the policy, then return to Bellman to verify the constant.
+P 先把两种价值函数的写法对上。因为 $W=K+e/(R-\phi)$，在保持 $e$ 不变时 $\partial W/\partial K=1$，所以原来的 $V_K$ 就是现在的 $v'(W)$。 || Connect the two notations first. With $W=K+e/(R-\phi)$, its derivative in $K$ at fixed $e$ is one. Hence the old $V_K$ equals the new $v'(W)$.
+H 题目说“一次创新”，被改动的是 $\varepsilon_t$。先分清它与 $e_t$，再按当期、下一期、任意第 $j$ 期排三列。第一笔要填的是冲击发生前已经决定的变量。 || A one-time innovation changes $\varepsilon_t$. Distinguish it from $e_t$ and draw columns for impact, next period and horizon $j$. Start with the variable fixed before the shock.
+H 把题干中出现冲击的那一行圈起来。偏好冲击改变今天消费的价值，但没有直接给家庭增加一分钱。重算边际效用，重新检查预算中哪些项还在。 || Circle the line containing the new shock. Tastes change the value of consumption without adding resources. Recalculate marginal utility and check which budget terms survive.
+
+## rbc-exact
+N 完全折旧 RBC || full-depreciation RBC
+L 偏好 || Preferences <> $\ln C_t+b\ln(1-\ell_t)$ <> 消费与闲暇各求一次偏导。 || Differentiate in consumption and leisure.
+L 生产函数 || Production <> $Y_t=K_t^\alpha(A_t\ell_t)^{1-\alpha}$ <> 分别找资本和劳动的边际产出。 || Find both marginal products.
+L 资源约束 || Resource constraint <> $K_{t+1}=Y_t-C_t$ <> 检查储蓄是否等于下期资本。 || Check what saving carries over.
+L 技术过程 || Technology <> $\ln A_{t+1}=\rho_A\ln A_t+\varepsilon_{t+1}$ <> 预测的是对数技术。 || Forecast log productivity.
+A 状态变量（State variables） || State variables <> $K_t,A_t$
+A 控制变量（Control variables） || Control variables <> $C_t,\ell_t$
+W 旧资本虽然会全部折旧，但在本期生产时仍能使用。先接收资本和技术信息，再决定工作多久。工作时间决定产出，消费多少又决定能留下多少资本。 || Old capital is still available for current production before it wears out. Observe capital and technology and choose hours. Hours determine output, then consumption determines what is carried forward.
+W 储蓄率 $s_t$ 也可以代替消费作为控制。工时给定后，$Y_t$ 已知，选 $s_t$ 就等于选 $C_t=(1-s_t)Y_t$。 || Saving can replace consumption as a control. Given hours, output is known. Choosing $s_t$ sets $C_t=(1-s_t)Y_t$.
+H 看到“完全折旧”，先把毛回报的一般式写成 $1-\delta+F_K$，再令 $\delta=1$。如果下期还把本金加回去，会多算什么？ || For full depreciation start from gross return $1-\delta+F_K$ and set $\delta=1$. What would counting the principal again add incorrectly?
+H 两个地方都有明天的产出。生产的边际回报含 $Y_{t+1}$，消费边际效用含 $1/C_{t+1}$。若明天消费与产出成比例，随机项能否在取期望之前消掉？ || Tomorrow’s return contains output and marginal utility contains inverse consumption. Could proportional consumption cancel the uncertainty before expectations?
+H 储蓄率已知只解决了如何分蛋糕。工时决定蛋糕有多大。让工时多一点而保持储蓄额不变，新增的一点产出值多少效用？ || The saving share divides output but hours determine its size. Hold the amount saved fixed and value the extra output from a little more work.
+H 把今天的效用原样保留，在续值函数里列出明天依然需要知道的量。谁能被今天的决策改变，谁只能按外生规律转移？ || Retain today’s utility and list what will matter tomorrow. Which state can choices change and which evolves exogenously?
+H 生产是幂函数，效用取对数。把乘积拆成对数的和，再判断明天技术的哪一个矩会进入续值。 || Log utility turns a product of powers into a sum of logs. Which moment of future technology does the continuation value require?
+H 求消费偏导时固定工时，求工时偏导时固定消费。分别在 $Y_t-C_t$ 下面写出两个内层导数，能避免搞反正负号。 || Hold hours fixed for consumption and consumption fixed for hours. Write both inner derivatives of $Y_t-C_t$ to see the signs.
+M \frac{\partial K'}{\partial C}=-1,\qquad\frac{\partial K'}{\partial\ell}=(1-\alpha)\frac{Y}{\ell}.
+H 现在储蓄率里还有未知的 $\beta_K$。把最优选择代回递推式后，左右必须是同一个价值函数。先找哪些项含 $\ln K$，再看哪些项含 $\ln A$。 || Saving still depends on $\beta_K$. Substitute the optimal choices back. Both sides must coincide as functions. Collect log capital and then log technology.
+H 每次只改一个假设。人口增长先改变人均消费的分母，闲暇曲率先进入劳动偏导。沿着这两条线追踪变化，找出前面约掉产出的那一步是否还成立。 || Change one assumption at a time. Population alters per-person quantities and leisure curvature alters the labor derivative. Trace each change and recheck the cancellation of output.
+
+## rbc-general
+N 一般 RBC || general RBC
+L 偏好 || Preferences <> $\ln c_t+b\ln(1-\ell_t)$ <> 劳动按人均计，预算按总量计。 || Use per-person utility with an aggregate budget.
+L 生产函数 || Production <> $K_t^\alpha(A_tL_t)^{1-\alpha}$ <> 求工资与资本净回报。 || Find wages and net returns.
+L 总资源 || Available resources <> $(1-\delta)K_t+Y_t-G_t$ <> 分给消费和下期资本。 || Allocate between consumption and next capital.
+L 两个冲击 || Two shocks <> $\widetilde A_t,\widetilde G_t$ <> 预测时各自乘持续系数。 || Use their respective persistences.
+L 确定趋势 || Deterministic trend <> $\Gamma=e^{n+g}$ <> 连接相邻两期的基准资本。 || Link baseline capital across dates.
+A 状态变量（State variables） || State variables <> $K_t,A_t,G_t$
+A 控制变量（Control variables） || Control variables <> $C_t,L_t$
+A 由均衡决定 || Equilibrium outcomes <> $Y_t,w_t,r_t,K_{t+1}$
+W 当期技术和政府购买已经观察到，资本在上期形成。家庭能调的是消费和工时。政府购买有自己的外生过程，家庭不能靠改变消费来改写它。 || Technology and purchases have been observed and capital was formed last period. The household adjusts consumption and hours. It cannot alter the exogenous path of purchases by changing consumption.
+W 人口沿已知路径增长，给定日期就知道 $N_t$。用带日期下标的价值函数即可，无须额外猜一行人口政策。 || The date determines population on its known path. A time-indexed value function suffices without a population policy.
+H 有两个独立选择，就要做两次不同的比较。先在今天内部比较消费和闲暇，再让今天少消费一点、明天多消费一点。每次都写出什么保持不变。 || With two choices, compare consumption and leisure within today, then consumption across dates. State what stays fixed in each experiment.
+P 若今天总劳动增加 $dL$，人均工时多 $dL/N_t$，总产出多 $w_t dL$。固定下期资本后，人均消费增加 $w_t dL/N_t$。 || Raising aggregate labor by $dL$ adds $dL/N_t$ to hours per person and $w_t dL$ to output. With next capital fixed, consumption per person rises by $w_t dL/N_t$.
+M N_t\!\left[\frac{w_t}{c_t}\frac{dL}{N_t}-\frac{b}{1-\ell_t}\frac{dL}{N_t}\right]=0.
+H 先选总量或人均量中的一种写预算。这里状态用总资本，控制用总消费和劳动，故效用要按人数加权。把本期不能选择的 $G_t$ 放在哪里？ || Choose aggregate or per-person units for the budget. With aggregate capital, consumption and labor, weight utility by population. Where does exogenous $G_t$ enter?
+H 消费和劳动改变了明天的资本，所以两个偏导里出现同一个续值导数。今天额外一单位期初资本能产生多少明天的资本？写出这个乘数就能消掉续值导数。 || Both choices affect tomorrow’s capital and share a continuation derivative. How much next capital does an extra unit of current capital produce? That multiplier closes the envelope.
+H 题目给净利率却没给产出资本比。先从企业资本需求反推这个比率。再问，维持增长路径不仅要补足折旧，还要让资本跟上谁的增长？ || Use the given net return to infer output per unit of capital. Besides replacing depreciation, what growth must investment finance?
+H 在零冲击世界猜一条直线时，必须同时定斜率和截距。别直接删除时间项，滞后一期的趋势会留下一个常数。 || A no-shock log trend needs a slope and an intercept. A lagged trend leaves a constant after time terms cancel.
+H 分别圈出生产式与资源式里的运算符。幂和乘法可以用对数精确拆开。资源式碰到加减项时，先算每一项的水平变化，最后统一除以基准值。 || Identify the operators in each equation. Products and powers permit exact logs. For sums and differences first find changes in levels and divide them all by the baseline.
+H 一条是今天内部的比例关系，另一条含明天的随机乘积。前者可以取对数，后者先在期望号内部展开。先判断今天工资变化来自产出还是用工。 || One condition is a ratio today and the other involves a random product tomorrow. Use logs for the former and expand inside expectations for the latter. Decompose wages into output and labor.
+H 先画三行三列。列是状态，行是要预测的变量。期内条件和资源式对每一列都成立，先用它们消去两行，再把唯一会把今天的资本带到明天的那一列单独解。 || Draw a three-by-three grid. States are columns, predicted quantities are rows. Eliminate two rows with the static condition and the budget. Isolate the column carrying current capital into tomorrow.
+H 不要按根的正负筛选。先关掉两个外生冲击，假设今天资本偏高一点。下一期偏离是变小还是变大，由哪一个系数决定？ || Do not select roots by sign. Shut down both innovations and start with excess capital. Which coefficient tells you whether that deviation shrinks?
+H 初始资本是冲击之前决定的。把第 0 期状态写成列向量，先乘政策矩阵，再把最后一行的结果放进下一期的第一格。 || Initial capital predates the innovation. Multiply the impact state by the policy matrix. Carry the last row of the result into the first entry of tomorrow's state.
+
+## work
+N 跨期劳动供给 || intertemporal labor supply
+L 时间约束 || Time budget <> $x_i=1-\ell_i$ <> 每多休息一小时少挣一小时工资。 || Leisure costs an hour of pay.
+L 偏好 || Preferences <> $u_c=1/c_i,\ u_x=b/x_i^\gamma$ <> 区分两种边际效用。 || Separate the marginal utilities.
+L 相对价格 || Relative prices <> $w_1,\ w_2/R$ <> 统一成今天的购买力。 || Compare in today's units.
+L 初始财富 || Initial wealth <> $Z$ <> 判断工资翻倍时总财富是否翻倍。 || Does total wealth scale with wages?
+A 外生条件 || Given <> $Z,w_1,w_2,R$
+A 决策 || Choices <> 两期消费与工时，受一条现值预算限制。 || Consumption and hours at both dates, subject to one present-value constraint.
+W 今天工作一小时，收入可以存到明天。明天少工作一小时，损失的工资也发生在明天。要在同一日期比较这两笔收入，才能算出用一小时今天的闲暇能换多少明天的闲暇。 || One hour worked today can earn interest until tomorrow. An hour of leisure tomorrow costs tomorrow's wage. Put both amounts at the same date to obtain the rate of exchange between leisure hours.
+H 预算按现值写，所以第二期消费和闲暇的预算价格都要折现。再看效用一侧，两期效用的权重有何不同？ || The budget uses present values, so discount both second-period prices. Which weights appear on the utility side?
+M \mathcal L=u_1+e^{-\rho}u_2+\lambda\!\left[Z+w_1+\frac{w_2}{R}-c_1-w_1x_1-\frac{c_2+w_2x_2}R\right].
+H 要比较两期闲暇，直接拿闲暇的两个条件相除。这样共同的财富影子价格会消掉，工资和利率的相对作用就显出来。 || Divide the leisure conditions. The common shadow price of wealth cancels and exposes relative wages and interest.
+H 将所有工资和消费乘相同倍数，先试预算还能否成立，再看目标函数变了多少。有哪笔财富没跟着翻倍？ || Multiply all wages and consumption by the same factor. Check feasibility before comparing objectives. Which item of wealth did not scale?
+H 在每一种明天的状态下保持消费原样。今天多工作一小时获得的钱，连本带息够买明天多少小时的闲暇？ || Keep consumption fixed in every future state. How many hours of leisure tomorrow can today's extra earnings buy with interest?
+
+## rate-risk
+N 不确定利率 || interest-rate risk
+L 决策时点 || Timing <> 先选 $C_1$，后观察 $R$ || Choose $C_1$ before observing $R$ <> 同一个选择要应对所有状态。 || One choice must work across states.
+L 收入日期 || Income date <> 甲 $Y_2=0$，乙 $Y_1=0$ || A has $Y_2=0$, B has $Y_1=0$ <> 判断谁存款谁借款。 || Identify the saver and borrower.
+L 可行性 || Feasibility <> $C_1,C_2>0$ <> 先查最高回报下的还款能力。 || Check repayment at high returns.
+A 控制变量 || Control <> $C_1$
+A 随机回报 || Random return <> $R$
+A 预算决定 || Residual <> $C_2$
+W 第一期消费一经选定，净储蓄也就定了。第二期只剩结算。即便利率还不知道，家庭今天也不能分别给高、低利率挑一个最合适的消费量。 || First-period consumption fixes saving. Date two settles the account. The household cannot tailor today's choice separately to high and low rates yet to occur.
+H 写出甲的 $C_2$，看随机项是乘在整个表达式外面，还是只乘其中一项。只有前一种结构允许用对数把它完全分离。 || Does the return multiply all of A's second-period consumption or just one term? Only the former lets logs separate it.
+H 对数里面现在有减号。先固定一个 $R$ 求导，再取期望。每多借一元要偿还多少？还款时一元消费值多少边际效用？ || The logarithm now contains a difference. Differentiate at fixed $R$ first. How much does another borrowed dollar cost, and how valuable is consumption at repayment?
+H 把确定利率下的旧最优值放回有风险的一阶条件，暂时不动消费。只比较回报的非线性函数在取均值前后有什么不同。 || Put the certainty optimum in the risky first-order condition. Keep consumption fixed and compare applying the nonlinear function before and after averaging.
+
+## cycle-data
+N 经济周期数据 || business-cycle data
+L 样本单位 || Sampling unit <> 季度或一次衰退 || Quarter or recession <> 决定每一行代表什么。 || Decide what one row represents.
+L 峰谷日期 || Dates <> 2008Q3 至 2009Q2 || 2008Q3 to 2009Q2 <> 用端点之差算时长。 || Count elapsed quarters.
+L 变量单位 || Units <> $Y_t,m_t,u_t$ <> 区分比率、增速与百分点。 || Distinguish rates, growth and percentage points.
+L 时间关系 || Timing <> $\Delta\ln m_{t-j}$ <> 区分当期关联和累计关联。 || Separate current and cumulative associations.
+A 可观测量 || Observed <> 产出、货币、失业率和衰退起止日 || Output, money, unemployment and cycle dates
+A 待估对象 || Targets <> 衰退的时长与深度、货币系数之和 || Recession length and depth, sum of monetary coefficients
+W 一次衰退有两个端点，一条时间序列却有很多行。先明确要描述哪一个对象，才知道能否压缩样本。回归里提前丢掉中间季度会破坏滞后的含义。 || A recession has two endpoints but a quarterly series has many observations. Identify the target before aggregating. Dropping intermediate quarters would destroy the meaning of a lag.
+H 数的是两个日期之间隔了几季。再找峰季产出，把它当作百分比变化的分母。 || Count intervals between the dates. Use output at the peak as the base for the percent change.
+H 先写出一次衰退的一个差，再横向汇总。平均变化看幅度，下降次数只看符号。 || Form one change per recession. A mean uses magnitudes, a count uses signs.
+H 当期货币增长只是一列。题目问总关联，须把所有滞后列一起纳入检验。先固定样本范围，避免新增滞后同时改变估计样本。 || Current money growth is only one column. Jointly account for the lags when testing total association. Hold the sample fixed when adding lags.

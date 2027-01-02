@@ -1,7 +1,7 @@
 // Course data and actions for the handbook frame.
 let focusOnScope=false
 const sign=StudyUI.icon
-const goExam=mid=>{if(mid!==midterm){focusOnScope=true;moveTo(mid?'midterm':'final')}}
+const goExam=mid=>{if(mid!==midterm){focusOnScope=true;moveTo(Solve.handles()?(mid?'mid-':'')+Solve.directory:mid?'midterm':'final')}}
 const hrefFor=(id,body,cls='',attrs='')=>`<a class="${cls}" href="#${localId(id)}" ${attrs}>${body}</a>`
 const shortcut=(id,label,ic)=>hrefFor(id,sign(ic)+label+sign('right'),'shortcut')
 const courseHome=()=>['home','focus','routeIndex','matrix'].includes(cur)
@@ -39,6 +39,7 @@ function courseTabs(){
  return defs.map(([key,id,cn,small,en,short])=>({key,id:localId(id),label:Z(cn,en),short:Z(small,short)}))
 }
 function currentTab(){
+ if(Solve.handles())return 'methods'
  if(inPlan)return 'plan'
  if(cur==='plan'||cur==='traps'||cur==='atlas')return cur
  if(cur==='cards'||P[cur]?.kind)return 'cards'
@@ -55,7 +56,7 @@ function home(){
  const groups=midterm?[[0,2,Z('第 1 章 · 索洛增长','Ch. 1 · Solow growth')],[2,5,Z('第 2 章 · 跨期选择','Ch. 2 · Intertemporal choice')]]:
  [[0,2,Z('第 3 章 · 内生增长','Ch. 3 · Endogenous growth')],[2,4,Z('第 4 章 · 跨国收入差异','Ch. 4 · Income differences')],[4,7,Z('第 5 章 · 实际经济周期','Ch. 5 · Real business cycles')],[7,8,Z('跨章 · 数据与识别','Data and identification')]]
  return '<div class="meta">'+termName()+Z('复习　·　',' review　·　')+'Romer '+Z('第五版','5e')+'　/　'+Q.length+Z(' 道习题',' exercises')+'</div>'+
- '<h1>'+Z('复习路线与章节练习','Study routes and exercises')+'</h1><p class="roadIntro">'+intro+'</p>'+shortcuts+topicShortcuts()+
+ '<h1>'+Z('复习路线与章节练习','Study routes and exercises')+'</h1><p class="roadIntro">'+intro+'</p>'+shortcuts+topicShortcuts()+Solve.homeLink()+
  '<p class="sampleNote">'+Z('点整行进入路线，深色题号表示已掌握。','Select a row to study. Dark numbers mark mastered exercises.')+'</p>'+
  groups.map(([a,b,t])=>'<h2 class="rrPhase">'+t+'</h2>'+tracks.slice(a,b).map((r,j)=>{
   const n=a+j,ids=trackIds(n).filter(k=>P[k]?.q),done=ids.filter(k=>S.status[k]==='ok').length
@@ -70,9 +71,10 @@ function midMethods(){
 }
 function methodIndex(){
  return head(Z('增长模型解题方法','Growth model methods'),Z('从一道题进入每种方法，再对照相关知识卡与图解。','Start with one problem per method and compare the related concepts and figures.'))+
- midMethods().map(([id,name])=>hrefFor(id,'<span class="rank">'+id+'</span><span class="rrTitle"><b>'+name+'</b><small>'+title(P[id])+'</small></span>'+sign('right'),'rrRow')).join('')
+ Solve.homeLink()+midMethods().map(([id,name])=>hrefFor(id,'<span class="rank">'+id+'</span><span class="rrTitle"><b>'+name+'</b><small>'+title(P[id])+'</small></span>'+sign('right'),'rrRow')).join('')
 }
 function directoryFor(key){
+ if(Solve.handles())return Solve.list()
  const mark=id=>S.status[id]==='ok'?sign('yes'):S.status[id]==='again'?'<i class="dot"></i>':S.stars.includes(id)?sign('bookmark'):''
  const titleBar=label=>'<div class="topicTitle">'+label+'</div>'
  const row=(id,label,n,idx=false,here=id===cur)=>hrefFor(id,(idx?sign('list'):'<small class="num">'+n+'</small>')+'<span>'+label+'</span>'+mark(id),idx?'indexRow':'item',here?'aria-current="page"':'')
@@ -108,6 +110,7 @@ function referenceList(name,ids){
  }).join('')+'</section>'
 }
 function contextFor(key){
+ if(Solve.handles())return Solve.context()
  const {last,next}=startQuestion(),x=P[cur]
  const chaptersBox='<section class="links"><div class="cap">'+Z('按章练习','By chapter')+'</div>'+nums.map((n,i)=>hrefFor('ch'+n,'<small>'+nn(n)+'</small><span>'+txt(chapters[i])+'</span>'+sign('right'),'rel')).join('')+'</section>'
  const recent=referenceList(Z('最近练习','Recently viewed'),recentQuestions().filter(k=>k!==cur))
@@ -132,6 +135,7 @@ function contextFor(key){
  return (cur!=='plan'?planLink:shortcut('bank',Z('分章练习','Chapters'),'book'))+shortcut('saved',Z('收藏与复习','Saved and review'),'saved')+chaptersBox+recent
 }
 function pageTurns(key){
+ if(Solve.handles())return Solve.pager()
  const x=P[cur],trail=via>=0&&trackIds(via).includes(cur)
  let ids=Q.map(x=>x.id),here=cur,tag='',op='go'
  if(cur==='plan'){
@@ -178,10 +182,10 @@ function mountCourse(){
  const heading=tabs.find(t=>t.key===active).label
  StudyUI.mount({
   title:Z('高级宏观经济学','Macroeconomics'),shortTitle:Z('高宏','Macro'),subtitle:termName()+Z('复习手册',' review'),home:localId('focus'),tabs,active,
-  en:S.lang===1,count:S.paper.length,group:termName()+'-'+active,heading,measure:count[active],
+  en:S.lang===1,count:S.paper.length,group:termName()+'-'+(Solve.handles()?'solve':active),heading:Solve.handles()?'how to solve':heading,measure:Solve.handles()?Solve.visible().length:count[active],
   directory:directoryFor(active),progress,related:wide?'':contextFor(active),footer:pageTurns(active),
   pageClass:wide?'fullPage':P[cur]?'':'widePage',
-  shortcut:shortcut('plan',termName()+Z('复习计划',' study plan'),'clock'),
+  shortcut:shortcut('plan',termName()+Z('复习计划',' study plan'),'clock')+(Solve.handles()?'':shortcut(Solve.directory,'how to solve','bulb')),
   go:id=>{if(dlg.open)dlg.close();via=-1;inPlan=false;moveTo(id)},
   actions:{
    lang:value=>{if(+value===S.lang)return;S.lang=+value;render(localId(cur),true)},

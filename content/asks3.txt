@@ -1,0 +1,52 @@
+## rd-power
+U 推导知识增长率 $g_A=\dot A/A$ 的运动方程，求正的平衡增长率，并判断从任意正初值出发是否收敛。 || Derive the law of motion for knowledge growth $g_A=\dot A/A$. Find the positive balanced growth rate and assess convergence from any positive initial rate.
+U 用当期劳动总量和模型参数表示平衡增长路径上的 $A(t)$ 和 $Y(t)$，说明计算知识水平需要哪些信息。 || Express balanced-path $A(t)$ and $Y(t)$ in terms of current labor and the model parameters. State what information is needed to compute the stock of knowledge.
+U 在同一日期比较不同固定研发份额对应的平衡增长路径。求使产出最大的 $a_L$，并证明最优值唯一。 || Compare balanced paths with different constant research shares at a common date. Find the output-maximizing $a_L$ and establish uniqueness.
+U 经济起初处于平衡增长路径上。将 $a_L$ 从 $a_L^-$ 永久提高至 $a_L^+$，求产出与知识增速的即时变化，以及未来产出相对于维持旧份额时的长期比值。 || Starting on a balanced path, permanently raise $a_L$ from $a_L^-$ to $a_L^+$. Find the immediate changes in output and knowledge growth and the long-run output ratio relative to keeping the old share.
+
+## rd-explosion
+U 对于 $\theta>1$，分别求两国在初值 $K_0$ 下的资本时间路径。 || For $\theta>1$, derive the capital path of each economy starting from $K_0$.
+U 确定两个解各自的最大存在区间和可以同时比较两国产出的时间区间。 || Find the maximal interval of existence for each solution and the common interval on which outputs can be compared.
+U 判断共同存在区间内 $Y_1(t)/Y_2(t)$ 的单调性，并求该比值的初值和趋近区间右端点时的极限。 || Determine the monotonicity of $Y_1(t)/Y_2(t)$ over the common interval. Find its initial value and limit as time approaches the right endpoint.
+U 改设 $\theta=1$，其余条件不变。重新求两国资本路径与产出比，并比较两种情形下的长期行为。 || Set $\theta=1$ with all other conditions unchanged. Recompute the capital paths and output ratio and compare long-run behavior across the two cases.
+
+## rd-shift
+U 设 $n>0,\ \beta+\theta<1$。以 $g_A$ 为横轴、$g_K$ 为纵轴，推导两种增长率的运动方程，画出零线与方向箭头并求正交点。 || Suppose $n>0$ and $\beta+\theta<1$. Plot $g_A$ horizontally and $g_K$ vertically. Derive their laws of motion, draw the nullclines and direction arrows, and find the positive intersection.
+U 每次都从原平衡路径出发，分别永久提高 $s,n,a_K,\theta$，其余参数及知识计量单位不变。说明两条零线和经济在冲击瞬间的位置如何改变。 || Starting each time on the original balanced path, permanently raise $s,n,a_K,\theta$ one at a time. Hold other parameters and knowledge units fixed. Describe the changes in the two nullclines and the impact point.
+U 对储蓄率上升的情形，证明两种增长率的过渡路径及转折性质，画出 $\ln(Y/L)$ 的时间路径。求平衡路径人均产出对 $s$ 的弹性并与 Solow 模型比较。 || For the saving-rate increase, establish the transition dynamics and turning points of both growth rates. Sketch $\ln(Y/L)$ over time. Find the elasticity of balanced-path output per worker with respect to $s$ and compare with Solow.
+U 改设 $\beta+\theta=1,n=0$。求平衡增长路径上的 $A/K$ 与共同增长率，分析比值的稳定性和储蓄效应，并求使增长最快的 $a_K$。解释 $\beta$ 对最优份额的作用。 || Now let $\beta+\theta=1,n=0$. Find balanced-path $A/K$ and the common growth rate. Assess ratio stability and the effect of saving. Determine the growth-maximizing $a_K$ and explain the role of $\beta$ in that choice.
+U 令 $n>0$，分别考虑 $\beta+\theta=1$ 和 $\beta+\theta>1$。画出相图，判断从任意正初值出发，知识、资本和产出的增长率最终是否持续同升，并给出证明。 || Let $n>0$ and consider $\beta+\theta=1$ and $\beta+\theta>1$ separately. Sketch the phase diagrams and establish whether knowledge, capital and output growth eventually rise together from arbitrary positive initial conditions.
+U 对上述两种人口增长情形，分别判断正解能否延续到任意有限日期，并证明你的结论。 || For each of the two preceding cases with growing population, determine whether the positive solution exists at every finite date. Prove your conclusions.
+
+## rd-learning
+U 在给定储蓄率的情形下，求 $g_A,g_K$ 并画出相图。分析 $A/K$ 是否收敛，求资本、知识和产出的长期增速，以及该增速对 $s$ 的弹性。 || With fixed saving, derive $g_A,g_K$ and draw the phase diagram. Assess convergence of $A/K$. Find the long-run growth rates of capital, knowledge and output and the elasticity of long-run growth with respect to $s$.
+U 在 $A=bK$ 且家庭选择储蓄的情形下，假定竞争性要素市场按私人边际产出付酬。求各企业的资本劳动比、均衡工资 $w$、利率 $r$ 和总产出。 || With $A=bK$ and household saving choice, assume competitive factor markets pay private marginal products. Find firm capital-labor ratios, the equilibrium wage $w$, interest rate $r$ and aggregate output.
+U 求人均消费增长率 $g_C$。给定 $K(0)>0$，若 $0<g_C<r$，且资本非负、$\lim_{t\to\infty}e^{-rt}K(t)=0$，证明产出与消费同速增长。 || Find per capita consumption growth $g_C$. Given $K(0)>0$, suppose $0<g_C<r$, capital is nonnegative and $\lim_{t\to\infty}e^{-rt}K(t)=0$. Prove that output and consumption grow at the same rate.
+U 分析 $b,L,\rho$ 各自上升对均衡增长的影响。求内点社会最优增长率，说明其存在条件，并解释它与竞争均衡增长率的差异。 || Analyze the effects of increases in $b,L,\rho$ on equilibrium growth. Find the interior socially optimal rate, give the conditions for its existence and explain the difference from competitive growth.
+
+## rd-patent
+U 在基准模型的对称均衡下，求每个品种的销量、最终产出、专利商的最优价格和单项专利的当期利润。 || In the symmetric benchmark equilibrium, determine sales per variety, final output, the optimal monopoly price and the current profit of one patent.
+U 假定研发人数恒定。求知识、消费、工资与单项专利利润的增长率，以及均衡利率。求永久专利的现值，说明现值有限与家庭横截条件各自的要求。 || For constant research employment, find the growth rates of knowledge, consumption, wages and individual patent profits, and the equilibrium interest rate. Value a perpetual patent. State the conditions for finite value and household transversality.
+U 求基准模型中的均衡研发人数，给出零研发与正研发的条件，并说明效用曲率 $\theta$ 如何影响内点均衡。 || Find equilibrium research employment in the benchmark, give conditions for zero and positive research, and explain the effect of utility curvature $\theta$ on an interior equilibrium.
+U 在对数效用与限价政策下，求研发人数和产出增长率随 $\delta$ 变化的关系。若价格等于边际成本，判断从零研发开始永久增加少量研发用工何时能提高贴现福利。 || Under log utility and regulated prices, determine research employment and output growth as functions of $\delta$. With marginal-cost pricing, establish when a small permanent increase in research from zero raises discounted welfare.
+U 在人口增长、研发指数为 $\xi<1$ 的情形下，求平衡路径上知识、总产出、人均消费与工资的增速，求利率、单项专利现值及 $LA^{\xi-1}$。 || With population growth and research exponent $\xi<1$, find balanced-path growth of knowledge, total output, per capita consumption and wages. Find the interest rate, individual patent value and $LA^{\xi-1}$.
+U 求该平衡路径上的研发份额 $a_L$，并用当期 $L,A,w$ 和外生参数表示专利价值。分析提高 $\rho,B,\phi,n,\xi$ 各自对份额的影响，并与固定人口、对数效用下的基准结果比较。 || Determine the balanced-path research share $a_L$ and express patent value using current $L,A,w$ and exogenous parameters. Analyze the separate effects of higher $\rho,B,\phi,n,\xi$ on the share and compare with the fixed-population log-utility benchmark.
+
+## rd-planner
+U 将研发人数限制为常数。求 $A(t)$、$C(t)$ 以及作为 $L_A$ 函数的终身贴现效用。 || Restrict research employment to a constant. Find $A(t)$, $C(t)$ and discounted lifetime utility as a function of $L_A$.
+U 求最优的恒定研发人数。给出内点解和零研发角点解各自的参数条件，并判断解是否唯一。 || Find optimal constant research employment. Give parameter conditions for an interior solution and for zero research, and assess uniqueness.
+U 允许规划者在每一时点重新分配劳动。定义价值函数，推导相应的连续时间 Bellman 方程，并写出控制变量的可行范围。 || Allow the planner to reallocate labor at every instant. Define the value function, derive the continuous-time Bellman equation and specify the feasible range of the control.
+U 求解该方程，确定价值函数和最优用工政策。比较允许灵活调整与只允许恒定用工时的解。 || Solve the equation for the value function and optimal employment policy. Compare flexible reallocation with constant employment.
+U 考虑满足 $0\le L_A(t)<L$ 的任意可行用工路径，验证所得政策能在无限期问题中达到最大贴现效用。 || Considering all feasible employment paths with $0\le L_A(t)<L$, verify that the proposed policy attains the maximum discounted utility over the infinite horizon.
+
+## rd-price
+U 当两部门都生产时，求 $P_K$ 与 $K_C$ 的关系，并分别用 $g_K$ 表示价格增长率 $g_P$ 和消费增长率 $g_C$。 || With both sectors active, find $P_K$ as a function of $K_C$. Express both price growth $g_P$ and consumption growth $g_C$ in terms of $g_K$.
+U 令 $\tau=0$，求无税均衡中的 $g_K$ 与 $g_C$，说明资本品价格变化对家庭持有资本的总回报有何影响。 || Set $\tau=0$ and solve for $g_K$ and $g_C$ in the untaxed equilibrium. Explain how changes in the capital price affect the household’s total return.
+U 按题设对投资所得征税。写出税后的家庭 Euler 方程，并求消费增长率 $g_C(\tau)$。 || Apply the stated investment income tax. Write the household Euler equation after tax and solve for consumption growth $g_C(\tau)$.
+U 判断 $g_C(\tau)$ 随税率如何变化，并给出两部门资本份额均固定且严格为正、消费保持正增长所需的参数条件。 || Determine how $g_C(\tau)$ varies with the tax rate. State the restrictions needed for constant, strictly positive capital shares in both sectors and positive consumption growth.
+
+## rd-income
+U 在不含资本的情形中，求造成十倍每工人产出差距所需的技术时滞 $\tau$。分别给出保留 $a_L$ 时的表达式与忽略极小 $a_L$ 时的年数近似值。 || Without capital, find the technology lag $\tau$ needed for a tenfold output-per-worker gap. Give the expression retaining $a_L$ and a numerical approximation in years when the small share is neglected.
+U 在两地均采用标准 Solow 技术的情形中，判断两地的正稳态有效劳动人均资本是否相同并给出证明。重新计算平衡增长路径上造成十倍差距所需的时滞。 || With standard Solow technology in both regions, determine and justify whether steady-state capital per effective worker is the same. Recompute the lag required for a tenfold gap along balanced paths.
+U 对四组弹性估计分别计算正态近似下的 $95\%$ 置信区间。哪组估计最支持储蓄率差异对长期收入差距的影响较小？说明理由。 || Compute approximate normal $95\%$ confidence intervals for the four estimates. Which estimate most strongly supports a small effect of saving differences on long-run income gaps? Explain.
+U 假定所选的点估计在储蓄率翻倍的区间内恒定，求长期产出相应的百分比变化。要判断现实中跨国收入差异有多大部分可归因于储蓄，还需哪些信息？ || Assume the selected point elasticity is constant over a doubling of the saving rate. Find the percentage change in long-run output. What further information would let you attribute actual cross-country income gaps to saving?

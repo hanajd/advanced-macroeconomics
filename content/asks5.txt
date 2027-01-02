@@ -1,0 +1,37 @@
+## rbc
+U 写出联系 $C_t$ 与下一期消费条件期望的 Euler 方程，解释 $A=\rho$ 起什么作用。 || Derive the Euler equation linking $C_t$ to expected next consumption. Explain the role of $A=\rho$.
+U 猜 $C_t=\alpha+\beta K_t+\gamma e_t$。将 $K_{t+1}$ 写成 $K_t,e_t$ 的函数。 || Guess $C_t=\alpha+\beta K_t+\gamma e_t$. Express $K_{t+1}$ in terms of $K_t,e_t$.
+U 找出对所有状态都满足一阶条件的全部系数。加入终身预算条件后，哪一组可行？再用 Bellman 方程独立求出消费政策。 || Find all coefficients satisfying the first-order condition at every state. Which survive the lifetime budget? Independently derive consumption by Bellman.
+U 让 $\varepsilon_t$ 增加一单位，其他各期创新保持不变。求任意 $j\ge0$ 时 $Y_{t+j},K_{t+j},C_{t+j}$ 的变化并解释长期结果。 || Increase $\varepsilon_t$ by one, holding all other innovations fixed. Compute changes in $Y_{t+j},K_{t+j},C_{t+j}$ for $j\ge0$ and interpret the limits.
+U 扩展。若 $\ln A_t=\bar A+gt+\widetilde A_t$，偏离量为持续系数 $\rho_A$、创新条件均值为零的一阶自回归过程，如何预测未来的对数技术？ || Extension. If $\ln A_t=\bar A+gt+\widetilde A_t$ with mean-zero innovations and persistence $\rho_A$ in the AR(1) deviation, how would you forecast log technology?
+U 扩展。回到线性生产，令 $e_t=0$，把效用换成 $C_t-\theta(C_t+\nu_t)^2$，$\nu_t$ 独立同分布、均值为零且当期可见。一次正偏好冲击对三条路径有何影响？ || Extension. Return to linear production with $e_t=0$ and utility $C_t-\theta(C_t+\nu_t)^2$, where $\nu_t$ is observed, i.i.d. and mean zero. Find all three responses to a positive taste shock.
+
+## rbc-exact
+U 从跨期最优和期内最优推出储蓄率、消费占比与工时。证明常数份额满足最优条件，并检查可行性与终值。 || Derive saving, consumption shares and hours from marginal tradeoffs. Verify constant shares, feasibility and the terminal condition.
+U 改用 Bellman 方程。求出对数状态的仿射价值函数及其全部系数，比较两种方法得到的政策。 || Use Bellman instead. Find every coefficient of a value affine in log states and compare policies.
+U 人口改为每期增长到 $e^n$ 倍，$n<\rho$，家庭按人数加权。储蓄份额如何改变？若技术仍为外生正过程但不再是对数 AR(1)，结论能否保持？ || Introduce population growth factor $e^n$, $n<\rho$, with population weighting. How does saving change? Must positive exogenous technology be log AR(1)?
+U 再令闲暇边际效用为 $b/(1-\ell_t)^\gamma$，$\gamma>0$。工时和储蓄率是否依然恒定？ || With marginal leisure utility $b/(1-\ell_t)^\gamma$, $\gamma>0$, do hours and saving remain constant?
+
+## rbc-general
+U 分别用直接边际调整和 Bellman 方程推导消费、劳动的最优条件。 || Derive optimal consumption and labor by direct perturbations and by Bellman.
+U 求增长路径上的投资份额、消费份额、资本对年化产出比，并反推 $\rho,b$。 || Find baseline investment and consumption shares, capital relative to annualized output, and the implied $\rho,b$.
+U 暂设完全折旧、无政府购买，储蓄率和工时比例固定。设 $\ln N_t=\bar N+nt$，$\ln A_t=\bar A+gt+\widetilde A_t$，求产出对数趋势及偏离的精确递推式。 || Temporarily impose full depreciation, no purchases and fixed saving and hours shares. Given $\ln N_t=\bar N+nt$ and $\ln A_t=\bar A+gt+\widetilde A_t$, derive the log-output trend and the exact deviation law.
+U 回到一般设定。计算下一期资本对当期资本的弹性。将资源、期内和跨期最优条件在增长路径附近作一阶近似。 || Return to the general case. Find next capital's elasticity to current capital. Approximate the budget and the two optimality conditions about the growth path.
+U 求消费、劳动和下一期资本关于三个当期状态的线性政策系数，说明选根理由。 || Find the linear coefficients for consumption, labor and next capital on the three current states. Justify root selection.
+U 从基准路径出发，分别施加 1% 技术创新与 1% 政府购买创新。求冲击当季及下一季的消费、劳动与产出反应。 || Starting on trend, apply separate 1% innovations to technology and purchases. Find consumption, hours and output at impact and one quarter later.
+
+## work
+U 一期时间禀赋为 1，$\ell_i$ 为工时，$c_i$ 为消费。列出跨期预算和消费、闲暇的一阶条件。 || Time endowment is one per period, with hours $\ell_i$ and consumption $c_i$. Derive the budget and optimality conditions for consumption and leisure.
+U 推导两期闲暇之比。单独提高第一期工资时，哪一期的相对闲暇减少？ || Derive relative leisure. What if only the first-period wage rises?
+U 两期工资同时翻倍。先设 $Z=0$，再设 $Z>0,\gamma=1$，分别判断最优工时的变化。 || Double both wages. Compare optimal hours for $Z=0$ and for $Z>0,\gamma=1$.
+U 若 $w_2,R$ 在第二期揭晓且家庭最大化期望效用，推导闲暇 Euler 方程并用消费 Euler 方程验算。 || If $w_2,R$ are revealed in period two and utility is evaluated in expectation, derive leisure Euler and verify with consumption Euler.
+
+## rate-risk
+U 回报固定为 $\bar R$ 时，分别求甲乙的第一期消费。 || Compute first-period consumption for each household at the fixed return $\bar R$.
+U 保持平均回报不变，引入非退化风险。甲的消费和福利如何改变？ || Introduce nondegenerate risk preserving the mean. How do A's consumption and welfare change?
+U 对乙，先假定确定性最优选择仍可行，再考虑它已不可行的情形。最优借款如何改变？ || For B, analyze borrowing when the certainty choice remains feasible and when it does not.
+
+## cycle-data
+U 计算给定衰退的季度时长和实际产出变化率，并说明如何按长度和深度排序。 || Compute the duration and percentage change in real GDP. How would you rank recessions by length and depth?
+U 样本中失业率以小数记录。给出各次衰退的平均失业率变化和失业率下降次数的计算式。 || Unemployment is recorded as a fraction. Give formulas for the average change in percentage points and the number of recessions with falling unemployment.
+U 给定连续季度数据，写出带趋势的货币增长分布滞后回归。如何检验累计效应，并在 4 阶与 8 阶之间作可比分析？ || For continuous quarterly data write a distributed-lag regression with a trend. How should the cumulative effect be tested and four lags compared with eight?

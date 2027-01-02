@@ -1,0 +1,159 @@
+## rd-power
+N 无资本研发 || research without capital
+L 劳动怎么分 || Labor allocation <> $a_LL,\ (1-a_L)L$ <> 多一名研究者，生产就少一名工人。 || Each additional researcher costs one production worker.
+L 人口路径 || Population path <> $\dot L=nL$ <> 算出研发人数自身的增长率。 || Find the growth rate of research employment.
+L 知识生产 || Idea production <> $\dot A=B(a_LL)^\gamma A^\theta$ <> 把新知识除以已有知识，才能比较增速。 || Divide new ideas by existing ideas to compare growth rates.
+L 最终品生产 || Final output <> $Y=A(1-a_L)L$ <> 同时计入知识收益和减少生产用工的代价。 || Include both the gains from knowledge and the loss of production labor.
+L 关键限制 || Restrictions <> $\theta<1,\ \gamma n>0$ <> 判断正的知识增速偏高时能否回落。 || Check whether a high positive growth rate of knowledge will fall.
+A 冲击当下给定的存量 || Stocks given on impact <> $A(t),L(t)$
+A 可比较的固定份额 || Fixed share to compare <> $a_L\in(0,1)$
+A 由份额和存量决定 || Outcomes given shares and stocks <> $\dot A(t),Y(t)$
+W 先想象在今天调一名工人去研发。今天的总人数和已积累的知识没变，但两个部门立刻换了用工。若比较长期一直采用不同份额的两条路径，连今天的知识存量也可能不同。 || Move a worker into research today. Total labor and existing knowledge are unchanged, but employment in both sectors changes immediately. Two economies that have used different shares for many years may already have different knowledge stocks today.
+H 题目说增长率恒定。把 $g_A$ 当作需要跟踪的新变量，看看人口增长和已有知识分别让它往哪边走。 || The question asks for constant growth. Treat $g_A$ as the variable to track and see how population growth and existing knowledge move it.
+H 增速只告诉你每年增加的比例。要找出某一天有多少知识，回到还保留 $B,a_L,L$ 的那一行，把已求出的增速代进去。 || A rate only tells you the proportional change. To find the stock on a date, put that rate back into the equation that still contains $B,a_L,L$.
+H 题目要求在同一日期比较。试着把 $Y$ 里所有含 $a_L$ 的因子圈出来，尤其别漏掉通过知识水平发挥作用的那个因子。 || The comparison is on the same date. Circle every factor of $Y$ that depends on $a_L$, including the one that works through knowledge.
+H “突然提高”提示你分两次算比值。冲击时用同一个 $A$，长期再代入新旧两条路径各自的 $A$。 || A sudden increase calls for two comparisons. Use the same $A$ on impact, then use each path’s own $A$ for the long run.
+P 以上标 $+$、$-$ 表示新旧份额，下式把两条路径的差距分成两部分。 || Let superscripts $+$ and $-$ denote the new and old shares. The output gap has two factors.
+M \frac{Y_{\rm new}(t)}{Y_{\rm old}(t)}=\frac{A_{\rm new}(t)}{A_{\rm old}(t)}\frac{1-a_L^+}{1-a_L^-}.
+
+## rd-explosion
+N 递增报酬与两国发散 || increasing returns and divergence
+L 共同起点 || Common starting point <> $K_1(0)=K_2(0)=K_0>0$ <> 两国起初产出相同，方便追踪此后差距。 || Initial outputs agree, so the subsequent gap is easy to track.
+L 产出对资本的反应 || Output response <> $Y_i=K_i^\theta$ <> 把资本增速换成产出增速。 || Convert capital growth into output growth.
+L 储蓄怎样积累 || Accumulation <> $\dot K_i=s_iY_i$ <> 代入产出后，每国只剩一个未知存量。 || Substitute output to leave one unknown stock per economy.
+L 两国的区别 || Difference across countries <> $s_1>s_2>0$ <> 确定谁先把同一份产出变成更多资本。 || Identify who saves more out of the same initial output.
+L 两种报酬情形 || Returns to scale <> $\theta>1,\ \theta=1$ <> 检查求解时能否除以 $1-\theta$。 || Check when division by $1-\theta$ is valid.
+A 给定的积累参数 || Given accumulation parameters <> $s_1,s_2,\theta$
+A 随时间积累的存量 || Evolving stocks <> $K_1(t),K_2(t)$
+A 最终要比较的比值 || Ratio of interest <> $Y_1(t)/Y_2(t)$
+W 两个储蓄率已给定，无须再替家庭选择储蓄。把每个国家的产出写成自己的资本函数，就能从同一个初值分别推演两条路径。 || Both saving rates are given. There is no household saving choice to solve. Express each country’s output in terms of its own capital and trace both paths from the common initial stock.
+H 左边有 $K_i^{-\theta}\dot K_i$。想一想，哪个幂函数对时间求导后，指数会恰好降到 $-\theta$？ || The left side contains $K_i^{-\theta}\dot K_i$. Which power of capital loses one from its exponent on differentiation and leaves $-\theta$?
+H 还原 $K_i$ 时要取负次幂。先检查底数能保持正数到哪一天，再看两国中谁先到达这一天。 || Recovering capital uses a negative power. Check how long the base stays positive and which country reaches the boundary first.
+H 题目问的是比值。即使两个国家都在增产，也要比较增产的百分比。对 $Y_1/Y_2$ 取对数，可以把除法变成减法。 || Both outputs can rise while their ratio falls. Take logs of $Y_1/Y_2$ to turn division into subtraction and compare percentage changes.
+M \frac{d}{dt}\ln\frac{Y_1}{Y_2}=\frac{\dot Y_1}{Y_1}-\frac{\dot Y_2}{Y_2}.
+H 把 $\theta=1$ 放入原积累式。刚才的幂函数此时变成常数，试着寻找导数为 $\dot K_i/K_i$ 的函数。 || Insert $\theta=1$ into the original law. The previous power is now constant, so look for a function with derivative $\dot K_i/K_i$.
+
+## rd-shift
+N 双部门研发相图 || two-sector research dynamics
+L 生产投入 || Production inputs <> $(1-a_K)K,\ (1-a_L)L$ <> 从总量中扣掉研发使用的资本和劳动。 || Deduct the capital and labor used in research from total inputs.
+L 最终品与储蓄 || Output and saving <> $\dot K=sY$ <> 区分直接多储蓄和通过产出变化多储蓄。 || Separate a change in the saving rate from a change in output.
+L 新知识 || New ideas <> $\dot A=B(a_KK)^\beta(a_LL)^\gamma A^\theta$ <> 看资本转入研发怎样改变知识生产。 || Check how shifting capital into research changes idea production.
+L 劳动增长 || Labor growth <> $\dot L=nL$ <> 区分人口增长率变化和人口数量变化。 || Distinguish a change in labor growth from a change in labor itself.
+L 需要分情形的参数 || Regime parameters <> $\beta+\theta,\ n$ <> 决定两条零线的斜率关系和截距。 || Determine the relative slopes and intercepts of the nullclines.
+A 冲击时连续的存量 || Stocks continuous on impact <> $A,K,L$
+A 各次单独变化的参数 || Parameters changed separately <> $s,n,a_K,\theta$
+A 横轴与纵轴 || Horizontal and vertical coordinates <> $x=\dot A/A,\ y=\dot K/K$
+A 用来画箭头的变化率 || Derivatives for the arrows <> $\dot x,\dot y$
+W 先在纸上留两行。一行写出今天的研发和投资各占存量的多少，给经济定位。另一行看这两个比例下一刻怎么变，画箭头和零线。 || Reserve two lines on paper. Use today’s research and investment flows relative to stocks to locate the economy. Use the changes in these two ratios to draw arrows and nullclines.
+W 增加研发资本份额时，厂房总量没变，但交给两个部门使用的数量都变了。判断冲击瞬间的位置时，把新的份额和原来的存量放进同一个式子。 || When the research share rises, total equipment is unchanged but each sector’s allocation changes. To locate the impact point, combine the new share with the old stocks in the same equation.
+H 坐标本身就是增长率。要知道点向左还是向右，先对 $x$ 求时间导数。乘幂多时，先取对数能把每个存量的贡献拆开。 || The coordinates are growth rates. To determine left or right motion, differentiate $x$ in time. Taking logs first separates the contributions of the different stocks.
+P 展开对数时保留 $\ln c_K$ 和 $\ln c_A$。它们只在参数保持不变的时段内是常数。 || Keep $\ln c_K$ and $\ln c_A$ when expanding the logs. They are constant only over intervals with fixed parameters.
+M \begin{aligned}\ln y&=\ln c_K+(1-\alpha)(\ln A+\ln L-\ln K),\\\ln x&=\ln c_A+\beta\ln K+\gamma\ln L\\&\quad+(\theta-1)\ln A.\end{aligned}
+H “分别永久提高”表示每次都从原交点重新出发。把新旧 $x,y$ 各自相除，看哪些参数留在比值里。再查这些参数是否也出现在零线方程中。 || Start each permanent change afresh at the original intersection. Take new-to-old ratios of $x$ and $y$, then check which parameters also appear in the nullcline equations.
+H 先把冲击后的点画出来。要证明只转一次弯，就问轨迹碰到每条边界时，指向边界哪一侧。可以跟踪点到那条线的纵向距离。 || Plot the impact point. To establish a single turn, ask which way the path crosses each boundary. Track the signed vertical distance to the curve.
+P 对任一零线 $y=f(x)$，令 $D=y-f(x)$。线上 $D=0$，此时 $\dot D$ 的符号告诉我们接下来在上方还是下方。 || For a nullcline $y=f(x)$, let $D=y-f(x)$. On it $D=0$, so the sign of $\dot D$ tells us which side the path enters.
+M \dot D=\dot y-f'(x)\dot x.
+H 两条零线给出的约束重复了。回到含存量的式子，利用 $\theta-1=-\beta$ 把 $K^\beta A^{\theta-1}$ 写成只依赖一个比值的幂。 || The nullclines repeat one condition. Return to the stock equations and use $\theta-1=-\beta$ to express $K^\beta A^{\theta-1}$ as a power of a single ratio.
+H “最终同升”需要两步。先找两个导数同时为正的范围，再证明从范围外能进来、进来后出不去。比较两线高度时保留 $n$，等号情形尤其需要它。 || For eventual joint growth, find where both derivatives are positive. Then show paths must enter and cannot leave. Keep $n$ when comparing the heights of the curves, especially at equality.
+H 箭头向右上只表示单调，无法判断经过多少时间。找一个由 $x,y$ 组成的正量，让它的对数导数消去 $y$，再比较增长速度与该量自身的大小。 || Upward and rightward arrows establish monotonicity but say little about elapsed time. Find a positive combination of $x,y$ whose log derivative cancels $y$, then compare its growth with its own level.
+P 设组合为 $xy^\lambda$。在下面的和式中，$y$ 的系数为 $\beta-\lambda(1-\alpha)$，令它等于零即可确定 $\lambda$。 || Try $xy^\lambda$. In the sum below the coefficient on $y$ is $\beta-\lambda(1-\alpha)$. Set it to zero to find $\lambda$.
+M \frac{d}{dt}\ln(xy^\lambda)=\frac{\dot x}x+\lambda\frac{\dot y}y.
+
+## rd-learning
+N 干中学与知识外部性 || learning by doing and spillovers
+L 总量生产 || Aggregate production <> $Y=K^\alpha(AL)^{1-\alpha}$ <> 看资本和知识分别怎样增加产出。 || Trace how capital and knowledge each raise output.
+L 给定储蓄的积累式 || Fixed-saving dynamics <> $\dot K=sY,\ \dot A=BY$ <> 两个增量有共同因子，可用相除消去。 || Both flows contain a common factor that cancels in a ratio.
+L 改为知识外部性 || Knowledge spillover <> $A=bK$ <> 总资本增加会提高所有企业的生产率。 || More aggregate capital raises productivity at every firm.
+L 单个企业的生产 || Firm production <> $Y_i=K_i^\alpha(AL_i)^{1-\alpha}$ <> 求一单位私人资本或劳动赚到的报酬。 || Find private earnings per unit of capital or labor.
+L 家庭的偏好 || Household preferences <> $u'(C)=C^{-\theta},\ \rho>0$ <> 由私人利率推消费增速。 || Use private returns to infer consumption growth.
+A 固定储蓄时积累的两种存量 || Stocks under fixed saving <> $K,A$
+A 家庭决策时给定的总资本 || Inherited aggregate capital <> $K$
+A 家庭选择的人均消费 || Household consumption choice <> $C(t)$
+A 企业决策时视为给定的知识 || Knowledge taken as given by firms <> $A=bK$
+W 前半题给定储蓄率，今天多生产一点，明天资本和知识都会更多。后半题家庭可以选择消费，剩余的产出才用来积累资本。此时用 $A=bK$ 就能从资本算出知识，不必另设一个知识积累方程。 || In the first part, saving is fixed and extra production adds to both stocks. In the second, households choose consumption and the remaining output builds capital. Now $A=bK$ determines knowledge from capital without a separate accumulation equation.
+W 企业只考虑自己的投入。规划者比较的是全社会多积累一单位资本的效果，因此要把其他企业得到的知识收益也算进去。 || A firm considers its own inputs. A planner considers one extra unit of capital economy-wide and counts knowledge gains at other firms too.
+H 两个增量的比值已经固定，存量的比值却还带着初值。先把增量关系从 0 积到 $t$，再看初始差异会不会一直影响增长。 || The ratio of increments is fixed, but the ratio of stocks still reflects initial conditions. Integrate from zero to $t$ and check whether initial differences keep affecting growth.
+M A(t)-A(0)=\frac Bs[K(t)-K(0)].
+H “企业视知识为给定”说明求私人租金时要暂时固定 $A$。先对带下标的 $K_i,L_i$ 求偏导，再用共同的市场租金联系不同企业。 || Firms take knowledge as given. Hold $A$ fixed while differentiating with respect to $K_i,L_i$, then use the common market rental rate to compare firms.
+H Euler 方程决定消费的变化，产出还取决于资本。把消费路径代回总量资源式，看看资本解中是否还有一项增长得更快。 || Euler determines consumption dynamics, while output also depends on capital. Put the consumption path into aggregate feasibility and look for a faster-growing term in capital.
+P 家庭的人均消费为 $C$，总消费为 $LC$。无折旧，利率等于私人资本边际产出。沿最优路径，贴现边际效用与一单位未来消费的现值价格同比例变化。 || Consumption per person is $C$, so total consumption is $LC$. Without depreciation the interest rate equals the private marginal product of capital. Along an optimum, discounted marginal utility moves proportionally to the present price of future consumption.
+M \begin{aligned}e^{-\rho t}C(t)^{-\theta}&\propto e^{-rt},\\-\rho-\theta\,\dot C/C&=-r.\end{aligned}
+H 题目把 $A$ 和总量 $K$ 联系起来。社会多积累一单位资本时，问自己哪些企业的 $A$ 会改变，再对总产出求全导数。 || The question links knowledge to aggregate capital. Ask which firms experience a change in $A$ when society accumulates one more unit of capital, then differentiate total output.
+M \frac{dY}{dK}=\left.\frac{\partial Y}{\partial K}\right|_A+\left.\frac{\partial Y}{\partial A}\right|_K\frac{dA}{dK}.
+
+## rd-patent
+N 品种扩张与专利价值 || variety expansion and patent valuation
+L 用工分配 || Labor allocation <> $L=L_A+L_Y$ <> 从总劳动中扣除研发用工，余下的才由各品种均分。 || Deduct researchers before splitting workers evenly across varieties.
+L 最终品技术 || Final production <> $Y=(\int_0^A L(i)^\phi di)^{1/\phi}$ <> 对单个品种求边际产出，得到买方愿付的价格。 || The marginal product of one variety gives the buyer’s willingness to pay.
+L 研发技术 || Idea production <> 基准 $\dot A=BL_AA$，扩展 $\dot A=BL_AA^\xi$ || Baseline $\dot A=BL_AA$, extension $\dot A=BL_AA^\xi$ <> 看一名研究者能创造几项专利，换算单项发明成本。 || Count ideas per researcher to price one invention.
+L 家庭的贴现与偏好 || Discount and preferences <> $\rho,\ u'(C)=C^{-\theta}$ <> 将消费增速换成贴现利润的利率，对数效用取 $\theta=1$。 || Convert consumption growth into a rate for discounting profits. Log utility sets $\theta=1$.
+L 定价与进入 || Pricing and entry <> 自主定价或 $p=\delta w/\phi$，研发自由进入 || Monopoly pricing or $p=\delta w/\phi$, free research entry <> 先看每件产品赚多少，再判断能否收回研发成本。 || Compute the unit margin, then check whether invention costs can be recovered.
+A 当期已有的品种 || Existing varieties <> $A(t)$
+A 单个品种的用工 || Labor per variety <> $L(i)$
+A 基准中要求的均衡人数 || Benchmark equilibrium employment <> $L_A$
+A 人口增长时要求的固定份额 || Constant share with growing population <> $a_L=L_A/L$
+W 想象自己在考虑买下一项专利。你只能获得这一个品种未来的利润。随着新品种出现，即使社会产出增长，你卖出的数量也可能下降。 || Imagine buying one patent. You collect future profits from just that variety. As new varieties appear, your sales volume can fall while total output rises.
+W 专利商定价，潜在发明者看是否有利可图。正研发时，一项发明的价值刚好抵偿成本。价值太低则无人进入，因此还要检查角点。 || Patent holders set prices and potential inventors decide whether entry pays. With positive research a patent just covers its cost. If its value is too low, nobody enters, so check the corner as well.
+H “自行定价”提示你先找买方需求。先对某个品种的用量求导，再代入各品种对称的条件。若先把所有品种的投入一起改动，算到的就是另一种边际产出。 || Monopoly pricing calls for the buyer’s demand curve. Differentiate with respect to one variety before imposing symmetry. Changing all varieties together gives a different marginal product.
+P 令 $J=\int_0^A L(j)^\phi dj$。最终品价格为 1，竞争性买方愿意为一单位投入支付其边际产值。把总需求视为给定的单个专利商面对下式。 || Let $J=\int_0^A L(j)^\phi dj$. With final price one, a competitive buyer pays the marginal product of the input. A single patent holder takes aggregate demand as given and faces
+M p(i)=\frac1\phi J^{1/\phi-1}\phi L(i)^{\phi-1}=J^{1/\phi-1}L(i)^{\phi-1}.
+H 专利“永久有效”只说明利润能一直收取。先写出未来第 $u$ 年单项利润的大小，再折回今天，留意销量和工资各自的变化方向。 || A perpetual patent specifies how long profits last. Work out one patent’s profit $u$ years ahead before discounting it, keeping track of both sales and wages.
+M \pi(t+u)=\pi(t)e^{g_\pi u}.
+H “自由进入”提示你比较同一项发明的收入与成本。若一名研究者可创造多项发明，先把他的工资换算成每项成本，再比较。 || Free entry compares value and cost for the same invention. If one researcher creates several ideas, convert the wage to a cost per idea before comparing.
+H 限价直接给出了价格，先用规定价格减去单位成本。再想想，若专利商赚不到钱，多一个品种对使用者还有没有用？ || Regulation supplies the price directly. Subtract unit cost from that price, then ask whether consumers can still benefit from an extra variety when patent holders earn no profit.
+H 人口开始增长后，研发占比固定只能保证生产用工的比例不变。再看单个品种的销量时，分子里的生产人数与分母里的品种数都要更新。 || With growing population, a fixed research share holds the production share constant. For sales per variety, update both the production workforce in the numerator and the variety count in the denominator.
+M L(i)=\frac{(1-a_L)L(t)}{A(t)}.
+H 新研发方程含 $A^\xi$。对照自由进入条件和知识增速的表达式，看能否用同一个组合消掉随时间变化的 $L,A$，再比较参数。 || With $A^\xi$ in research, compare the free-entry condition and the knowledge growth equation. Find a common combination that eliminates the time-varying $L,A$ before doing comparative statics.
+
+## rd-planner
+N 研发配置与连续时间 Bellman 方程 || research planning in continuous time
+L 目标函数 || Objective <> $\int_0^\infty e^{-\rho t}\ln C(t)\,dt$ <> 同时计入当前减产与未来知识收益。 || Include both today’s production loss and future gains from knowledge.
+L 用工限制 || Employment constraint <> $0\le L_A<L$ <> 零研发可行，生产部门必须保留劳动。 || Zero research is feasible. Some labor must stay in production.
+L 知识运动方程 || Knowledge dynamics <> $\dot A=BL_AA$ <> 算今天多雇一人能给未来留下多少知识。 || Measure the additional knowledge left by another researcher.
+L 人均消费 || Consumption per person <> $C=A^{(1-\phi)/\phi}(L-L_A)/L$ <> 生产用工减少立刻影响消费，知识积累随后也会改变消费。 || Employment affects consumption now. Knowledge accumulation also affects it later.
+A 状态变量 || State variable <> $A(t)$
+A 控制变量 || Control variable <> $L_A(t)$
+A 由当前配置决定 || Implied by the allocation <> $L-L_A(t),C(t)$
+W 到达时点 $t$，此前发明的品种已经存在，规划者可以重新分配今天的工人。给定这些品种和研发人数，生产人数就确定了，产出全部用于消费。 || At date $t$ past inventions already exist. The planner can reassign workers today. Given the varieties and the research workforce, employment in production is fixed and all output is consumed.
+W 第一轮只允许选一个终身不变的人数。第二轮允许每刻重选，要比较今天的消费损失与额外知识带来的延续价值。 || First choose one workforce for all dates. When decisions can be revised at every instant, weigh the current consumption loss against the continuation value of new knowledge.
+H 看见指数增长的知识和对数效用，先把 $\ln C(t)$ 展开。把不随时间变的部分和乘着 $t$ 的部分分开，它们的贴现积分不同。 || Exponential knowledge growth enters log utility. Expand $\ln C(t)$ and separate the constant part from the term proportional to $t$. They have different discounted integrals.
+H 允许 $L_A=0$，所以不能只解导数为零的方程。先问从零开始多投入一点研发，贴现福利是增还是减。 || Zero research is feasible. Before relying on an interior condition, check how welfare responds to a small increase starting at zero.
+H 从今天到 $h$ 个时间单位后，规划者获得一小段效用，也留下一个新的知识存量。想清楚哪一部分需要乘上从现在到 $h$ 之后的贴现因子。 || Over a short interval of length $h$ the planner earns flow utility and passes on a new stock. Which part needs discounting back from the end of that interval?
+M V(A)=\max_{0\le L_A<L}\{\ln C\cdot h+e^{-\rho h}V(A+\dot A h)\}+o(h).
+H 在 Bellman 方程中找出两处含 $A$ 的地方。什么函数求导后再乘 $A$ 会变成常数，同时又能匹配当期效用里的 $\ln A$？ || Find the two appearances of $A$ in the Bellman equation. Which function matches $\ln A$ in flow utility and yields a constant when its derivative is multiplied by $A$?
+H 已经找到一个能达到最大值的选择。换成任意可行的人数后，先写出不等式，再想怎样把它从今天积到未来，并处理剩下的终值。 || You have a maximizing choice. Replace it with an arbitrary feasible workforce to get an inequality. Then consider how to integrate it over time and handle the terminal term.
+
+## rd-price
+N 两部门资本价格与投资税 || capital prices and taxes in two sectors
+L 消费品技术 || Consumption technology <> $C=K_C^\alpha,\ T=1$ <> 算消费部门多用一单位资本能增加多少消费品。 || Find the extra consumption goods produced by another unit of capital.
+L 资本品技术 || Investment technology <> $\dot K=BK_K$ <> 先算新增资本品数量，再按价格换算成消费品。 || Measure extra capital goods and then value them in consumption units.
+L 资本分配 || Capital allocation <> $K_C+K_K=K$ <> 检查两个部门是否都有资本可用。 || Check whether both sectors have capital to employ.
+L 家庭最优条件 || Household optimum <> $\theta g_C=r-\rho$ <> 把持有资本的净回报换算成消费增速。 || Translate the net holding return into consumption growth.
+L 税基 || Tax base <> $r=(1-\tau)(B+g_P)$ <> 分清生产收益、价格变化和税收的关系。 || Trace how tax applies to productive returns and price changes.
+A 已积累的总资本 || Inherited capital stock <> $K$
+A 可跨部门调配的资本 || Mobile sectoral allocations <> $K_C,K_K$
+A 以消费品计的相对价格 || Relative price in consumption goods <> $P_K$
+A 题目所指的资本增速 || Capital growth as defined here <> $g_K=\dot K_C/K_C$
+W 假设现在可以把一台机器从一个部门移到另一个部门。总机器数不变，两个部门用到的机器数会变。要比较这台机器放在哪边更值钱，必须把两种产品都按同一单位计价。 || Move one machine between sectors. The total number stays fixed while both sectoral allocations change. To compare the machine’s value in the two uses, express both outputs in the same units.
+W 出租机器今天能领租金，持有机器还会承受价格涨跌。前者用来比较部门，后者也要进入家庭的跨期选择。 || Renting out a machine earns rent. Owning it also exposes the household to price changes. Rent lets you compare sectors, and the capital gain also enters intertemporal choice.
+H “资本自由流动”已经把价格与消费部门用的资本联系起来。把相对价格写成 $K_C$ 的幂函数，再检查指数的正负号。 || Capital mobility links the price to capital in the consumption sector. Express the relative price as a power of $K_C$ and check the sign of the exponent.
+H 无税时先设 $\tau=0$。生产函数和 Euler 方程都能写出消费增速，试着让两边只剩同一个未知的资本增速。 || For the untaxed case, set $\tau=0$. Both production and the Euler equation express consumption growth. Write both using the same unknown capital growth rate.
+H 括号标明了题目规定的征税范围。逐项检查哪两项是资产持有人得到的回报，哪一项是家庭评价未来的偏好参数。 || The parentheses identify the tax base. Decide which two terms are asset returns and which term describes household preferences about the future.
+H 税率同时出现在增长率的分子和分母里，要把两处影响都算进去。题目还要求两部门都生产，因此算完后要用资本分配式检查比例是否可行。 || The tax rate appears in both numerator and denominator. Account for both effects, then use the allocation equation to check whether both sectors can operate.
+
+## rd-income
+N 技术时滞与收入差距 || technology lags and income gaps
+L 观测到的差距 || Observed gap <> $(Y_N/L_N)/(Y_S/L_S)=10$ <> 分子和分母都按每名工人计算，人口规模不直接决定这个比值。 || Both quantities are per worker, so population size does not directly determine the ratio.
+L 技术传播 || Diffusion <> $A_S(t)=A_N(t-\tau)$ <> 把两地同一日期的差距换成北方两个日期的差距。 || Compare two dates in the North to measure today’s gap across regions.
+L 增长率口径 || Growth convention <> $g=0.03$，连续年率 || $g=0.03$ per year, continuous <> 确定怎样把年数换算成技术倍数。 || Convert years of delay into a technology ratio.
+L 资本调整 || Capital adjustment <> $k_i=K_i/(A_iL_i)$ <> 看两地的资本投入能否在平衡路径上约掉。 || Check whether capital intensity cancels on balanced paths.
+L 统计证据 || Statistical evidence <> $(\hat\epsilon,\mathrm{SE}(\hat\epsilon))$ <> 同时检查估计的大小和不确定性。 || Assess both the size and the precision of each estimate.
+A 给定的增长与收入比 || Given growth and income ratio <> $g=0.03,\ (Y_N/L_N)/(Y_S/L_S)=10$
+A 待反推的时滞 || Unknown technology lag <> $\tau$
+A 另一个解释中的待估对象 || Parameter in the alternative explanation <> $\epsilon=\partial\ln Y^*/\partial\ln s$
+W 已经观测到收入相差十倍。第一种解释问技术要落后几年才能产生这个差距。第二种解释改问储蓄率的差异有多大影响，题干给出的四组估计是用来评估这种影响大小的。 || The observed ratio is ten. The first explanation asks how many years of technology delay would generate that gap. The second asks how much differences in saving could matter. The four estimates assess the size of that effect.
+W 技术时滞可以在给定模型内反推。把回归弹性解释成政策改变的因果效果，还需要识别依据，仅凭估计值和标准误无法判断。 || The specified model lets you infer a lag. A causal policy interpretation of a regression elasticity requires identification beyond the estimate and its standard error.
+H 先把两地生产函数各除以当地的劳动人数。北方的工人中有人做研发，南方的工人全做生产，看看哪个份额还留在比值中。 || Divide each region’s production by its own workforce. Some northern workers do research while all southern workers produce. Which employment share survives in the ratio?
+H 技术落后若干年说的是水平差。先检查两地今天的技术增速，再看决定 $k_i$ 的积累和稀释条件是否相同。 || A lag in years describes a level gap. Compare current technology growth first, then check whether accumulation and dilution operate identically for both $k_i$.
+H “影响很小”要求估计足够精确，可以排除很大的经济效应。先找出每一对数字中负责衡量不确定性的那个数，再看区间能延伸多远。 || A small effect is convincing when the estimates are precise enough to rule out large effects. Identify which number in each pair measures uncertainty and check how far the interval extends.
+H “翻倍”是一次很大的变化。弹性给出两个对数变化量之间的比例，先算储蓄率的对数变化，再还原成产出百分比。 || A doubling is a large change. Elasticity relates two log changes. Find the log change in saving first, then convert the implied output change to a percentage.

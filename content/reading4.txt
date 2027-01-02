@@ -1,0 +1,81 @@
+## school-life
+N 教育与退休 || schooling and retirement
+L 一生的分段 || Life stages <> $0\to E\to R\to T$ <> 决定在校、就业、退休人数。 || Count students, workers and retirees.
+L 出生流量 || Births <> $B(t-a)=B(t)e^{-na}$ <> 给不同年龄的人数加权。 || Weight each cohort.
+L 工人的技能 || Skills <> $e^{\phi E}$ <> 找多学一年带来的生产率收益。 || Measure the productivity gain.
+L 工资与折现 || Wages and discounting <> $be^{ga}e^{\phi E},\ e^{-ra}$ <> 衡量多工作一年的收入现值。 || Value a year of work.
+A 给定的端点 || Given endpoints <> $R,T$
+A 待选的教育长度 || Schooling choice <> $0\le E\le R$
+A 随之变化 || Implied outcomes <> 技能、工作期、就业比例 || Skills, working life and employment share
+W 想象把毕业日往后推一年。一个原本已经工作的年龄组还在学校，毕业后每年的工资却更高。只比较每工人的工资会遗漏少工作一年的损失。 || Move graduation back a year. One cohort that could have worked is still studying, but each graduate later earns more. Looking at wages alone misses the lost year.
+H 先问教育会不会改变长期每单位有效劳动的资本。如果会，比较产出前要把这个变化一起算进去。用哪个分母能把工人技能也纳入？ || Ask whether education alters long-run capital per effective worker. Which denominator accounts for the skill of each worker?
+M \frac YN=\left(\frac K{Ae^{\phi E}L}\right)^\alpha Ae^{\phi E}\frac LN.
+H 教育长度在目标中出现了两次。把技能项和积分下限分别圈出来。对下限求导时，多读一年拿掉的是最年轻还是最年长的工人？ || Circle both appearances of schooling, as a skill multiplier and a lower limit. Which cohort disappears from employment when that limit increases?
+M \frac{d}{dE}\int_E^R e^{-na}\,da=-e^{-nE}.
+H 固定退休年龄时，延寿增加的是哪类人？固定寿命延迟退休时，又是哪一段在变长？逐项检查谁进入了最优条件。 || Which group gains a year when life extends at fixed retirement? Which interval grows if retirement is postponed? Check what appears in the optimality condition.
+H 在个人目标中，年龄越高工资越高，同时折现越多。把这两个指数合成一个，就能沿用前面求导的思路。 || At higher ages wages grow but discounting increases. Combine both exponential factors and reuse the earlier derivative.
+H 观察年减出生年才是年龄。第 14 年最早受新制影响的人恰好 14 岁，他还在学校。先画这一条分界线，再数工作人口。 || Age equals observation date less birth date. In year 14, the oldest reform cohort is 14 and still in school. Mark that boundary before counting workers.
+
+## skills-return
+N 教育回报 || education returns
+L 计量单位 || Units <> $y=Y/L,\ k=K/L$ <> 剔除劳动力规模。 || Remove the labor-force scale.
+L 技能形成 || Skill formation <> $Qe^{\phi E}$ <> 区分质量与年数。 || Separate quality and years.
+L 资本流动 || Mobility <> $F_K=r^*$ <> 判断资本能否随技能改变。 || Can capital respond to skills?
+L 质量反馈 || Feedback <> $Q=By^\gamma$ <> 收入提高后教育质量也会提高。 || Income also raises school quality.
+A 先改变 || Change first <> 教育年数 $E$ || Years $E$
+A 要追踪 || Trace <> $k,Q,y$
+W 若题目说资本固定，教育提高后企业暂时用同一批设备生产。若资本可自由流动，回报变化会引起资本流入。这两个问题求的是不同的导数。 || With fixed capital, better educated workers use the same equipment. Under mobility, capital flows respond to returns. These are different derivatives.
+H “多一年”对应 $dE=1$。若右边只有一项含 $E$，在对数式里读它的系数就够了。 || One more year means $dE=1$. If only one term depends on $E$, read its coefficient in logs.
+H 资本能流动时给定的是租金。引入每工人的有效劳动 $Z=AQe^{\phi E}$，把租金写成一个仅取决于 $k/Z$ 的式子。 || Mobility fixes rentals. Define effective labor per worker $Z=AQe^{\phi E}$ and express rentals using only $k/Z$.
+M r^*=\frac{\partial(k^\alpha Z^{1-\alpha})}{\partial k}=\alpha(k/Z)^{\alpha-1}.
+H 若 $y$ 变了，$Q$ 又会跟着变。暂时保留两边的 $\ln y$，把同类项移到一侧，再作两国之差。 || Income changes quality in turn. Keep log income on both sides until you collect terms and take country differences.
+H 现在问题问“每年”。先对技能项的对数按时间求导，再问长期资本深化是否也跟上了技能变化。 || The question now asks per year. Differentiate log skills in time, then check long-run capital deepening.
+
+## two-capitals
+N 双资本积累 || two-capital accumulation
+L 总产出 || Output <> $K^\alpha H^\beta(AL)^{1-\alpha-\beta}$ <> 同时提供两种投资来源。 || Supplies both investments.
+L 两条投资流 || Investment flows <> $s_kY,\ s_hY$ <> 判断哪条积累式先受冲击。 || Which stock responds first?
+L 有效折损率 || Break-even rate <> $D=n+g+\delta$ <> 包括稀释和折旧。 || Count dilution and depreciation.
+L 报酬条件 || Returns <> $\alpha+\beta<1$ <> 比较两条零线的幂次。 || Order the powers of the loci.
+A 预定存量 || Predetermined stocks <> $k,h$
+A 外生比例 || Given shares <> $s_k,s_h$
+A 内生流量 || Implied flows <> $y,\dot k,\dot h$
+W 两个桶里已经装了多少水，冲击当时不能变。投资率调的是流进桶里的速度。先看两个速度的符号，才知道点从旧稳态向哪里走。 || Investment rates change inflows, while the stocks cannot jump. Inspect both derivatives at the old steady state to find the first direction of motion.
+H 两个方程都解成 $h$ 关于 $k$ 的函数。只改变 $h$，观察投资项和折损项谁增加得快，就能判断每条线上方的箭头。 || Solve both equations for $h$ as a function of $k$. Raise $h$ alone and compare investment with dilution to infer the arrows above each locus.
+H 稳态下两笔投资都恰好弥补各自折损。把两个存量分别写成产出的倍数后，生产函数就只剩一个未知数。 || At steady state each investment replaces break-even needs. Express both stocks as multiples of output so production contains only one unknown.
+M k^*=(s_k/D)y^*,\qquad h^*=(s_h/D)y^*.
+H 只画局部箭头还不能证明远处的点会回来。将两个存量各自的稳态都换算成 1，盯住目前偏离最远的上界和下界。 || Local arrows alone cannot bring a distant state back. Scale both targets to one and track upper and lower bounds on relative stocks.
+
+## education-sector
+N 独立教育部门 || a separate education sector
+L 商品生产 || Goods <> $K^\alpha H^{1-\alpha}$ 与固定份额 || $K^\alpha H^{1-\alpha}$ with fixed shares <> 决定投资来源。 || Gives investment resources.
+L 技能生产 || Skill production <> $K^\gamma H^\phi(AL)^{1-\gamma-\phi}$ <> 判断增加设备能否促进教育。 || Can equipment affect schooling?
+L 部门份额 || Shares <> $a_K,a_H$ <> 同一投入不能在两个部门重复使用。 || An input cannot be used twice.
+L 稀释与折旧 || Dilution and depreciation <> $D_K,D_H$ <> 两种损耗未必相等。 || Break-even rates may differ.
+A 横轴 || Horizontal axis <> $h=H/(AL)$
+A 纵轴 || Vertical axis <> $k=K/(AL)$
+A 政策参数 || Policy parameter <> 商品储蓄率 $s$ || Goods saving rate $s$
+W 提高储蓄率首先多买设备。教育部门并没有直接得到这笔钱。设备积累以后，同样的教育部门投入比例才对应更多设备。 || More saving buys equipment first. The education sector receives no direct transfer. Only after capital grows does its fixed share deliver more equipment.
+H 两条式子都要求解成纵轴 $k$。看把自己的存量移到左边以后，横轴 $h$ 的指数和左侧的幂是否相同。 || Solve both for vertical $k$. Compare powers on the two sides after moving the own-stock term to the left.
+H 用相对稳态的对数距离把交点移到原点。希望找到一个矩形，使四条边上的运动都指向内部。先算右边界与上边界要求的斜率。 || Move the intersection to the origin in log relative units. Seek a rectangle with motion pointing inward. Check the right and upper boundaries first.
+P 令 $x=\ln(k/k^*)$，$z=\ln(h/h^*)$。以资本为例，两边除以 $k$，再用稳态条件换掉 $U$。 || Set $x=\ln(k/k^*)$ and $z=\ln(h/h^*)$. Divide the capital law by $k$ and use steady state to eliminate $U$.
+M \dot x=U(h/k)^{1-\alpha}-D_K,\quad U(h^*/k^*)^{1-\alpha}=D_K.
+H 用旧交点的存量代入新方程，先只看冲击发生的那一瞬间。之后再让已经变化的变量去影响另一条方程。 || Put the old stocks into the new equations to find the first instant. Only then let the changing stock affect the other equation.
+H 这次教育生产不再用设备。先求一个完全不含物质资本的增长率，再看另一条增长率是否会自行回落。 || Education now uses no equipment. Solve its autonomous growth rate, then check how the other growth rate responds to its own level.
+
+## convergence
+N 收敛回归 || convergence regressions
+L 动态方程 || Dynamics <> $\dot y_i=-\lambda(y_i-y_i^*)$ <> 控制离目标还有多远。 || Determines remaining distance.
+L 初始收入 || Initial income <> $y_i(0)=y_i^*+u_i$ <> 拆成目标和偏离。 || Split target and gap.
+L 长期目标 || Target <> $y_i^*=a+bX_i$ <> 区分目标差异和过渡差异。 || Separate target heterogeneity.
+L 终期扰动 || Final shock <> $e_i$ <> 影响收入方差。 || Changes dispersion.
+A 解释变量 || Regressors <> 初始收入，视设定加入 $X_i$ || Initial income, possibly $X_i$
+A 被解释变量 || Outcome <> $y_i(t)-y_i(0)$
+A 待恢复的参数 || Structural parameter <> $\lambda$
+W 从低收入开始，既可能因为本国长期目标低，也可能因为离目标还很远。只有第二种情形直接产生向上追赶的动力。 || Low initial income may reflect a low target or a large negative gap. Only the latter directly creates catch-up.
+H 观察窗口越长，偏离消失得越多。先把终期水平写成初值和稳态的加权平均，再减初值，回归里初值前的系数就能读出。 || Longer windows remove more of the gap. Write terminal income as a weighted average of the start and the target, then subtract initial income to see the slope.
+M y_i(t)=e^{-\lambda t}y_i(0)+(1-e^{-\lambda t})y_i^*+e_i.
+H 斜率在问“谁平均增长更快”，方差在问“最后彼此离多远”。把新增随机扰动的方差也放进第二个问题。 || The slope asks who grows faster on average. Variance measures how far apart incomes end up. Include new shocks in the latter.
+H 把 $y_i(0)=a+bX_i+u_i$ 代进去。哪些初始差异没有带来更高的后续增长，却增加了解释变量的方差？ || Insert $y_i(0)=a+bX_i+u_i$. Which initial differences raise regressor variance without producing catch-up?
+H 先给看不见的那部分起个名字，写出新误差项。它是否与可见部分一起变化？先推总体投影，再讨论因果。 || Name the missing component and write the new error. Does it move with the observable component? Derive the projection before discussing causality.
+M y=a+bX^A+\underbrace{(bX^B+v)}_{\text{omitted component and noise}}.

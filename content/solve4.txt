@@ -1,0 +1,167 @@
+## school-life
+T 教育选择 · 上学、工作与退休 || Schooling · Study, work and retirement
+I 每人活到 $T$，前 $E$ 年上学，工作到 $R\le T$ 岁，此后退休。出生流量以 $n\ge0$ 增长。$N$ 为人口，$L$ 为工作人数。每位工人的技能为 $e^{\phi E}$。$0<\alpha,s<1$，$\phi>0$，$n+g+\delta>0$。 || Each person lives to $T$, studies for $E$ years and works until $R\le T$ before retiring. Births grow at $n\ge0$. Population is $N$, workers number $L$, skills per worker are $e^{\phi E}$. Let $0<\alpha,s<1$, $\phi>0$, $n+g+\delta>0$.
+J \begin{gathered}Y=K^\alpha(Ae^{\phi E}L)^{1-\alpha},\\\dot K=sY-\delta K,\quad\dot A=gA.\end{gathered}
+I 比较平衡路径上使每人产出最大的教育年数，与按利率 $r$ 折现、工作期工资为 $be^{ga}e^{\phi E}$ 的个人选择。$a$ 是年龄，$b>0$。最后考察延长学制时的过渡。 || Compare the schooling length maximizing balanced-path output per person with a worker’s choice at interest rate $r$ and age-$a$ wage $be^{ga}e^{\phi E}$, $b>0$. Then trace the transition after extending school.
+Q 4.1
+Q 4.2
+R 先画年龄线 $0\to E\to R\to T$。工作人数只数 $[E,R)$，总人口要数 $[0,T)$。 || Draw ages $0\to E\to R\to T$. Only $[E,R)$ work, whereas $[0,T)$ all count in population.
+R 今天 $a$ 岁的人出生于 $a$ 年前，其出生流量是今天的 $e^{-na}$ 倍。 || People now aged $a$ were born $a$ years ago, when births were $e^{-na}$ times today’s flow.
+F 把每人产出拆成每工人产出和就业比重。多读一年会改变这两个因子。 || Factor output per person into output per worker and employment share. Another school year changes both.
+M \frac YN=\frac YL\frac LN,\qquad\frac LN=\frac{\int_E^R e^{-na}da}{\int_0^T e^{-na}da}.
+S 怎样消去长期资本调整，只留下教育选择？ || How can capital adjustment be absorbed before optimizing schooling?
+P 固定一种学制，$L$ 随出生流量按 $n$ 增长。设 $k=K/(Ae^{\phi E}L)$。分母增速为 $g+n$，对比不同恒定学制时，正稳态 $k^*$ 相同。 || Under any permanent school length, $L$ grows at $n$. Set $k=K/(Ae^{\phi E}L)$. Its denominator grows at $g+n$, so all constant school lengths share a common positive $k^*$.
+M \dot k=sk^\alpha-(n+g+\delta)k,\qquad k^*=\left(\frac{s}{n+g+\delta}\right)^{1/(1-\alpha)}.
+P 同一日期 $Y/L=A(k^*)^\alpha e^{\phi E}$。把与 $E$ 无关的正因子提出，最大化 $F(E)=e^{\phi E}\int_E^R e^{-na}da$。 || At a fixed date $Y/L=A(k^*)^\alpha e^{\phi E}$. Drop positive factors independent of $E$ and maximize $F(E)=e^{\phi E}\int_E^R e^{-na}da$.
+S 多上一年学的收益和成本在哪两项？ || Where are the gain and cost of another school year?
+G 4.1
+P 用乘积法则。技能因子求导给 $\phi$，积分下限提高损失一届劳动者。再换元 $u=a-E$。 || Use the product rule. Skills contribute $\phi$, and the rising lower integration limit removes a cohort. Substitute $u=a-E$.
+M \begin{aligned}F'(E)&=e^{\phi E}\left[\phi\int_E^R e^{-na}da-e^{-nE}\right]\\&=e^{(\phi-n)E}\left[\phi\int_0^{R-E} e^{-nu}du-1\right].\end{aligned}
+? 若出生流量固定、最优解为内点，最优工作年数是多少？ || With constant births and an interior optimum, how many working years are optimal?
+- $T-E$
++ $1/\phi$
+- $\phi R$
+! 当 $n=0$ 时，括号为 $\phi(R-E)-1$。令它等于零，得到 $R-E^*=1/\phi$。有退休期时工作终点是 $R$。 || At $n=0$ the bracket is $\phi(R-E)-1$. Equate it to zero to get $R-E^*=1/\phi$. With retirement, work ends at $R$.
+P 括号随 $E$ 严格下降。如果 $E=0$ 时已非正，最优为零。否则有唯一内点。$E=R$ 会使工作人数为零。 || The bracket decreases strictly in $E$. If nonpositive at zero, choose zero. Otherwise the interior solution is unique. Setting $E=R$ leaves no workers.
+S 多活一年与晚退休一年，教育反应相同吗？ || Does living longer have the same effect as retiring later?
+P 内点条件只固定 $R-E^*$。$R$ 延后一年，$E^*$ 多一年。若只增加 $T$ 而固定 $R$，变化落在总人口分母，最优学制不动。教材基准 $R=T$ 把二者同步改变。 || The interior condition fixes $R-E^*$. Delaying retirement one year adds a school year. Extending $T$ alone with fixed $R$ changes the population denominator, leaving schooling unchanged. The baseline $R=T$ moves both.
+P 同一工作期下，降低 $n$ 会提高积分。要把积分降回 $1/\phi$，需要缩短工作期，因此最优教育增加。 || At fixed working length, lower $n$ raises the integral. Restoring $1/\phi$ requires a shorter career and thus more schooling.
+S 换成个人工资现值，哪一个参数要换？ || Which parameter changes for private wage wealth?
+G 4.2
+P 把工资乘以 $e^{-ra}$，只在工作期求和。刚才的两项求导原样适用。 || Discount wages by $e^{-ra}$ and integrate only while employed. The same two derivative terms apply.
+M \begin{aligned}W(E)&=be^{\phi E}\int_E^R e^{-(r-g)a}da,\\\phi\int_0^{R-E^*}e^{-(r-g)u}du&=1.\end{aligned}
+P 把 $n$ 替换为 $r-g$ 即得新的内点条件。令 $z=r-g\ne0$，积分为 $(1-e^{-z(R-E)})/z$，解得 $E^*=R+\ln(1-z/\phi)/z$。提高 $r$ 缩短教育，提高 $g$ 延长教育。仍需先查零教育边界。 || Replace $n$ by $r-g$ in the interior condition. For $z=r-g\ne0$ the integral is $(1-e^{-z(R-E)})/z$, giving $E^*=R+\ln(1-z/\phi)/z$. A higher $r$ shortens schooling, higher $g$ extends it. Check the zero-school corner first.
+S 学制从 12 年变成 16 年，人数和技能何时改变？ || With schooling rising from 12 to 16 years, when do employment and skills change?
+P 每年出生 100 人，$T=80,R=65$，从改革日出生的人开始执行新制。前 12 年仍有旧生毕业。第 12 至 16 年间只退休、无人毕业。第 14 年的工人有 $100(65-14)=5100$ 人，均为旧制。 || Take 100 births a year, $T=80,R=65$, with the new rule starting at birth on reform day. Old cohorts graduate for 12 years. Between years 12 and 16 workers retire but nobody graduates. At year 14 there are $100(65-14)=5100$ workers, all old cohorts.
+P 第 16 年起人数稳定在 $4900$。若新工人技能是旧工人的 1.2 倍，第 40 年新工人 $2400$ 名，旧工人 $2500$ 名，总劳动服务为 $2500+1.2(2400)=5380$。 || From year 16 employment stays at $4900$. If new workers have 1.2 times old skills, year 40 has $2400$ new and $2500$ old workers. Total labor services equal $2500+1.2(2400)=5380$.
+E 画图前标清横轴是年龄还是出生年，二者由出生年等于观察年减年龄联系。第 14 年应有 1400 名学生、5100 名工人、1500 名退休者，合计 8000。 || Label the horizontal axis as age or birth date. Birth date equals observation date minus age. At year 14, 1400 students, 5100 workers and 1500 retirees must sum to 8000.
+
+## skills-return
+T 教育回报 · 资本流动、质量反馈与增长 || Returns to schooling · Capital mobility, feedback and growth
+I 比较两个国家，$Y=K^\alpha[ AQe^{\phi E}L]^{1-\alpha}$，$0<\alpha<1,\phi>0$。设每工人产出 $y=Y/L$。先固定 $A,Q,L$ 比较资本固定与资本自由流动，世界资本毛租金为 $r^*>0$。再令教育质量 $Q=By^\gamma$，$B>0,0<\gamma<1$。 || Compare two countries with $Y=K^\alpha[AQe^{\phi E}L]^{1-\alpha}$, $0<\alpha<1,\phi>0$. Let $y=Y/L$. First hold $A,Q,L$ fixed and compare fixed capital with mobility at world rental $r^*>0$. Then allow education quality $Q=By^\gamma$, $B>0,0<\gamma<1$.
+I 最后另作增长比较。固定 $Q$，用 $\dot K=sY-\delta K$ 替代完全流动，$A,L$ 增长率为 $g,n$，教育每年增加 $m>0$ 年。假设 $s>0,n+g+\phi m+\delta>0$。 || Finally consider growth at fixed $Q$. Replace mobility by $\dot K=sY-\delta K$. Technology and employment grow at $g,n$ and schooling rises by $m>0$ years per year. Assume $s>0,n+g+\phi m+\delta>0$.
+Q 4.4
+Q 4.3
+Q 4.7
+R 设 $k=K/L$。题目问多读一年的百分比效应，所以先对每工人产出取对数。 || Set $k=K/L$. An extra year is a level change, but its income effect is proportional. Log output per worker.
+R 逐步放开资本和教育质量。每次都检查哪些变量也随 $E$ 变。 || Allow capital and quality to respond in turn. Check which variables move with $E$ in each case.
+F 把直接效应与两个反馈渠道分开。 || Separate the direct effect from both feedback channels.
+M \ln y=\alpha\ln k+(1-\alpha)(\ln A+\ln Q+\phi E).
+S 资本固定时，教育的半弹性是多少？ || What is the schooling semi-elasticity with fixed capital?
+P 固定 $k,Q,A$，右边仅最后一项变动，得到 $d\ln y/dE=(1-\alpha)\phi$。$E$ 已用年计量，无须再取对数。 || With $k,Q,A$ fixed, only the last term changes. Hence $d\ln y/dE=(1-\alpha)\phi$. Schooling is measured in years, so leave it in levels.
+S 允许资本流入后还会乘以劳动份额吗？ || Does the labor-share factor survive capital inflows?
+G 4.4
+P 令 $Z=AQe^{\phi E}$，竞争性定价给 $\alpha(K/ZL)^{\alpha-1}=r^*$。整理负指数。 || Let $Z=AQe^{\phi E}$. Competitive pricing gives $\alpha(K/ZL)^{\alpha-1}=r^*$. Rearrange the negative power.
+M k=(\alpha/r^*)^{1/(1-\alpha)}Z,\quad y=(\alpha/r^*)^{\alpha/(1-\alpha)}Z.
+? $Q$ 固定，资本自由流动时 $d\ln y/dE$ 是多少？ || At fixed $Q$ and mobile capital, what is $d\ln y/dE$?
+- $(1-\alpha)\phi$
+- $\phi/(1-\alpha)$
++ $\phi$
+! 教育提高资本边际产出，资本流入使 $d\ln k/dE=\phi$。把间接的 $\alpha\phi$ 加回直接效应，得到 $\phi$。 || Education raises the marginal product of capital. Inflows imply $d\ln k/dE=\phi$. Add the indirect $\alpha\phi$ to the direct effect to get $\phi$.
+S 贫富差距中，教育质量反馈如何放大年数差异？ || How does quality feedback amplify income gaps?
+G 4.3
+P 在上式代入 $Q=By^\gamma$，把含 $\ln y$ 的项移到左边。记两国对数之差为 $\Delta$，两国 $r^*$ 和 $\alpha$ 相同。 || Substitute $Q=By^\gamma$ and collect log income on the left. Use $\Delta$ for differences across countries with common $r^*$ and $\alpha$.
+M (1-\gamma)\Delta\ln y=\Delta\ln A+\Delta\ln B+\phi\Delta E.
+P 年数的总贡献为 $\phi\Delta E/(1-\gamma)$。其中第一轮为 $\phi\Delta E$，其余来自收入提高后质量改善的反馈。 || Total schooling contribution is $\phi\Delta E/(1-\gamma)$. The first round gives $\phi\Delta E$ and the remainder reflects quality induced by income.
+S 如果每年都多读一点，水平效应怎样变成增长率？ || How does a continuing rise in schooling affect growth?
+P 在最后的固定质量设定下，$d\ln Z/dt=g+\phi m$。用 $x=K/(ZL)$，得到 $\dot x=sx^\alpha-(n+g+\phi m+\delta)x$。正稳态上 $y=Zx^\alpha$，因此 $g_y=g+\phi m$。 || Under fixed quality, $d\ln Z/dt=g+\phi m$. For $x=K/(ZL)$, $\dot x=sx^\alpha-(n+g+\phi m+\delta)x$. At its positive steady state $y=Zx^\alpha$, hence $g_y=g+\phi m$.
+P 取 $\phi=0.1,m=1/15$，教育贡献每年约 0.667 个百分点，占 2% 增长的三分之一。寿命有限，教育年数不可能永远线性增加。 || With $\phi=0.1,m=1/15$, schooling contributes about 0.667 percentage points a year, one third of 2% growth. A finite lifespan precludes a permanent linear rise.
+E 把 $\gamma$ 置零应退回资本流动下的结果。一次性多读一年与每年持续增加教育年数，分别对应水平变化和增长变化。 || Set $\gamma=0$ to recover the mobility result. A single extra year changes the level, whereas continuing increases affect growth.
+
+## two-capitals
+T 双资本积累 · 从相图到收入倍数 || Two-capital accumulation · From phase diagram to income ratios
+I 两国均有 $Y=K^\alpha H^\beta(AL)^{1-\alpha-\beta}$，$\alpha,\beta>0,\alpha+\beta<1$。投资率 $s_k,s_h$ 为正且总和小于 1，物质与人力资本初值为正。技术和劳动增长率为 $g,n$，$D=n+g+\delta>0$。 || Both countries produce $Y=K^\alpha H^\beta(AL)^{1-\alpha-\beta}$, with $\alpha,\beta>0,\alpha+\beta<1$. Positive investment rates $s_k,s_h$ sum to less than one. Both stocks start positive. Technology and labor grow at $g,n$, and $D=n+g+\delta>0$.
+J \dot K=s_kY-\delta K,\qquad\dot H=s_hY-\delta H.
+I 甲国两种投资率均为乙国的两倍，其余参数和初始技术相同。画相图，证明收敛，并用 $\alpha=1/3,\beta=1/2$ 解释长期收入差距。 || Both rates in A are twice those in B. All other parameters and initial technology agree. Draw the phase diagram, prove convergence and quantify the long-run gap for $\alpha=1/3,\beta=1/2$.
+Q 4.5
+Q 4.6
+R 两种存量都从同一产出中投资。先在纸上标横轴 $k=K/(AL)$、纵轴 $h=H/(AL)$。 || Both stocks use the same output. Label the horizontal axis $k=K/(AL)$ and the vertical axis $h=H/(AL)$.
+R 分母增长带来的稀释要算两次，每条积累式各算一次。 || Dilution applies to each accumulation equation separately.
+F 代入 $K=kAL,H=hAL$ 消掉共同规模。对 $K/(AL)$ 用商法则得到 $\dot K/(AL)-(n+g)k$，另一式同理。 || Substitute $K=kAL,H=hAL$ to cancel scale. Differentiate $K/(AL)$ to get $\dot K/(AL)-(n+g)k$, and do the same for $h$.
+M \begin{gathered}y=k^\alpha h^\beta,\\\dot k=s_ky-Dk,\qquad\dot h=s_hy-Dh.\end{gathered}
+S 两条零线怎么画，箭头朝哪边？ || How should you draw the nullclines and arrows?
+G 4.5
+P 在正象限，第一式除以 $k^\alpha$，第二式除以 $h^\beta$。都解出纵坐标。 || In the positive quadrant divide the first equation by $k^\alpha$ and the second by $h^\beta$. Solve both for the vertical coordinate.
+M \begin{aligned}\dot k=0:\quad h&=(D/s_k)^{1/\beta}k^{(1-\alpha)/\beta},\\\dot h=0:\quad h&=(s_h/D)^{1/(1-\beta)}k^{\alpha/(1-\beta)}.\end{aligned}
+P 第一条指数大于 1，向上凸，线上方投资超过持平量，向右。第二条指数小于 1，向下弯，线上方 $s_hy/h$ 太小，向下。两线高度之比从零增到无穷，唯一正交点存在。 || The first exponent exceeds one. Above this convex curve capital grows, so point right. The second exponent is below one. Above this concave curve $s_hy/h$ is too low, so point down. Their height ratio rises from zero to infinity, giving one positive intersection.
+S 如何不联立两个幂函数就求出稳态？ || Can you avoid solving two power equations simultaneously?
+G 4.6
+P 先由零增长条件写 $k^*=s_ky^*/D$、$h^*=s_hy^*/D$，一起代回生产函数。 || First write $k^*=s_ky^*/D$ and $h^*=s_hy^*/D$. Substitute both into production.
+M (y^*)^{1-\alpha-\beta}=(s_k/D)^\alpha(s_h/D)^\beta.
+? 两种投资率同时翻倍，甲国的长期每工人产出是乙国的几倍？ || When both rates double, what is the long-run output per worker ratio A to B?
+- $2$
++ $32$
+- $64$
+! 比值是 $2^{(\alpha+\beta)/(1-\alpha-\beta)}=2^5$。同一时点两国技术相同，$Y/L=Ay^*$。技能 $H/L=Ah^*$ 还要乘上投资率之比 2，所以是 64 倍。 || The ratio is $2^{(\alpha+\beta)/(1-\alpha-\beta)}=2^5$. At a common date $Y/L=Ay^*$ with identical technology. Skills $H/L=Ah^*$ include another factor of two, giving 64.
+S 怎么证明任意正初值都收敛？ || How can you prove convergence from any positive initial state?
+P 用各自稳态归一化，写 $x=k/k^*,z=h/h^*$。稳态关系消掉投资率。 || Normalize by each steady state, $x=k/k^*,z=h/h^*$. Use steady-state conditions to cancel investment rates.
+M \dot x=D(x^\alpha z^\beta-x),\quad\dot z=D(x^\alpha z^\beta-z).
+P 令 $M=\max(1,x,z)$。当 $M>1$，最大分量的导数至多为 $D(M^{\alpha+\beta}-M)<0$。同理，若 $m=\min(1,x,z)<1$，最小分量导数至少为 $D(m^{\alpha+\beta}-m)>0$。 || Let $M=\max(1,x,z)$. If $M>1$, the largest component has derivative at most $D(M^{\alpha+\beta}-M)<0$. If $m=\min(1,x,z)<1$, the smallest has derivative at least $D(m^{\alpha+\beta}-m)>0$.
+P 若任一界停在离 1 有正距离处，上面的变化速度就仍严格远离零，矛盾。因此上下界都趋于 1。有效劳动单位的产出趋于常数，每工人产出长期按 $g$ 增长。 || If either bound settled away from one, its speed would stay bounded away from zero, a contradiction. Both bounds converge to one. Output per effective worker stabilizes and output per worker grows at $g$.
+E 在旧交点上单独提高 $s_k$，当期只有 $\dot k$ 转正，$\dot h$ 仍为零。随后 $k$ 上升才带动技能投资。可以在双资本互动图中检验。 || Raise $s_k$ alone at the old intersection. Initially only $\dot k$ turns positive. Rising capital then increases skill investment. Check this in the two-capital lab.
+
+## education-sector
+T 独立教育部门 · 相图与长期增速 || A separate education sector · Phase diagram and growth
+I 总资本 $K,H$ 为正。教育部门使用份额 $0<a_K,a_H<1$，$A,L$ 分别按 $g,n$ 增长。$\alpha\in(0,1)$，$B,s,\gamma,\phi>0$，$\gamma+\phi<1$。记 $D_i=n+g+\delta_i>0$。 || Both stocks are positive. Education uses fractions $0<a_K,a_H<1$. Technology and labor grow at $g,n$. Assume $\alpha\in(0,1)$, $B,s,\gamma,\phi>0$, $\gamma+\phi<1$ and $D_i=n+g+\delta_i>0$.
+J \begin{aligned}Y&=[(1-a_K)K]^\alpha[(1-a_H)H]^{1-\alpha},\\\dot K&=sY-\delta_K K,\\\dot H&=B(a_KK)^\gamma(a_HH)^\phi(AL)^{1-\gamma-\phi}\\&\quad-\delta_HH.\end{aligned}
+I 横轴为 $h=H/(AL)$，纵轴为 $k=K/(AL)$。提高 $s$ 后描述过渡。最后对照一个教育只依赖人力资本的经济。 || Plot $h=H/(AL)$ horizontally and $k=K/(AL)$ vertically. Trace a rise in $s$. Then compare a technology using only human capital in education.
+Q 4.8
+Q 4.9
+R 两条积累式现在有各自的生产函数。改变商品储蓄率只直接影响物质资本。 || Each stock has its own production technology. Goods saving directly affects physical capital only.
+R 横轴为人力资本，$\dot h$ 的符号控制左右，$\dot k$ 的符号控制上下。 || Human capital is horizontal. The sign of $\dot h$ governs left and right, that of $\dot k$ up and down.
+F 把常数收进 $U=s(1-a_K)^\alpha(1-a_H)^{1-\alpha}$ 和 $V=Ba_K^\gamma a_H^\phi$。除以 $AL$ 再扣稀释。 || Collect constants in $U=s(1-a_K)^\alpha(1-a_H)^{1-\alpha}$ and $V=Ba_K^\gamma a_H^\phi$. Divide by $AL$ and subtract dilution.
+M \dot k=Uk^\alpha h^{1-\alpha}-D_K k,\quad \dot h=Vk^\gamma h^\phi-D_H h.
+S 哪条零线是直线？怎样判断交点唯一？ || Which locus is linear and why is the intersection unique?
+P 分别令右端为零。第一式约去 $k^\alpha$，第二式约去 $h^\phi$，解出纵轴上的 $k$。 || Set each derivative to zero. Cancel $k^\alpha$ in the first and $h^\phi$ in the second. Solve for vertical $k$.
+M \begin{aligned}\dot k=0:\quad k&=(U/D_K)^{1/(1-\alpha)}h,\\\dot h=0:\quad k&=(D_H/V)^{1/\gamma}h^{(1-\phi)/\gamma}.\end{aligned}
+P 第二条的指数大于 1。将两式相除，曲线相对直线的高度从零严格升至无穷。正交点唯一。直线下方向上，曲线上方向右，另一侧箭头反向。 || The second exponent exceeds one. Its height relative to the line increases strictly from zero to infinity, yielding one positive intersection. Below the line point up, above the curve point right. Reverse on opposite sides.
+S 为什么正交点稳定？ || Why is the positive intersection stable?
+P 令 $x=\ln(k/k^*)$，$z=\ln(h/h^*)$。将两条积累式各自除以存量，使用稳态条件。 || Let $x=\ln(k/k^*)$, $z=\ln(h/h^*)$. Divide each law by its stock and use the steady-state equations.
+M \begin{aligned}\dot x&=D_K[e^{(1-\alpha)(z-x)}-1],\\\dot z&=D_H[e^{\gamma x-(1-\phi)z}-1].\end{aligned}
+P 选 $1<q<(1-\phi)/\gamma$。在矩形 $|x|\le qm,|z|\le m$ 的右边，$z-x<0$，上边 $\gamma x-(1-\phi)z<0$。左下两边反向。对每个 $m>0$ 都严格向内，故 $\max(|x|/q,|z|)$ 严格下降至零。每工人两种存量和产出的长期增速都是 $g$。 || Choose $1<q<(1-\phi)/\gamma$. On the right edge of $|x|\le qm,|z|\le m$, $z-x<0$. On top, $\gamma x-(1-\phi)z<0$. Signs reverse at left and bottom. Strict inward flow for every $m>0$ drives $\max(|x|/q,|z|)$ to zero. Both stocks and output per worker grow at $g$ in the long run.
+S 储蓄率突然提高，经济先向哪个方向走？ || Which way does the economy move after saving rises?
+G 4.8
+? 从原稳态出发，冲击瞬间的速度如何？ || Starting in steady state, what is the instantaneous velocity?
+- 向右 || Right
++ 向上 || Up
+- 向右上 || Up and right
+! $U$ 上升而 $V$ 不动。存量连续，故最初只有 $\dot k>0$。随后 $k$ 提高带动 $\dot h>0$。直线斜率增大，新正交点在右上方。 || Only $U$ rises. Stocks are continuous, so initially only $\dot k>0$. Rising $k$ then makes $\dot h>0$. A steeper line shifts the intersection northeast.
+S 若教育只用人力资本，联合递增报酬一定爆炸吗？ || With education using only skills, do joint increasing returns imply explosion?
+G 4.9
+P 改用 $\dot H=Ba_HH$，$\dot K=sY$，$Y=K^\alpha[(1-a_H)H]^\beta$，$\beta>0,\alpha+\beta>1$。此时 $g_H=Ba_H$。先写 $g_K=sY/K$，对数求导。 || Replace the laws by $\dot H=Ba_HH$, $\dot K=sY$ and $Y=K^\alpha[(1-a_H)H]^\beta$, $\beta>0,\alpha+\beta>1$. Then $g_H=Ba_H$. Log-differentiate $g_K=sY/K$.
+M \frac{\dot g_K}{g_K}=g_Y-g_K=\beta Ba_H-(1-\alpha)g_K.
+P 正根下方增速上升，上方下降。因此 $g_K^*=g_Y^*=\beta Ba_H/(1-\alpha)>g_H$。人力资本增速给定，物质资本自身的报酬递减约束了增长。 || Growth rises below the positive root and falls above it. Thus $g_K^*=g_Y^*=\beta Ba_H/(1-\alpha)>g_H$. Skill growth is fixed and diminishing returns to physical capital bound growth.
+E 画第一张相图前先看横纵轴。换到第二种技术后，原来的有效劳动单位稳态未必存在，应重新选择增长率变量。 || Check the axis order before drawing. Under the alternative technology the old stationary normalization need not exist. Switch to growth rates.
+
+## convergence
+T 跨国收敛 · 从动态方程到识别 || Cross-country convergence · Dynamics and identification
+I 各国每工人对数收入 $y_i$ 满足 $\dot y_i=-\lambda(y_i-y_i^*)$，$\lambda>0$。在 $t>0$ 时的解上加均值为零的扰动 $e_i$。先设各国稳态相同，再改成 $y_i^*=a+bX_i$，$X_i$ 为社会基础设施。 || Log income per worker follows $\dot y_i=-\lambda(y_i-y_i^*)$, with $\lambda>0$. Add a mean-zero disturbance $e_i$ to the solution at $t>0$. First assume a common target. Then set $y_i^*=a+bX_i$, with social infrastructure $X_i$.
+I 设初值为 $y_i^*+u_i$，$X_i,u_i,e_i$ 两两不相关且方差正。最后考察横截面回归中只能看到基础设施一部分的情况。 || Assume initial income $y_i^*+u_i$. Variables $X_i,u_i,e_i$ are pairwise uncorrelated with positive variance. Finally consider observing only part of infrastructure in a cross section.
+Q 4.12
+Q 4.10
+Q 4.11
+R 题目左边是 $t$ 年累计变化，先别除以 $t$。不同口径的回归系数不能混用。 || Use the total change over $t$ years. Do not divide by $t$ when interpreting this regression slope.
+R 区分追赶自己的稳态和各国收入差距是否缩小。前者看斜率，后者看截面方差。 || Distinguish catching up to one’s own target from a narrowing world distribution. The former concerns slopes, the latter cross-sectional variance.
+F 对偏差 $y_i-y_i^*$ 解一阶方程。先写终点，再减初值。 || Solve the first-order law for $y_i-y_i^*$. Write terminal income, then subtract initial income.
+M y_i(t)=y_i^*+e^{-\lambda t}[y_i(0)-y_i^*]+e_i.
+S 如何由回归斜率还原收敛速度？ || How does the regression slope recover convergence speed?
+P 令 $q=e^{-\lambda t}$。共同稳态下，$\Delta y_i=(1-q)y^*+(q-1)y_i(0)+e_i$。初值与扰动不相关，人口回归斜率为 $\beta=q-1$。 || Let $q=e^{-\lambda t}$. With a common target, $\Delta y_i=(1-q)y^*+(q-1)y_i(0)+e_i$. Orthogonality gives population slope $\beta=q-1$.
+M \lambda=-\ln(1+\beta)/t,\qquad -1<\beta<0.
+S 负斜率能推出收入分布收窄吗？ || Does a negative slope guarantee a narrower distribution?
+P 记初始收入方差为 $V_0$。终期方差为 $q^2V_0+\operatorname{Var}(e)$，同初值的协方差项为零。 || Let initial variance be $V_0$. Terminal variance is $q^2V_0+\operatorname{Var}(e)$ because the covariance term vanishes.
+? 哪种情况会出现负斜率、方差却扩大？ || When can a negative slope coexist with increasing dispersion?
++ $\operatorname{Var}(e)>(1-q^2)V_0$
+- $\operatorname{Var}(e)=0$
+- $\operatorname{Var}(e)<(1-q^2)V_0$
+! 终期方差减初期方差等于冲击方差减去原有差距收缩的部分。冲击够大就能抵消追赶。 || Subtract initial variance from terminal variance. Shock variance can outweigh compression of the initial distribution.
+S 漏掉各国目标差异，速度会估高还是估低？ || What happens if different targets are omitted?
+G 4.12
+P 换成不同目标，$\Delta y_i=(q-1)u_i+e_i$。初值含有 $bX_i$ 和 $u_i$，但只有后者与变化相关。取协方差再除以初值方差。 || With distinct targets, $\Delta y_i=(q-1)u_i+e_i$. Initial income contains $bX_i$ and $u_i$, and only the latter covaries with growth. Divide the covariance by initial variance.
+M \beta_{\rm short}=(q-1)\frac{\operatorname{Var}(u)}{b^2\operatorname{Var}(X)+\operatorname{Var}(u)}.
+P 若 $b\ne0$，斜率更接近零，速度估低。把 $u_i=y_i(0)-a-bX_i$ 代回，控制 $X_i$ 后初值系数恢复为 $q-1$。 || For $b\ne0$ the slope moves toward zero and speed is understated. Substitute $u_i=y_i(0)-a-bX_i$. Controlling for $X_i$ restores the initial-income coefficient $q-1$.
+S 只观测到部分基础设施时，斜率还能解释为因果效应吗？ || Does observing only some infrastructure identify its causal effect?
+G 4.11
+P 另看水平式 $y=a+b(X^A+X^B)+v$，两部分均与 $v$ 不相关。只回归在 $X^A$ 上，遗漏的 $bX^B$ 进入残差。 || Consider the level equation $y=a+b(X^A+X^B)+v$ with both components orthogonal to $v$. Regress on $X^A$ alone. The residual then contains $bX^B$.
+M b_{\rm short}=b\left[1+\frac{\operatorname{Cov}(X^A,X^B)}{\operatorname{Var}(X^A)}\right].
+P 两部分正相关时斜率绝对值被放大。正交只保证此处总体投影斜率正确，有限样本无偏还需相应外生性。若用工具变量，须同时论证相关性、外生性和排除限制。 || Positive correlation inflates the slope magnitude. Orthogonality recovers the population projection here. Finite-sample unbiasedness needs appropriate exogeneity. An instrument needs relevance, exogeneity and an exclusion argument.
+E 先在纸上标明被解释变量是收入水平、累计增长还是截面方差。高拟合度无法替代因果识别。 || Identify the outcome first. Income levels, cumulative changes and cross-sectional variance answer different questions. High fit alone does not establish causality.

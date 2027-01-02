@@ -1,0 +1,177 @@
+/* Shared case reader. The handbook supplies the rail, header and fixed pager. */
+#railHead .shortcut[href$="how-to-solve"],.solveEntry,.solveRelated,.solveStart{background:#edf8f5;color:#096c5d}
+#railHead .shortcut[href$="how-to-solve"]:hover,.solveEntry:hover,.solveRelated:hover,.solveStart:hover{background:#dff2ed;color:#044d42}
+.solveEntry,.solveRelated,.solveStart,.solveMeta,.solveMeta>a,.solveToggle,.solveBar,.solveSearch,.solveQuestions button,.solveWork>summary,.solveRecall>summary,.solveOutline button,.solveOptions button{display:flex;align-items:center;gap:9px}
+.solveEntry,.solveRelated,.solveStart{padding:12px 15px;border-radius:9px;margin:16px 0;font-size:14px;line-height:1.55}
+.solveEntry strong,.solveRelated b{white-space:nowrap;font-size:15px}
+.solveEntry .ic:last-child,.solveRelated .ic:last-child,.solveStart>.ic,.solveRecall .ic,.solveWork>summary>.ic:last-child,.solveQuestions button .ic,.solveOptions button .ic{margin-left:auto}
+.solveRelated{padding:9px 12px;font-size:13px}
+.solveStart{padding:16px 20px;font-size:17px}
+.solveStart small,.solveRow span small{display:block;margin-top:3px;font-size:14px;font-weight:400}
+.solveSearch{gap:0;color:var(--soft);position:relative}
+.solveSearch .ic{position:absolute;left:14px}
+.solveSearch input{width:100%;padding:10px 12px 10px 41px;border:1px solid #cfd9e9;font-size:16px}
+.solveRow{display:grid;align-items:center;grid-template-columns:2ch minmax(0,1fr) auto 16px;gap:14px;color:var(--ink);font-size:16px;line-height:1.5;border-bottom:1px solid var(--line);padding:15px 0}
+.solveRow:hover,.solveQuestions button:hover{color:var(--blue);background:#f8faff}
+.solveRow>small{color:var(--blue);font-variant-numeric:tabular-nums}
+.solveRow span small,.solveRow>.ic{color:var(--soft);font-size:13px}
+.solveRow em{color:var(--mint);font-style:normal;font-size:13px}
+.solveRow strong{font-weight:590}
+.solveMeta{flex-wrap:wrap;justify-content:space-between;color:var(--soft);font-size:14px;gap:7px}
+.solveMeta>a{font-weight:630;gap:5px}
+.solveSources{line-height:1.8;font-size:13px}
+.solveSources a{font-variant-numeric:tabular-nums;padding-inline:2px;text-decoration:underline;text-underline-offset:3px}
+#reading .solvePage h1{font-size:clamp(23px,2vw,30px);margin:14px 0 18px;line-height:1.45}
+.solveMethods.seg{width:fit-content;font-size:15px;max-width:100%}
+.solveMethods a{padding:9px 18px;color:var(--soft);border-radius:7px;text-align:center}
+.solveMethods a[aria-current]{background:var(--blue);color:white}
+.solveBar{margin:13px 0;justify-content:space-between;padding:0 0 14px;border-bottom:1px solid var(--line)}
+#solveStep{flex:1;min-width:0;text-overflow:ellipsis;white-space:nowrap;color:var(--blue);font-size:14px;border-color:#cbd6eb;padding:10px 8px}
+.solveToggle{font-size:14px;color:var(--blue);white-space:nowrap;gap:5px;font-weight:570;min-height:40px;padding:6px}
+#reading .solveBody h2{font:650 1.13em/1.6 var(--sans);letter-spacing:0;margin:1.4em 0 .7em;color:var(--ink)}
+#reading .solveBody h3{font:620 1em/1.65 var(--sans);margin:0 0 .55em;color:var(--ink)}
+.solveQuestions{border-top:1px solid var(--line)}
+.solveQuestions button,.solveOutline button{width:100%;text-align:left;padding:12px 0;font:inherit;color:var(--text)}
+.solveQuestions button{border-bottom:1px solid var(--line);font-size:.93em;line-height:1.55}
+.solveQuestions button span,.solveOutline button span,.solveOptions button span{min-width:0}
+.solveQuestions button .ic{color:var(--blue)}
+.solveOutline button{font:14px/1.55 var(--sans);gap:6px;align-items:flex-start;padding:8px 6px;border-radius:6px}
+.solveOutline button[aria-current],.solveOutline button:hover{color:var(--blue);background:var(--lite)}
+.solveOutline .ic{width:15px;height:15px;margin:3px 0 0}
+.solveOutline button .im,.solveBody .im{max-width:100%}
+.solveOutline span{overflow-wrap:anywhere}
+.solveOutline .im{display:inline-block;vertical-align:middle;overflow-x:auto}
+.solveFirst{margin:22px 0;border-left:3px solid var(--mint);padding:1px 0 1px 16px}
+#reading .solveFirst p{margin:0}
+.solveCue{padding-left:1.5em}
+.solveCue li{margin-bottom:.65em;padding-left:5px}
+.solveCue li::marker{color:var(--blue);font-weight:590}
+.solvePad{margin:12px 0 16px}
+.solvePad summary,.solveRecall>summary{color:var(--blue);font:560 15px/1.65 var(--sans);padding:9px 0}
+.solvePad summary::before{content:'+';margin-right:8px}
+.solvePad[open] summary::before{content:'−'}
+.solvePad textarea{width:100%;resize:vertical;min-height:7em;border:1px solid #bccae2;border-radius:9px;padding:11px;font:16px/1.8 var(--sans);color:var(--ink)}
+.solveRecall{border-bottom:1px solid var(--line);padding-bottom:4px}
+.solveWork>summary{background:var(--lite);color:var(--blue);font:600 16px/1.6 var(--sans);border-radius:8px;padding:11px 14px}
+.solveWork[open]>summary>.ic:last-child,.solveRecall[open]>summary>.ic{transform:rotate(180deg)}
+.solveWork[open]>div{padding-top:8px}
+.solveQuiz,.solvePlot{border:1px solid #d9e3f3;border-radius:12px;background:#f7f9fe;padding:clamp(12px,1.4vw,20px);margin:1.3em 0}
+.solveQuiz{scroll-margin-top:10px}
+.solveOptions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.solveOptions button{gap:12px;width:100%;font:inherit;font-size:.94em;line-height:1.6;text-align:left;background:white;border:1px solid #dce2f1;border-radius:8px;padding:9px 13px;color:var(--text)}
+.solveOptions button b{font:600 15px var(--sans);color:var(--blue)}
+.solveOptions button:hover{border-color:#91a9ef}
+.solveQuiet,.solveCheck{padding:10px 0 0;font:560 14px/1.55 var(--sans);color:var(--blue)}
+.solveCheck{color:white;background:var(--blue);margin:14px 16px 0 0;border-radius:8px;padding:8px 15px}
+.solveCheck:hover{color:white;background:#233a8d}
+#reading .solveQuiz p{font-size:.94em;margin:.65em 0 0}
+.solveQuiz .isRight{background:#ecf9f4;color:#046654;border-color:#53aa94}
+.solveQuiz .isWrong{background:#fff6ee;color:#9b461e;border-color:#dc9f7b}
+.solveFields{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px}
+.solveFields label{font-size:14px;color:var(--soft)}
+.solveFields select{display:block;width:100%;padding:9px 6px;color:var(--ink);font-size:16px;opacity:1}
+.solvePlot{background:#fff}
+.solvePlot small{font-weight:400;color:var(--soft);font-size:14px;display:inline-block}
+.solveChart svg{display:block;margin:auto;width:100%;max-width:620px;overflow:visible}
+.solveChart svg text{font:15px var(--sans);fill:#43577c}
+.solveLegend{display:flex;justify-content:space-evenly;gap:8px;font:15px/1.65 var(--sans);font-variant-numeric:tabular-nums}
+#reading .solveChart p{font-size:15px;color:var(--text);border-bottom:1px solid var(--line);padding-bottom:10px}
+.solvePlot label{display:grid;align-items:center;grid-template-columns:8em 1fr 4ch;gap:13px;color:var(--text);font:14px/1.6 var(--sans);padding:3px 0}
+.solvePlot label output{text-align:right;font-variant-numeric:tabular-nums}
+.solveFinish .links{margin:24px 0 10px}
+.solveFinish .rel{border-bottom:1px solid var(--line);font-size:16px}
+.solveLinks{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:680px){
+ .solveEntry,.solveRelated{padding:11px 10px;font-size:13px;gap:7px}
+ .solveEntry strong,.solveRelated b{font-size:14px}
+ .solveStart{padding:13px}
+ .solveRow{grid-template-columns:2ch minmax(0,1fr) 16px;gap:4px 9px;padding:13px 0}
+ .solveRow>.ic{grid-column:3;grid-row:1}
+ .solveRow em{grid-column:2}
+ .solveRow span small,.solveRow em{font-size:12px}
+ .solveRow em:not(:first-child){line-height:1.3}
+ .solveMethods.seg{width:100%;font-size:14px}
+ .solveMethods a{flex:1;padding:10px 4px}
+ #reading .solveBody{font-size:calc(var(--size) - 1px)}
+ #solveStep,.solveToggle{font-size:13px}
+ .solveFields{grid-template-columns:1fr;gap:8px}
+ .solveFields label{display:grid;grid-template-columns:100px 1fr;align-items:center}
+ .solveOptions button{padding-inline:10px;gap:8px}
+ .solveLegend{font-size:13px}
+ .solvePlot label{grid-template-columns:auto 1fr 4ch;gap:9px}
+ .solveLegend b{display:block;text-align:center}
+ .solvePlot small{display:block}
+}
+@media print{.solveBar,.solveToggle,.solveOutline,.solvePad,.solveQuiet,.solveCheck{display:none}}
+
+.solvePage h1,.solveBody h2{text-wrap:balance}
+.solveFigure{margin:8px 0 4px;text-align:left;max-width:100%}
+.solveCompare{margin-top:24px;border-top:1px solid var(--line);padding:18px 0 0}
+.solveCompare b{color:var(--blue)}
+@media(max-width:1130px){
+ #context:has(.solveOutline){display:none}
+}
+@media(max-width:540px){
+ .solvePage .solveSep{display:block;font-size:0;line-height:0}
+ #reading .solvePage h1{font-size:21px;margin:12px 0}
+ html[lang=zh-CN] .solvePart h2{word-break:keep-all;overflow-wrap:anywhere;text-wrap:initial}
+}
+
+.solveAnchors,.solvePhase{display:flex;align-items:center;gap:9px}
+.solveAnchors{min-width:0;gap:6px;flex-wrap:wrap}
+.solveAnchors button,.solveBackToCase{padding:7px 11px;color:var(--blue);font-size:14px;min-height:38px;font-weight:570;border-radius:7px}
+.solveAnchors button[aria-current],.solveAnchors button:hover,.solveBackToCase:hover{background:var(--lite)}
+.solveChunk{display:flow-root;scroll-margin-top:8px}
+.solveChunk+.solveChunk{border-top:1px solid var(--line);margin-top:28px}
+#reading .solveChunk h2{margin:22px 0 15px}
+#reading .solveTemplate h2{margin-top:8px}
+.solveRecipe,.solveAsks{list-style:none;counter-reset:solveLine;padding:0;margin:0}
+.solveRecipe li,.solveAsks li{display:grid;grid-template-columns:2.1em minmax(0,1fr);align-items:baseline;margin:0 0 .9em;line-height:1.8}
+.solveRecipe li{display:block;position:relative;padding-left:2.35em;counter-increment:solveLine}
+.solveRecipe li::before{content:counter(solveLine,decimal-leading-zero);color:var(--mint);font:660 .8em/1.9 var(--sans);position:absolute;left:0;top:.15em}
+.solveRecipe li:last-child,.solveAsks li:last-child{margin-bottom:0}
+.solveAsks{margin-top:1.1em}
+.solveAsks b{color:var(--blue);font-weight:560}
+.solveMap{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;line-height:1.65;margin:19px 0 26px;font-size:.93em}
+.solveMap td,.solveMap th{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
+.solveMap th{width:21%;font-weight:630;color:var(--ink)}
+.solveMap thead th{font-size:.9em;background:var(--rail);color:var(--soft)}
+.solveMap thead th:nth-child(2){width:41%}
+.solveMap td:nth-child(2){background:#fafbff}
+.solveMap .im{display:inline-block;vertical-align:middle;overflow-x:auto;max-width:100%;padding-block:3px}
+.solveMap .im.long{display:block}
+.solveRoles{margin:.7em 0 1.25em}
+.solveRoles>div{display:flex;gap:16px;align-items:baseline;padding:6px 0;flex-wrap:wrap}
+.solveRoles dt{font-weight:630;color:var(--ink);padding-left:15px;position:relative}
+.solveRoles dt::before{content:'';position:absolute;background:var(--mint);width:6px;height:6px;top:.8em;left:0;border-radius:50%}
+.solveRoles dd{min-width:0}
+.solvePhase{justify-content:space-between;color:var(--blue);font-size:15px;font-weight:630;margin-top:20px}
+.solvePhase .solveMethods{font-size:13px}
+.solvePhase .solveMethods a{padding:8px 11px}
+.solveHint{border-left:3px solid var(--mint);padding:9px 14px;color:#185b54;background:#f4faf8}
+.solvePart{min-width:0}
+#reading .solvePart>h2{margin:18px 0 14px}
+.solvePage .solveBar{gap:6px}
+@media(max-width:720px){
+ .solveRecipe li{padding-left:1.95em}
+ .solveRoles>div{display:block;margin:0 0 7px;padding:0}
+ .solveRoles dd{margin-left:15px}
+ .solveMap,.solveMap tbody,.solveMap tr,.solveMap td,.solveMap th{display:block;width:100%}
+ .solveMap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .solveMap tr{border-top:1px solid var(--line);padding:11px 0}
+ .solveMap tr:last-child{border-bottom:1px solid var(--line)}
+ .solveMap td,.solveMap th{border:0;padding:2px 0}
+ .solveMap td:nth-child(2){background:white}
+ .solveMap td:last-child{color:var(--mint);font-size:.95em}
+ .solveMap td:last-child::before{content:'→ ';font-family:var(--sans)}
+ .solvePhase{flex-wrap:wrap}
+ .solvePhase:has(.solveMethods){font-size:0;gap:0}
+ .solveAnchors{gap:1px}
+ .solveAnchors button,.solveToggle{font-size:13px;padding:6px}
+ .solveRecipe li,.solveAsks li{line-height:1.76}
+ .solveBackToCase{font-size:12px;padding:6px}
+}
+@media(max-width:390px){
+ .solveAnchors button,.solveToggle{font-size:12px;padding:4px}
+ .solveToggle .ic{display:none}
+}

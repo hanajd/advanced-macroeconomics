@@ -52,7 +52,7 @@ function rbcBlock(b){
 function rbcPage(id){
  const i=rbcIds.indexOf(id),n=DB.rbc.length
  if(!i)return '<article class="sheet rbTopic">'+jump('ch5',icon('back')+Z('第 5 章 · 实际经济周期','Ch. 5 · Real business cycles'),'crumb')+head(rbcName(),Z('用同一组季度参数，算出消费、劳动和下期资本对三种状态的反应。','Use one quarterly calibration to solve the responses of consumption, labor and next-period capital to three states.'))+
- '<div class="line">'+jump('rbc-linear',Z('从线性化开始','Start with linearization')+icon('next'),'primary')+jump('rbc-lab',Z('试算冲击响应','Try a shock'),'btn')+'</div>'+rbcNav()+
+ '<div class="line">'+jump('rbc-linear',Z('从线性化开始','Start with linearization')+icon('next'),'primary')+jump('rbc-lab',Z('试算冲击响应','Try a shock'),'btn')+'</div>'+hrefFor('solve-rbc-general',sign('compare')+Z('普通方法与 Bellman 方法 · 同题推导','Same case, direct and Bellman methods')+sign('right'),'solveRelated')+rbcNav()+
  '<p class="rbSource">David Romer · <i>Advanced Macroeconomics</i> · 5e · §§5.3–5.7<br>'+Z('5.10、5.14 和 5.15 按题意重述。第 5.6 节后的消元、数值验算和互动实验为配套推导。','Exercises are restated. Elimination steps, numerical checks and simulations extend the approach in §5.6.')+'</p></article>'
  const p=DB.rbc[i-1],other=rbcProblem[i-1]
  return '<article class="sheet rbTopic"><div class="around">'+jump('rbc',icon('back')+rbcName(),'crumb')+'<span class="rbCount">'+nn(i)+' · '+rbcTitles()[i-1]+'</span></div>'+

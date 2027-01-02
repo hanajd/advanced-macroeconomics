@@ -1,0 +1,61 @@
+## firm-scale
+U 求企业为给定产量支付的最低单位成本的表达式。目标产量翻倍是否改变最优资本密度？ || Derive an expression for minimum unit cost at a given output. Does doubling target output change optimal capital intensity?
+U 推导内点成本最小化条件，并证明所有企业都选择相同且唯一的资本密度。 || Derive the interior cost-minimization condition and prove that all firms choose the same unique capital intensity.
+U 将全部企业的资本与劳动交给一家企业生产。比较合并前后的总产出，并证明你的结论。 || Pool every firm's capital and labor in a single firm. Compare total output before and after the merger and prove your conclusion.
+
+## household-pv
+U 在两期情形下求 $C_1,C_2$，并计算 $-\partial\ln(C_1/C_2)/\partial\ln(P_1/P_2)$。 || In the two-period case, derive $C_1,C_2$ and evaluate $-\partial\ln(C_1/C_2)/\partial\ln(P_1/P_2)$.
+U 在常利率连续时间情形下，写出全户终身预算与最优条件，求每人消费增长率。 || In continuous time with a constant interest rate, give the lifetime household budget and optimality condition. Derive consumption growth per person.
+U 求初始消费和任意时刻的最优消费，并给出正内点消费路径支出现值有限的条件。 || Find initial and subsequent optimal consumption. State the condition for a positive interior path to have finite present cost.
+U 当 $u(C)=\ln C$，且 $r(t)$ 随时间变化时，求最优消费路径，说明利率路径如何影响消费。 || With $u(C)=\ln C$ and time-varying $r(t)$, find the optimal path and explain the role of interest rates.
+
+## ramsey-root
+U 推导 $k,c$ 的运动方程。在相图中标出两条零增长线、各区域的运动方向，并求正稳态。 || Derive the laws of motion of $k,c$. Plot both nullclines and the direction of motion in each region. Find the positive steady state.
+U 按 $(k,c)$ 排列变量，在正稳态附近对运动方程作一阶展开，写出雅可比矩阵。 || Order the variables as $(k,c)$ and linearize the laws of motion at the positive steady state. Give the Jacobian.
+U 仅用原始参数表示稳定特征根，并求局部收敛速度与稳定支斜率。 || Express the stable eigenvalue using only the original parameters. Find the local speed of convergence and the slope of the stable arm.
+U 经济原处于稳态。分别考察 $\delta$ 永久上升与 $g$ 永久下降，假定冲击意外且幅度很小，技术水平连续。比较两条零增长线、新旧稳态和冲击时的资本与消费。说明减速时 $r-g$ 的当期和长期变化。 || Start at the steady state. Consider separately a permanent rise in $\delta$ and a permanent fall in $g$. Assume small unexpected changes with continuous technology levels. Compare the nullclines, steady states and impact responses of capital and consumption. For the slowdown, assess $r-g$ on impact and in the long run.
+
+## ramsey-bellman
+U 求最优路径的消费 Euler 方程。令 $x=c/k$、$z=k/y$，推导 $x$ 的运动方程，并求可能的正常数比例。 || Derive the consumption Euler equation. Define $x=c/k$ and $z=k/y$. Derive the dynamics of $x$ and find a candidate positive constant ratio.
+U 在该比例下，求 $z(t),k(t),c(t),y(t)$ 及稳态，并判断非稳态时产出偏差的对数衰减率是否恒定。 || Under this ratio, find $z(t),k(t),c(t),y(t)$ and their steady values. Away from the steady state, is the logarithmic decay rate of the output gap constant?
+U 写出连续时间 Bellman 方程和最优消费条件，构造与该消费策略相容的候选价值函数。 || Write the continuous-time Bellman equation and the optimal consumption condition. Construct a candidate value function consistent with the policy.
+U 确定所有待定系数，核验候选路径的可行性与折现终值，并证明其达到最优。 || Determine all unknown coefficients, check feasibility and the discounted terminal value, and prove optimality.
+
+## ramsey-tax
+U 写出无税和征税阶段的运动方程，分别画出零增长线和方向场，比较两种制度长期持续时的稳态资本。 || Give the laws of motion, nullclines and direction fields without and with taxation. Compare steady capital if each regime persists.
+U 判断 $k,c$ 及其导数在公告、开征和撤税时能否跳跃。另考虑可预见的一次性财富征收，分别为本人财富的一半与平均财富的一半。家庭视平均财富为给定，求征收日前后人均消费之比。 || Determine whether $k,c$ and their derivatives can jump at announcement, implementation and expiry. Separately consider anticipated one-time levies of half of personal wealth or half of average wealth. Taking the average as given, derive the consumption ratio across the levy date.
+U 对预告的临时资本收益税，确定公告时的消费调整和等待期的运动方向，说明撤税时的衔接条件。 || For the announced temporary income tax, determine the consumption adjustment on announcement and motion during the waiting period. State the matching conditions at expiry.
+U 画出预告临时税的完整相轨迹和时间路径。判断资本是否出现谷底及其所处阶段。若改为立即开征并在 $t_2$ 撤销，路径怎样变化？ || Sketch the full phase and time paths for the announced temporary tax. Does capital reach a trough, and in what phase? What changes if the tax starts immediately and ends at $t_2$?
+U 若征税永久持续，分别比较立即开征与预告后开征的消费和资本路径，并比较新旧稳态消费。 || For a permanent tax, compare capital and consumption paths under immediate and delayed implementation, and compare steady consumption before and after the tax.
+
+## ramsey-public-goods
+U 当 $G=0$ 时，求正稳态满足的条件，比较 $k^*$ 与 $k_{\rm GR}$ 并画出从指定初值出发的消费与资本路径。 || At $G=0$, characterize the positive steady state, compare $k^*$ and $k_{\rm GR}$ and sketch consumption and capital from the specified initial condition.
+U 当 $h(k^*)<G<h(k_{\rm GR})$ 时，画出相图，判断是否存在正消费稳态，确定零消费稳态的数目和位置。 || For $h(k^*)<G<h(k_{\rm GR})$, draw the phase diagram. Can a positive-consumption steady state exist? Determine the number and location of zero-consumption steady states.
+U 根据可行性与横截条件，判断最优路径能趋近哪些候选端点。 || Use feasibility and transversality to determine which candidate limits an optimal path can approach.
+U 求相关稳定支在极限点处的切线斜率。确定初始消费相对 $h(k_{\rm GR})-G$ 的位置，并画出 $k(t),c(t)$。 || Find the slope of the relevant stable arm at its limit. Locate initial consumption relative to $h(k_{\rm GR})-G$ and sketch $k(t),c(t)$.
+
+## diamond-capital
+U 给定工资与下期毛回报，求年轻人的最优储蓄及其占工资收入的比例。 || Given wages and next period's gross return, find optimal saving and its share of wage income.
+U 写出资本市场出清条件，推导 $k_t$ 与 $k_{t+1}$ 之间的均衡关系，说明折旧从何处进入。 || State capital-market clearing, derive the equilibrium relation between $k_t$ and $k_{t+1}$ and explain where depreciation enters.
+U 若偏好为对数，求显式资本映射。给定正的 $k_t$ 及固定的计量单位，分别判断 $n$ 上升、$B$ 下降和 $\alpha$ 小幅上升的影响。 || Under log utility, derive the explicit capital map. At a fixed positive $k_t$ and in fixed units, assess an increase in $n$, a fall in $B$ and a small increase in $\alpha$ separately.
+U 在对数情形下求正稳态及局部收敛乘数，并判断任意正初始资本的收敛性。 || For log utility, find the positive steady state and local convergence multiplier. Determine convergence from any positive initial capital.
+U 离散 Solow 经济具有相同的生产和增长参数，资本积累满足 $K_{t+1}=(1-\delta)K_t+s_Y Y_t$。求其资本映射、稳态消费和黄金律条件。何时两种模型的映射对任意正资本都相同？ || Discrete Solow has the same production and growth parameters and satisfies $K_{t+1}=(1-\delta)K_t+s_Y Y_t$. Derive its capital map, steady consumption and golden-rule condition. When do both models have identical maps for all positive stocks?
+
+## diamond-pensions
+U 现收现付时写出同一代人的两期预算，求给定工资、缴费和下期毛回报下的私人储蓄。 || Under pay-as-you-go, state a cohort's two budgets and find private saving given wages, contributions and the next gross return.
+U 推导现收现付下的资本映射，判断提高 $T$ 对给定当前资本下的下期资本以及稳定稳态资本的影响。 || Derive the pay-as-you-go capital map. At fixed current capital, how does a rise in $T$ affect next capital? What is the effect on a stable steady state?
+U 完全积累时求私人储蓄、合计储蓄和资本映射，比较稳态。若限制私人储蓄非负，何时须重新考虑这一结果？ || For a funded system, find private saving, total saving and the capital map. Compare steady states. When would a ban on negative private saving require reconsideration?
+U 设现收现付经济在原稳态时意外永久小幅提高 $T$。分别讨论毛回报低于和高于人口毛增长因子的情形，判断当前老人、当前青年和未来世代的福利影响。若无法仅凭该比较判断，请给出判断依据。 || Suppose a pay-as-you-go economy at its steady state unexpectedly raises $T$ marginally and permanently. Consider gross capital returns below and above gross population growth. Assess welfare for current retirees, current workers and future cohorts. Give a criterion wherever that comparison alone is insufficient.
+
+## storage-efficiency
+U 求只能储存时的分散均衡，包括每代的储存、两期消费及初始老人的消费。 || Find the storage-only equilibrium, including saving and both consumption levels of each cohort and consumption of the initial old.
+U 在无限期经济中，判断这一配置是否帕累托有效。若能改进，请给出逐期可行的代际转移并核算每一代的消费变化。 || Is this allocation Pareto efficient in the infinite economy? If an improvement is possible, give feasible transfers at every date and calculate the consumption changes for each cohort.
+U 令 $n=0$。开放完全日期商品市场，日期 $t$ 商品的现值价格为 $Q_t>0$，个人仍可储存。原分散配置能否成为竞争均衡？给出支持价格与出清条件。 || Set $n=0$. Open complete markets for dated goods with present prices $Q_t>0$, retaining storage. Can the original allocation be a competitive equilibrium? Give supporting prices and market-clearing conditions.
+U 继续令 $n=0$，现将原储存经济改为有限期，最后出生者只活一期。判断分散配置是否帕累托有效，并说明无限期限与市场完备性各起何种作用。 || Keep $n=0$ and give the original storage economy a finite horizon, with the last cohort living only one period. Determine Pareto efficiency and distinguish the roles of an infinite horizon and market completeness.
+
+## olg-money
+U 在有储存且为对数偏好的经济中，给定 $P_t/P_{t+1}$，求每名青年的储存与购币决策，说明回报相等时的选择。 || Under log preferences with storage, determine storage and money purchases per worker given $P_t/P_{t+1}$. Include the equal-return case.
+U 求一个青年只持币、不储存商品的均衡，给出物价路径和货币回报，并验证个人最优性与市场出清。 || Find an equilibrium with money as the only asset held. Give the price path and money return, and verify individual optimality and clearing.
+U 检验货币回报等于储存回报的均衡是否存在，求相应的价格与持有量路径，并讨论货币始终无价值的可能性。 || Test for an equilibrium with equal money and storage returns. Find prices and portfolio paths, and discuss the possibility of permanently worthless money.
+U 改令 $n=0$，商品不能储存，$u'(C)=C^{-\theta}$，$0<\theta<1$。求青年用来换币的商品量，讨论其关于货币回报的单调性、界限和逐期出清条件。 || Now set $n=0$, remove storage and take $u'(C)=C^{-\theta}$ with $0<\theta<1$. Derive the goods sold for money, their monotonicity and bounds as a function of the return, and the clearing condition across dates.
+U 在后一种经济中，分别讨论 $0<P_0/P_1<1$、$P_0/P_1=1$ 和 $P_0/P_1>1$。哪些初始回报可支持无限期均衡？可行路径上的回报与价格如何演变？ || In this last economy, consider $0<P_0/P_1<1$, $P_0/P_1=1$ and $P_0/P_1>1$. Which initial returns can support an infinite equilibrium? How do returns and prices evolve along feasible paths?

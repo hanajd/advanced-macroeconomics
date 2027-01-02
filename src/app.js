@@ -4,8 +4,8 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const chapterNames=[['索洛增长','Solow growth'],['Ramsey 与世代交叠','Ramsey and OLG'],['内生增长','Endogenous growth'],['跨国收入差异','Income differences'],['实际经济周期','Real business cycles']]
 const nn=x=>String(x).padStart(2,'0')
 const code=x=>x.q?'Romer '+x.id:x.kind?'K'+nn(C.indexOf(x)+1):'M'+nn(L.indexOf(x)+1)
-const shared=['home','labs','routeIndex','bank','plan','cards','atlas','saved','traps','paper','focus']
-const sections=[...rbcIds,...schoolIds,...studioIds,...extraIds,...finalRoutes,...midRoutes,...shared,...shared.map(id=>'mid-'+id),'matrix','midpaths','methods','midterm','final']
+const shared=[Solve.directory,'home','labs','routeIndex','bank','plan','cards','atlas','saved','traps','paper','focus']
+const sections=[...Solve.routes,...rbcIds,...schoolIds,...studioIds,...extraIds,...finalRoutes,...midRoutes,...shared,...shared.map(id=>'mid-'+id),'matrix','midpaths','methods','midterm','final']
 const known=Object.assign(Object.create(null),Object.fromEntries([DB,DB.midterm].flatMap(b=>[...b.questions,...b.cards,...b.lessons]).map(v=>[v.id,v])))
 const valid=id=>typeof id==='string'&&(!!known[id]||sections.includes(id)||/^ch[1-5]$/.test(id))
 const belongsMid=id=>/^(?:mid-|midterm$|midpath|ch[12]$|[12][.-])/.test(id)||extraIds.includes(id)||studioIds.slice(4).includes(id)
@@ -44,7 +44,7 @@ const chap=x=>Number(x.id[0])
 const bucket=i=>Q.filter(q=>chap(q)===i)
 const termName=()=>midterm?Z('期中','Midterm'):Z('期末','Final')
 const rangeName=()=>midterm?Z('第 1–2 章','Ch. 1–2'):Z('第 3–5 章','Ch. 3–5')
-const localId=id=>midterm&&shared.includes(id)?'mid-'+id:id
+const localId=id=>midterm&&(shared.includes(id)||id.startsWith('solve-'))?'mid-'+id:id
 const firstLab=()=>activeStudios()[0][0]
 const moveTo=port.go.bind(port)
 port.go=id=>moveTo(localId(id))
@@ -79,7 +79,12 @@ function fit(root){
  for(const el of root.querySelectorAll('.im')){
   if(!el.offsetWidth)continue
   const parent=el.parentElement,k=el.firstElementChild
-  if(k&&k.getBoundingClientRect().width>parent.clientWidth-6)wide.push(el)
+  let width=parent.clientWidth
+  if(parent.closest('.solveBody')&&k&&k.getBoundingClientRect().width>width-62){
+   const style=getComputedStyle(parent)
+   width-=parseFloat(style.paddingLeft)+parseFloat(style.paddingRight)
+  }
+  if(k&&k.getBoundingClientRect().width>width-6)wide.push(el)
  }
  wide.forEach(el=>el.classList.add('long'))
  for(const el of root.querySelectorAll('.eq,.im.long')){
@@ -125,7 +130,7 @@ function knowledge(x){
  return '<div class="sheet"><div class="topline"><div class="meta">'+hrefFor(isCard?'cards':'methods','<b class="cardKind">'+(isCard?Z('知识卡','Card'):Z('方法专题','Method'))+'</b>'+(isCard?txt(x.kind):Z('动态规划','Dynamic programming')))+'</div>'+star(x)+'</div><h1><span class="cardNumber">'+code(x)+'</span> '+title(x)+'</h1><div class="rich">'+rich(txt(x.text),true,true)+'</div>'+expLink(x.id)+topicBar(x.id)+'</div>'
 }
 function methods(){
- return head(Z('用 Bellman 方程解题','Solving with Bellman equations'),Z('先列状态和控制，写出递推式，再用包络条件验证最优政策。第 5.11 题把这三步用于随机技术与劳动选择。','List states and controls, write the recursion and use the envelope condition to verify the policy. Apply these steps in 5.11.'))+rows(L)+'<div class="line">'+jump('5.11',Z('从 5.11 开始','Start at 5.11'),'primary')+expLink('5.11')+'</div><h2>'+Z('相关习题','Related problems')+'</h2>'+rows(['5.12','5.13','3.10'].map(k=>P[k]))
+ return head(Z('用 Bellman 方程解题','Solving with Bellman equations'),Z('先列状态和控制，写出递推式，再用包络条件验证最优政策。第 5.11 题把这三步用于随机技术与劳动选择。','List states and controls, write the recursion and use the envelope condition to verify the policy. Apply these steps in 5.11.'))+hrefFor('solve-rbc-exact-bellman',sign('compare')+Z('同题对照 · 普通方法与 Bellman 方法','One model, direct and Bellman methods')+sign('right'),'solveRelated')+rows(L)+'<div class="line">'+jump('5.11',Z('从 5.11 开始','Start at 5.11'),'primary')+expLink('5.11')+'</div><h2>'+Z('相关习题','Related problems')+'</h2>'+rows(['5.12','5.13','3.10'].map(k=>P[k]))
 }
 function solutionBody(x){
  return '<h3 class="stage">'+Z('思路','Approach')+'</h3>'+rich(txt(x.hint))+'<h3 class="stage">'+Z('作答','Solution')+'</h3>'+rich(txt(x.a))+graphs(x.id)
@@ -142,7 +147,7 @@ function problem(x){
  const topic=expLink(id)+topicBar(id)+(id==='5.11'?jump('methods',Z('Bellman 方法','Bellman method'),'minor'):'')
  return '<section class="sheet problemBody"><div class="topline questionHead"><div class="meta">'+hrefFor('ch'+n,label)+'</div>'+star(x)+'</div><h1>'+title(x)+'</h1>'+
   '<div class="rich question">'+rich(txt(x.q),false,true)+'</div>'+
-  SolutionUI.html(x)+'<div class="tags">'+sign('book')+cards+'</div>'+
+  Solve.crossLink(id)+SolutionUI.html(x)+'<div class="tags">'+sign('book')+cards+'</div>'+
   (topic?'<div class="readingLinks">'+topic+'</div>':'')+'</section>'
 }
 
@@ -189,7 +194,7 @@ function search(){
   const term=q.value.trim().toLowerCase(),hit=(s)=>s.toLowerCase().includes(term)
   const rank=x=>[x.id,code(x)].some(v=>v.toLowerCase()===term)?0:hit(x.id+' '+code(x))?1:hit(x.title.join(' '))?2:hit(JSON.stringify(x))?3:4
   const arr=term?all.map(x=>[x,rank(x)]).filter(e=>e[1]!==4).sort((a,b)=>a[1]-b[1]).map(e=>e[0]):[...L,P['5.11'],P['3.6'],P['2.12'],P['1.5']].filter(Boolean)
-  const topics=topicHits(term,hit)
+  const topics=topicHits(term,hit)+Solve.search(term)
   $('#results').innerHTML=topics||arr.length?topics+rows(arr):'<p class="muted">'+Z('没有匹配项，请缩短关键词。','No matches. Try a shorter term.')+'</p>'
  }
  q.oninput=list;q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();$('#results button')?.click()}};list();q.focus()
@@ -228,9 +233,9 @@ function render(id,keep=false){
  const sx=window.scrollY,open=keep?[...main.querySelectorAll('details')].map(d=>d.open):[]
  cur=id;S.last=raw;persist()
  document.documentElement.lang=Z('zh-CN','en');document.documentElement.style.setProperty('--size',S.size+'px')
- document.title=(rbcIds.includes(id)?(id==='rbc'?rbcName():txt(DB.rbc.find(p=>p.id===id).title))+' · ':schoolIds.includes(id)?schoolName()+' · ':P[id]?txt(P[id].title)+' · ':'')+Z('高级宏观经济学','Advanced Macroeconomics')+' · '+termName()+' '+rangeName()
+ document.title=(Solve.handles()?(Solve.current()?txt(Solve.current().g.title)+' · ':'')+'how to solve · ':rbcIds.includes(id)?(id==='rbc'?rbcName():txt(DB.rbc.find(p=>p.id===id).title))+' · ':schoolIds.includes(id)?schoolName()+' · ':P[id]?txt(P[id].title)+' · ':'')+Z('高级宏观经济学','Advanced Macroeconomics')+' · '+termName()+' '+rangeName()
  const fn={home,bank,labs:labsIndex,focus:home,routeIndex:home,matrix:home,midpaths:methodIndex,plan,atlas,traps:quizPage,cards:cardPage,saved,methods}
- main.innerHTML=rbcIds.includes(id)?rbcPage(id):schoolIds.includes(id)?schoolPage(id):studioIds.includes(id)?studio():extraIds.includes(id)?extraPage(id):routeIds.includes(id)?trackPage(routeIds.indexOf(id)):P[id]?(P[id].q?problem(P[id]):knowledge(P[id])):/^ch[1-5]$/.test(id)?chapterPage(Number(id[2])):fn[id]()
+ main.innerHTML=Solve.handles()?Solve.page():rbcIds.includes(id)?rbcPage(id):schoolIds.includes(id)?schoolPage(id):studioIds.includes(id)?studio():extraIds.includes(id)?extraPage(id):routeIds.includes(id)?trackPage(routeIds.indexOf(id)):P[id]?(P[id].q?problem(P[id]):knowledge(P[id])):/^ch[1-5]$/.test(id)?chapterPage(Number(id[2])):fn[id]()
  mountCourse()
  enhanceReading()
  if(rbcIds.includes(id))bindRbc(id)
@@ -243,6 +248,7 @@ function render(id,keep=false){
  else if(lastAction)Array.from(main.querySelectorAll('button[data-op]')).find(el=>el.dataset.op===lastAction[0]&&el.dataset.id===lastAction[1])?.focus({preventScroll:true})
  else if(!keep&&document.activeElement===document.body)main.focus({preventScroll:true})
  window.scrollTo(0,returning?returning.y:keep?sx:0)
+ Solve.mounted(keep)
  if(directPaper)PaperUI.open()
 }
 function toggle(key,id){const a=S[key],i=a.indexOf(id);if(i<0)a.push(id);else a.splice(i,1)}
@@ -291,5 +297,6 @@ document.addEventListener('keydown',e=>{
  }
 })
 let resizeTimer
+window.addEventListener('scroll',Solve.onScroll,{passive:true})
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{fit(main);if(dlg.open)fit(dlg)},100)})
 selectTerm(false);bindReading();connectLabs();port.listen();render(port.start('focus'));if(document.fonts)document.fonts.ready.then(()=>fit(main))

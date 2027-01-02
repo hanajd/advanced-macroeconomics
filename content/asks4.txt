@@ -1,0 +1,26 @@
+## school-life
+U 写出工作人口占比和均衡增长路径上的每人产出，求最优学制的内点条件与零教育边界。 || Derive the employment share and balanced-path output per person. Characterize interior schooling and the zero-schooling boundary.
+U 比较延迟退休、延长寿命与人口增速下降对内点最优学制的影响。 || Compare the effects of later retirement, longer life and slower population growth on an interior optimum.
+U 求最大化个人工资现值的教育年数，分析利率和工资增长率的影响。 || Find schooling maximizing private wage wealth and discuss interest and wage growth.
+U 每年出生 100 人，$R=65,T=80$。从改革日出生的人起，学制从 12 年增至 16 年，新工人技能为原来的 1.2 倍。求第 14 年三类人数、第 40 年新旧工人及总劳动服务。 || With 100 births a year, $R=65,T=80$, school rises from 12 to 16 years for cohorts born from reform onward. New skills are 1.2 times old. Find all three groups in year 14 and worker groups and effective services in year 40.
+
+## skills-return
+U 比较资本固定与完全流动时每多读一年对每工人对数收入的影响。 || Compare the effect of one school year on log output per worker under fixed and mobile capital.
+U 允许资本流动且 $Q=By^\gamma$。分解两国收入差异，区分教育年数的直接作用与质量反馈。 || With mobile capital and $Q=By^\gamma$, decompose the income gap into direct effects and quality feedback.
+U 求固定质量与储蓄率下每工人长期增速。若 $\phi=0.1,m=1/15$，教育能解释每年 2% 增长的多少？ || Find growth per worker under fixed quality and saving. For $\phi=0.1,m=1/15$, what fraction of annual growth of 2% is due to education?
+
+## two-capitals
+U 推出两种资本的动态，画零线并判断方向。单独提高物质投资率的当期效应是什么？ || Derive both dynamics, draw the loci and determine motion. What is the immediate effect of a higher physical investment rate?
+U 求稳态产出，计算两国每工人产出与人力资本的长期倍数。 || Solve for steady output and compare long-run output and skills per worker.
+U 证明任意正初值都收敛到该正稳态，并给出每工人产出的长期增长率。 || Prove convergence from every positive start and give long-run growth per worker.
+
+## education-sector
+U 构造两条零增长线，判断正交点的唯一性与稳定性。 || Derive the zero-growth loci, uniqueness of the positive intersection and its stability.
+U 从稳态永久提高 $s$，给出当期运动方向及向新稳态的调整。 || Permanently increase $s$ from steady state. Trace motion on impact and toward the new steady state.
+U 改用 $\dot H=Ba_HH,\dot K=sY,Y=K^\alpha[(1-a_H)H]^\beta$，其中 $\beta>0,\alpha+\beta>1$。比较两种资本和产出的长期增速，判断是否发生有限时间发散。 || Instead take $\dot H=Ba_HH,\dot K=sY,Y=K^\alpha[(1-a_H)H]^\beta$ with $\beta>0,\alpha+\beta>1$. Compare long-run growth rates and assess finite-time divergence.
+
+## convergence
+U 稳态相同时，把累计收入变化回归于初始收入。求总体斜率，还原收敛速度。 || For a common target project cumulative log income changes on initial log income. Find the population slope and recover the speed.
+U 是否可能同时发生有条件期望意义的追赶和收入方差扩大？给出条件。 || Can expected catch-up coexist with widening variance? Give the condition.
+U 稳态由 $X_i$ 决定时，比较控制和遗漏 $X_i$ 的初值斜率。 || When $X_i$ determines the target, compare initial-income slopes with and without it.
+U 另设 $y=a+b(X^A+X^B)+v$，两项基础设施与 $v$ 均不相关且方差为正。若只能观测 $X^A$，推导总体斜率并讨论因果识别。 || Let $y=a+b(X^A+X^B)+v$, both infrastructure measures uncorrelated with $v$ and of positive variance. Only $X^A$ is observed. Derive the slope and discuss causal identification.

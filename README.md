@@ -9,6 +9,24 @@
 | **期末** | [3 内生增长](https://hanajd.github.io/advanced-macroeconomics/#ch3)、[4 跨国收入差异](https://hanajd.github.io/advanced-macroeconomics/#ch4)、[5 实际经济周期](https://hanajd.github.io/advanced-macroeconomics/#ch5) | 43 | 28 | 58 |
 | **期中** | [1 Solow 增长](https://hanajd.github.io/advanced-macroeconomics/#ch1)、[2 Ramsey 与世代交叠](https://hanajd.github.io/advanced-macroeconomics/#ch2) | 38 | 22 | 89 |
 
+## how to solve
+
+[期末 19 道综合题](https://hanajd.github.io/advanced-macroeconomics/#how-to-solve) · [期中 16 道综合题](https://hanajd.github.io/advanced-macroeconomics/#mid-how-to-solve)
+
+每个模型先给一套通用分析模板，再给一道包含全部条件和分问的综合题，下面按读题、列式、推导、验算的顺序带练。可以按模型名或原题号查找。读题表逐项列出该找什么、题中对应的式子、解题时的用途。每一步都先说明从题目的哪个条件入手。
+
+默认连续阅读。点「分步练习」可以先写草稿再展开推导。遇到判断题或系数填空可以先试算，也可以直接看解释。底栏能回看题目并返回刚才的讲解。最后可回到对应的教材题独立练习。
+
+RBC 每道综合题使用同一份题设，在标题下切换解法。
+
+| 模型 | 普通方法 | Bellman 方法 | 验算 |
+| --- | --- | --- | --- |
+| 加性技术冲击 | [Euler、系数配对和终身预算](https://hanajd.github.io/advanced-macroeconomics/#solve-rbc) | [包络、财富与二次价值函数](https://hanajd.github.io/advanced-macroeconomics/#solve-rbc-bellman) | 调整冲击持续性，逐期核对资本、产出和消费 |
+| 完全折旧 | [猜固定储蓄率，求劳动供给](https://hanajd.github.io/advanced-macroeconomics/#solve-rbc-exact) | [猜对数价值函数，匹配系数](https://hanajd.github.io/advanced-macroeconomics/#solve-rbc-exact-bellman) | 比较人口增长、技术过程和闲暇效用改变后的政策 |
+| 一般 RBC | [跨期与期内的边际调整](https://hanajd.github.io/advanced-macroeconomics/#solve-rbc-general) | [从资本包络条件消去价值导数](https://hanajd.github.io/advanced-macroeconomics/#solve-rbc-general-bellman) | 两条路线接入同一组线性化方程，求稳定根并计算两种冲击 |
+
+当前步骤、草稿和互动选择只在本次打开期间保留，刷新即清空。切换方法后可以回到原方法的上次步骤。学习记录和下载的离线文件都不包含草稿。
+
 ## 阅读与导航
 
 本手册采用[高级计量经济学复习手册](https://hanajd.github.io/advanced-econometrics/)的阅读布局。
@@ -62,6 +80,7 @@
 使用 Node.js 22。首次运行 npm ci，修改后执行 npm test 重建 index.html，并检查公式、双语字段、题号、分区、图形和数值例子。
 
 - content/ch1.json 至 ch5.json 存放各章题面与双语解答。期中辅助资料在 content/midterm.json，期末知识卡、关联、提示、自测和方法分别在 cards、links、coaching、traps 和 lessons 中。
+- `content/solve1.txt` 至 `content/solve5.txt` 存放综合题的题干与推导。对应各章的 template 文件提供通用方法，asks 文件提供完整分问，reading 文件提供读题表、变量分类、每步提示和补充推导。每道题以 `##` 开头，`Q` 指向原题，`S` 划分步骤，`G` 关联图解。RBC 使用 `@ ordinary`、`@ bellman` 和 `@ common` 标记各自推导和共用步骤。`solve-content.cjs` 校验公式、题号和双语字段，`src/solve.js`、`src/solve.css` 实现分步学习。
 - `src/frame.html`、`src/study-ui.js` 和 `src/study-ui.css` 统一定义顶栏、目录、正文、相关链接和底栏。每个全局控件只有一个位置。窄屏复用同一目录，底栏不另设目录入口。
 - `src/course.js` 提供栏目、目录内容、考试范围和翻页顺序。`src/desk.css` 调整本课程的排版。增加专题时，将其注册到当前栏目和翻页序列。
 - `src/app.js`、`src/reader.js` 和 `src/web.js` 管理路由、练习计划、图解、存储和离线下载。`src/solution-ui.js` 管理分问与中英对照，`src/paper-ui.js` 管理组卷与预览。
@@ -69,3 +88,5 @@
 - 数学排版使用 KaTeX，许可见 [KaTeX-LICENSE.txt](KaTeX-LICENSE.txt)。
 
 可选浏览器测试使用 Playwright 与 Chromium。开发环境准备好后，运行 `node tests/navigation.cjs`。如使用本机 Chrome，运行 `CHROME_CHANNEL=chrome node tests/navigation.cjs`。测试直接读取已构建的单文件，覆盖中英文、22 种屏宽、目录开合、键盘翻页、学习计划、返回原题、组卷与无记录的离线导出。
+
+运行 `node tests/solve.cjs` 可检查两种语言的全部综合题、RBC 方法切换、系数填空、冲击图、草稿隔离和期中期末切换。

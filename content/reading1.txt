@@ -1,0 +1,123 @@
+## log-growth
+N 增长率与对数路径 || Growth rates and log paths
+L 初始水平 || Initial level <> $X(0)=X_0>0$ <> 确定对数图从多高开始。 || Locate the starting height on the log graph.
+L 突降时点 || Sudden drop <> $g_X(t_1^-)=a,\ g_X(t_1^+)=0$ <> 读出冲击点两边的斜率。 || Read the slopes on either side of the shock.
+L 恢复形状 || Recovery shape <> 从 $t_1$ 到 $t_2$ 线性回升至 $a$ || Linear recovery to $a$ from $t_1$ to $t_2$ <> 可用三角形面积累加对数变化。 || Use triangle areas to accumulate log changes.
+L 比较对象 || Comparison series <> $g_Y=b$ <> 算比值时要扣掉分母增长。 || Deduct denominator growth when taking a ratio.
+L 派生变量 || Derived variable <> $Z=c(X/Y)^\alpha$ <> 追踪同一个冲击怎样被幂次放大或缩小。 || Trace how the exponent scales the shock.
+A 已给的两条增速路径 || Given growth paths <> $g_X(t),\ g_Y(t)$
+A 要还原的对数水平 || Log level to recover <> $\ln X(t)$
+A 由比值决定的增速 || Growth implied by the ratio <> $g_Z(t)$
+W 把笔尖放在下图的 $\ln X_0$ 上。上图在每一刻的高度告诉你笔尖该以多大的斜率向右走。下图的高度还记着此前走过的整段路径。 || Place your pencil at $\ln X_0$ on the lower graph. The height on the upper graph tells you what slope to follow at each instant. Your height on the lower graph also reflects everything that happened earlier.
+H 圈出“突降”和“线性回升”。先在两条竖线 $t_1,t_2$ 上标增长率的端点，再决定哪里要断开、哪里要连直线。 || Mark “drops” and “rises linearly.” Plot the growth rates at the boundaries $t_1,t_2$ before deciding where to break the curve and where to draw a straight segment.
+H 题目特意说 $X$ 连续。先看 $\ln X$ 的左右极限，再看 $g_X$ 的左右极限，分别判断两侧的高度和斜率。 || The problem specifies continuity of $X$. Compare the two limits of $\ln X$ for height and those of $g_X$ for slope.
+H 画一条始终按 $a$ 增长的虚线作比较。只看 $t_2$ 的增速还不知道累计差距，要算两条增长率曲线之间的面积。 || Draw a dashed benchmark that grows at $a$ throughout. Growth at $t_2$ alone cannot tell you the accumulated difference. Measure the area between the growth paths.
+P 中段从 $t_1$ 累加到任意 $t$，先把高度写成时间的函数。 || To accumulate growth from $t_1$ to any intermediate date $t$, write the height as a function of time.
+M \begin{aligned}\ln X(t)-\ln X(t_1)&=\int_{t_1}^{t}g_X(u)\,du\\&=\frac{a}{t_2-t_1}\int_{t_1}^{t}(u-t_1)\,du.\end{aligned}
+H $Z$ 同时有常数、幂和商。把整个右边取对数后再求导，注意 $Y$ 是否也受到了冲击。 || The formula for $Z$ contains a constant, a power and a ratio. Take logs before differentiating, and check whether the shock also affects $Y$.
+
+## solow-golden
+N Solow 增长模型 || Solow growth
+L 生产函数 || Production <> $Y=K^\alpha(AL)^{1-\alpha}$ <> 选 $AL$ 作单位，找出决定单位产出的资本量。 || Use $AL$ as the unit to identify the capital intensity driving output.
+L 资本积累 || Capital accumulation <> $\dot K=sY-\delta K$ <> 找出总资本的增加和损耗，再考虑分母的扩张。 || Identify investment and depreciation before accounting for growth of the denominator.
+L 消费分配 || Consumption rule <> $C=(1-s)Y$ <> 判断增储当期，可用于消费的份额怎样变。 || Track the fraction left for consumption when saving rises.
+L 增长与折旧 || Growth and depreciation <> $D=n+g+\delta$ <> 这是每单位资本要维持原有资本强度所需的年投入。 || This is annual investment per unit of capital needed to keep capital intensity unchanged.
+L 三次独立变化 || Three separate changes <> $L\to mL$、$n\downarrow$ 或 $s\uparrow$ || $L\to mL$, $n\downarrow$ or $s\uparrow$ <> 每次从原交点出发，判断点动了还是线动了。 || Start at the old intersection each time. Check whether the point or a curve moves.
+A 冲击前已经积累的存量 || Inherited stock <> $K(0^-)$
+A 模型外给定的路径与比率 || Exogenous paths and rates <> $A(t),L(t),s,\delta$
+A 可能跳变的比值 || Ratios that may jump <> $k=K/(AL),\ c=C/(AL)$
+A 衡量不同稳态好坏的量 || Criterion for comparing steady states <> $c^*$
+W 已有机器不会因人口或储蓄率变动而在一瞬间增加。每台机器对应多少劳动、产出分给消费多少，却能立刻改变。判断跳跃时，把冲击前后的分子、分母分别写出来。 || The stock of machines cannot rise instantly when population or saving changes. Labor per machine and the fraction of output consumed can change immediately. Write the numerator and denominator on both sides of each shock.
+W 每次实验中的 $s$ 都由题目规定。求黄金律时，才需要把不同 $s$ 对应的长期消费放在一起比较。 || Each experiment specifies $s$. The golden-rule question asks you to compare the long-run consumption levels implied by different saving rates.
+H 看到“平衡增长”，先问总资本要长多快才跟得上 $AL$。将这个条件写成单位有效劳动资本的运动方程，再找正的交点。 || On a balanced path, how fast must capital grow to keep up with $AL$? Express that condition using capital per effective worker and find the positive intersection.
+P 先把总资本积累式除以有效劳动，左边的 $\dot K/(AL)$ 与 $\dot k$ 相差一项。 || Divide aggregate accumulation by effective labor. The expression $\dot K/(AL)$ differs from $\dot k$ by one term.
+M \begin{aligned}K&=kAL,\\\frac{\dot K}{AL}&=\dot k+k\left(\frac{\dot A}{A}+\frac{\dot L}{L}\right),\\sk^\alpha-\delta k&=\dot k+(g+n)k.\end{aligned}
+H 题目要最大化“长期消费”。先用稳态条件把必须留作投资的产出写成 $k$ 的函数，才能比较多维持一单位资本的收益和成本。 || The objective is long-run consumption. Use the steady-state condition to express required investment in terms of $k$, then compare the benefit and cost of maintaining one extra unit.
+M c^*=(1-s)f(k^*)=f(k^*)-sf(k^*).
+H 对照“人数一次增加”和“增速永久下降”。前者要检查 $K/(AL)$ 当下的分母，后者要检查今后的持平投资斜率。 || Compare a one-time increase in employment with a permanent fall in growth. Check the denominator of $K/(AL)$ on impact in the first case and the future break-even slope in the second.
+H $s$ 同时出现在消费式与积累式中。先固定今天已有的 $k$ 比较消费，再让资本走到新交点，重新计算消费。 || Saving enters both consumption and accumulation. Hold today's inherited $k$ fixed for the impact comparison, then recompute consumption at the new intersection.
+H “局部”提示你只保留新稳态附近的一阶项。先求资本运动方程在新根处的斜率，再看 $y=f(k)$ 如何把小的资本缺口变成产出缺口。 || “Local” calls for a first-order approximation near the new steady state. Find the slope of the capital law there, then see how $y=f(k)$ converts a small capital gap into an output gap.
+P 对 $H$ 在 $k_1^*$ 处展开时，左边仍是单位资本的时间导数。 || In the expansion of $H$ around $k_1^*$ the left side remains the time derivative of capital per effective worker.
+M \dot k\simeq H(k_1^*)+H'(k_1^*)(k-k_1^*).
+H “追上原路径”要求比较同一天的两条消费路径。先用两边共同的 $AL$ 消去趋势，再想怎样把 $k^\alpha$ 的非线性从积累式中消掉。 || Catching up means comparing consumption on the two paths at the same date. Cancel the common trend $AL$ and look for a transformation that removes $k^\alpha$ from the accumulation equation.
+P 下标 0 和 1 分别表示保持原储蓄率和提高储蓄率的路径。旧路径的 $k$ 始终固定在旧稳态。 || Subscripts 0 and 1 denote unchanged and higher saving. The original path stays at its old steady capital intensity.
+M \begin{aligned}C_1(T)&=C_0(T),\\(1-s_1)k(T)^\alpha&=(1-s_0)(k_0^*)^\alpha.\end{aligned}
+
+## factor-shares
+N 资本收入储蓄与要素份额 || Saving capital income and factor shares
+L 生产单位 || Production units <> $Y=Bf(k),\ B=AL,\ k=K/B$ <> 对 $K$ 或 $B$ 求导时，检查 $k$ 怎样变。 || Track how $k$ moves when differentiating with respect to $K$ or $B$.
+L 要素定价 || Factor prices <> $w=F_L,\ r=F_K-\delta$ <> 把工资、总边际产品与净回报区分开。 || Distinguish the wage, gross marginal product and net return.
+L 收入如何分配 || Income allocation <> $C=wL,\ \dot K=Y-C-\delta K$ <> 从产出扣掉工资，找出有多少可以投资。 || Subtract the wage bill from output to find investment.
+L 初始条件 || Initial condition <> $F_K(0)>n+g+\delta$ <> 判断资本强度最初朝哪个方向走。 || Determine the initial direction of capital intensity.
+L 替代弹性 || Substitution elasticity <> $\sigma=d\ln k/d\ln(F_B/F_K)$ <> 用相对价格的反应衡量资本增加时边际产品降得多快。 || Use the relative price response to measure how fast marginal product falls as capital rises.
+A 随时间积累的量 || Accumulated stock <> $K$
+A 做边际比较时固定的量 || Held fixed in the marginal comparison <> $B=AL$
+A 总产出中的资本份额 || Gross capital share <> $\alpha_K=KF_K/Y$
+A 净产出中的资本份额 || Net capital share <> $\eta_K=K(F_K-\delta)/(Y-\delta K)$
+W 时间路径上，资本与有效劳动都能增长。问“增加一点资本会怎样”时，先把时钟停住，固定有效劳动，只让资本改变。这样得到的偏导才是资本边际产品。 || Along the time path both capital and effective labor can grow. To ask what a little more capital produces, stop the clock and fix effective labor. The resulting partial derivative is the marginal product of capital.
+W 若要判断净份额，资本增加既会改变资本产出比，也会改变每单位资本的收入。只追踪其中一项，无法确定净份额往哪边变。 || For the net share, more capital changes both the capital-output ratio and income per unit of capital. Tracking either one alone cannot determine the sign.
+H 题目按每位工人付工资，函数里却写了有效劳动 $B$。先求增加一单位 $B$ 的产出，再问一名工人能增加多少 $B$。 || The wage is per worker but the input is effective labor $B$. Find the output of an extra unit of $B$, then ask how much $B$ one worker adds.
+M \frac{\partial Y}{\partial L}=\frac{\partial Y}{\partial B}\frac{\partial B}{\partial L},\qquad\frac{\partial B}{\partial L}=A.
+H “消费全部劳动收入”改变了投资规则。把剩余产出除以资本后，检查哪一个回报率决定资本增速，再与维持资本强度所需的增速比较。 || Consuming all wage income changes the investment rule. Divide the remaining output by capital to identify the return driving capital growth, then compare it with growth required to maintain capital intensity.
+H $r>g_Y$ 只给出了初期的比较。先写 $K/Y$ 的对数导数判断方向，再借助上一问得到的资本强度极限判断有没有上界。 || The inequality $r>g_Y$ describes the initial comparison only. Log-differentiate $K/Y$ for direction, then use the limiting capital intensity from the preceding part to assess boundedness.
+H 定义里是 $d\ln k$ 除以价格比的对数变化。已知两个边际产品都是 $k$ 的函数，先把分式倒过来，才方便分别对 $k$ 求导。 || The definition divides $d\ln k$ by the log change in the relative price. Since both marginal products are functions of $k$, invert the ratio before differentiating each term.
+M \frac1\sigma=\frac{k}{F_B}\frac{dF_B}{dk}-\frac{k}{F_K}\frac{dF_K}{dk}.
+H 题目给了 $K/Y$ 和净回报，提示你用 $z=K/Y$ 表示净份额。对它求导前，先把随 $z$ 变化的 $F_K$ 标出来，避免误当作常数。 || The supplied $K/Y$ and net return suggest using $z=K/Y$ in the net share. Mark $F_K$ as a function of $z$ before differentiating so that you keep its response.
+M \eta_K=\frac{K(F_K-\delta)/Y}{(Y-\delta K)/Y}.
+
+## embodied-technology
+N 资本增强型与体现型技术进步 || Capital-augmenting and embodied progress
+L 共同趋势 || Common trends <> $\dot A/A=\mu,\ \dot L/L=n$ <> 用来计算标准化分母每年扩张多少。 || Compute how fast the normalization factor grows.
+L 现有资本的产出 || Output from installed capital <> $Y=(AK)^\alpha L^{1-\alpha}$ <> 看 $A$ 怎样提高全部存量的生产能力。 || See how technology augments the whole installed stock.
+L 第一种积累规则 || First accumulation rule <> $\dot K=sY-\delta K$ <> 一单位投资按一单位新增资本入账。 || One unit invested adds one unit of capital before depreciation.
+L 有效资本的产出 || Output from effective capital <> $Y=J^\alpha L^{1-\alpha}$ <> $J$ 已经包含历次投资带来的技术。 || Past investment has already built technology into $J$.
+L 第二种积累规则 || Second accumulation rule <> $\dot J=sAY-\delta J$ <> 当期技术决定新投资能换来多少有效资本。 || Current technology determines how much effective capital new investment buys.
+A 两种经济各自继承的存量 || Stocks inherited in the two economies <> $K,\ J$
+A 共同给定的条件 || Shared external conditions <> $A(t),L(t),s,\delta,\alpha$
+A 为比较而重新计量的存量 || Stock remeasured for comparison <> $\bar J=J/A$
+W 想象今天技术提高了。第一种经济所有旧机器的产能都会变。第二种经济昨天装好的机器仍按原技术生产，今天同一笔投资能买到更高的产能。这就解释了为什么两式里的 $A$ 出现在不同的位置。 || Imagine better technology today. In the first economy it improves the entire installed stock. In the second, yesterday's machines retain their old productivity while today's investment buys more capacity. That explains the different positions of $A$.
+H 看到 $sAY$，先想除以什么才能和 $sY$ 比较。对换算后的资本求导时，还要算今天的换算单位本身变了多少。 || Seeing $sAY$, ask what to divide by to compare it with $sY$. When differentiating the remeasured stock, account for growth of the unit used to measure it.
+M \frac{d}{dt}\left(\frac JA\right)=\frac{\dot J}{A}-\frac{J}{A^2}\dot A.
+H 两个模型现在都有 $(AX)^\alpha$。试着把 $X$ 写成“平稳部分乘趋势”，再数一数代入后分子和分母各有几次方的 $A$。 || Both models now contain $(AX)^\alpha$. Write $X$ as a stationary component times a trend, then count the powers of $A$ in the numerator and denominator.
+M (A x A^\phi L)^\alpha L^{1-\alpha}=A^{\alpha(1+\phi)}x^\alpha L.
+H 要证明“收敛”，先看标准化后的存量过少或过多时各往哪里走。再从标准化量固定这一点倒推总量的增速，特别检查 $J$ 共除过几次 $A$。 || For convergence, check which way the normalized stock moves on each side of its steady value. Recover aggregate growth from constant normalized quantities, counting every division of $J$ by a power of $A$.
+M \frac{\dot x}{x}=\frac{\dot X}{X}-\phi\mu-n,\qquad \dot X=sY-dX.
+H 弹性问的是改变 $s$ 后新稳态有多远，收敛速度问的是接近它有多快。分别看稳态公式中 $s$ 的指数和运动方程在根处的斜率。 || The elasticity asks how far the steady state moves after a change in $s$. Convergence asks how fast the economy approaches it. Inspect the exponent of $s$ in the steady state and the slope of the law of motion at its root.
+
+## growth-resources
+N 资源、土地与增长核算 || Resources, land and growth accounting
+L 产出由哪些投入决定 || Production inputs <> $Y=K^\alpha R^\beta T^\gamma(AL)^{1-\alpha-\beta-\gamma}$ <> 指数告诉你各投入增速要乘哪个权重。 || Read the weights on input growth from the exponents.
+L 资本的来源 || Capital accumulation <> $\dot K=sY-\delta K$ <> 用它把未知的资本增速与产出增速联系起来。 || Link unknown capital growth to output growth.
+L 技术和人口趋势 || Technology and population <> $g_A=g,\ g_L=n$ <> 将劳动效率提高与人数增加分开。 || Separate gains in efficiency from extra workers.
+L 比较基准 || Benchmark <> $R/L,\ T/L$ 均不变 || Constant $R/L,\ T/L$ <> 先换算成资源与土地总投入的增速。 || Translate these ratios into growth of aggregate inputs.
+L 对照经济 || Alternative economy <> $g_R=-b,\ g_T=0$ <> 核算资源减少和土地被更多人分摊的影响。 || Account for shrinking resource use and land shared among more people.
+A 题目直接给的增速 || Growth rates supplied by the problem <> $g_A,g_L,g_R,g_T$
+A 由积累与生产决定的增速 || Endogenous growth rates <> $g_K,g_Y$
+A 最终比较的指标 || Outcome to compare <> $g_{Y/L}$
+W 先给每个符号标清单位。$R$ 是全经济每期使用的资源，$R/L$ 才是每个人可用的量。如果总量恰好跟人数同步增加，每个人分到的量就不变。土地也要做同样的检查。 || Label the units first. $R$ is the economy's resource use per period, while $R/L$ is the amount per person. If the total keeps pace with population, each person's share stays fixed. Apply the same check to land.
+W 固定的储蓄率只规定产出中拿多少去投资。产出路径一变，投资和资本路径会跟着变，因此 $g_K$ 要从模型内部解出来。 || A fixed saving rate states what fraction of output is invested. A change in output changes investment and capital, so the model must determine $g_K$.
+H “人均”意味着先从产出增速中扣去 $n$。在右边也要扣去同样多，检查四个指数之和，看看如何把 $n$ 分到各项里。 || Per capita growth deducts $n$ from output growth. Deduct the same amount on the right. Check the sum of the four exponents to distribute $n$ across terms.
+M n=\alpha n+\beta n+\gamma n+(1-\alpha-\beta-\gamma)n.
+H “平衡增长”意味着资本增长率恒定。把积累式两边除以 $K$，找出一个必须保持不变的比值，再对这个比值取对数导数。 || Balanced growth makes capital growth constant. Divide the accumulation equation by $K$, identify the ratio that must stay fixed and log-differentiate it.
+H 比较两条路径时，先给每条路径各列两项 $g_R-n$ 和 $g_T-n$。它们衡量平均到每个人身上的投入变化，可以直接放进上一步的式子。 || List $g_R-n$ and $g_T-n$ for each path. These measure changes in inputs per person and slot directly into the preceding equation.
+H 看到 $\beta=\gamma=0$，先在增长核算式中划掉这两项。再把平衡增长时的资本深化速度代回去，区分技术直接贡献的增长与通过资本积累带来的增长。 || With $\beta=\gamma=0$, cross out those two terms. Substitute the balanced rate of capital deepening to distinguish direct technology growth from gains transmitted through accumulation.
+
+## convergence-regression
+N 收敛回归与测量误差 || Convergence regressions with measurement error
+L 真实关系 || True relationship <> $v_i-x_i^*=a+bx_i^*+\varepsilon_i$ <> 确定真正想估计的斜率。 || Identify the target slope.
+L 初期观测 || Initial observation <> $x_i=x_i^*+u_i$ <> 初值误差同时影响解释变量和观测增长。 || The error affects both the regressor and measured growth.
+L 期末观测 || Terminal observation <> $v_i^{\rm obs}=v_i+e_i$ <> 末值误差只进入观测增长。 || Terminal error enters measured growth alone.
+L 误差条件 || Error assumptions <> $x_i^*,u_i,e_i,\varepsilon_i$ 两两不相关 || Pairwise uncorrelated $x_i^*,u_i,e_i,\varepsilon_i$ <> 展开协方差后判断哪些交叉项为零。 || Identify the cross terms that vanish in the covariance.
+L 变异条件 || Variation <> $\operatorname{Var}(x_i^*)>0$ <> 确保横轴有变化，可以计算总体斜率。 || Ensure the regressor varies enough to define a population slope.
+A 回归用的横轴 || Observed regressor <> $x_i$
+A 回归用的纵轴 || Observed outcome <> $v_i^{\rm obs}-x_i$
+A 真实模型的斜率 || Target slope <> $b$
+A 观测数据的总体斜率 || Population slope using observed data <> $b_{\rm OLS}$
+W 想象把某个经济体的初期收入多记了一点。散点图中它会向右移动，同一笔误差还会使记录的收入增长偏低，点也会向下移动。若只把期末收入多记一点，点只会向上移动。 || Imagine overstating one economy's initial income. Its point moves right on the scatterplot. The same error lowers measured growth, so the point also moves down. Overstating final income alone moves it straight up.
+W 要判断测量偏误，就比较观测数据的总体斜率与真实模型里的 $b$。题目给出的不相关条件足以计算总体协方差，有限样本无偏性则需要另外论证。 || Assess measurement bias by comparing the population slope for the observed data with the true $b$. The stated assumptions suffice for population covariances. Finite-sample unbiasedness requires a separate argument.
+H 圈出真实方程中的两处 $x_i^*$。先用观测量表示增长，再用 $x_i-u_i$ 代换右边的初值，这样两处误差都能保留下来。 || Mark both occurrences of $x_i^*$ in the true equation. Express observed growth first, then replace the initial income on the right with $x_i-u_i$ to retain both error terms.
+H 回归含常数项，先写“横轴和纵轴的协方差除以横轴方差”。把纵轴换成上一步推导的式子，找出哪些项使斜率偏离 $b$。 || With an intercept, start from the covariance of regressor and outcome divided by regressor variance. Substitute the previous expression for the outcome and identify terms that shift the slope away from $b$.
+M \begin{aligned}b_{\rm OLS}&=\frac{\operatorname{Cov}(x_i,a+bx_i+\xi_i)}{\operatorname{Var}(x_i)}\\&=\frac{b\operatorname{Var}(x_i)+\operatorname{Cov}(x_i,\xi_i)}{\operatorname{Var}(x_i)}.\end{aligned}
+H 题目指定 $b=-1$。代回原模型，先把期末收入单独留在等号左边，再检查右边是否还含真实初值。 || Substitute the specified $b=-1$ into the original model. Isolate terminal income and check whether true initial income still appears on the right.
+H 末值误差只出现在纵轴。要判断它能否改变斜率，分别检查它与真实初值、初值误差的协方差。 || Terminal error enters the outcome alone. Check its covariance with both true initial income and the initial measurement error to see whether it can shift the slope.
+M \operatorname{Cov}(x_i,e_i)=\operatorname{Cov}(x_i^*,e_i)+\operatorname{Cov}(u_i,e_i).

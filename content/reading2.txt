@@ -1,0 +1,202 @@
+## firm-scale
+N 厂商成本与加总 || firm costs and aggregation
+L 生产技术 || Technology <> $Y=ALf(k)$ <> 固定投入比例后，产量随有效劳动同比例变化。 || At a given input ratio, output scales with effective labor.
+L 资本密度 || Capital intensity <> $k=K/(AL)$ <> 用一个比例替代两种投入的搭配。 || Describe the input mix with one ratio.
+L 要素价格 || Factor prices <> $r,\ wA$ <> 资本按单位付租金，劳动按人数付工资。 || Pay rent per unit of capital and wages per worker.
+L 目标与约束 || Objective and constraint <> 以最低成本生产给定的 $Y>0$ || Produce a fixed $Y>0$ at least cost <> 产量给定后，只需比较各种投入搭配的成本。 || Holding output fixed lets you compare the costs of different mixes.
+L 曲率和端点 || Curvature and boundaries <> $f''(k)<0$，内点存在 || $f''(k)<0$ with an interior optimum <> 判断成本曲线的斜率能否多次变号。 || Check whether the cost slope can switch sign more than once.
+A 每家给定的任务 || Firm's output target <> $Y_i$
+A 所有企业共用的条件 || Common conditions <> $A,r,w,f$
+A 企业可选的投入 || Inputs chosen by each firm <> $K_i,L_i$
+W 想象工厂已经接了一张订单。你可以多租机器、少雇工人，但做完订单所需的总投入也会随搭配改变。先用产量要求确定每种搭配下的规模，才能比较哪种搭配便宜。 || Imagine a factory with an order to fill. It can rent more machines and hire fewer people, but the required scale changes with the mix. Use the output requirement to find that scale before comparing costs.
+H 题目只改变订单大小，价格没变。先把总成本除以订单量，看目标产量还会不会影响两种搭配的成本排序。 || Only the order size changes. Divide total cost by the order size and see whether output still affects the ranking of input mixes.
+P 一名工人的成本是 $wA$，雇 $L$ 人就是 $wAL$。加上机器租金得 || A worker costs $wA$, so employing $L$ workers costs $wAL$. Add the rental bill to get
+M rK+wAL=r(kAL)+wAL.
+H 看到“唯一”，只求出一个驻点还不够。把单位成本的导数写成分式，检查决定它正负的那一部分是否单调。 || The word “unique” calls for more than a stationary point. Write the unit-cost derivative as a fraction and test the monotonicity of the part that determines its sign.
+H 题目要把机器和工人一起移交给一家企业。合并后先算总资本除以总有效劳动，再判断能否沿用原来的单位产出。 || The merger pools both machines and workers. Divide pooled capital by pooled effective labor before deciding whether output per effective worker stays the same.
+
+## household-pv
+N 跨期消费 || intertemporal consumption
+L 偏好 || Preferences <> $u'(C)=C^{-\theta}$ <> 两期边际效用之比可换成消费比。 || Convert a ratio of marginal utilities into a consumption ratio.
+L 家庭总财富 || Household wealth <> $W>0$ <> 所有日期的家庭支出要共用这笔现值。 || Spending at all dates draws on this one present-value budget.
+L 两期价格 || Two-date prices <> $P_1,P_2>0$ <> 今天多买一份，明天要放弃多少份？ || How many future units pay for one more today?
+L 两种贴现 || Two discount rates <> 效用按 $\rho$，商品按 $r$ || Utility at $\rho$, goods at $r$ <> 比较推迟消费的耐心与收益。 || Compare impatience with the return to waiting.
+L 家庭人数 || Household size <> $L(t)/H=L(0)e^{nt}/H$ <> 把每人消费换成每户支出。 || Convert per-person consumption to household spending.
+A 两期可选数量 || Two-date choices <> $C_1,C_2$
+A 连续时间选择 || Continuous-time choice <> 人均消费路径 $C(t)$ || Consumption per person $C(t)$ over time
+A 家庭接受的条件 || Conditions taken as given <> 财富、价格、利率路径 || Wealth, prices and the interest-rate path
+W 家庭能借贷，因而可以改变购买日期。多花一元在今天，别的日期就得少花等值的一元。先问怎样挪动消费才不再有利，再用总财富决定每期究竟花多少。 || Borrowing and lending let the household move purchases across dates. Spending a dollar now costs a dollar in present value elsewhere. First find when shifting spending no longer helps, then use wealth to determine levels.
+H 题目同时问两期数量和替代弹性。先把预算里的一点支出挪到另一期，看看消费比怎样随相对价格变化，这个比例能同时帮你回答两问。 || The question asks for quantities and an elasticity. Move a little spending across dates and examine how the consumption ratio varies with relative prices. The ratio helps answer both questions.
+P 用 $C_2=(W-P_1C_1)/P_2$ 消去末期消费。最优点上，再提高一点 $C_1$ 带来的净效用变化为零。 || Substitute $C_2=(W-P_1C_1)/P_2$. At the optimum, a marginal increase in $C_1$ has zero net utility effect.
+M 0=u'(C_1)-\frac{P_1}{P_2}\frac{u'(C_2)}{1+\rho}.
+H 将两期价格换成日期 $t$ 的现值价格。比较同一个时点的效用和支出时，先给它们都乘上这一户的人数，再看哪些项会消掉。 || Replace two-date prices by the present-value price at date $t$. Multiply utility and spending by the same household size before checking what cancels.
+P 这笔财富是整户可以支配的现值，先用商品贴现因子写出约束。 || Wealth is the household's budget in present terms. Use the goods discount factor for its constraint.
+M \int_0^\infty e^{-rt}C(t)\frac{L(t)}{H}\,dt\le W.
+P 先在纸上并排写出日期 $t$ 的两项总量。把每人消费提高一点，就能分别求出它们的增量。 || Write both household totals for date $t$. A small rise in consumption per person changes each of them.
+M \begin{gathered}e^{-\rho t}u(C(t))\,L(t)/H,\\ e^{-rt}C(t)\,L(t)/H.\end{gathered}
+H 已知增长率只能确定两天的消费比。题目给的 $W$ 是全户财富，尝试把整条人均消费路径折成全户今天要准备的金额。 || Growth only pins down the ratio of consumption at two dates. Since $W$ belongs to the household, find what the whole per-person path costs the household today.
+H 利率随时间变化时，$r(t)t$ 只用了最后一刻的利率。先累积从今天到 $t$ 的每一段利率，再看对数边际效用如何简化预算积分。 || With changing interest rates, $r(t)t$ uses only the final rate. Accumulate the rates over the entire interval, then see how log marginal utility simplifies the budget integral.
+
+## ramsey-root
+N Ramsey 稳态与鞍路径 || the Ramsey steady state and saddle path
+L 生产与回报 || Output and returns <> $f(k)=k^\alpha,\ r=f'(k)-\delta$ <> 边际产出扣掉折旧才是家庭净收益。 || Subtract depreciation from marginal product to get the household return.
+L 归一化 || Normalization <> $k=K/(AL),\ c=C/A$ <> 比较两个分母，确定各自扣掉哪些增长率。 || Compare denominators to find which growth rates to subtract.
+L 资源用途 || Uses of output <> 无税、无政府购买 || No taxes or public purchases <> 产出在消费、补折旧和净积累之间分配。 || Output covers consumption, replacement and net accumulation.
+L 消费选择 || Consumption choice <> $\dot C/C=(r-\rho)/\theta$ <> 先求每人消费的增长，再换成 $c$ 的增长。 || Convert consumption growth per person into growth of $c$.
+L 参数限制 || Parameter restriction <> $\beta=\rho+\theta g-(n+g)>0$ <> 化简稳态处资本方程的斜率。 || Simplify the slope of the capital equation at the steady state.
+A 预定状态 || Predetermined state <> $k(0)=K(0)/[A(0)L(0)]$
+A 家庭选择 || Household choice <> $c(t)$
+A 外生参数 || Exogenous parameters <> $\alpha,\delta,\rho,\theta,n,g$
+W 期初机器已经装好。若技术和人口的水平连续，今天即使知道它们今后会长得更慢，手头的资本密度也不能跳。家庭能立刻改的是今天的消费，由此改变往后资本积累的速度。 || Installed machines are inherited. If technology and population levels are continuous, news that they will grow more slowly cannot change current capital intensity instantly. The household can change today's consumption, which affects subsequent accumulation.
+H 相图每个点都要画横向和纵向两支箭头。先分别问资本什么时候不动、消费什么时候不动，再在界线两侧各挑一点检验符号。 || Each point needs horizontal and vertical arrows. Ask separately when capital and consumption are stationary, then test a point on each side of each locus.
+P 横轴上的 $k$ 来自总资本积累。先把总量式除以 $AL$，再扣除分母增长。纵轴上的 $c$ 同理只需扣掉技术增长。 || Horizontal motion comes from aggregate accumulation. Divide by $AL$ and subtract growth of the denominator. For vertical motion in $c$, subtract only technology growth.
+M \begin{aligned}\dot K&=ALf(k)-LC-\delta K,\\ \dot k&=\frac{\dot K}{AL}-(n+g)k,\\ \dot c/c&=\dot C/C-g.\end{aligned}
+H 题目要研究 $k$ 与 $c$ 的偏差。检查准备求偏导的左边是变量每单位时间改变多少，还是它相对于自身的变化率。 || The question tracks deviations in $k$ and $c$. Before differentiating, check whether each left side is a change per unit of time or a growth rate relative to the variable itself.
+H “只用参数”提示你把稳态条件再用一次。看看乘积 $c^*f''(k^*)$ 能否拆成消费资本比和一个只含边际产出的因子。 || “Only parameters” tells you to reuse the steady-state conditions. Can $c^*f''(k^*)$ be split into a consumption-capital ratio and a factor involving marginal product?
+P 先把二阶导数中多出来的一个 $k^{-1}$ 提出来。特征方程则由二阶行列式的主对角乘积减去副对角乘积得到。 || Factor out the extra $k^{-1}$ from the second derivative. For the characteristic equation, subtract the product of the off-diagonal entries from that of the diagonal entries.
+M \begin{aligned} f''(k)&=(\alpha-1)f'(k)/k,\\ \det(\mu I-J)&=\mu(\mu-\beta)\\&\quad+c^*f''(k^*)/\theta.\end{aligned}
+H 将折旧率与技术增速分别代入 $D$ 和 $B$，先看固定 $k$ 时两条线怎么移。比较冲击当期时，记得回到旧资本所在的竖线上。 || Trace each parameter through $D$ and $B$ at fixed $k$ to see how the loci move. For the impact response, return to the vertical line through the old capital stock.
+P 新稳态告诉你稳定支通向哪里。若只发生小变化，可用斜率 $m$ 从新稳态沿切线走回旧资本 $k_{\rm old}^*$，得到公告当期的消费。 || The new steady state locates the destination. For a small change, follow the tangent of slope $m$ from there back to old capital $k_{\rm old}^*$ to find impact consumption.
+M c(0^+)\simeq c_{\rm new}^*+m(k_{\rm old}^*-k_{\rm new}^*).
+
+## ramsey-bellman
+N Ramsey 闭式解与 Bellman 验证 || an exact Ramsey solution with Bellman verification
+L 偏好与技术 || Preferences and technology <> $\theta=\alpha,\ y=k^\alpha$ <> 比较边际产出与平均产出，寻找可消去的同次幂。 || Compare marginal and average product for matching powers.
+L 即期收益 || Flow payoff <> $c^{1-\alpha}/(1-\alpha)$ <> 求导可知多消费一点的即时收益。 || Differentiate for the immediate gain from consumption.
+L 资本运动 || Capital dynamics <> $\dot k=k^\alpha-(n+g)k-c$ <> 每多消费一单位，资本积累少多少？ || How much accumulation does one more unit of consumption cost?
+L 有效贴现 || Effective discounting <> $\beta=\rho-n-(1-\alpha)g>0$ <> 价值方程要沿用归一化目标里的贴现率。 || Use the discount rate of the normalized objective in the value equation.
+L 初值与可行性 || Initial value and feasibility <> $k(0)>0,\ k(t)\ge0$ <> 定出路径常数，再检查猜测能否持续。 || Pin down integration constants and check feasibility.
+A 状态变量 || State variable <> $k$
+A 控制变量 || Control variable <> $c$
+A 由两者算出的比率 || Derived ratios <> $x=c/k,\ z=k/y$
+A 待验证的函数 || Functions to verify <> 消费策略 $c(k)$ 与价值 $V(k)$ || Policy $c(k)$ and value $V(k)$
+W 给你一笔资本，今天可以多消费，也可以留下来生产。选择 $c$ 后，资本的变化已经由资源式决定。改写成两个比率，是为了看清哪些项会相消，并没有增加新的决策。 || Given capital, you can consume now or keep resources for production. Once $c$ is chosen, accumulation is determined. Ratios help expose cancellations without introducing new choices.
+H 题中特意让偏好曲率等于产出弹性。先看它怎样消掉 Euler 方程里的系数，再问两个变量保持固定比例需要怎样的增长率关系。 || Curvature is deliberately set equal to the output elasticity. Check the cancellation in the Euler equation, then ask what growth rates a constant ratio requires.
+P 由 $c=C/A$ 得 $\dot c/c=\dot C/C-g$。无折旧时的回报为 $f'(k)$。先代入 $\theta=\alpha$，就能看见消费与资本各自增长率中的共同项。 || Since $c=C/A$, its growth is $\dot C/C-g$. With no depreciation, the return is $f'(k)$. Substitute $\theta=\alpha$ to expose the term shared by the two growth rates.
+M \frac{f'(k)}{\theta}=\frac{\alpha k^{\alpha-1}}{\alpha}=\frac1z.
+H 题目要从 $k(0)$ 算到任意日期。试着用 $z=k^{1-\alpha}$ 吸收资本方程里的幂次，找到一个变化量正比于自身偏差的变量。 || You need the path starting at $k(0)$. Use $z=k^{1-\alpha}$ to absorb the power in capital accumulation and find a variable whose change is proportional to its gap.
+P 比率 $x$ 固定以后，先做两次代换。微分时把 $k^{-\alpha}$ 写成 $z/k$，再把资本增长率里的 $n+g+x$ 合并。 || Once $x$ is fixed, make two substitutions. Write $k^{-\alpha}$ as $z/k$ when differentiating, then combine $n+g+x$ in capital growth.
+M k^{-\alpha}=z/k,\qquad n+g+x=g+\rho/\alpha.
+H 题目要求 Bellman 验证。把今天多消费一小份的收益，和下一刻少留同样一份资本的价值放到一起比较，先求价值函数的斜率。 || For Bellman verification, weigh the immediate gain from a little more consumption against the value of the capital forgone. Start with the slope of the value function.
+P 长度为 $\Delta t$ 的短时间里，获得 $u(c)\Delta t$ 的效用，资本变为 $k+\dot k\Delta t$ 到一阶精度。展开折现后的继续价值，与当前价值相减并除以 $\Delta t$。 || In a short interval $\Delta t$, utility is $u(c)\Delta t$ and capital reaches $k+\dot k\Delta t$ to first order. Expand discounted continuation value, subtract current value and divide by $\Delta t$.
+M \begin{aligned}&e^{-\beta\Delta t}V(k+\dot k\Delta t)\\ &\simeq V(k)+[V'(k)\dot k-\beta V(k)]\Delta t.\end{aligned}
+H 一阶条件只确定了斜率。把积分常数也带回方程检查，再问路径走到很远的将来时，是否还留有正的折现价值。 || The first-order condition pins down only the slope. Put the integration constant back into the equation and check whether any positive discounted value remains in the distant future.
+P 把 $V'=x^{-\alpha}k^{-\alpha}$ 乘进资本运动方程，逐项约去幂次。这样就能看见哪项应当与 $\beta D$ 配对。 || Multiply the capital equation by $V'=x^{-\alpha}k^{-\alpha}$ and cancel powers term by term. This reveals which term must match $\beta D$.
+M V'(k)\dot k=x^{-\alpha}[1-(n+g+x)k^{1-\alpha}].
+
+## ramsey-tax
+N Ramsey 资本税 || capital taxation in Ramsey
+L 初始位置 || Starting point <> 无税稳态 $(k_O^*,c_O^*)$ || Untaxed steady state $(k_O^*,c_O^*)$ <> 确定公告前位置和起跳的横坐标。 || Locate the pre-announcement point and its capital coordinate.
+L 公告 || Announcement <> $t=0$，意外消息 || Unexpected news at $t=0$ <> 家庭何时第一次有理由重排消费？ || When does the household first have reason to revise its plan?
+L 开征 || Implementation <> $t_1>0,\ 0<\tau<1$ <> 从这里起计算税后边际回报。 || Apply the tax to marginal returns from this date.
+L 撤税 || Expiry <> $t_2>t_1$ <> 最终制度决定该接哪条稳定支。 || The final regime determines which stable arm to join.
+L 税款去向 || Use of revenues <> 总额返还 || Lump-sum rebate <> 分开检查多存一元的收益和全社会可用的商品。 || Separate the marginal saving return from economy-wide resources.
+A 预定的资本 || Predetermined capital <> $k(0)=k_O^*$
+A 可重新选择的消费 || Consumption choice <> $c(0^+)$
+A 已公布的制度路径 || Announced tax path <> 税率依次为 $0,\tau,0$ || Successive rates $0,\tau,0$
+W 在纸上标出 $0,t_1,t_2$。消息在今天到达，实际回报要到开征时才换。资本是过去积累的，家庭能马上改消费计划，却不能瞬间造出一批机器。 || Mark $0,t_1,t_2$. News arrives today, but the return changes only at implementation. A household can revise spending immediately but cannot instantly build machines.
+W 再看税基是收益还是已有财富。前者改变一段时间内的收入流，后者可能在某一天直接扣掉存量，这会改变判断消费连续性的方法。 || Check whether the tax falls on income or wealth. The first changes a flow over time. The second may remove part of a stock at one instant, changing the test for consumption continuity.
+H 看到“总额返还”，分别问政府有没有拿走商品，以及一家多存一元时能否多领返还。把两个判断各自放回资源式和 Euler 式。 || With a lump-sum rebate, ask whether goods leave the economy and whether one extra unit saved raises a household's rebate. Apply the answers to resources and the Euler equation separately.
+H 围绕一个预先知道的日期，取越来越短的时间段。额外一单位储蓄的损失会随区间缩短消失，还是即使只过一瞬间也会发生？ || Shrink an interval around an anticipated date. Does the loss on one extra unit saved vanish with the length of the interval or survive even an instant?
+P 公告时 $k$ 已定。若 $c$ 重选后跳变，资源式给 $\Delta\dot k=-\Delta c$。开征和撤销时还要检查两侧的税率是否改变了消费增长率。 || At announcement $k$ is fixed. If $c$ jumps, the resource equation gives $\Delta\dot k=-\Delta c$. At implementation and expiry also test how the tax rate affects consumption growth.
+H “临时”提示你先看退出后的长期制度。假设一个退出位置，沿各阶段的方程往回走，检验能否回到题目给的初始资本。 || “Temporary” points to the regime after expiry. Try an exit position and trace each regime backward to see whether it reaches the given capital.
+P 先标出旧稳定支的两侧。若要从偏低的资本回到旧稳态，资本须增加，故 $c<h(k)$。从偏高资本返回时则要求 $c>h(k)$。 || Mark both sides of the old stable arm. Returning from low capital requires positive accumulation, so $c<h(k)$. Returning from high capital requires $c>h(k)$.
+H 谷底描述的是 $\dot k$ 从负变正。先看开征和退出两端的资本运动方向，再检查税期内部经过 $\dot k=0$ 时，能发生哪种转向。 || A trough requires $\dot k$ to switch from negative to positive. Check the direction at implementation and expiry, then determine which turns are possible at $\dot k=0$ within the tax period.
+H 删掉撤税日后，先重画最终稳定支。当期消费要固定旧资本看新路径的高度，长期消费则要比较两个交点。 || Remove the expiry date and redraw the final stable arm. For impact consumption, read the new path at old capital. For long-run consumption, compare the two intersections.
+
+## ramsey-public-goods
+N Ramsey 政府购买 || Ramsey government purchases
+L 可分配资源 || Net resources <> $h(k)=f(k)-(n+g)k$ <> 扣掉维持资本密度的投资后还剩多少商品？ || How many goods remain after break-even investment?
+L 初始位置 || Initial position <> $h'(k_{\rm GR})=0$ <> 黄金律点是资源曲线的峰顶。 || The golden-rule point maximizes net resources.
+L 偏好与贴现 || Preferences and discounting <> $u'(c)=c^{-\theta},\ \beta>0$ <> 比较边际回报与等待成本，判断消费方向。 || Compare the marginal return with the cost of waiting.
+L 购买区间 || Purchase range <> $h(k^*)<G<h(k_{\rm GR})$ <> 分别在旧稳态和峰顶检查消费是否可行。 || Test feasible consumption at the old steady state and at the peak.
+L 筹资方式 || Financing <> 总额税，购买不进入效用 || Lump sum, no utility from purchases <> 判断资源和储蓄回报各受什么影响。 || Track effects on resources and the return to saving separately.
+A 给定的初始状态 || Initial state <> $k(0)=k_{\rm GR}$
+A 家庭选择 || Household choice <> $c(t)>0$
+A 外生开支 || Exogenous spending <> $G$
+W 黄金律只说明从哪里出发。家庭选择消费时，还得为政府每一期的购买留下资源。检查一条候选路径时，既要看它今天能否支付，也要看以后会不会把资本耗到无法维持购买。 || The golden rule locates the starting point. Consumption must leave enough resources for public purchases every period. Check whether today's payments can be made and whether the proposed path eventually runs capital too low to sustain them.
+H 题目给了峰顶处的斜率，又给了正的贴现率。先比较黄金律点和消费停止增长所要求的斜率，再利用严格凹性判断两点的左右位置。 || Compare the slope at the peak with the slope needed for constant consumption. Strict concavity tells you which capital level lies farther right.
+H 比较式 $h(k^*)<G<h(k_{\rm GR})$ 分别提到两处资本。先在原稳态横坐标上读出扣除购买后的高度，再看峰顶是否也遇到同样的问题。 || The inequality $h(k^*)<G<h(k_{\rm GR})$ names two stocks. Read net resources after purchases at the old steady state, then check whether the peak faces the same problem.
+H 如果两个候选点的消费都趋于零，单看终点的消费量就无法筛选。试试沿途折现后的边际效用，问留下的资本还有多少价值。 || When consumption approaches zero at both candidates, the final amount cannot distinguish them. Use discounted marginal utility to value the capital left over.
+P 终点附近的资本趋于正常数。横截条件要求折现后的每单位资本价值乘以资本总量趋于零，所以关键是每单位价值最终往哪个方向变。 || Capital approaches a positive constant. Transversality requires the discounted value per unit times the stock to vanish, so the direction of the unit value matters.
+H 在左根附近把资源曲线换成切线，比较它与稳定支的斜率。若还想把局部结论延伸到起点，检查两线相交时资本能朝哪边转。 || Approximate the resource curve near the left root by its tangent and compare its slope with the stable arm. To extend the local result, check which way capital can turn at any crossing.
+
+## diamond-capital
+N Diamond 资本积累 || Diamond capital accumulation
+L 生命周期 || Life cycle <> 年轻工作，退休靠储蓄 || Work when young, retire on savings <> 同一代的两笔消费发生在相邻两期。 || One cohort consumes at two adjacent dates.
+L 偏好 || Preferences <> $u'(C)=C^{-\theta}$，权重 $1/(1+\rho)$ || $u'(C)=C^{-\theta}$ with weight $1/(1+\rho)$ <> 把明天多消费的收益折回今天。 || Discount the gain from additional retirement spending.
+L 工资收入 || Wage income <> $A_t[f(k_t)-k_tf'(k_t)]$ <> 从当期产出扣除资本报酬，算年轻人的预算。 || Deduct capital income from output to find the worker's budget.
+L 资产回报 || Asset return <> $1-\delta+f'(k_{t+1})$ <> 既有剩余本金，又有下期产出。 || Count surviving principal and next period's production.
+L 下一代规模 || Scale next period <> $(1+n)(1+g)$ <> 下期总资本要按下期有效劳动折算。 || Divide next capital by next effective labor.
+A 预定状态 || Predetermined state <> $k_t$
+A 年轻人选择 || Young worker's choice <> $S_t$
+A 市场决定 || Market outcomes <> $k_{t+1},R_{t+1}$
+W 单个家庭拿到工资，把明天每元储蓄能换回的商品量视为给定。等所有年轻人都作出选择，把他们的储蓄加起来，才知道明天实际有多少资本，能否支持刚才用的回报。 || For the household, today's wage and tomorrow's return per unit saved are given prices. For the economy, add up all young workers' choices to find tomorrow's capital and check whether it supports that return.
+H 题目求的是工资中存下的比例。把储蓄提高一点，追踪两期消费增减的单位数，再用偏好权重把两期效用变化换到同一时点。 || The question asks for a share of wages. Trace what an extra unit saved does to consumption at both dates, then use the preference weight to compare utility changes at one date.
+P 把退休消费写成 $RS_t$。对它的效用关于储蓄求导时，需要再乘一次内层函数的导数。 || Write retirement consumption as $RS_t$. Differentiating its utility with respect to saving requires the derivative of the inner function.
+M \frac{d\,u(RS_t)}{dS_t}=u'(RS_t)R.
+H “资本是唯一资产”提示你追踪所有权。今天是谁买下明天会用到的机器？先数这批购买者，再数下一期一起使用机器的人。 || With capital as the only asset, track ownership. Who buys tomorrow's machines today? Count those buyers first, then count the workers who will use the machines.
+H 一般情形的储蓄率含明天的回报，回报又取决于明天的资本。把对数偏好的曲率代进回报的指数，检查这个循环依赖还在不在。 || Saving usually depends on tomorrow's return, which itself depends on tomorrow's capital. Put log curvature into the exponent on the return and see whether this dependence survives.
+H $45^\circ$ 线上的点意味着两期资本相同。先找正交点，再问资本离开它一点点时，下一期还会剩下多大偏差。 || The 45-degree line means equal capital at consecutive dates. Locate the positive intersection and ask how much of a small deviation survives one period.
+P 对映射在不动点处进行一阶展开，利用 $\Phi(k^*)=k^*$ 消去常数项。 || Expand the map to first order at its fixed point and use $\Phi(k^*)=k^*$ to cancel the constant.
+M k_{t+1}-k^*\simeq\Phi'(k^*)(k_t-k^*).
+H 离散 Solow 的储蓄率按产出算，年轻人的储蓄率按工资算。先把二者化成同一分母，再比较未折旧资本项能否匹配。 || Solow saving is a share of output, while young workers save a share of wages. Use a common denominator before comparing the surviving-capital terms.
+
+## diamond-pensions
+N Diamond 养老金 || Diamond pensions
+L 当期收入 || Current income <> $w_t=f(k_t)-k_tf'(k_t)$ <> 缴费和私人储蓄都从今天的工资中扣。 || Deduct contributions and private saving from today's wage.
+L 退休时的价值 || Retirement valuation <> 老年效用权重 $1/(1+\rho)$ || Retirement utility weight $1/(1+\rho)$ <> 把两期消费的边际得失放在同一时点比较。 || Compare marginal consumption changes at a common date.
+L 人数变化 || Cohort growth <> $L_{t+1}/L_t=1+n$ <> 计算下一代能给每名老人分多少钱。 || Find how much the next cohort can pay each retiree.
+L 市场毛回报 || Gross market return <> $R_{t+1}=1+f'(k_{t+1})$ <> 给退休时领取的款项折现，检查资本价格效应。 || Discount pension income and track the effect of capital on returns.
+L 缴费去向 || Where contributions go <> 立即转交或投资 $T$ || Transfer or invest $T$ <> 决定缴费能否计入下期资本。 || Decide whether the contribution finances next capital.
+A 本期给定 || Inherited today <> $k_t,w_t$
+A 政府规定 || Government policy <> 缴费 $T$ 和支付制度 || Contribution $T$ and benefit rules
+A 个人选择 || Individual choice <> 私人储蓄 $S_t$ || Private saving $S_t$
+A 随市场调整 || Market adjustments <> $k_{t+1},R_{t+1}$
+W 把自己放在一名年轻人的位置。今天的工资和强制缴费已经确定，你能调的是另存多少。等整代人都作出选择，资本供给就会变，进而影响自己退休时的回报和下一代年轻人的工资。 || Think like a young worker. Today's wage and mandatory contribution are set. You can adjust private saving. Once the whole cohort has chosen, capital supply changes, affecting your retirement return and the next cohort's wage.
+H 缴费的影响有两处。今天少了可支配收入，退休时又多了一笔领取额。先把两笔钱按各自日期放入预算，再问存款增加一点会改变哪些项。 || Contributions reduce disposable income now and add retirement income later. Put each payment at its own date, then ask which terms change with a little more private saving.
+P 政策给定时，$S_t$ 每增一单位，青年消费减少一单位，退休消费增加 $R_{t+1}$ 单位，养老金本身不变。 || With policy fixed, a unit increase in $S_t$ reduces young consumption by one and raises retirement consumption by $R_{t+1}$. The pension benefit itself is unchanged.
+H 现收现付在当期就完成转交。想一想已经被老人领走的那笔钱，到了下一期还有没有对应的机器留下。 || Pay-as-you-go transfers are completed today. Ask whether a payment already received by retirees leaves any machine for the next period.
+H 完全积累时，私人储蓄和强制缴费面对同一个回报。把两者放进两个年龄段的预算中，看家庭能不能用改变一笔来抵消另一笔。 || Under funding, personal saving and contributions earn the same return. Put both in each age's budget and see whether the household can offset one by adjusting the other.
+H “各代”要求追踪每一代年轻时拿的工资和退休时拿的回报。先从改革时已经退休的人开始，再把第 $t$ 代一生中这两个不同的日期标出来。 || “Each cohort” requires its wage when young and return when old. Start with people already retired at reform, then label the two dates in cohort $t$'s life.
+P 预算中每一项都可能随政策变动。记 $\kappa_t=dk_t/dT$，先用乘积法则拆开退休时收到的 $R_{t+1}S_t$。下面各项在原稳态求值。 || Terms in each budget may respond to policy. Write $\kappa_t=dk_t/dT$ and apply the product rule to $R_{t+1}S_t$. Evaluate the following changes at the initial steady state.
+M \begin{aligned}\frac{dC_{1,t}}{dT}&=w'(k^*)\kappa_t-1-\frac{dS_t}{dT},\\ \frac{dC_{2,t+1}}{dT}&=R^*\frac{dS_t}{dT}+(1+n)\\ &\quad+S^*f''(k^*)\kappa_{t+1}.\end{aligned}
+
+## storage-efficiency
+N 储存与代际效率 || storage and intergenerational efficiency
+L 初始禀赋 || Endowments <> 青年有 $A$，初始老人有 $Z$ || Young people have $A$, initial retirees have $Z$ <> 比较福利时要把最早的一批老人算进去。 || Include the initial retirees in welfare comparisons.
+L 偏好 || Preferences <> $\ln C_{1,t}+\ln C_{2,t+1}$ <> 两个年龄段都需要正消费。 || Both ages require positive consumption.
+L 储存技术 || Storage <> $0<x<1+n$ <> 追踪少存一单位的退休消费损失。 || Track the retirement cost of storing one unit less.
+L 人口结构 || Cohort sizes <> $L_t=(1+n)L_{t-1}$ <> 把每名青年的支出换算成每名老人的收入。 || Convert a payment per worker to receipts per retiree.
+L 经济期限 || Horizon <> 无限期或止于 $T$ || Infinite or ending at $T$ <> 检查最后付款的人能否在退休时获偿。 || Can the last contributors receive a benefit in retirement?
+A 个人在原制度下可选 || Original individual choice <> 储存量 $S$ || Amount stored $S$
+A 规划者额外可安排 || Additional planner choice <> 同期青年向老人的转移 || Transfers from workers to current retirees
+A 完全日期市场的价格 || Dated-goods prices <> $Q_t,Q_{t+1}$
+W 区分两条时间线。同一代人先年轻后退休，私人储存把自己的商品带到下一期。同一个日历年里有两代人，规划者可以让青年给当期老人商品。两种安排的支付对象不同，每位老人最终得到的数量也可能不同。 || Follow two timelines. Storage moves one person's goods from youth to retirement. At any calendar date there are also two cohorts, so a planner can move goods from the young to current retirees. The recipients and quantities need not coincide.
+H 取值为正的 $x$ 只乘在退休消费上。把乘积的对数拆成两个对数，辨认哪一项会随个人储存量变化。 || Positive $x$ multiplies retirement consumption. Split the logarithm of a product and check which term changes with individual storage.
+P 初始老人只剩当期且没有其他资产，消费全部禀赋 $Z$。 || The initial old live only at date zero and hold no other assets, so they consume their entire endowment $Z$.
+H 题目要求每一代都不吃亏。可以先让青年少存的数量恰好等于他给老人的数量，再跟着他走到退休，看下一代能补回来多少。 || Every cohort must be protected. Let the cut in storage equal the worker's transfer to today's retirees. Then follow the worker into retirement and calculate what the next cohort can provide.
+P 若每名青年交出 $\varepsilon$，总转移就是 $L_t\varepsilon$。除以当期老人数 $L_{t-1}$，才得到每位老人的收入。 || A payment of $\varepsilon$ per worker totals $L_t\varepsilon$. Divide by the number of retirees $L_{t-1}$ to obtain receipts per retiree.
+H 市场完备后，日期不同的商品有各自的价格。比较今天存入一件的现值成本和明天取出 $x$ 件的现值收入，再检验原来的选择能否出清。 || Complete markets price goods separately by date. Compare the present cost of storing one good with the value of receiving $x$ tomorrow, then test whether the original choices clear markets.
+H 终点 $T$ 让你能把所有日期的预算逐项相加。先写相邻两期，找出哪些支出和收入能相互抵消，再检查最后一期有谁接手。 || The finite date $T$ lets you add all dated budgets. Write two adjacent dates, identify offsetting revenues and costs, then check who can take over at the end.
+M -Q_tS_t+Q_{t+1}xS_t=(xQ_{t+1}-Q_t)S_t.
+
+## olg-money
+N 世代交叠中的货币均衡 || monetary equilibrium across generations
+L 价格单位 || Price units <> $P_t$ 单位货币买一件商品 || $P_t$ units of money per good <> 卖出再买回商品，何时乘价格、何时除价格？ || When selling and buying back, when do you multiply or divide by price?
+L 备选资产 || Alternative asset <> 储存一件下期得 $x$ 件 || One stored good yields $x$ goods <> 两种回报都用商品计量才能比较。 || Compare the returns in goods.
+L 货币供给 || Money supply <> $\mathcal M=L_{-1}M$ <> 名义总量固定，须有人愿意持有。 || Someone must hold the fixed nominal stock.
+L 代际人数 || Cohort size <> $L_t=(1+n)L_{t-1}$ <> 个人购币量乘人数才能与总量比较。 || Scale individual money purchases by cohort size.
+L 偏好变化 || Preference change <> 对数效用改为 $u'(C)=C^{-\theta}$ || From log utility to $u'(C)=C^{-\theta}$ <> 回报变化会不会改变出售量？ || Does the return change how much is sold?
+A 青年禀赋 || Young worker's endowment <> $A$
+A 个人选择 || Individual choices <> 储存 $S_t$ 和换币的商品 $h_t$ || Storage $S_t$ and goods sold for money $h_t$
+A 市场待定 || Market outcomes <> $P_t,P_{t+1}$
+A 价格决定的回报 || Return implied by prices <> $R_t=P_t/P_{t+1}$
+W 站在青年这边，先把价格当作给定，决定卖多少商品换币。再看所有青年加在一起愿意买的货币，是否恰好等于老人手中的存量。两个条件要同时成立。 || For one worker, take prices as given and choose how many goods to sell for money. Then check whether all workers together demand exactly the stock held by retirees. Both conditions must hold.
+H 青年既要决定养老投入，还要选资产。先固定总投入，比较一件商品通过两条路径到明天各能换回多少。 || Workers choose both the amount and form of saving. Fix the total first and compare what one good delivers tomorrow through each asset.
+H “纯持币”给出了储蓄的用途。把这一数量代进相邻两期的出清式，再检验推出的回报能否让青年愿意这样做。 || Pure money holding fixes the portfolio. Use clearing at two consecutive dates and check whether the implied return makes that choice optimal.
+H 回报相等允许混合持有。先选一个可行的初始购币量，再检验以后每一期出清所需的数量是否超出可用储蓄。 || Equal returns allow a mix. Pick a feasible initial money purchase and check whether future clearing requires more than available saving.
+P 将第 $t$ 期与第 $0$ 期出清式相除。名义供给消掉了，人数比和物价比都要保留。 || Divide date $t$ clearing by date zero clearing. Nominal supply cancels, but cohort-size and price ratios both remain.
+M \frac{h_t}{h_0}=\frac{L_0}{L_t}\frac{P_0}{P_t}.
+H 偏好和储存条件都变了。多卖一件商品会减少当期消费、增加退休消费，求两项边际效用变化时留意回报的幂次。 || Preferences and storage have changed. Selling one more good cuts current consumption and raises retirement consumption. Track the power of the return in both utility changes.
+H “每期都出清”意味着一代想买回的量要由下一代愿意卖出。先比较回报与一的大小，再用个人禀赋给交易量设上界。 || For clearing at every date, the next cohort must offer what retirees want to buy. Compare the return with one and use the endowment to bound sales.

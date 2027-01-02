@@ -1,0 +1,26 @@
+## school-life
+T 先在纸上画年龄轴，依次写出生、毕业、退休、死亡。工作年数由退休和毕业决定，寿命还会影响总人口。出生人数随时间变化时，同一时点年龄为 $a$ 的群体按出生流量 $B(t-a)$ 加权。 || Draw the dates of birth, graduation, retirement and death. Work spans graduation to retirement. Lifespan also sets the population denominator. Weight age $a$ by births $B(t-a)$.
+T 看谁在选教育。问每人产出时写 $Y/N=(Y/L)(L/N)$，分开技能与就业。问个人收入时把每个工作年龄的工资折现到同一时点。 || Identify the objective. Split output per person into productivity and employment via $Y/N=(Y/L)(L/N)$. For private income discount each wage to a common date.
+T 对“技能因子乘工作期积分”求导。多上一年学会提高以后每一年的收入，也会失去最早一年的工资。先看零教育处的导数，再解内点和比较静态。 || Differentiate the skill factor times the working-life integral. Another school year raises later wages but costs the first year's earnings. Check the derivative at zero before solving the interior optimum.
+T 遇到学制改革，先按出生年区分新旧制度，再换成年龄区间，逐组算在校人数、工人和退休者。最后用总人口和技能加总复核。 || For a reform split cohorts by birth date, convert to ages and count students, workers and retirees separately. Reconcile total population and skill units.
+
+## skills-return
+T 先写每工人产出，对数里分开资本、技术、教育质量和年数。题目问“多一年”时对年数的水平求导。 || Write output per worker. Separate capital, technology, quality and years in logs. Differentiate in the level of schooling for an additional year.
+T 判断资本能否流动。不能流动时固定资本求偏导，能流动时先用 $F_K=r^*$ 消去资本再求总效应。 || If capital is fixed, take the partial derivative. If mobile, eliminate capital via $F_K=r^*$ before calculating the total response.
+T 看质量是否又取决于收入。把含收入的项移到同侧，比较有无反馈的系数。题目改问增长时，再把水平效应乘教育年数的年变化。 || If income feeds into quality, collect income on one side and compare with the no-feedback coefficient. For growth convert the level effect using the annual change in school years.
+
+## two-capitals
+T 先分辨两种资本是否都由同一产出投资而来。若是，把总量除以同一个有效劳动尺度，分别写投资减折旧和稀释。 || Check whether both stocks are funded out of the same output. If so, scale both by effective labor and subtract depreciation and dilution from each investment flow.
+T 在图上标清横纵轴。把两条零增长线都改写成纵轴关于横轴的函数，比较幂次。每条线只负责判定其对应状态的运动方向。 || Label both axes. Express each nullcline as a function of the horizontal variable and compare powers. Each locus determines motion in its own state.
+T 求稳态时先用两条积累式把存量写成产出的倍数，再代回生产函数。比较国家时核对所问的是收入、资本还是技能，最后再还原人均口径。 || Express the stocks as multiples of steady output and substitute into production. Identify whether the comparison concerns income, capital or skills and return to per-worker units.
+T 全局收敛要覆盖任意正初值。试着把每个状态除以自身稳态，用最高和最低的相对值夹住整条路径。 || Global convergence concerns all positive initial conditions. Divide each stock by its steady value and bound the path by its largest and smallest relative stocks.
+
+## education-sector
+T 若教育有独立生产函数，把物质投资与技能生产分开。画箭头标明每个参数直接进入哪条积累式，另一部门的后续变化通过存量传导。 || For a separate education technology, split goods investment from skill formation. Trace which law each parameter enters directly and which stock transmits later changes.
+T 两个部门都承担折旧和规模稀释。把各自的净增量设为零，在同一坐标系下比较零线斜率。冲击时先固定两种既有存量。 || Subtract depreciation and dilution in both sectors. Compare the slopes of both zero-growth loci on the same axes. Hold existing stocks fixed at impact.
+T 技术限制改变后重选变量。如果一个部门自行按固定比例增长，可以先求它的增长率，再对另一部门的增长率作对数求导，检验正根的稳定性。 || Reconsider variables after a change in technology. If one sector grows autonomously, solve its growth first. Log-differentiate the other sector's growth rate and check the positive root.
+
+## convergence
+T 先读被解释变量。是累计收入变化、年均变化还是终期收入？从同一个动态方程写终期水平，再按题目口径减初值或除以时期长度。 || Identify cumulative growth, annual growth or terminal income. Solve for the final level first, then subtract the initial level or divide by elapsed time as required.
+T 回归斜率用协方差除以方差计算。判断差距是否缩小时，另算终期截面方差，保留冲击项。追赶与分布收窄要分别回答。 || Project using covariance over variance. For narrowing gaps compute terminal cross-sectional variance including shocks. Catch-up and a narrowing distribution are separate questions.
+T 各国稳态不同时，把初值拆成长期目标与当前偏离。把漏掉的因素并入新残差，再算它与解释变量的协方差，最后才讨论因果解释。 || With heterogeneous targets, separate initial income into target and gap. Collect omitted factors in the residual, compute their covariance with the regressor and then assess causation.

@@ -19,7 +19,7 @@ const ctx=vm.createContext({
 const read=k=>vm.runInContext(k,ctx)
 ctx.window=ctx
 read(fs.readFileSync('src/study-ui.js','utf8'))
-const code=['rbc-solve','rbc-lab','rbc','school','course','graphs','tax','solow','ramsey','dynamics','fourfive','labs','reader','solution-ui','paper-ui','app']
+const code=['rbc-solve','rbc-lab','rbc','school','course','graphs','tax','solow','ramsey','dynamics','fourfive','labs','reader','solution-ui','paper-ui','solve','app']
  .map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n')
 assert(page.includes(code),'Run the build before checking the bundle')
 const stop=code.indexOf("document.addEventListener('click',e=>{",code.indexOf('function selectTerm('))
@@ -294,3 +294,65 @@ assert.equal(read('schoolStats(40,80).G'),1.075)
 assert.equal(read('schoolStats(65,65).P'),1500)
 assert.equal(read('schoolStats(65,65).L'),4900)
 console.log('RBC policy coefficients, schooling transition and retirement checks passed.')
+
+// Validate every complete case in both languages, including the two RBC paths.
+const solve=read('Solve')
+const modes=['rbc','rbc-exact','rbc-general']
+assert.deepEqual(data.guides.filter(g=>g.paths).map(g=>g.key),modes)
+assert.equal(new Set(solve.routes).size,data.guides.length+modes.length)
+for(const mid of [false,true]){
+ ctx.selectTerm(mid)
+ const guides=solve.visible(),ids=[...read('Q')].map(x=>x.id)
+ assert.deepEqual(Array.from(guides).flatMap(g=>g.examples).sort(),ids.sort())
+ for(const lang of [0,1]){
+  read('S.lang='+lang+';cur="how-to-solve"')
+  assert(ctx.home().includes('href="#'+localId(solve.directory)+'"'))
+  assert.equal((solve.page().match(/class="solveRow"/g)||[]).length,guides.length)
+  for(const id of ids)assert(solve.crossLink(id).includes('href="#'+(mid?'mid-':'')+'solve-'),id)
+  for(const raw of solve.routes.filter(id=>belongsMid(id)===mid)){
+   assert(valid(raw))
+   read('cur='+JSON.stringify(raw.replace(/^mid-/,'')))
+   const m=solve.current(),session=solve.state()
+   assert.equal(localId(m.id),raw)
+   assert(m.steps.length>=3)
+   session.step=0;session.all=false
+   assert(!solve.page().includes('solveQuiz'))
+   session.all=true
+   const body=solve.page()
+   assert.equal((body.match(/class="solvePart"/g)||[]).length,m.steps.length)
+   assert(body.includes('solveQuiz'),raw)
+   const ordering=['solveTemplate','solveCase','solveAsks','solveReading','solveMap','solveRoles','solveFirst','solvePart','solveFinish']
+   let prev=-1
+   for(const cls of ordering){
+    const pos=body.indexOf('class="'+cls+'"')
+    assert(pos>prev,raw+' sequence '+cls)
+    prev=pos
+   }
+   assert.equal((body.match(/class="solveHint"/g)||[]).length,m.steps.length)
+   assert(m.g.template.length>=3&&m.g.asks.length>=2&&m.g.reasons.length>0)
+   for(const s of m.steps)assert(s.hint.every(Boolean))
+   for(const a of [...m.g.template,...m.g.asks,...m.g.reasons])assert(a.every(Boolean))
+   assert.equal((body.match(/scope="row"/g)||[]).length,m.g.rows.length)
+   if(m.g.key==='rbc')assert.equal(m.g.rows.length,4)
+   assert.equal(body.includes('solveCompare'),!!m.g.paths)
+   const html=[body,solve.pager(),solve.context(),solve.list()].join('')
+   clean(html,raw)
+   for(const [,dest] of html.matchAll(/href="#([^"]+)"/g))assert(valid(dest)&&belongsMid(dest)===mid,raw+' → '+dest)
+   for(const id of linksIn(html,'diagrams'))assert(m.g.examples.includes(id),id)
+   session.all=false
+  }
+ }
+}
+// On impact only output jumps by one. At every horizon, the resource
+// constraint and both solution methods must imply the same response.
+for(const phi of [-.9,-.1,0,.6,.95]){
+ const R=1.25,A=R-1,gamma=A/(R-phi)
+ for(let j=0;j<=12;j++){
+  const [Y,K,C]=solve.impulse(phi,j),[,nextK]=solve.impulse(phi,j+1)
+  close(Y,A*K+phi**j,1e-12)
+  close(C,gamma,1e-12)
+  close(C,A*(K+phi**j/(R-phi)),1e-12)
+  close(nextK-K,Y-C,1e-12)
+ }
+}
+console.log(data.guides.length,'guided cases,',solve.routes.length,'paths and all additive shock identities passed.')

@@ -1,0 +1,38 @@
+## log-growth
+U 写出 $X$ 在各时间区间内的瞬时增长率，画出增长率随时间变化的图，标明 $t_1$ 和 $t_2$ 处的变化。 || Give the instantaneous growth rate of $X$ on each interval. Plot it against time, marking the changes at $t_1$ and $t_2$.
+U 画出 $\ln X(t)$ 的时间路径。说明它在 $t_1$ 是否连续，并求该处的左右斜率。 || Plot $\ln X(t)$ against time. Determine continuity at $t_1$ and find its left and right slopes there.
+U 若未发生冲击，$X$ 将始终以 $a$ 增长。求实际对数水平在恢复期内的增量及 $t_2$ 以后相对于无冲击路径的缺口，判断两条路径是否会重新相交。 || Without the shock, $X$ would grow at $a$ throughout. Calculate the gain in the actual log level during recovery and the gap relative to the unshocked path after $t_2$. Determine whether the two paths meet again.
+U 求 $Z$ 的瞬时增长率，比较冲击前后紧邻 $t_1$ 的增长率，并计算 $t_2$ 后 $\ln Z$ 相对于无冲击路径的缺口。 || Derive the growth rate of $Z$, compare its values immediately before and after $t_1$, and calculate the gap in $\ln Z$ relative to the unshocked path after $t_2$.
+
+## solow-golden
+U 推导单位有效劳动资本的运动方程，求正稳态的资本、产出和消费。画出实际投资与持平投资，标明运动方向。分别说明降低 $\delta$ 或提高 $\alpha$ 会怎样移动两条投资线。 || Derive the law of motion of capital per effective worker and find positive steady-state capital, output and consumption. Plot actual and break-even investment, mark the directions of motion, and describe the shifts caused separately by lower $\delta$ and higher $\alpha$.
+U 求使单位有效劳动稳态消费最大的资本水平及其对应的储蓄率，并验证最优性。 || Find the capital intensity and saving rate that maximize steady consumption per effective worker. Verify optimality.
+U 对于劳动人数一次跳升和人口增速永久下降，分别说明单位有效劳动资本与产出在冲击时、过渡期和长期的变化。求稳态产出对 $n$ 的弹性，并在第二种变化下计算稳态产出增幅与总产出长期增速的变化。 || For the employment jump and permanent drop in population growth, describe capital and output per effective worker on impact, in transition and in the long run. Derive the elasticity of steady output with respect to $n$. For the second change, calculate the steady output gain and the change in long-run aggregate output growth.
+U 对于储蓄率永久上调，求稳态产出对储蓄率的弹性。计算消费在冲击当期的变化，并比较新旧稳态产出与消费水平。 || For the permanent increase in saving, derive the saving elasticity of steady output. Calculate the impact change in consumption and compare output and consumption across the two steady states.
+U 求储蓄率上调后，单位有效劳动资本和产出向新稳态收敛的局部速度，并比较二者。 || After saving rises, derive and compare the local rates at which capital and output per effective worker converge to the new steady state.
+U 求储蓄率上调后的消费路径，并据给定的年参数计算消费首次恢复到未上调储蓄率时同期水平所需的年数。 || Derive the consumption path after saving rises. Using the annual parameters given, calculate how many years it takes consumption to first regain the level it would have reached at that date without the increase.
+
+## factor-shares
+U 求工资、资本总边际产品和净回报，并确定总投资和净投资。验证要素净收入之和等于净产出。 || Derive the wage, gross marginal product of capital and net return. Determine gross and net investment and verify that net factor payments exhaust net output.
+U 从任意正的初始资本出发，判断单位有效劳动资本是否收敛，并比较极限与黄金律资本水平。 || Starting from any positive initial capital stock, determine whether capital per effective worker converges and compare its limit with the golden-rule stock.
+U 在给定的初始回报条件下，比较 $r$ 与产出增速 $g_Y$。说明 $K/Y$ 的变化方向、极限及其是否有界。 || Under the stated initial return condition, compare $r$ and output growth $g_Y$. Describe the direction of change and limit of $K/Y$ and determine whether it is bounded.
+U 固定 $B$ 并改变 $K$，推导 $F_K$ 对 $K/Y$ 的弹性及相应的普通导数，用 $\sigma$ 表示结果。 || Vary $K$ at fixed $B$. Derive the elasticity of $F_K$ with respect to $K/Y$ and the corresponding ordinary derivative in terms of $\sigma$.
+U 固定 $B$，求资本增加使资本净收入占净产出的份额上升、下降或一阶不变的条件。用给定数值求份额上升所需的替代弹性门槛，并判断 Cobb–Douglas 情形下的变化方向。 || Holding $B$ fixed, derive the conditions under which more capital raises, lowers or leaves the net capital share unchanged to first order. Use the supplied values to find the threshold substitution elasticity for a rise and determine the direction in the Cobb–Douglas case.
+
+## embodied-technology
+U 将体现型经济的有效资本按当期技术水平重新计量，推导其生产函数与积累方程，并解释所得到的资本损耗项。 || Remeasure effective capital in the embodied-technology economy in units of current technology. Derive the resulting production function and accumulation equation, and interpret the capital loss term.
+U 为两个经济找出一个共同的趋势因子，使标准化产出只取决于相应的标准化资本。确定该趋势因子中技术水平的指数。 || Find a common trend factor for both economies such that normalized output depends only on the corresponding normalized capital stock. Determine the exponent on technology in that factor.
+U 对两个经济分别求正的标准化稳态，证明从任意正初值收敛，并求平衡增长路径上第一种经济的 $Y,K$ 与第二种经济的 $Y,J$ 的增长率。 || Find the positive normalized steady state in each economy and establish convergence from any positive initial stock. Derive balanced growth rates for $Y,K$ in the first economy and $Y,J$ in the second.
+U 保持技术与劳动路径不变，比较两个经济同一日期的平衡增长路径产出对储蓄率的弹性，并比较标准化资本的局部收敛速度。 || Holding the paths of technology and labor fixed, compare the saving elasticities of balanced-path output at a common date and the local convergence rates of normalized capital.
+
+## growth-resources
+U 推导总产出与人均产出的增长核算式，分别列出资本、资源、土地和劳动效率的贡献。 || Derive the growth accounting equations for aggregate and per capita output, identifying the contributions of capital, resources, land and labor efficiency.
+U 求平衡增长路径上资本与产出增速之间的关系，并用外生增长率和生产函数参数表示人均产出增速。 || Derive the relationship between capital and output growth on a balanced path. Express per capita output growth in terms of exogenous growth rates and production parameters.
+U 分别求两种资源与土地投入路径下的长期人均产出增速，计算二者的差额，并说明资源减少和人口增长各起什么作用。 || Find long-run per capita output growth under each resource and land path. Compute the difference and explain the separate roles of resource depletion and population growth.
+U 当 $\beta=\gamma=0$ 时，求资本深化与劳动效率提高各占人均产出增长的比例，并解释这两项核算贡献与长期增长来源的关系。 || For $\beta=\gamma=0$, find the fractions of per capita output growth attributed to capital deepening and improved labor efficiency. Relate these contributions to the source of long-run growth.
+
+## convergence-regression
+U 将观测到的对数收入增长写成常数项、斜率为 $b$ 的观测初值项和复合误差项之和，给出复合误差的表达式。 || Express observed log income growth as an intercept, a term with coefficient $b$ on observed initial income, and a composite disturbance. Give the formula for the disturbance.
+U 求总体最小二乘斜率及其与真实斜率 $b$ 的差，用真实初值与初值测量误差的方差表示。 || Derive the population least-squares slope and its difference from the true slope $b$ in terms of the variances of true initial income and its measurement error.
+U 若只有初期收入存在测量误差且 $b=-1$，求观测回归的总体斜率，并解释测量误差对该斜率的影响。 || When only initial income is measured with error and $b=-1$, find the population slope of the observed regression and explain the effect of measurement error.
+U 若仅期末收入存在测量误差，或两期收入均存在测量误差，分别判断总体斜率是否有偏，并说明所依赖的协方差条件。 || Determine whether the population slope differs from $b$ with terminal error alone and with errors at both dates. State the covariance assumptions behind each conclusion.

@@ -1,0 +1,47 @@
+## rd-power
+T 先写劳动约束 $L=L_A+L_Y$。看题目固定的是研发人数 $L_A$ 还是份额 $L_A/L$，这决定了人口增长能否带动研发投入增长。 || Write the labor constraint $L=L_A+L_Y$. Check whether research employment $L_A$ or the share $L_A/L$ is fixed. This determines whether population growth raises research input.
+T 若知识生产为 $\dot A=F(L_A,A)$，先写 $g_A=F(L_A,A)/A$。对正的 $g_A$ 取对数求时间导数，追踪新增知识和已有知识谁增长得更快。 || For $\dot A=F(L_A,A)$, start with $g_A=F(L_A,A)/A$. Log-differentiate a positive $g_A$ to compare growth in new ideas with growth in the existing stock.
+T 求平衡增长时令 $\dot g_A=0$，再把候选增速代回原式恢复知识水平。若方程消去了 $A$，回头查初值和增长路径。 || For balanced growth set $\dot g_A=0$ and substitute the candidate rate back to recover the knowledge level. If $A$ cancels, return to the initial condition and the growth path.
+T 比较研发政策先看目标是当期产出、平衡路径产出还是终身福利。冲击瞬间固定已有知识，长期比较则须允许各条路径积累出不同的知识水平。 || Identify whether policy maximizes current output, balanced-path output or lifetime welfare. Hold knowledge fixed on impact and let the paths accumulate different stocks in long-run comparisons.
+
+## rd-explosion
+T 看到正存量满足 $\dot X=u(t)X^\theta$，先把存量与时间分开写成 $X^{-\theta}dX=u(t)dt$，明确初值和参数符号。 || For a positive stock satisfying $\dot X=u(t)X^\theta$, separate variables as $X^{-\theta}dX=u(t)dt$ and identify the initial stock and parameter signs.
+T 积分前先看指数。$\theta=1$ 时积分得到对数，其他情形跟踪 $X^{1-\theta}$。 || Check the exponent before integrating. Use a log for $\theta=1$ and track $X^{1-\theta}$ otherwise.
+T 把变换后的量还原成存量时，先找它能保持正值的区间。若还原要取负次幂，检查底数能否在有限时间降至零。 || Before recovering the stock, find when the transformed quantity stays positive. For an inverse power, check whether the base reaches zero in finite time.
+T 比较两条正产出路径时，在共同存在区间上写 $d\ln(Y_1/Y_2)/dt=g_{Y_1}-g_{Y_2}$。分别检查起点、单调性和端点极限。 || Compare positive output paths on their common domain using $d\ln(Y_1/Y_2)/dt=g_{Y_1}-g_{Y_2}$. Check the starting ratio, monotonicity and endpoint limit separately.
+
+## rd-shift
+T 先分清存量和作图坐标。若画增长率相图，第一行写 $x=\dot A/A,\ y=\dot K/K$，用原积累式把它们表示为存量和参数的函数。 || Distinguish stocks from plotted coordinates. For a growth-rate phase diagram, first write $x=\dot A/A,\ y=\dot K/K$ and express both in terms of stocks and parameters.
+T 参数突变时，固定连续存量，用新参数重算坐标。参数稳定后再求 $\dot x,\dot y$，令各自为零画线，在每个区域取点判断箭头。 || At a parameter jump, hold continuous stocks fixed and recompute the coordinates. Once parameters are constant, derive $\dot x,\dot y$, draw their zero loci and test the signs in each region.
+T 先比较两线斜率和截距，再决定怎么求长期解。相交就检查稳定性，重合就回到存量比值，分离就检查两线之间的运动方向。 || Compare slopes and intercepts. For intersecting curves test stability, for coincident curves return to stock ratios, and for separated curves check motion between them.
+T 证明过渡路径时，沿边界 $y=f(x)$ 计算 $\dot y-f'(x)\dot x$ 判断能否越界。若增长持续加速，另用时间积分检验解的存在区间。 || On a boundary $y=f(x)$, use $\dot y-f'(x)\dot x$ to test crossing. With persistent acceleration, check the time domain separately by integration.
+
+## rd-learning
+T 先问知识怎样产生。若资本和知识都随产出积累，写 $dA/dK=\dot A/\dot K$，看看能否消去共同的产出，并保留积分常数。 || Identify how knowledge forms. When both stocks accumulate with output, write $dA/dK=\dot A/\dot K$ and check whether output cancels. Keep the integration constant.
+T 若题目直接给出 $A=A(K)$，区分单个企业的 $K_i$ 与全社会的 $K$。按企业能影响的变量求偏导，按社会能改变的变量求全导数。 || With $A=A(K)$, distinguish firm capital $K_i$ from aggregate capital $K$. Use partial derivatives for what a firm can change and total derivatives for what society can change.
+T 看到家庭自己选择储蓄，先用私人净回报写 Euler 方程，再把消费路径代入总量资源式。逐项检查非负性与横截条件，才能判断消费和产出是否同速。 || When households choose saving, use the private net return in Euler, then substitute the consumption path into aggregate feasibility. Check nonnegativity and transversality before equating consumption and output growth.
+T 比较竞争均衡与规划者时，把社会回报拆成资本的直接产出和知识溢出两项，并检查两种候选路径各自是否可行。 || For the competitive and planner comparison, split the social return into direct output and knowledge spillovers. Check feasibility under each proposed path.
+
+## rd-patent
+T 先写 $L=L_A+L_Y$。对称品种下用 $L(i)=L_Y/A$ 算单项销量。若要推导垄断定价，先求一个品种面对的需求，再令各品种对称。 || Write $L=L_A+L_Y$. Under symmetry use $L(i)=L_Y/A$ for sales per variety. For monopoly pricing derive an individual variety’s demand before imposing symmetry.
+T 先算单项利润 $\pi=(p-w)L(i)$，这里每单位产品用一单位劳动。自主定价时比较边际收入和成本，规定价格时直接代入政策价格。 || Compute individual profit $\pi=(p-w)L(i)$ when a unit of output uses one unit of labor. Compare marginal revenue with cost under monopoly pricing, or insert the regulated price when imposed.
+T 从家庭最优条件求利率，从单项利润式求利润增速。只有利率和利润增速均恒定且 $r>g_\pi$，才直接用永久专利价值 $R=\pi/(r-g_\pi)$。 || Derive the interest rate from household optimality and profit growth from individual profits. Use $R=\pi/(r-g_\pi)$ for a perpetual patent when both rates are constant and $r>g_\pi$.
+T 用研发工资支出除以新增品种数求单位成本。自由进入时比较价值与成本，分别检验正研发和零研发，并区分固定人数与固定份额。 || Divide the research wage bill by the flow of new varieties to find unit cost. Under free entry compare value with cost, check both interior and zero research, and distinguish fixed employment from a fixed share.
+
+## rd-planner
+T 先列状态 $A$、可行的研发用工 $L_A$ 和技术式 $\dot A=F(A,L_A)$。用劳动约束把消费写成 $C(A,L_A)$，找出多雇研究者对今天和未来的两种影响。 || Identify the state $A$, feasible research labor $L_A$ and technology $\dot A=F(A,L_A)$. Use labor feasibility to express $C(A,L_A)$ and trace how more research affects today and the future.
+T 若要求恒定配置，先解状态路径，代入贴现效用再对固定用工求导。若允许随时调整，写 $\rho V(A)=\max_{0\le L_A<L}\{u(C)+V'(A)F(A,L_A)\}$。 || For a constant allocation, solve the state path and substitute into discounted utility before differentiating in employment. For flexible choices write $\rho V(A)=\max_{0\le L_A<L}\{u(C)+V'(A)F(A,L_A)\}$.
+T 试选价值函数时观察效用中状态的形式，检查 $V'(A)F(A,L_A)$ 是否能与它合并。匹配状态项和常数项后，核对一阶条件、凹性与可行边界。 || Use the state dependence of utility to choose a candidate value function. Check how $V'(A)F(A,L_A)$ combines with it. Match state and constant terms, then check optimality, concavity and bounds.
+T 验证无限期最优性时，把任意可行控制代入 Bellman 不等式，沿路径积分。检查终值，再说明候选政策为何能处处取等。 || To verify infinite-horizon optimality, insert an arbitrary feasible choice in the Bellman inequality and integrate along its path. Check the terminal value and show that the candidate attains equality throughout.
+
+## rd-price
+T 先选计价单位。资本能跨部门流动且两部门都在产时，写 $p_C\,MPK_C=p_K\,MPK_K$，把两边都换算成同一种商品。 || Choose a numeraire. With mobile capital and both sectors active, write $p_C\,MPK_C=p_K\,MPK_K$ and express both sides in the same good.
+T 由租金相等求相对价格，再取对数求价格增速。持有资本的税前回报要把租金收益率和资本利得加在一起，有折旧时按题设扣除。 || Solve for the relative price from rental equality and log-differentiate it. Add the rental yield and capital gain for the pretax holding return, deducting depreciation as specified.
+T 圈出政策规定的税基，把税后回报放进家庭 Euler 方程。用生产函数把消费增速与部门资本增速联系起来，消去价格变化。 || Identify exactly what is taxed and insert the after-tax return into household Euler. Link consumption growth to sectoral capital growth through production to eliminate price changes.
+T 比较税率前先看增长率表达式的分子和分母是否都含税率。最后将候选增速代回资本积累式，检查部门份额是否落在可行范围。 || Before varying the tax rate, see whether both numerator and denominator depend on it. Substitute the candidate growth rate into capital accumulation and verify the sector shares.
+
+## rd-income
+T 先统一比较口径。写出各地的 $Y/L$，保留生产用工比例。若还有资本，明确 $K/L$ 与 $K/(AL)$ 各自怎样进入生产。 || Put the comparison on a common basis. Write each region’s $Y/L$ and retain production employment shares. With capital, distinguish $K/L$ from $K/(AL)$ in production.
+T 看到固定传播时滞就写 $A_S(t)=A_N(t-\tau)$。连续时间下对技术增速积分得到对数差，离散时间下逐期连乘总增长因子。 || For a fixed diffusion lag write $A_S(t)=A_N(t-\tau)$. In continuous time integrate technology growth to obtain a log gap. In discrete time multiply the gross growth factors.
+T 若要约掉两地的资本项，先推导各自的有效劳动人均资本方程，核对储蓄、稀释、折旧和稳态条件。 || Before cancelling capital terms, derive each region’s capital law per effective worker. Compare saving, dilution, depreciation and steady-state conditions.
+T 若给出估计值和标准误，先检查置信区间能否排除大的经济效应。对恒定弹性用 $\Delta\ln Y=\epsilon\,\Delta\ln s$ 换算量级，另查因果识别条件。 || Given estimates and standard errors, ask whether the interval rules out large economic effects. Under constant elasticity use $\Delta\ln Y=\epsilon\,\Delta\ln s$ for magnitude and assess causal identification separately.

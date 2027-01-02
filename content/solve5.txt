@@ -1,0 +1,371 @@
+## rbc
+T 简化 RBC · 加性技术冲击与永久收入 || Simple RBC · Additive shocks and permanent income
+I 人口固定。代表性家庭观察到当期冲击后选择消费，最大化下式。设 $\rho,\theta>0$，消费为内点，边际效用为正。 || With a fixed population, a representative household observes the current shock before consuming. It maximizes the following objective. Assume $\rho,\theta>0$, interior choices and positive marginal utility.
+J E_0\sum_{t=0}^{\infty}\frac{C_t-\theta C_t^2}{(1+\rho)^t}.
+I 资本不折旧，$A=\rho$。创新独立同分布、均值为零且方差有限，$|\phi|<1$。要求跨期预算取等，排除永久滚债与闲置的贴现终值财富。 || There is no depreciation and $A=\rho$. Innovations are i.i.d. with mean zero, finite variance and $|\phi|<1$. Impose the lifetime budget with equality, ruling out perpetual borrowing and unspent terminal wealth in present value.
+J \begin{gathered}Y_t=AK_t+e_t,\quad K_{t+1}=K_t+Y_t-C_t,\\ e_t=\phi e_{t-1}+\varepsilon_t.\end{gathered}
+Q 5.8
+Q 5.9
+Q 5.3
+R 把 $1+A$ 圈起来。保留下来的本金贡献 1，新增产出贡献 $A$。题目说利率为 $A$，跨期转移用的却是本息合计。 || Circle $1+A$. Surviving principal contributes one unit and extra production adds $A$. An interest rate of $A$ therefore means a gross transfer of $1+A$.
+R 二次效用给出线性的边际效用。收益率 $A$ 又是常数，所以这道题可以精确求解，无须对数线性化。 || Quadratic utility gives affine marginal utility. With a constant return $A$ the solution is exact. No log-linear approximation is needed.
+R 看清冲击落在哪一行。$e_t$ 直接加在产出上，每单位资本的边际产出仍是 $A$。持续性 $\phi$ 要等预测未来时才用。 || Locate the shock. It adds to output, leaving the marginal product of capital equal to $A$. Persistence $\phi$ enters when forecasting.
+F 先把产出代入资源约束。今天多吃掉一单位，明天的资本就少一单位。后面每个小问都会用到这一行。 || Substitute output into the resource constraint. An extra unit consumed today takes one unit away from tomorrow’s capital. Every part uses this line.
+M \begin{aligned}K_{t+1}&=K_t+(AK_t+e_t)-C_t\\&=(1+A)K_t+e_t-C_t.\end{aligned}
+@ ordinary
+S 今天少消费一点，明天能换回多少？ || What does giving up consumption today buy tomorrow?
+P 把 $C_t$ 减少很小的 $d>0$。对 $C_t-\theta C_t^2$ 求导，当期效用损失约为 $(1-2\theta C_t)d$。明天多出 $d$ 单位资本，产出随之增加 $Ad$。 || Reduce $C_t$ by a small $d>0$. Differentiating $C_t-\theta C_t^2$ gives a current utility loss of about $(1-2\theta C_t)d$. The extra $d$ units of capital produce $Ad$ tomorrow.
+? 若要求后天的资本保持原样，明天最多能多消费多少？ || How much more could you consume tomorrow while leaving capital the following day unchanged?
+- $Ad$
++ $(1+A)d$
+- $d$
+! 明天既有保留下来的本金 $d$，又有新产出 $Ad$。把两部分都吃掉，$K_{t+2}$ 恰好不变，后续消费也可以不动。 || Both the principal $d$ and extra output $Ad$ are available. Consuming both leaves $K_{t+2}$ unchanged, so all later consumption can stay fixed.
+P 明天的边际效用未知。对明天的收益取条件期望，再除以 $1+\rho$。内点上两边相等，否则往收益大的一边挪一点就能提高效用。约去 $d$。 || Tomorrow’s marginal utility is uncertain. Take the conditional expectation of the gain and discount by $1+\rho$. At an interior optimum the two margins agree, or a small transfer would improve utility. Cancel $d$.
+M \begin{aligned}1-2\theta C_t&=\frac{1+A}{1+\rho}E_t[1-2\theta C_{t+1}]\\&=1-2\theta E_t C_{t+1}.\end{aligned}
+P 第一个等号是 Euler 方程。第二个用到 $A=\rho$ 和期望的线性性。两边减去 1，再除以 $-2\theta$。 || The first equality is the Euler equation. The second uses $A=\rho$ and linearity of expectation. Subtract one, then divide by $-2\theta$.
+M \boxed{C_t=E_tC_{t+1}}
+P 消费是鞅。今天消费 100，今天对明天消费的条件均值也是 100。明天收到新消息时，消费仍可改变。 || Consumption is a martingale. If you consume 100 today, your forecast of tomorrow’s consumption is 100. New information can still change the realized amount.
+S 把消费规则代进去，下一期资本怎么写？ || How does the consumption rule determine tomorrow’s capital?
+P 先不解系数。把消费整个放进括号，检查减号要分给哪几项。 || Leave the coefficients unknown. Put the entire consumption rule in parentheses and distribute the minus sign.
+M \begin{aligned}K_{t+1}={}&(1+A)K_t+e_t\\&-(\alpha+\beta K_t+\gamma e_t).\end{aligned}
+B
+P 常数只有 $-\alpha$。资本原有 $1+A$，消费带走 $\beta$。冲击原有 1，消费带走 $\gamma$。 || The only constant is $-\alpha$. Of the original $1+A$ on capital, consumption takes $\beta$. Of the unit shock, consumption takes $\gamma$.
+M \boxed{\begin{aligned}K_{t+1}={}&-\alpha+(1+A-\beta)K_t\\&+(1-\gamma)e_t.\end{aligned}}
+S 取条件期望时，哪些变量可以直接拿出来？ || Which terms are known when taking the conditional expectation?
+P 把消费规则的每个下标一起前移一期。未知的未来创新均值为零。$e_t$ 今天已知，因此 $E_t e_{t+1}=\phi e_t$。 || Advance every time index in the rule by one. The future innovation has mean zero. Since $e_t$ is observed, $E_t e_{t+1}=\phi e_t$.
+? 此刻 $E_tK_{t+1}$ 是多少？ || What is $E_tK_{t+1}$ at this point?
+- $K_t$
+- $0$
++ $K_{t+1}$
+! 检查上一步的右端。它只含已知的状态与系数。下标带 $t+1$ 的变量也可能在 $t$ 期就已确定。 || Read the right side of the last equation. It contains only current states and coefficients. A variable dated $t+1$ can already be determined at $t$.
+M \begin{aligned}E_t C_{t+1}&=\alpha+\beta K_{t+1}+\gamma\phi e_t\\&=\alpha-\beta\alpha\\&\quad+\beta(1+A-\beta)K_t\\&\quad+[\beta(1-\gamma)+\gamma\phi]e_t.\end{aligned}
+P 左边用 Euler 方程换成 $C_t$，再写成猜测式。等式要对所有状态成立，分别比较常数、$K_t$、$e_t$ 的系数。 || Replace the left side by $C_t$ using Euler and insert the guess. The equality must hold in every state, so compare constants and coefficients of $K_t$ and $e_t$ separately.
+M \begin{aligned}\alpha&=\alpha-\beta\alpha,\\\beta&=\beta(1+A-\beta),\\\gamma&=\beta(1-\gamma)+\gamma\phi.\end{aligned}
+S 为什么解出了两支，最终只能留一支？ || Why do two algebraic branches leave only one economic solution?
+P 第二式移项，保留公因子 $\beta$。若直接除以它，就漏掉一个代数解。 || Rearrange the second equation and keep the common factor $\beta$. Dividing by it prematurely loses a root.
+? 如果两边同时除以 $\beta$，会漏掉哪一类消费规则？ || If you cancel $\beta$ on both sides, which policy family goes missing?
+- $C_t=AK_t$
++ $C_t=\alpha$
+- $C_t=AK_t+e_t$
+! $\beta=0$ 时最后一式给 $\gamma(1-\phi)=0$，故 $\gamma=0$。先保留这支，再用终值条件筛选。 || With $\beta=0$ the last equality reduces to $\gamma(1-\phi)=0$, hence $\gamma=0$. Keep that branch until checking terminal wealth.
+M \beta(A-\beta)=0,\qquad\gamma(1+\beta-\phi)=\beta.
+P 若 $\beta=0$，则 $\gamma=0$，任意常数消费都满足 Euler 方程。题目只问满足一阶条件的参数时，这一支也要写。若 $\beta=A>0$，常数式迫使 $\alpha=0$，于是 $\gamma=A/(1+A-\phi)$。用一生的资源核对这两支。 || For $\beta=0$, $\gamma=0$ and any constant consumption satisfies Euler. Include this branch when asked for all solutions of the first-order condition. For $\beta=A>0$, the constant equation forces $\alpha=0$ and $\gamma=A/(1+A-\phi)$. Check both against lifetime resources.
+P 令 $R=1+A$。把资源约束改写为 $K_t=(C_t-e_t+K_{t+1})/R$，再对下一期重复代入。 || Set $R=1+A$. Rewrite the budget as $K_t=(C_t-e_t+K_{t+1})/R$ and substitute the same expression for next period.
+M K_t=\sum_{j=0}^{m-1}\frac{E_t(C_{t+j}-e_{t+j})}{R^{j+1}}+\frac{E_tK_{t+m}}{R^m}.
+P 按题设，末项极限为零。反复应用迭代期望，$E_tC_{t+j}=C_t$，$E_te_{t+j}=\phi^j e_t$。两列等比分别以 $1/R$ 和 $\phi/R$ 为公比。 || The final term vanishes by assumption. Iterated expectations give $E_tC_{t+j}=C_t$ and $E_te_{t+j}=\phi^j e_t$. The geometric ratios are $1/R$ and $\phi/R$.
+M \begin{aligned}K_t&=\frac{C_t/R}{1-1/R}-\frac{e_t/R}{1-\phi/R}\\&=\frac{C_t}{A}-\frac{e_t}{1+A-\phi}.\end{aligned}
+P 常数消费无法对每个 $K_t,e_t$ 满足这条预算。乘以 $A$ 后得到唯一与预算相容的规则。 || Constant consumption cannot satisfy this budget in every state. Multiply through by $A$ for the unique compatible rule.
+M \boxed{C_t=AK_t+\frac{A}{1+A-\phi}e_t}
+@ bellman
+S 谁是状态、谁是控制，递推方程怎样写？ || What are the states and control, and what is the recursion?
+P 令 $R=1+A=1+\rho$，省略当期下标，用撇号表示下一期。今天选择 $C$，明天到达的状态是 $(K',e')$。 || Write $R=1+A=1+\rho$. Drop current subscripts and use primes for tomorrow. Choose $C$ today and arrive at states $(K',e')$ tomorrow.
+M \begin{aligned}V(K,e)&=\max_C\{C-\theta C^2+R^{-1}E_tV(K',e')\},\\K'&=RK+e-C,\qquad e'=\phi e+\varepsilon'.\end{aligned}
+P 消费上升一单位，下一期资本减少一单位。技术冲击的分布不受消费影响。 || One extra unit of consumption removes one unit of next capital. Consumption cannot change the distribution of technology.
+M 1-2\theta C=R^{-1}E_t V_K(K',e').
+S 怎样用包络条件核对 Euler 方程？ || How does the envelope condition recover Euler?
+? 固定最优控制，对当前 $K$ 取偏导时，$K'$ 的导数是多少？ || Holding the optimal control fixed, what is the derivative of $K'$ with respect to current $K$?
+- $A$
++ $R$
+- $1-\beta$
+! $K'=RK+e-C$。包络条件中控制随状态改变所产生的项，乘的是已经为零的一阶条件。因此这里只求直接效应 $R$。 || In $K'=RK+e-C$, the induced control effect multiplies a zero first-order condition. The envelope uses the direct effect $R$ only.
+M \begin{aligned}V_K(K,e)&=R^{-1}E_t[V_K(K',e')R]\\&=R(1-2\theta C).\end{aligned}
+P 将第二行移到明天，用它替换上一步期望中的导数。贴现和回报消掉，又得到 $C=E_tC'$。下面继续在价值函数里求策略。 || Advance the second line by one period and substitute into the first-order condition. Discount and return cancel, yielding $C=E_t C'$. Now use the value function itself to find the policy.
+M \begin{aligned}1-2\theta C&=R^{-1}E_t[R(1-2\theta C')]\\&=1-2\theta E_tC'.\end{aligned}
+S 怎样把两个状态合并成一种财富？ || How can two states be combined into wealth?
+P 当前和未来的预期非资本收入折成今天的期初资本，今天这项要先除以 $R$。 || Express current and future expected noncapital income in units of beginning-of-period capital. Discount the current flow once by $R$.
+M \sum_{j\ge0}\frac{\phi^j e}{R^{j+1}}=\frac{e}{R-\phi}.
+P 记 $W=K+e/(R-\phi)$。直接代入两条状态方程，观察当期收入项如何并回财富。 || Let $W=K+e/(R-\phi)$. Insert both transition laws to see how current income folds into wealth.
+M \begin{aligned}W'&=RK+e-C+\frac{\phi e+\varepsilon'}{R-\phi}\\&=RW-C+\frac{\varepsilon'}{R-\phi}.\end{aligned}
+P 在无额外借贷约束的内点区域，消费可行性由这一财富预算决定。为验证二次值函数，设创新方差有限。记 $\eta'=\varepsilon'/(R-\phi)$，$\operatorname{Var}(\eta')=\sigma^2$。 || On the interior without extra borrowing constraints this wealth budget governs consumption. For quadratic value verification assume finite innovation variance. Let $\eta'=\varepsilon'/(R-\phi)$ with variance $\sigma^2$.
+S 猜二次价值函数，怎样解出斜率和消费？ || How does a quadratic value guess deliver the consumption rule?
+P 设 $V=v(W)=a+bW-hW^2$，取严格凹支 $h>0$。包络给 $v'(W)=R(1-2\theta C)$，同时消费条件给 $R(1-2\theta C)=E_tv'(W')$。 || Guess $V=v(W)=a+bW-hW^2$ on the strictly concave branch $h>0$. The envelope gives $v'(W)=R(1-2\theta C)$ and the consumption condition gives $R(1-2\theta C)=E_tv'(W')$.
+M \begin{aligned}b-2hW&=b-2h(RW-C),\\ C&=(R-1)W=AW.\end{aligned}
+M \begin{aligned}v'(W)&=b-2hW\\&=R(1-2\theta AW)\\&=R-2\theta ARW.\end{aligned}
+P 代回包络，比较常数和 $W$ 的系数，得到 $b=R,h=\theta AR$。用 $W'=W+\eta'$ 代回 Bellman，常数项满足 $a=(a-h\sigma^2)/R$，故 $a=-\theta R\sigma^2$。 || Return to the envelope. Matching constant and linear terms gives $b=R,h=\theta AR$. In Bellman use $W'=W+\eta'$. The constant satisfies $a=(a-h\sigma^2)/R$, so $a=-\theta R\sigma^2$.
+M \boxed{C=AK+\frac{A}{1+A-\phi}e}
+P 当期目标对 $C$ 的二阶导数是 $-2\theta-2h/R<0$。财富均值保持，方差至多线性增长，贴现后的二次续值趋零。普通方法用预算筛出的规则与此完全相同。 || The objective has second derivative $-2\theta-2h/R<0$ in $C$. Expected wealth is constant and variance grows at most linearly, so discounted quadratic continuation vanishes. This matches the budget-selected policy in the direct method.
+P 回到原题的系数记号。从 Bellman 最优政策可直接读出 $\alpha=0,\beta=A,\gamma=A/(R-\phi)$。如果只考一阶条件，必须另列所有代数解。将猜测式代入状态转移，再代入刚才由包络推出的鞅条件。 || Return to the exercise notation. Bellman gives $\alpha=0,\beta=A,\gamma=A/(R-\phi)$. To list all solutions of the first-order condition alone, substitute the conjecture into the transition and then the martingale condition from the envelope.
+M \begin{aligned}K'&=-\alpha+(R-\beta)K+(1-\gamma)e,\\ E_tC'&=\alpha+\beta K'+\gamma\phi e,\\ C-E_tC'&=\alpha\beta+\beta(\beta-A)K\\&\quad+[\gamma(1+\beta-\phi)-\beta]e.\end{aligned}
+P 让常数、$K$ 和 $e$ 前的三项各为零。中间一项给 $\beta=0$ 或 $A$。前一支迫使 $\gamma=0$，$\alpha$ 任意。它让所有财富水平消费同一个数，不满足各状态的终身预算。后一支就是刚才得到的最优解。 || Set the three coefficients to zero. The capital term gives $\beta=0$ or $A$. In the former branch $\gamma=0$ and $\alpha$ is free. It prescribes the same consumption for all wealth levels and fails the lifetime budget across states. The other branch is precisely the optimum above.
+@ common
+S 一次意外技术改善，为什么能永久提高消费？ || Why can a one-time technology surprise permanently raise consumption?
+P 记消费对冲击的系数为 $\gamma=A/(1+A-\phi)$。比较两条路径，只让其中一条在 $t$ 期多一个单位的创新。记差为 $\Delta$，$D=1+A-\phi$。资本已预定，所以 $\Delta K_t=0$。创新只增加一次，但影响按 $\Delta e_{t+j}=\phi^j$ 延续。 || Let $\gamma=A/(1+A-\phi)$ be the consumption response. Compare two paths differing only by a unit innovation at $t$. Write differences as $\Delta$ and set $D=1+A-\phi$. Predetermined capital gives $\Delta K_t=0$. The innovation occurs once but $\Delta e_{t+j}=\phi^j$.
+? 若只多一次创新且 $\phi=0$，哪一项从下一期起就不再有偏离？ || After one innovation with $\phi=0$, which variable returns to baseline next period?
+- 消费 $C$ || Consumption $C$
++ 技术扰动 $e$ || Disturbance $e$
+- 资本 $K$ || Capital $K$
+! 令 $\phi=0$ 消除的是下期的技术扰动。今天留下的投资仍会变成资本，它的回报可以继续供给消费。 || Setting $\phi=0$ removes the next disturbance. Today’s investment still becomes capital, and its returns finance future consumption.
+P 先试前两步。$e_{t+1}=\phi e_t+\varepsilon_{t+1}$，再将它代入下一期。 || Try two steps first. Write $e_{t+1}=\phi e_t+\varepsilon_{t+1}$ and substitute into the next period.
+M \begin{aligned} e_{t+2}&=\phi^2e_t+\phi\varepsilon_{t+1}+\varepsilon_{t+2},\\E_te_{t+j}&=\phi^je_t.\end{aligned}
+P 创新在预测中消失，在实际路径中保留。若题目给的是 $\ln A_t=\bar A+gt+\widetilde A_t$，就把上式中的 $e_t$ 换成偏离量 $\widetilde A_t$，把 $\phi$ 换成 $\rho_A$。最后加回目标日期的趋势。 || Innovations vanish in the forecast but remain in a realization. For $\ln A_t=\bar A+gt+\widetilde A_t$, replace $e_t$ by the deviation $\widetilde A_t$ and $\phi$ by $\rho_A$. Add the trend at the forecast date.
+M E_t\ln A_{t+j}=\bar A+g(t+j)+\rho_A^j\widetilde A_t.
+P 代回资本式时，$AK_t$ 正好抵消。每期资本增量的差是 $(1-\gamma)\phi^j$。从第 0 期加到第 $j-1$ 期。 || The $AK_t$ terms cancel in the transition. The difference in investment at horizon $j$ is $(1-\gamma)\phi^j$. Sum from 0 through $j-1$.
+M \begin{aligned}\Delta K_{t+j}&=(1-\gamma)\frac{1-\phi^j}{1-\phi}=\frac{1-\phi^j}{D},\\\Delta C_{t+j}&=A\Delta K_{t+j}+\gamma\phi^j=\frac A D,\\\Delta Y_{t+j}&=A\Delta K_{t+j}+\phi^j\\&=\frac{A+(1-\phi)\phi^j}{D}.\end{aligned}
+P 当期产出多 1，只消费 $A/D$，其余变成资本。冲击消退后，额外资本的回报恰好维持这部分消费。拖动 $\phi$ 试试正、零、负三种情况。 || Output rises by one on impact. Consume $A/D$ and invest the rest. When the shock fades, extra capital earnings sustain the gain. Try positive, zero and negative $\phi$.
+P 先算图上的两个点。取 $A=0.25,\phi=0.6$，则 $D=0.65$，每期消费增量为 $5/13$。当期新增投资 $1-5/13=8/13$ 恰好是下一期的资本增量。 || Check two points on the chart. With $A=0.25,\phi=0.6$, we get $D=0.65$ and a consumption gain of $5/13$ every period. Extra investment on impact is $1-5/13=8/13$, precisely next period’s capital gain.
+M \begin{array}{c|ccc} j&\Delta Y&\Delta K&\Delta C\\\hline 0&1&0&5/13\\1&0.6+2/13&8/13&5/13\\ \infty&5/13&20/13&5/13\end{array}
+D
+S 如果同样的意外落在偏好上，哪一行先改变？ || What changes first if the surprise affects tastes instead?
+G 5.9
+P 记 $R=1+A$。现在撤掉 $e_t$，改用 $u_t=C_t-\theta(C_t+\nu_t)^2$，其中 $\nu_t$ 独立同分布、均值为零且当期已知。预算中没有新增资源。边际效用变成 $1-2\theta(C_t+\nu_t)$。 || Set $R=1+A$. Remove $e_t$ and use $u_t=C_t-\theta(C_t+\nu_t)^2$ with observed i.i.d. mean-zero $\nu_t$. No resources arrive. Marginal utility becomes $1-2\theta(C_t+\nu_t)$.
+M C_t+\nu_t=E_t(C_{t+1}+\nu_{t+1})=E_tC_{t+1}.
+P 对 $j\ge1$，再取期望仍得 $C_t+\nu_t$。把今天从终身预算里单列，未来的公比仍为 $1/R$。 || At any $j\ge1$ the forecast stays at $C_t+\nu_t$. Separate today in the lifetime budget. Future terms still have ratio $1/R$.
+M \begin{aligned}K_t&=\frac{C_t}{R}+\frac{C_t+\nu_t}{AR},\\ C_t&=AK_t-\frac{\nu_t}{R},\\ K_{t+1}&=K_t+\frac{\nu_t}{R}.\end{aligned}
+P 一个单位正偏好冲击降低当期边际效用。当期产出不动，消费减少 $1/R$。从下一期起，资本多 $1/R$，产出与消费均多 $A/R$。 || A positive unit taste shock lowers current marginal utility. Output is unchanged on impact and consumption falls by $1/R$. From next period onward capital is higher by $1/R$, and output and consumption by $A/R$.
+E 分别代入 $j=0$ 和 $j\to\infty$。技术冲击下，资本当期不动，长期产出与消费增量相同。若 $\phi<0$，资本和产出交替接近新水平。每期都可用 $\Delta K_{s+1}-\Delta K_s=\Delta Y_s-\Delta C_s$ 验算。 || Test $j=0$ and $j\to\infty$. With a technology shock, capital cannot jump and the long-run gains in output and consumption agree. Negative $\phi$ gives alternating convergence. Check $\Delta K_{s+1}-\Delta K_s=\Delta Y_s-\Delta C_s$ in every period.
+
+## rbc-exact
+T 完全折旧 RBC · 储蓄与工时的闭式解 || Full-depreciation RBC · Saving and hours in closed form
+I 人口为 1，完全折旧，无政府购买。$0<\alpha<1$，$b,\rho>0$，记 $d=e^{-\rho}$。给定 $K_t,A_t>0$，规划者选 $0<\ell_t<1$ 和 $0<C_t<Y_t$。 || Population is one. Capital fully depreciates and there are no government purchases. Let $0<\alpha<1$, $b,\rho>0$, $d=e^{-\rho}$. Given $K_t,A_t>0$, choose $0<\ell_t<1$ and $0<C_t<Y_t$.
+J \begin{gathered} E_t\sum_{j\ge0}d^j[\ln C_{t+j}+b\ln(1-\ell_{t+j})],\\Y_t=K_t^\alpha(A_t\ell_t)^{1-\alpha},\quad K_{t+1}=Y_t-C_t,\\\ln A_{t+1}=\rho_A\ln A_t+\varepsilon_{t+1}.\end{gathered}
+I $|\rho_A|<1$，创新的条件均值为零且绝对一阶矩一致有界。 || Let $|\rho_A|<1$. Innovations have conditional mean zero and uniformly bounded absolute first moments.
+Q 5.11
+Q 5.12
+Q 5.13
+R 先问今天能把什么带到明天。旧资本全部折旧，只能从产出里留出 $Y_t-C_t$。 || What can you carry forward? Old capital fully depreciates, leaving only $Y_t-C_t$ from output.
+R 技术在选择前已观察。下期技术随机，今天的工时和消费决定下期资本。 || Technology is observed before choosing. Next technology is random, while today’s choices determine next capital.
+F 先把产出分成消费与储蓄两份。下一期资本恰好等于储蓄。 || Split output between consumption and saving. Saving is exactly next period’s capital.
+M K_{t+1}=Y_t-C_t=s_tY_t,\qquad C_t=(1-s_t)Y_t.
+@ ordinary
+S 今天少消费一点，明天能多消费多少？ || What is tomorrow’s gain from saving an extra unit?
+P 保持工时不变。今天储蓄多一单位，明天多一单位资本。旧资本完全折旧，明天的毛回报就是生产函数对资本的偏导。 || Hold hours fixed. An extra unit saved becomes one more unit of capital tomorrow. With full depreciation the gross return is the marginal product of that capital.
+M R_{t+1}=\alpha K_{t+1}^{\alpha-1}(A_{t+1}\ell_{t+1})^{1-\alpha}=\alpha Y_{t+1}/K_{t+1}.
+P 今天放弃的边际效用为 $1/C_t$。明天多出的产出按明天的边际效用计价，取条件期望并折现。 || The loss today is $1/C_t$. Value the extra output at tomorrow’s marginal utility, take the conditional expectation and discount.
+M \frac1{C_t}=dE_t\!\left[\frac{\alpha Y_{t+1}}{K_{t+1}C_{t+1}}\right].
+S 为什么可以猜一个常数储蓄率？ || Why try a constant saving share?
+P 先试 $s_t=s_{t+1}=s$。将 $K_{t+1}=sY_t$ 和 $C_{t+1}=(1-s)Y_{t+1}$ 代入。 || Try $s_t=s_{t+1}=s$. Substitute $K_{t+1}=sY_t$ and $C_{t+1}=(1-s)Y_{t+1}$.
+? 期望里面哪项可以在每一种明天的状态下约掉？ || What cancels inside the expectation in every possible future state?
++ $Y_{t+1}$
+- $K_{t+1}$
+- $s$
+! 分子有一份明天的产出，分母的明天消费也正比于它。剩下的 $sY_t$ 在今天已知。 || Tomorrow’s output enters the numerator, and tomorrow’s consumption is proportional to it. The remaining $sY_t$ is known today.
+M \frac1{(1-s)Y_t}=\frac{d\alpha}{s(1-s)Y_t}\quad\Longrightarrow\quad s=d\alpha.
+P 因为 $0<d\alpha<1$，消费与下期资本均为正。且 $d^tK_{t+1}/C_t=d^t s/(1-s)\to0$。 || Since $0<d\alpha<1$, both consumption and next capital are positive. Also $d^tK_{t+1}/C_t=d^t s/(1-s)\to0$.
+S 求出储蓄率后，工时如何确定？ || Once saving is known, what pins down hours?
+P 固定下期资本。多工作一点使当期消费增加 $\partial Y_t/\partial\ell_t$ 乘以工时增量，代价是损失闲暇效用。令两种边际效用相等。 || Hold next capital fixed. Extra work adds its marginal product to current consumption and costs leisure utility. Equate the two utility effects.
+M \frac b{1-\ell_t}=\frac{(1-\alpha)Y_t}{\ell_t C_t}=\frac{1-\alpha}{(1-d\alpha)\ell_t}.
+P 交叉相乘，收集工时项。工时恒定，消费随产出同比例变化。两条边际条件加终值条件在这个凹问题中验证了最优性。 || Cross multiply and collect hours. Hours stay fixed and consumption scales with output. The marginal and terminal conditions verify optimality in this concave problem.
+M \ell=\frac{1-\alpha}{1-\alpha+b(1-d\alpha)},\qquad C_t=(1-d\alpha)Y_t.
+@ bellman
+S 怎样把未来的选择写进今天的目标？ || How do future choices enter today's objective?
+P 把无限期拆成今天的效用和从下期开始的最优价值。明天的状态给定以后，如果余下计划可以改善，今天就可以换入那段更好的计划。 || Split the horizon into current utility and optimal continuation value. If the rest of the plan could be improved given tomorrow's state, you could adopt the better continuation today.
+M \begin{aligned}V(K_t,A_t)=\max_{C_t,\ell_t}\big\{&\ln C_t+b\ln(1-\ell_t)\\&+dE_tV(Y_t-C_t,A_{t+1})\big\}.\end{aligned}
+S 猜价值函数后，期望中还剩哪些项？ || Which terms survive the expectation after the guess?
+P 取 $V=\beta_0+\beta_K\ln K+\beta_A\ln A$。对技术取条件期望，创新消失。资本按预算原样代入。 || Set $V=\beta_0+\beta_K\ln K+\beta_A\ln A$. The technology innovation disappears in expectation. Substitute the budget directly for capital.
+M \begin{aligned}E_tV_{t+1}={}&\beta_0+\beta_K\ln(Y_t-C_t)\\&+\beta_A\rho_A\ln A_t.\end{aligned}
+? 固定工时，多消费一点，折现后的续值对消费的导数是多少？ || Holding hours fixed, what is the derivative of discounted continuation value with respect to consumption?
+- $d\beta_K/(Y_t-C_t)$
+- $-d\beta_A/C_t$
++ $-d\beta_K/(Y_t-C_t)$
+! 消费只改变下一期资本。对数外层给出倒数，内层 $Y_t-C_t$ 求导给出负号。 || Consumption changes next capital only. The logarithm gives the reciprocal, and the inner derivative of $Y_t-C_t$ gives a minus sign.
+S 两个一阶条件怎样变成固定的消费份额和工时？ || How do the two first-order conditions produce fixed shares and hours?
+P 对消费求导令其为零。交叉相乘得 $Y_t=(1+d\beta_K)C_t$，于是储蓄份额 $s$ 固定。 || Set the consumption derivative to zero. Cross multiplication gives $Y_t=(1+d\beta_K)C_t$, hence a constant saving share $s$.
+M \frac1{C_t}=\frac{d\beta_K}{Y_t-C_t},\qquad s=1-\frac{C_t}{Y_t}=\frac{d\beta_K}{1+d\beta_K}.
+P 对工时求导时固定消费。多工作一点损失闲暇，收益是边际产出乘以下期资本的影子价格。用消费条件替换这个价格。 || Hold consumption fixed when varying hours. Extra work costs leisure and yields the marginal product times the shadow price of next capital. Substitute the consumption condition for that price.
+M \begin{aligned}\frac b{1-\ell_t}&=\frac{d\beta_K}{Y_t-C_t}\frac{(1-\alpha)Y_t}{\ell_t}\\&=\frac{1-\alpha}{(1-s)\ell_t},\\\ell_t&=\frac{1-\alpha}{1-\alpha+b(1-s)}.\end{aligned}
+S 怎样比较系数，解出储蓄率？ || How does matching coefficients pin down saving?
+P 写 $\ln C=\ln(1-s)+\ln Y$ 和 $\ln K'=\ln s+\ln Y$。于是 $\ln Y$ 前是 $H=1+d\beta_K$。再展开 $\ln Y=\alpha\ln K+(1-\alpha)(\ln A+\ln\ell)$，左右两侧按状态配对。 || Write $\ln C=\ln(1-s)+\ln Y$ and $\ln K'=\ln s+\ln Y$. Thus $\ln Y$ has coefficient $H=1+d\beta_K$. Expand $\ln Y=\alpha\ln K+(1-\alpha)(\ln A+\ln\ell)$ and match states.
+M \begin{aligned}\beta_K&=\alpha H=\frac{\alpha}{1-d\alpha},\\ \beta_A&=(1-\alpha)H+d\rho_A\beta_A\\&=\frac{1-\alpha}{(1-d\alpha)(1-d\rho_A)}.\end{aligned}
+P 代回 $s=d\beta_K/H$，得到 $s=d\alpha$，再代入上一步的工时式。截距收集所有常数项，移去右边的 $d\beta_0$。 || Substituting in $s=d\beta_K/H$ gives $s=d\alpha$. Insert that share into hours. Collect constants and move $d\beta_0$ to the left.
+M \begin{aligned}(1-d)\beta_0={}&\ln(1-s)+b\ln(1-\ell)\\&+d\beta_K\ln s+H(1-\alpha)\ln\ell.\end{aligned}
+P $\beta_K>0$，对数复合正的凹净资源，连同当期严格凹效用保证内点极大。$d^tK_{t+1}/C_t=d^t s/(1-s)\to0$。 || With $\beta_K>0$, the log of positive concave net resources is concave. Strictly concave current utility makes the interior maximum unique. Also $d^tK_{t+1}/C_t=d^t s/(1-s)\to0$.
+@ common
+S 人口增长、技术过程或闲暇偏好变了，哪些结果还能用？ || Which results survive population growth, different technology or different tastes for leisure?
+G 5.13
+P 令 $N_{t+1}=e^nN_t$，$n<\rho$，家庭按人数加权，$c_t=C_t/N_t$，劳动为 $\ell_tN_t$。直接往消费 Euler 方程代入常数储蓄份额。 || Set $N_{t+1}=e^nN_t$, $n<\rho$, weight utility by population, use $c_t=C_t/N_t$ and labor $\ell_tN_t$. Test a constant saving share directly in Euler.
+M \frac{1+r_{t+1}}{c_{t+1}}=\frac{\alpha Y_{t+1}}{sY_t}\frac{e^nN_t}{(1-s)Y_{t+1}}.
+P 下期产出在每个状态都约去。左边 $1/c_t=N_t/[(1-s)Y_t]$，右边乘上 $d$ 后相等，给出 $s=\alpha e^{n-\rho}$。只要技术正、外生、当期可见且期望与终值条件成立，无须指定技术的预测式。 || Next output cancels state by state. Equate the discounted expression to $1/c_t=N_t/[(1-s)Y_t]$ to get $s=\alpha e^{n-\rho}$. No specific forecast is needed for positive, exogenous, currently observed technology with well-defined expectations and terminal conditions.
+P 把闲暇边际效用改为 $b/(1-\ell)^\gamma$，$\gamma>0$。消费条件仍给出同一个 $s$。将工资除以人均消费再乘 $\ell$。 || Change marginal utility of leisure to $b/(1-\ell)^\gamma$, $\gamma>0$. Consumption still gives the same $s$. Divide the wage by per capita consumption and multiply by $\ell$.
+M \frac{b\ell}{(1-\ell)^\gamma}=\frac{1-\alpha}{1-s}.
+P 左端在 $(0,1)$ 从零严格递增至无穷，因此工时仍唯一且恒定，数值随 $\gamma$ 改变。 || The left side rises strictly from zero to infinity on $(0,1)$. Hours remain constant and unique but vary with $\gamma$.
+E 令 $n=0$、$\gamma=1$，应还原 Bellman 解。完全折旧使总回报只剩边际产出，若保留未折旧资本，上面约去未来产出的步骤就失效。 || Set $n=0$ and $\gamma=1$ to recover the Bellman solution. Full depreciation reduces gross returns to the marginal product. Undepreciated capital would prevent the cancellation.
+
+## rbc-general
+T 一般 RBC · 从增长路径到待定系数与冲击响应 || General RBC · From the growth path to policies and responses
+I 每季人口增长因子为 $e^n$。家庭按人口加权，贴现因子 $e^{-\rho}$，人均效用 $\ln(C_t/N_t)+b\ln(1-L_t/N_t)$。劳动和消费内点，竞争性定价，政府购买外生，以总额税融资。 || Population grows by $e^n$ each quarter. Weight utility by population and discount by $e^{-\rho}$. Per capita utility is $\ln(C_t/N_t)+b\ln(1-L_t/N_t)$. Assume interior choices, competitive prices and exogenous government purchases financed by lump-sum taxes.
+J \begin{aligned}Y_t&=K_t^\alpha(A_t L_t)^{1-\alpha},\\ K_{t+1}&=(1-\delta)K_t+Y_t-C_t-G_t.\end{aligned}
+I 无冲击时 $A,G$ 每季分别增长 $e^g,e^{n+g}$ 倍。$\widetilde X_t=\ln X_t-\ln X_t^*$ 表示相对增长路径的偏离。技术和购买的对数偏离各为 AR(1)，持续系数均为 $0.95$，创新条件均值为零，决策前观察当期冲击。 || Without shocks $A,G$ grow by $e^g,e^{n+g}$ respectively. Use $\widetilde X_t=\ln X_t-\ln X_t^*$ for log gaps. Technology and purchase gaps each follow an AR(1) with persistence $0.95$. Innovations have conditional mean zero and are observed before choices.
+I 取 $\alpha=1/3,\delta=0.025,n=0.0025,g=0.005$。用 $r^*=0.015,\ell^*=L^*/N=1/3,(G/Y)^*=0.2$ 校准。求局部稳定的政策，并比较两种各为 1% 的冲击。 || Set $\alpha=1/3,\delta=0.025,n=0.0025,g=0.005$. Calibrate to $r^*=0.015,\ell^*=L^*/N=1/3,(G/Y)^*=0.2$. Find the locally stable policy and compare two separate 1% shocks.
+Q 5.10
+Q 5.15
+Q 5.14
+R 状态按 $K,A,G$ 排列。$K_t$ 在冲击前给定，$C_t,L_t$ 当期可调。$K_{t+1}$ 由资源约束生成。 || Order states as $K,A,G$. Capital is predetermined, consumption and labor adjust now, and the budget determines next capital.
+R 先看折旧与政府购买。存量、产出和两项支出相加减，不能把整个右端直接拆成对数之和。 || Look at depreciation and purchases. With stocks, output and spending added or subtracted, the log of the right side cannot be split into a sum of logs.
+F 先找展开点。沿增长路径，工时比例恒定，资本与有效劳动同速增长。记 $\Gamma=e^{n+g}$。 || Locate the expansion point. With constant hours per person, capital grows with effective labor. Write $\Gamma=e^{n+g}$.
+M \Gamma K_t^*=(1-\delta)K_t^*+Y_t^*-C_t^*-G_t^*.
+@ ordinary
+S 怎样用两次微调写出家庭的最优条件？ || How can two marginal changes give the household conditions?
+P 记 $c=C/N,\ell=L/N$。当期多工作一点、下期资本不变，劳动所得全部用于当期消费。多工作一小时的效用成本为 $b/(1-\ell)$，收益为 $w/c$。 || Write $c=C/N,\ell=L/N$. Work a little more while holding next capital fixed and consume the additional wage. An hour costs $b/(1-\ell)$ and yields $w/c$ in utility.
+M bc_t=w_t(1-\ell_t),\quad w_t=(1-\alpha)Y_t/L_t.
+P 再固定劳动，当期少消费一单位总量。明天的新增资本既有未折旧的部分，又增加产出。家庭效用按人数加权，对总消费求导得到 $N/C=1/c$。 || Next hold labor fixed and reduce aggregate consumption by one unit. Extra capital both survives partly and adds output tomorrow. Population weighting makes aggregate marginal utility $N/C=1/c$.
+M \begin{aligned}1+r_{t+1}&=1-\delta+\alpha Y_{t+1}/K_{t+1},\\1/c_t&=e^{-\rho}E_t[(1+r_{t+1})/c_{t+1}].\end{aligned}
+P 这两条条件与资源约束共同决定局部政策。 || These two conditions and the budget jointly determine local policy.
+@ bellman
+S 怎样写含增长和政府购买的 Bellman 方程？ || How do growth and purchases enter Bellman?
+P 用总量写，令 $\omega=e^{-\rho}$，$c=C/N_t,\ell=L/N_t$，$F=Y_t$。时间下标保留确定的人口和趋势。$K,A,G$ 是状态，$C,L$ 是控制。 || Use aggregates with $\omega=e^{-\rho}$, $c=C/N_t,\ell=L/N_t$ and $F=Y_t$. Date the value function to retain deterministic growth. The states are $K,A,G$, controls $C,L$.
+M \begin{aligned}V_t(K,A,G)=\max_{C,L}\big\{&N_t[\ln c+b\ln(1-\ell)]\\&+\omega E_t V_{t+1}(K',A',G')\big\},\\K'&=(1-\delta)K+F-C-G.\end{aligned}
+P 令 $q_t=\omega E_t V_{K,t+1}$。消费偏导用掉一单位资本，劳动偏导多产生 $F_L$ 单位资本。注意对总量求导时 $N_t$ 恰好消去。 || Define $q_t=\omega E_t V_{K,t+1}$. Consumption uses one unit of capital. Labor produces $F_L$ more. The population factor cancels on differentiation with respect to aggregates.
+M 1/c_t=q_t,\qquad b/(1-\ell_t)=q_t F_L.
+S 怎样消去未知的价值导数？ || How can the unknown value derivative be eliminated?
+P 对当期资本取包络。明天资本直接随 $K$ 变化的量是 $1-\delta+F_K$。 || Apply the envelope in current capital. Its direct effect on tomorrow’s capital is $1-\delta+F_K$.
+M V_{K,t}=q_t(1-\delta+F_K)=(1+r_t)/c_t.
+P 把包络式前移一期并放回 $q_t$，劳动条件代入 $F_L=w_t$。无需先猜出整个值函数，就能在最优条件上作局部近似。 || Advance the envelope one period and substitute it in $q_t$. Use $F_L=w_t$ in the labor condition. Local approximation can proceed on the optimality conditions without guessing the entire value function.
+M \begin{gathered}1/c_t=e^{-\rho}E_t[(1+r_{t+1})/c_{t+1}],\\bc_t=w_t(1-\ell_t).\end{gathered}
+@ common
+S 如何从价格与预算得到基准份额？ || How do prices and the budget determine baseline shares?
+G 5.10
+P 对生产函数求偏导。资本毛边际产出为 $\alpha Y/K$，劳动边际产出为 $(1-\alpha)Y/L$。扣折旧后 $r=\alpha Y/K-\delta$。记 $v=(Y/K)^*$，$s_X=(X/Y)^*$。 || Differentiate production. Gross marginal products are $\alpha Y/K$ and $(1-\alpha)Y/L$. Net interest is $r=\alpha Y/K-\delta$. Write $v=(Y/K)^*$ and $s_X=(X/Y)^*$.
+M \begin{aligned}v&=(r^*+\delta)/\alpha=0.12,\\s_I&=(\Gamma-1+\delta)/v=0.271068,\\s_C&=1-s_G-s_I=0.528932.\end{aligned}
+P 题中产出按季度计，若换成年化产出，分母要乘 4。于是 $K^*/(4Y^*)=1/(4v)\simeq2.0833$。 || Output is quarterly. Annualizing multiplies the denominator by four, giving $K^*/(4Y^*)=1/(4v)\simeq2.0833$.
+P 第 2 行把增长与重置投资都算入。令 $c=C/N$。沿基准 $c_{t+1}/c_t=e^g$，代入 $1/c_t=e^{-\rho}(1+r^*)/c_{t+1}$ 求出 $\rho$。由 $bc=w(1-\ell)$ 解出 $b$。 || Investment covers expansion and replacement. With $c=C/N$, baseline consumption grows by $e^g$. Insert this into $1/c_t=e^{-\rho}(1+r^*)/c_{t+1}$ to find $\rho$. Solve $bc=w(1-\ell)$ for $b$.
+M \rho=\ln(1+r^*)-g,\qquad b=\frac{(1-\alpha)(1-\ell^*)}{s_C\ell^*}.
+S 完全折旧的特例里，产出的趋势和偏离如何分开？ || In the full-depreciation case, how do we separate trend and deviations?
+G 5.14
+P 暂时令 $G=0,\delta=1$，储蓄率和工时比例固定。将 $K_t=\widehat sY_{t-1}$、$L_t=\widehat\ell N_t$ 代进产出。令 $\ln N_t=\bar N+nt$，$\ln A_t=\bar A+gt+\widetilde A_t$。 || Temporarily set $G=0,\delta=1$ with fixed saving and hours shares. Insert $K_t=\widehat sY_{t-1}$ and $L_t=\widehat\ell N_t$ into output. Write $\ln N_t=\bar N+nt$ and $\ln A_t=\bar A+gt+\widetilde A_t$.
+M \begin{aligned}H&=\alpha\ln \widehat s+(1-\alpha)(\ln\widehat\ell+\bar N+\bar A),\\\ln Y_t&=\alpha\ln Y_{t-1}+H\\&\quad+(1-\alpha)[(n+g)t+\widetilde A_t].\end{aligned}
+P 猜无冲击趋势 $\ln Y_t^*=h_0+(n+g)t$。代入并消去含 $t$ 的项，注意滞后一期要额外减一次 $n+g$。 || Guess the no-shock trend $\ln Y_t^*=h_0+(n+g)t$. Substitute and cancel terms in $t$. Lagged output subtracts one more $n+g$.
+M \begin{aligned}h_0&=\alpha h_0-\alpha(n+g)+H,\\h_0&=\frac{H-\alpha(n+g)}{1-\alpha}.\end{aligned}
+P 用实际式减趋势式。每一期的偏离都会留下 $\alpha$ 的比例，所以没有新技术偏离时，初始误差按几何级数消失。 || Subtract the trend equation. Each deviation carries over with factor $\alpha$, so an initial error decays geometrically in the absence of technology deviations.
+M \widetilde Y_t=\alpha\widetilde Y_{t-1}+(1-\alpha)\widetilde A_t.
+S 为什么有的式子可精确取对数，有的必须近似？ || Which equations are exact in logs and which need approximation?
+G 5.15
+P 回到原题，恢复部分折旧、政府购买和可变工时。先取生产函数的对数，再减去增长路径。乘积变成和，这条式子精确成立。 || Restore partial depreciation, purchases and variable hours. Take logs of production and subtract its baseline. Products become sums, giving an exact equality.
+M \widetilde Y_t=\alpha\widetilde K_t+(1-\alpha)(\widetilde A_t+\widetilde L_t).
+P 作个对照。若完全折旧、无购买、固定储蓄份额和工时比例，$K_t=\widehat sY_{t-1}$，于是 $\widetilde K_t=\widetilde Y_{t-1}$。一般模型保留旧资本，改用 $X=X^*e^{\widetilde X}\simeq X^*(1+\widetilde X)$，把水平式减去基准再除以 $K_{t+1}^*$。 || For comparison, full depreciation, no purchases and fixed saving and hours give $K_t=\widehat sY_{t-1}$ and $\widetilde K_t=\widetilde Y_{t-1}$. With surviving capital use $X=X^*e^{\widetilde X}\simeq X^*(1+\widetilde X)$. Subtract baseline levels and divide by $K_{t+1}^*$.
+? 当政府购买的对数偏离增加一点，直接进入资本式的系数是什么？ || Which coefficient gives the direct effect of a log purchase gap on next capital?
+- $-1$
++ $-G_t^*/K_{t+1}^*$
+- $-G_t^*/K_t^*$
+! 水平变化近似 $G_t^*\widetilde G_t$，它挤占投资。左边的变量是下期资本，故分母也要取下一期。 || The level change is approximately $G_t^*\widetilde G_t$ and reduces investment. The dependent variable is next capital, so use its date in the denominator.
+P 分母为 $\Gamma K_t^*$。先写按水平的一阶变动。把 $\widetilde Y_t$ 换为上面的生产式，资本项就有旧资本和新增产出两个来源。 || The denominator is $\Gamma K_t^*$. Start with first-order changes in levels. Substitute the production equation for $\widetilde Y_t$ to collect surviving capital and extra output.
+M \begin{aligned}\Gamma K_t^*\widetilde K_{t+1}\simeq{}&(1-\delta)K_t^*\widetilde K_t+Y_t^*\widetilde Y_t\\&-C_t^*\widetilde C_t-G_t^*\widetilde G_t.\end{aligned}
+P 直接求弹性也能验算第一项。保持当期劳动和技术不变，一单位资本增加的是当期产出。故这里用 $r_t$，Euler 方程中的下一期回报才用 $r_{t+1}$。 || Verify the first coefficient by taking an elasticity. With technology and labor fixed today, extra capital raises today’s output. Use $r_t$ here and $r_{t+1}$ for the next return in Euler.
+M \frac{\partial\ln K_{t+1}}{\partial\ln K_t}=(1+r_t)\frac{K_t}{K_{t+1}}\quad\longrightarrow\quad\frac{1+r^*}{\Gamma}.
+M \begin{aligned}\widetilde K_{t+1}\simeq{}&\lambda_1\widetilde K_t+\lambda_2(\widetilde A_t+\widetilde L_t)\\&+\lambda_3\widetilde G_t+\lambda_C\widetilde C_t,\\\lambda_1&=(1-\delta+\alpha v)/\Gamma,\\\lambda_2&=(1-\alpha)v/\Gamma,\\(\lambda_3,\lambda_C)&=-v(s_G,s_C)/\Gamma.\end{aligned}
+S 期内条件和 Euler 方程怎么变成两条线性限制？ || How do the labor condition and Euler become two linear restrictions?
+P 工资偏离为 $\widetilde Y-\widetilde L$。在 $bc=w(1-\ell)$ 两侧取对数。由于 $d\ln(1-\ell)/d\ln\ell=-\ell/(1-\ell)$，合并生产式可得以下关系。此后等号表示一阶系统内部的等式。 || The wage gap is $\widetilde Y-\widetilde L$. Log the labor condition $bc=w(1-\ell)$. Use $d\ln(1-\ell)/d\ln\ell=-\ell/(1-\ell)$ and production. Equalities below refer to the linear system.
+M \begin{aligned}d&=\alpha+\ell^*/(1-\ell^*),\\ \widetilde C_t+d\widetilde L_t&=\alpha\widetilde K_t+(1-\alpha)\widetilde A_t.\end{aligned}
+P 从 $1/c_t=e^{-\rho}E_t[(1+r_{t+1})/c_{t+1}]$ 出发。对基准比值展开，消费倒数偏离为 $-\widetilde C$，毛回报偏离为 $(r-r^*)/(1+r^*)$。两者乘积的交叉项是二阶小量。 || Start at $1/c_t=e^{-\rho}E_t[(1+r_{t+1})/c_{t+1}]$. Expand relative to baseline. Inverse consumption contributes $-\widetilde C$, gross return contributes $(r-r^*)/(1+r^*)$. Their cross term is second order.
+M \begin{aligned}1-\widetilde C_t&\simeq E_t\left[\left(1+\frac{r_{t+1}-r^*}{1+r^*}\right)(1-\widetilde C_{t+1})\right],\\\widetilde C_t&\simeq E_t\left[\widetilde C_{t+1}-\frac{r_{t+1}-r^*}{1+r^*}\right].\end{aligned}
+P 先消去 1，再把负号同时乘进两边。用边际产出求利率的变动，最后才把它写成状态和工时的函数。 || Cancel 1, then reverse both signs. Calculate the interest-rate change from the marginal product and express it in terms of states and hours.
+M \begin{aligned}r-r^*&\simeq(r^*+\delta)(\widetilde Y-\widetilde K),\\ \theta&=\frac{(1-\alpha)(r^*+\delta)}{1+r^*},\\ \widetilde C_t&=E_t[\widetilde C_{t+1}+\theta(\widetilde K_{t+1}\\&\qquad-\widetilde A_{t+1}-\widetilde L_{t+1})].\end{aligned}
+P 最后一行由 $\widetilde Y-\widetilde K=(1-\alpha)(\widetilde A+\widetilde L-\widetilde K)$ 得到。先展开乘积再取期望，保留了回报与消费的时点。 || The last line uses $\widetilde Y-\widetilde K=(1-\alpha)(\widetilde A+\widetilde L-\widetilde K)$. Expand the product before taking expectations to keep the timing intact.
+S 九个系数怎样先缩减成一个二次方程？ || How do nine coefficients reduce to one quadratic?
+P 先明确猜的是哪几个函数。同一组当期状态要同时预测两个决策和一个下期存量。每行三个未知数，三行共九个。 || Specify what we are guessing. The same current states predict two choices and one future stock. Three rows with three unknowns each give nine coefficients.
+M \begin{pmatrix}\widetilde C_t\\\widetilde L_t\\\widetilde K_{t+1}\end{pmatrix}=\begin{pmatrix}c_K&c_A&c_G\\x_K&x_A&x_G\\z_K&z_A&z_G\end{pmatrix}\begin{pmatrix}\widetilde K_t\\\widetilde A_t\\\widetilde G_t\end{pmatrix}.
+P 对每个状态 $i=K,A,G$，记劳动、消费和下期资本三行政策的系数为 $x_i=a_{Li},c_i=a_{Ci},z_i=b_{Ki}$。用向量 $u=(\alpha,1-\alpha,0)$，$v_0=(\lambda_1,\lambda_2,\lambda_3)$。期内式和资本式分别给出 || For each state $i=K,A,G$, denote the labor, consumption and next-capital coefficients by $x_i=a_{Li},c_i=a_{Ci},z_i=b_{Ki}$. Set $u=(\alpha,1-\alpha,0)$ and $v_0=(\lambda_1,\lambda_2,\lambda_3)$. The labor and capital equations give
+M \begin{aligned}c_i&=u_i-dx_i,\\ z_i&=v_{0i}+\lambda_2 x_i+\lambda_C c_i\\&=p_i+qx_i,\\p_i&=v_{0i}+\lambda_C u_i,\quad q=\lambda_2-d\lambda_C.\end{aligned}
+P 把 Euler 期望内的消费与劳动都换成下期状态，令 $h=d+\theta$。下期资本、技术、购买的系数依次是 || Substitute future policy rules inside Euler and let $h=d+\theta$. Coefficients on next capital, technology and purchases are
+M (m_K,m_A,m_G)=(\alpha+\theta-hx_K,\ 1-\alpha-\theta-hx_A,\ -hx_G).
+P 现在对下期状态取条件期望。下期资本在今天已决定，另两个状态还要乘上自己的持续系数。展开后，按当期状态配对。 || Take conditional expectations of next period’s states. Tomorrow’s capital is already determined, while technology and purchases enter with their own persistence. Match the current states.
+M \begin{aligned}\widetilde C_t={}&m_K\widetilde K_{t+1}+m_A\rho_A\widetilde A_t+m_G\rho_G\widetilde G_t,\\c_K={}&m_Kz_K,\\c_A={}&m_Kz_A+m_A\rho_A,\\c_G={}&m_Kz_G+m_G\rho_G.\end{aligned}
+P 只有下期资本直接依赖当期资本，故 $c_K=m_K z_K$。代回前两式，可只用 $x=x_K$ 表示。 || Only next capital depends directly on current capital, so $c_K=m_K z_K$. Substituting leaves just $x=x_K$.
+M \begin{aligned}\alpha-dx&=(\alpha+\theta-hx)(p_K+qx),\\0&=hq x^2+[hp_K-d-(\alpha+\theta)q]x\\&\quad+\alpha-(\alpha+\theta)p_K.\end{aligned}
+S 稳定性应该检查哪个根？剩下的系数如何恢复？ || Which root must be stable, and how do we recover the remaining coefficients?
+P 用上面的参数，二次式约为 $0.113382x^2-0.032836x-0.021388=0$。用求根公式 $(-B\pm\sqrt{B^2-4AC})/(2A)$，其中 $A,B,C$ 仅在此处表示二次式的系数。 || The quadratic is approximately $0.113382x^2-0.032836x-0.021388=0$. Apply $(-B\pm\sqrt{B^2-4AC})/(2A)$, with $A,B,C$ denoting polynomial coefficients here only.
+M \begin{array}{c|r}x_K&z_K=p_K+qx_K\\\hline -0.313024&0.945129\\0.602626&1.065903\end{array}
+? 两个劳动系数的绝对值都小于 1。该保留哪一行？ || Both labor coefficients have magnitude below one. Which row survives?
++ 第一行 || First row
+- 第二行 || Second row
+- 两行都是稳定解 || Both are stable
+! 关掉外生冲击后 $\widetilde K_{t+1}=z_K\widetilde K_t$。只有第一行能让资本偏离逐渐消失。 || With shocks switched off, $\widetilde K_{t+1}=z_K\widetilde K_t$. Only the first row makes the capital gap vanish.
+P 由 $m_K=\alpha+\theta-hx_K$ 得 $m_K=0.628683$。对 $i=A,G$，记 $w_A=1-\alpha-\theta,w_G=0$。利用 $E_t\widetilde i_{t+1}=\rho_i\widetilde i_t$，逐项配平。 || Compute $m_K=\alpha+\theta-hx_K=0.628683$. For $i=A,G$ take $w_A=1-\alpha-\theta,w_G=0$. Match each state using $E_t\widetilde i_{t+1}=\rho_i\widetilde i_t$.
+M \begin{aligned}u_i-dx_i&=m_K(p_i+qx_i)+\rho_i(w_i-hx_i),\\x_i&=\frac{u_i-m_Kp_i-\rho_i w_i}{d+m_K q-\rho_i h}.\end{aligned}
+P 最后代回 $c_i,z_i$，列顺序固定为 $K,A,G$，行顺序为消费、劳动、下期资本。 || Recover $c_i,z_i$. Columns are $K,A,G$ and rows are consumption, labor, next capital.
+M \begin{pmatrix}0.59419&0.37578&-0.12526\\-0.31302&0.34906&0.15031\\0.94513&0.08344&-0.00399\end{pmatrix}
+S 受到 1% 冲击后，如何徒手推两期？ || How do you calculate two periods after a 1% innovation?
+P 以下用百分数表示对数偏离。技术冲击把初始状态变为 $(0,1,0)$。直接读第二列，得到当期消费、劳动和下一期资本。通过生产函数算出当期产出。 || Use log gaps in percent. A technology innovation starts at $(0,1,0)$. Read column two for current consumption, labor and next capital. Use production for current output.
+M \widetilde Y_0=(1-\alpha)(1+0.34906)=0.89937.
+P 下一期状态约为 $(0.08344478,0.95,0)$。把政策矩阵的第一行乘以这个列向量。 || The next state is approximately $(0.08344478,0.95,0)$. Multiply it by the first policy row.
+M \begin{aligned}\widetilde C_1&\simeq0.59418639(0.08344478)\\&\quad+0.37578447(0.95)\\&\simeq0.40658.\end{aligned}
+P 政府购买冲击从 $(0,0,1)$ 出发，读第三列。消费降、工时升，产出增加 $(1-\alpha)0.15031\simeq0.10021$。下一期状态约为 $(-0.00399463,0,0.95)$。对每种冲击都按相同顺序推一遍。 || For purchases start at $(0,0,1)$ and read column three. Consumption falls and hours rise. Output increases by $(1-\alpha)0.15031\simeq0.10021$. The next state is about $(-0.00399463,0,0.95)$. Iterate each experiment in the same order.
+M \begin{array}{c|rrr} &\widetilde C&\widetilde L&\widetilde Y\\\hline A,\ t=0&0.37578&0.34906&0.89937\\ A,\ t=1&0.40658&0.30549&0.86481\\ G,\ t=0&-0.12526&0.15031&0.10021\\ G,\ t=1&-0.12137&0.14405&0.09470\end{array}
+E 检查三件事。基准份额和为 1，资本冲击系数满足稳定性，初始政策矩阵的第三行是下一期资本。打开冲击实验核对第 0、1 季，手算保留全精度到最后再取整。 || Check that baseline shares sum to one, the capital root is stable, and row three refers to next capital. Compare quarters zero and one in the shock lab. Round only at the end.
+
+## work
+T 劳动供给 · 工资、财富与跨期替代 || Labor supply · Wages, wealth and substitution
+I 两期可自由借贷，初始财富 $Z\ge0$，$w_i>0$、$R=1+r>0$。内点家庭最大化 $u_1+e^{-\rho}u_2$。取 $b,\gamma>0$，$\gamma=1$ 时闲暇取对数。比较第一期工资单独提高与两期工资同比例提高。 || An interior household borrows and lends freely over two periods, with initial wealth $Z\ge0$, wages $w_i>0$ and $R=1+r>0$. Maximize $u_1+e^{-\rho}u_2$ with $b,\gamma>0$. Use log leisure at $\gamma=1$. Compare a first-period wage rise with a proportional increase in both wages.
+J u_i=\ln c_i+b\frac{(1-\ell_i)^{1-\gamma}}{1-\gamma}.
+Q 5.4
+Q 5.5
+Q 5.7
+R 把工时换成闲暇 $x_i=1-\ell_i$。多休息一小时少挣 $w_i$，闲暇也有价格。 || Write leisure as $x_i=1-\ell_i$. An hour off costs $w_i$ in forgone wages. Leisure has a price.
+R 工资要按利率折成现值，效用按时间偏好贴现。两个因子的作用不同。 || Discount wages at the market rate and utility at the subjective rate. These two factors play distinct roles.
+F 把闲暇支出挪到消费一侧，右边就是两期都不休息时的总财富。 || Put leisure expenditure alongside consumption. The right side is full wealth if no time is taken off.
+M c_1+w_1x_1+\frac{c_2+w_2x_2}{R}=Z+w_1+\frac{w_2}{R}.
+S 怎样从同一个乘子得到消费和闲暇条件？ || How does one multiplier give both sets of conditions?
+P 用 $\lambda$ 表示一单位现值财富的效用价值。每个变量的边际效用等于它的现值价格乘 $\lambda$。 || Let $\lambda$ value a unit of present wealth. Equate each marginal utility to its present price times $\lambda$.
+M \begin{aligned}1/c_1&=\lambda,&e^{-\rho}/c_2&=\lambda/R,\\ bx_1^{-\gamma}&=\lambda w_1,&e^{-\rho}bx_2^{-\gamma}&=\lambda w_2/R.\end{aligned}
+P 同期上下相除，得到 $b/x_i^\gamma=w_i/c_i$。消费两式相除，得到 $c_2/c_1=e^{-\rho}R$。 || Divide within a column to get $b/x_i^\gamma=w_i/c_i$. The consumption equations give $c_2/c_1=e^{-\rho}R$.
+S 今天的工资相对更高，会把闲暇推向哪一期？ || Where does leisure move if today’s relative wage rises?
+G 5.4
+P 消去第二行的 $\lambda$。今天多挣的钱明天还能生息。 || Eliminate $\lambda$ from the second row. Earnings today can also earn interest.
+M (x_1/x_2)^\gamma=\frac{e^\rho w_2}{Rw_1}.
+? $x_1/x_2$ 对 $w_1/w_2$ 的对数弹性是多少？ || What is the log elasticity of $x_1/x_2$ with respect to $w_1/w_2$?
+- $\gamma$
++ $-1/\gamma$
+- $-1$
+! 两边取对数，左边有乘数 $\gamma$，右边是 $-\ln(w_1/w_2)$。所以第一期相对闲暇下降，曲率越大，反应越弱。 || Taking logs puts $\gamma$ on the left and $-\ln(w_1/w_2)$ on the right. Relative first-period leisure falls, less so at higher curvature.
+S 两期工资同时翻倍，工时一定不变吗？ || Must hours be unchanged if both wages double?
+G 5.5
+P 当 $Z=0$，把消费也同比放大，预算仍成立。每个可行方案的效用增加相同的 $(1+e^{-\rho})\ln 2$，逆向缩放也可行，故最优工时不动。 || For $Z=0$, double consumption too. Feasibility is preserved in both directions and utility rises by the same $(1+e^{-\rho})\ln 2$ for every plan. Optimal hours stay fixed.
+P 再令 $\gamma=1$，用 $w_ix_i=bc_i$ 和消费比代回预算。 || For $\gamma=1$, substitute $w_ix_i=bc_i$ and the consumption ratio into the budget.
+M x_1=\frac{b[1+w_2/(Rw_1)+Z/w_1]}{(1+b)(1+e^{-\rho})}.
+P 若固定 $Z>0$，翻倍后 $Z/w_1$ 减半，两期闲暇之比不变而水平下降。因此两期工时都增加。 || At fixed $Z>0$, doubling wages halves $Z/w_1$. Relative leisure stays fixed but both levels fall, so hours rise in each period.
+S 如果明天工资和回报有风险，怎样写闲暇 Euler 方程？ || How does the leisure Euler equation change with risky future wages and returns?
+P 今天多工作 $d\ell$，保持消费不变并把收入存起来。明天每种状态都能少工作 $w_1 R\,d\ell/w_2$。令预期折现收益等于边际损失。 || With fixed population, work an extra $d\ell$ today and save the earnings while holding consumption fixed. Work $w_1 R\,d\ell/w_2$ less tomorrow in each state. Equate expected discounted benefit and marginal cost.
+M \frac b{x_1^\gamma}=e^{-\rho}E_1\!\left[\frac{w_1 R}{w_2}\frac b{x_2^\gamma}\right].
+E 将 $b/x_i^\gamma=w_i/c_i$ 代回最后一行，约去 $w_1$，应当恢复消费 Euler 条件。风险下，不能把 $R$ 与 $1/c_2$ 的乘积期望随意拆开。 || Substitute $b/x_i^\gamma=w_i/c_i$ into the last line. Cancel $w_1$ to recover consumption Euler. Under risk, do not factor the expectation of $R/c_2$ without justification.
+
+## rate-risk
+T 不确定利率 · 储蓄者与借款者 || Interest-rate risk · Savers and borrowers
+I 两期家庭在利率实现前选 $C_1$，最大化 $\ln C_1+E\ln C_2$。记总回报 $R=1+r>0$，均值为 $\bar R$。比较两种固定收入时点，甲仅第一期有 $Y_1>0$，乙仅第二期有 $Y_2>0$。两期消费均须为正，假设期望存在、可内点求导。 || Choose $C_1$ before observing $R=1+r>0$ with mean $\bar R$, maximizing $\ln C_1+E\ln C_2$. Household A earns only $Y_1>0$ now, B only $Y_2>0$ later. Both consumptions must be positive. Assume finite expectations and differentiable interior optima.
+Q 5.6
+R 先看储蓄 $Y_1-C_1$ 的符号，决定谁收利息、谁还债。 || The sign of saving $Y_1-C_1$ tells you who earns interest and who repays debt.
+R 比较固定回报 $\bar R$ 和同均值、有波动的回报。两种情况下都要先检查可行性。 || Compare fixed $\bar R$ with a random return of the same mean. Check feasibility in both cases.
+F 先把第一期剩余资源滚到第二期，再加第二期收入。 || Carry first-period resources forward and add second-period income.
+M C_2=Y_2+R(Y_1-C_1).
+S 为什么储蓄者遇到利率风险仍消费一半？ || Why does the saver still consume half?
+P 甲的 $Y_2=0$。把乘积取对数，随机项与决策分离。 || For A, $Y_2=0$. The log separates the random factor from the choice.
+M \ln C_1+\ln(Y_1-C_1)+E\ln R.
+P 导数为 $1/C_1-1/(Y_1-C_1)$。令其为零得 $C_1=Y_1/2$。风险让 $E\ln R<\ln\bar R$，福利下降而储蓄不动。 || The derivative is $1/C_1-1/(Y_1-C_1)$. Setting it to zero gives $C_1=Y_1/2$. Risk lowers welfare since $E\ln R<\ln\bar R$, yet saving is unchanged.
+S 借款者的边际成本为什么有差别？ || Why is the borrower’s marginal cost different?
+P 乙的 $Y_1=0$。$C_2=Y_2-RC_1$ 必须几乎处处为正。此时 $R$ 在减项里，求导得 || For B, $Y_1=0$ and $C_2=Y_2-RC_1$ must be positive almost surely. The return enters a subtraction, so differentiation gives
+M \frac1{C_1}=E[f(R)],\quad f(R)=\frac R{Y_2-RC_1}.
+? 固定可行的 $C_1>0$，$f$ 对 $R$ 的曲率是什么？ || At fixed feasible $C_1>0$, what is the curvature of $f$ in $R$?
+- 严格凹 || Strictly concave
+- 线性 || Linear
++ 严格凸 || Strictly convex
+! 商法则给 $f'=Y_2/(Y_2-RC_1)^2$，再求导得 $f''=2C_1Y_2/(Y_2-RC_1)^3>0$。 || The quotient rule gives $f'=Y_2/(Y_2-RC_1)^2$. Differentiate again for $f''=2C_1Y_2/(Y_2-RC_1)^3>0$.
+S 保持均值不变，最优借款如何移动？ || What happens to borrowing at a fixed mean return?
+G 5.6
+P 先在确定情形下对两边取倒数，再收集 $C_1$ 项。 || At the known return, clear the denominators and collect the terms in $C_1$.
+M Y_2-\bar R C_1=\bar R C_1\quad\Rightarrow\quad 2\bar R C_1=Y_2.
+P 确定利率下交叉相乘得 $C_1^0=Y_2/(2\bar R)$。若它仍可行，严格 Jensen 不等式给 $E[f(R)]>f(\bar R)$。原点处右边太大。降低 $C_1$ 使左边上升、右边下降，故借款减少。 || With certainty, cross multiplication gives $C_1^0=Y_2/(2\bar R)$. If still feasible, strict Jensen gives $E[f(R)]>f(\bar R)$. The right side is too large at the old optimum. Lowering $C_1$ raises the left side and lowers the right side, so borrowing falls.
+E 若原消费在高利率状态已不可行，正消费约束就会迫使借款缩小。判断风险方向要看边际条件中的曲率，单看效用凹性不够。 || If the old choice fails in high-rate states, positivity alone forces borrowing down. For the direction of the choice response check curvature inside the marginal condition.
+
+## cycle-data
+T 周期实证 · 峰谷统计与分布滞后 || Cycle evidence · Peak-to-trough changes and distributed lags
+I 有同一经济体的季度实际 GDP $Y_t$、货币存量 $m_t$、失业率 $u_t$ 和独立确定的衰退峰谷日期。用加拿大的一段数据练习计量口径，2008Q3 的 $Y$ 为 1,862,358，2009Q2 为 1,779,803。再设计全样本回归，考察货币增长与产出增长的关系。 || You have quarterly real GDP $Y_t$, money $m_t$, unemployment $u_t$ and independently dated peaks and troughs. Practice measurement on Canadian GDP of 1,862,358 in 2008Q3 and 1,779,803 in 2009Q2. Then design a full-sample regression relating money and output growth.
+Q 5.1
+Q 5.2
+Q 5.16
+R 峰谷变化每次衰退算一个数。回归则保留每个季度，包括扩张期。 || Compute one change per recession. Keep every quarter, including expansions, in the regression.
+R 水平量用百分比，比例用百分点。先统一季调、单位、峰谷日期和缺失值口径。 || Report level changes in percent and rate changes in percentage points. Align seasonal adjustment, units, dates and missing values.
+F 用峰季 $p$ 和谷季 $v$ 统一记时，季度编码取年份乘 4 加季度数。 || Denote peak and trough by $p,v$, using four times the year plus the quarter as the date index.
+M D=v-p,\qquad d_Y=100(Y_v/Y_p-1).
+S 怎样比较衰退的时长和深度？ || How do duration and depth differ?
+P 从 2008Q3 到 2009Q2 跨了 $4+2-3=3$ 个季度。代入两端实际产出得到 $100(1779803/1862358-1)\simeq-4.43\%$。比较各段时，对 $D$ 和 $d_Y$ 分别排序。 || The interval spans $4+2-3=3$ quarters. Substituting gives $100(1779803/1862358-1)\simeq-4.43\%$. Rank episodes separately by $D$ and $d_Y$.
+S 如何把多次衰退汇总为两个统计量？ || How do you summarize many recessions?
+P 若 $u$ 用小数，计算 $d_i=100(u_{v_i}-u_{p_i})$。对两端都有值的 $m$ 次衰退，先逐段做差，再算平均和下降次数。 || For $u$ in fractions, use $d_i=100(u_{v_i}-u_{p_i})$. Across $m$ complete episodes, difference within each episode before computing the mean and number of declines.
+M \bar d=\frac1m\sum_i d_i,\qquad N_-=\sum_i\mathbf1\{d_i<0\}.
+S 如何检验累计货币关联，而不只看当期系数？ || How do you measure cumulative monetary association?
+G 5.16
+P 在连续季度样本里先做对数差分。让滞后阶数 $p$ 从 4 变到 8，比较时取共同样本。 || Difference logs on consecutive quarters. Increase lag order $p$ from 4 to 8 and compare on a common sample.
+M \Delta\ln Y_t=a+bt+\sum_{j=0}^{p}\beta_j\Delta\ln m_{t-j}+u_t^{reg}.
+? 含当期、滞后到第 4 季，一次货币增长创新的直接累计系数有几项？ || Including impact through lag four, how many coefficients enter the direct cumulative sum?
+- 4
++ 5
+- 7
+! 从 0 数到 4。令 $d$ 对常数和趋势取 0、对货币项取 1，则 $\widehat B=d^\top\widehat\beta$，方差为 $d^\top\widehat{\mathrm{Var}}(\widehat\beta)d$。协方差也在里面。 || Count from zero through four. Let $d$ select the money coefficients and exclude the intercept and trend. Then $\widehat B=d^\top\widehat\beta$ has estimated variance $d^\top\widehat{\mathrm{Var}}(\widehat\beta)d$, including covariance terms.
+E 改货币定义与改样本期要分开。预期衰退也会改变货币政策，因此这些系数本身不能识别外生政策冲击。 || Change money definitions and sample periods separately. Anticipated recessions can shift policy, so these coefficients alone cannot identify exogenous policy shocks.

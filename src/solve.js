@@ -256,7 +256,7 @@ const Solve=(()=>{
  }
  function part(m,i){
   if(i===0)return template(m)
-  if(i===1)return prompt(m)+(m.g.paths&&!state().all?'<div class="solveCaseSource">'+source(m.g)+'</div>':'')
+  if(i===1)return prompt(m)+Textbook.shelf('solve-'+m.g.key)+(m.g.paths&&!state().all?'<div class="solveCaseSource">'+source(m.g)+'</div>':'')
   if(i===2)return setup(m)
   if(i===m.steps.length+3)return finish(m)
   const s=m.steps[i-3],all=state().all

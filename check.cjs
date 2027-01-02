@@ -19,7 +19,7 @@ const ctx=vm.createContext({
 const read=k=>vm.runInContext(k,ctx)
 ctx.window=ctx
 read(fs.readFileSync('src/study-ui.js','utf8'))
-const code=['rbc-solve','rbc-lab','rbc','school','course','graphs','tax','solow','ramsey','dynamics','fourfive','labs','reader','solution-ui','paper-ui','methods','solve','app']
+const code=['rbc-solve','rbc-lab','rbc','school','course','graphs','tax','solow','ramsey','dynamics','fourfive','labs','reader','solution-ui','paper-ui','methods','textbook','solve','app']
  .map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n')
 assert(page.includes(code),'Run the build before checking the bundle')
 const stop=code.indexOf("document.addEventListener('click',e=>{",code.indexOf('function selectTerm('))
@@ -313,6 +313,47 @@ for(const R of [65,80])for(let a=0;a<80;a++){
 console.log('RBC policy coefficients, schooling transition and retirement checks passed.')
 
 // Validate every complete case in both languages, including the two RBC paths.
+// Citations must resolve to native text, accessible data tables and math.
+const textbook=read('Textbook')
+const refKeys=new Set(),refTargets=new Set([...data.questions,...data.midterm.questions,...data.cards,...data.midterm.cards,...data.rbc].map(x=>x.id))
+for(const g of data.guides)refTargets.add('solve-'+g.key)
+for(const ref of data.references){
+ assert(!refKeys.has(ref.key),'Duplicate source panel '+ref.key)
+ refKeys.add(ref.key)
+ assert.equal(new Set(ref.ids).size,ref.ids.length)
+ for(const id of ref.ids)assert(refTargets.has(id),ref.key+' → '+id)
+ for(const f of ['title','body'])bilingual(ref[f],ref.key)
+ for(const lang of [0,1]){
+  read('S.lang='+lang)
+  const html=textbook.article(ref)
+  clean(html,ref.key)
+  assert(!/<(?:img|iframe|canvas)\b|data:image|file:\/\/|(?:src|href)=["']https?:/i.test(html),ref.key+' reference image or external link')
+  assert(html.includes('class="katex"')&&html.includes(ref.source),ref.key)
+  assert.equal(html.includes('class="bookTable '),!!ref.table,ref.key)
+ }
+}
+const sourceFor=key=>data.references.find(r=>r.key===key)
+const sourceRows=key=>sourceFor(key).table.rows
+assert.deepEqual(['peaks','shares','indicators','stlouis'].map(k=>sourceRows(k).length),[11,8,10,7])
+const quantity=cell=>Number(cell.replace(/[^\d.+-]/g,''))
+const quarter=cell=>{const n=quantity(cell);return 4*Math.floor(n/10)+n%10}
+for(const [peak,trough,d,change] of sourceRows('peaks')){
+ assert.equal(quarter(trough)-quarter(peak),quantity(d))
+ assert(quantity(change)<0)
+}
+for(const i of [1,2])assert(Math.abs(sourceRows('shares').reduce((sum,row)=>sum+quantity(row[i]),0)-100)<1e-8)
+assert.equal(sourceRows('indicators').at(-1)[2],'$3/8$')
+for(const lang of [0,1]){
+ ctx.selectTerm(false)
+ read('S.lang='+lang+';cur="5.1"')
+ const problem=ctx.problem(read("P['5.1']"))
+ assert.equal((problem.match(/class="bookCite"/g)||[]).length,3)
+ assert(problem.includes('id="bookMaterial" hidden')&&!problem.includes('class="bookArticle'))
+ assert.equal((textbook.print('5.1').match(/<table/g)||[]).length,3)
+}
+console.log(data.references.length,'bilingual textbook panels, table values and source links passed.')
+
+
 const solve=read('Solve')
 const modes=['rbc','rbc-exact','rbc-general']
 // The two entry points for 5.11 must expose the same six derivations.

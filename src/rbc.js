@@ -60,7 +60,7 @@ function rbcPage(id){
  '<p class="rbSource">David Romer · <i>Advanced Macroeconomics</i> · 5e · §§5.3–5.7<br>'+Z('5.10、5.14 和 5.15 按题意重述。第 5.6 节后的消元、数值验算和互动实验为配套推导。','Exercises are restated. Elimination steps, numerical checks and simulations extend the approach in §5.6.')+'</p></article>'
  const p=DB.rbc[i-1],other=rbcProblem[i-1]
  return '<article class="sheet rbTopic"><div class="around">'+jump('rbc',icon('back')+rbcName(),'crumb')+'<span class="rbCount">'+nn(i)+' · '+rbcTitles()[i-1]+'</span></div>'+
- '<div class="rbMeter" aria-hidden="true"><span style="width:'+100*i/n+'%"></span></div>'+head(title(p),inline(txt(p.intro)))+
+ '<div class="rbMeter" aria-hidden="true"><span style="width:'+100*i/n+'%"></span></div>'+head(title(p),inline(txt(p.intro)))+Textbook.shelf(id)+
  '<div class="rich rbLesson">'+(id==='rbc-lab'?p.blocks.map(rbcBlock).join(''):MethodSections.calculation(p))+'</div>'+
  '<div class="line rbLinks">'+jump('rbc',Z('全部章节','All lessons'),'minor')+jump(other,(P[other].q?'Romer '+other:title(P[other]))+icon('next'),'minor')+'</div></article>'
 }

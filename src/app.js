@@ -61,7 +61,7 @@ const link=id=>jump(id,(P[id].q?id+'　':'')+title(P[id]))
 const group=(ids,cl='line')=>'<div class="'+cl+'">'+ids.split(' ').map(link).join('')+'</div>'
 const eq=(m,d,v)=>{const block=d.length===2;return '<span class="'+(block?'eq':'im')+'">'+katex.renderToString(v.trim(),{displayMode:block,throwOnError:true,trust:false,strict:'ignore'})+'</span>'}
 function inline(s,terms=false){
- const display=t=>terms?termMarkup(esc(t)):esc(t)
+ const display=t=>typeof terms==='function'?terms(esc(t)):terms?termMarkup(esc(t)):esc(t)
  let out='',end=0
  s.replace(/(\$\$|\$)([^$]+?)\1([。，；：、,.?!;:]?)/g,(m,d,f,t,i)=>{out+=display(s.slice(end,i))+eq(m,d,f+(t?'\\text{'+t+'}':''));end=i+m.length})
  return out+display(s.slice(end))
@@ -80,7 +80,7 @@ function fit(root){
   if(!el.offsetWidth)continue
   const parent=el.parentElement,k=el.firstElementChild
   let width=parent.clientWidth
-  if(parent.closest('.solveBody,.methodText')&&k&&k.getBoundingClientRect().width>width-62){
+  if(parent.closest('.solveBody,.methodText,.bookArticle')&&k&&k.getBoundingClientRect().width>width-62){
    const style=getComputedStyle(parent)
    width-=parseFloat(style.paddingLeft)+parseFloat(style.paddingRight)
   }
@@ -127,7 +127,7 @@ function tabs(op,names,current){
 function cardPage(){return head(Z('知识卡','Concept cards'),Z('按章查条件和公式。每张卡下方都有相关题目。','Look up conditions and formulas. Each card links to exercises.'))+tabs('cardTab',[Z('全部','All'),...nums.map(i=>Z('第 '+i+' 章','Ch. '+i))],cardFilter==='0'?0:nums.indexOf(+cardFilter)+1)+rows(C.filter(x=>cardFilter==='0'||x.id[0]===cardFilter))}
 function knowledge(x){
  const isCard=!!x.kind
- return '<div class="sheet"><div class="topline"><div class="meta">'+hrefFor(isCard?'cards':'methods','<b class="cardKind">'+(isCard?Z('知识卡','Card'):Z('方法专题','Method'))+'</b>'+(isCard?txt(x.kind):Z('动态规划','Dynamic programming')))+'</div>'+star(x)+'</div><h1><span class="cardNumber">'+code(x)+'</span> '+title(x)+'</h1><div class="rich">'+(isCard?rich(txt(x.text),true,true):MethodSections.lesson(x))+'</div>'+(['bellman','verify'].includes(x.id)?Solve.crossLink('5.11'):'')+expLink(x.id)+topicBar(x.id)+'</div>'
+ return '<div class="sheet"><div class="topline"><div class="meta">'+hrefFor(isCard?'cards':'methods','<b class="cardKind">'+(isCard?Z('知识卡','Card'):Z('方法专题','Method'))+'</b>'+(isCard?txt(x.kind):Z('动态规划','Dynamic programming')))+'</div>'+star(x)+'</div><h1><span class="cardNumber">'+code(x)+'</span> '+title(x)+'</h1><div class="rich">'+(isCard?rich(txt(x.text),true,true):MethodSections.lesson(x))+'</div>'+Textbook.shelf(x.id)+(['bellman','verify'].includes(x.id)?Solve.crossLink('5.11'):'')+expLink(x.id)+topicBar(x.id)+'</div>'
 }
 function methods(){
  return MethodSections.switcher()+head(Z('用 Bellman 方程解题','Solving with Bellman equations'),Z('先找状态和控制，再验证政策是否最优。','Start with states and controls, then verify the candidate policy.'))+
@@ -147,7 +147,7 @@ function problem(x){
  const label=Z('分章练习','Chapters')+'　'+code(x)+'　·　'+txt(chapterNames[n-1])
  const topic=expLink(id)+topicBar(id)+(id==='5.11'?jump('methods',Z('Bellman 方法','Bellman method'),'minor'):'')
  return '<section class="sheet problemBody"><div class="topline questionHead"><div class="meta">'+hrefFor('ch'+n,label)+'</div>'+star(x)+'</div><h1>'+title(x)+'</h1>'+
-  '<div class="rich question">'+rich(txt(x.q),false,true)+'</div>'+
+  '<div class="rich question">'+rich(txt(x.q),false,Textbook.cite)+'</div>'+Textbook.shelf(id)+
   Solve.crossLink(id)+SolutionUI.html(x)+'<div class="tags">'+sign('book')+cards+'</div>'+
   (topic?'<div class="readingLinks">'+topic+'</div>':'')+'</section>'
 }
@@ -187,7 +187,7 @@ function saved(){
  return head(Z('收藏与复习','Saved and review'),Z('收藏、掌握情况与选题在两种语言间同步。','Both languages share the same saved items, progress and paper.'))+
  tabs('saved',[Z('收藏','Saved'),Z('再看','Review'),Z('已掌握','Mastered')],['stars','again','ok'].indexOf(savedFilter))+(arr.length?rows(arr)+(arr.some(r=>r.q)?'<div class="line">'+act('addsaved',Z('把这些题加入组卷','Add these questions'),'primary')+'</div>':''):'<div class="box">'+Z('这里还没有记录。','Nothing here yet.')+' '+jump('bank',Z('选题练习','Find an exercise'))+'</div>')
 }
-function sheetBody(solved){return S.paper.map((id,i)=>'<article class="sheetPage"><h2>Q'+nn(i+1)+'　'+code(P[id])+'</h2>'+(solved?solutionBody(P[id]):rich(txt(P[id].q)))+'</article>').join('')}
+function sheetBody(solved){return S.paper.map((id,i)=>'<article class="sheetPage"><h2>Q'+nn(i+1)+'　'+code(P[id])+'</h2>'+(solved?solutionBody(P[id]):rich(txt(P[id].q)))+Textbook.print(id)+'</article>').join('')}
 function search(){
  pop(termName()+Z(' · 搜索',' · Search'),'<input id="query" type="search" autocomplete="off" placeholder="'+(midterm?Z('试试 1.8、黄金律、Euler','Try 1.8, Solow or Euler'):Z('试试 3.6、5.11、Bellman','Try 3.6, 5.11 or Bellman'))+'"><div id="results"></div>')
  const q=$('#query')
@@ -303,5 +303,5 @@ window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setT
 selectTerm(false);bindReading();connectLabs();port.listen();render(port.start('focus'))
 if(document.fonts){
  document.fonts.ready.then(()=>fit(main))
- document.fonts.addEventListener('loadingdone',()=>{if(main.querySelector('.methodGroup'))fit(main)})
+ document.fonts.addEventListener('loadingdone',()=>{if(main.querySelector('.methodGroup,.bookArticle'))fit(main)})
 }

@@ -111,8 +111,8 @@
    "Learning by doing and the capital externality"
   ],
   "text": [
-   "干中学指生产或投资伴随知识积累。教材式 (3.22) 为 $Y=K^\\alpha(AL)^{1-\\alpha}$，式 (3.23) 至 (3.25) 采用 $A=BK$，从而得到总量线性生产函数 $Y=B^{1-\\alpha}L^{1-\\alpha}K$。若单个企业视总体知识为给定，计算私人资本边际产出时须固定 $A$。社会边际产出还计入资本对知识的贡献。",
-   "Learning by doing describes the accumulation of knowledge as a by-product of production or investment. Textbook equation (3.22) specifies $Y=K^\\alpha(AL)^{1-\\alpha}$. Equations (3.23)–(3.25) set $A=BK$, yielding the aggregate linear technology $Y=B^{1-\\alpha}L^{1-\\alpha}K$. If an individual firm takes aggregate knowledge as given, its private marginal product of capital holds $A$ fixed. The social marginal product also includes the effect of capital on knowledge."
+   "干中学指生产或投资伴随知识积累。式 (3.22) 与 (3.23) 设 $Y=K^\\alpha(AL)^{1-\\alpha}$、$A=BK^\\phi$。代入后资本的总指数为 $\\alpha+\\phi(1-\\alpha)$。在 3.12 中取 $\\phi=1$，才有 $A=BK$ 和 $Y=B^{1-\\alpha}L^{1-\\alpha}K$。单个企业把总体知识视为给定，求私人资本边际产出时须固定 $A$。社会边际产出还计入资本对知识的贡献。",
+   "Learning by doing makes knowledge a by-product of production or investment. Equations (3.22) and (3.23) specify $Y=K^\\alpha(AL)^{1-\\alpha}$ and $A=BK^\\phi$. Substitution gives capital the aggregate exponent $\\alpha+\\phi(1-\\alpha)$. Problem 3.12 takes $\\phi=1$, giving $A=BK$ and $Y=B^{1-\\alpha}L^{1-\\alpha}K$. A firm takes aggregate knowledge as given and holds $A$ fixed when differentiating. The social return includes the effect of capital on knowledge."
   ],
   "kind": [
    "定义",

@@ -1,0 +1,60 @@
+/* Inline references and the reading panel below the question. */
+.bookCite{display:inline;color:var(--blue);font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:#9faee0;border:0;padding:0;vertical-align:baseline}
+.bookCite:hover,.bookCite[aria-expanded=true]{color:var(--mint);text-decoration-color:currentColor}
+.bookShelf{margin:22px 0 18px;border-block:1px solid var(--line);scroll-margin-top:8px;min-width:0}
+.bookBar,.bookBar>span,.bookBar>div,.bookTab,.bookClose{display:flex;align-items:center;gap:8px}
+.bookBar{gap:8px 20px;padding:11px 0;flex-wrap:wrap;font:550 14px/1.55 var(--sans)}
+.bookBar>span{color:var(--soft)}
+.bookBar>span .ic{width:17px;height:17px}
+.bookBar>div{gap:5px 12px;flex-wrap:wrap;min-width:0}
+.bookTab{color:var(--blue);gap:6px;min-height:36px;padding:5px 9px;border-radius:6px;line-height:1.55;text-align:left}
+.bookTab .ic{width:15px;height:15px;flex:none}
+.bookTab:hover,.bookTab[aria-expanded=true]{background:var(--lite)}
+.bookTab[aria-expanded=true] .ic{transform:rotate(180deg)}
+#bookMaterial[hidden]{display:none}
+#bookMaterial{border-top:1px solid var(--line);padding-top:18px}
+.bookArticle>header{display:flex;align-items:baseline;justify-content:space-between;gap:3px 16px;flex-wrap:wrap;margin:0 0 13px}
+#main .bookArticle header h3,.bookArticle header h3{font:650 1.02em/1.6 var(--sans);color:var(--ink);margin:0}
+.bookArticle header small{font:480 13px/1.6 var(--sans);color:var(--soft)}
+#main .bookArticle p,.bookArticle p{margin:10px 0;line-height:1.82}
+.bookArticle .eq+.eq{margin-top:-.25em}
+.bookClose{margin:7px 0 6px auto;gap:5px;color:var(--blue);min-height:40px;font:550 14px/1.5 var(--sans)}
+.bookClose svg{width:16px;height:16px}
+.bookArticle .bookTable{width:100%;table-layout:fixed;border-collapse:collapse;font:440 .92em/1.5 var(--sans);font-variant-numeric:tabular-nums;margin:18px 0 20px;color:var(--text)}
+.bookTable :is(td,th){border-bottom:1px solid var(--line);text-align:right;padding:.6em .75em;vertical-align:middle;overflow-wrap:normal;word-break:normal}
+.bookTable th:first-child{text-align:left}
+.bookTable tbody th{font-weight:480}
+.bookTable thead th{background:var(--rail);color:var(--ink);font-weight:620}
+.bookTable tbody tr:hover{background:#f5f9ff}
+.bookTable td:last-child{color:#195e63}
+.bookTable .im>.katex{font-size:1.04em}
+.bookTable .im.long{text-align:inherit}
+.bookTable.dates th:first-child,.bookTable.dates th:nth-child(2){width:24%}
+.bookTable.dates th:nth-child(3){width:18%}
+.bookTable.dates :is(th,td):nth-child(2){text-align:left}
+.bookTable.shares th:first-child{width:45%}
+.bookTable.series th:first-child{width:49%}
+.bookTable.series th:nth-child(2){width:29%}
+.bookTable.reg th:first-child{width:39%}
+.bookPrinted{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+@media(max-width:690px){
+ .bookShelf{margin:17px 0}
+ .bookBar{gap:6px 11px;padding:9px 0;font-size:13px}
+ .bookBar>div{gap:4px}
+ .bookTab{padding:6px;min-height:38px;gap:4px}
+ .bookTab .ic{width:13px;height:13px}
+ .bookArticle .bookTable{font-size:clamp(13px,3.8vw,15px)}
+ .bookTable :is(th,td){padding:9px 4px;hyphens:auto}
+ .bookTable.dates th:nth-child(3){width:21%}
+ .bookTable.dates th:first-child,.bookTable.dates th:nth-child(2){width:25%}
+ .bookTable.series th:first-child{width:43%}
+ .bookTable.series th:nth-child(2){width:33%}
+ .bookTable.reg th:first-child{width:34%}
+}
+@media print{
+ .bookBar,.bookClose{display:none}
+ .bookArticle>header,.bookTable thead{break-after:avoid}
+ .bookTable tr,.bookArticle .eq{break-inside:avoid}
+ .bookTable thead{display:table-header-group}
+ .bookArticle .bookTable{font-size:10pt}
+}

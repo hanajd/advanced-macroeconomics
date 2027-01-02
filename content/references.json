@@ -1,0 +1,924 @@
+[
+ {
+  "key": "factor",
+  "ids": [
+   "1.10",
+   "1.11",
+   "1.12",
+   "solve-factor-shares"
+  ],
+  "label": [
+   "生产与储蓄",
+   "Production and saving"
+  ],
+  "title": [
+   "第 1.10 题的共同设定",
+   "Setup from Problem 1.10"
+  ],
+  "source": "pp. 10–15, 22–23, 46–48",
+  "body": [
+   "式（1.1）至（1.4）假定生产函数对资本 $K$ 和有效劳动 $AL$ 规模报酬不变。$k,y$ 是每单位有效劳动的资本存量和产出流量。劳动和劳动效率按式（1.8）、（1.9）增长。\n\n$$\\begin{gathered}Y=F(K,AL)=ALf(k),\\\\ k=K/(AL),\\quad y=Y/(AL),\\\\ \\dot L/L=n,\\qquad \\dot A/A=g.\\end{gathered}$$\n\n初始投入均为正。$f(0)=0$，$f'$ 从正无穷严格递减到零，$f''<0$。按题 1.9，$w$ 为每名工人的工资，$F_K$ 为资本毛边际产品，$r$ 为净回报率。先把题 1.10 的总消费规则代入式（1.15）。\n\n$$\\begin{gathered}w=\\partial Y/\\partial L,\\qquad r=F_K-\\delta,\\\\ C=wL,\\qquad \\dot K=Y-C-\\delta K.\\end{gathered}$$\n\n这组题取消了式（1.16）的固定储蓄率假设。净资本收入份额为 $rK/(Y-\\delta K)$。题 1.11 的替代弹性取自毛生产函数 $F$。题 1.12 的黄金律按式（1.20）选使 $f(k)-(n+g+\\delta)k$ 最大的 $k$。",
+   "In (1.1)–(1.4), production has constant returns to capital $K$ and effective labor $AL$. Capital $k$ and output $y$ are a stock and a flow per unit of effective labor. Equations (1.8) and (1.9) specify growth in labor and labor efficiency.\n\n$$\\begin{gathered}Y=F(K,AL)=ALf(k),\\\\ k=K/(AL),\\quad y=Y/(AL),\\\\ \\dot L/L=n,\\qquad \\dot A/A=g.\\end{gathered}$$\n\nInitial inputs are positive. We have $f(0)=0$, $f'$ decreasing from infinity to zero and $f''<0$. In 1.9, $w$ is the wage per worker, $F_K$ the gross marginal product of capital and $r$ the net return. Start with the aggregate consumption rule in 1.10 and the identity (1.15).\n\n$$\\begin{gathered}w=\\partial Y/\\partial L,\\qquad r=F_K-\\delta,\\\\ C=wL,\\qquad \\dot K=Y-C-\\delta K.\\end{gathered}$$\n\nThese problems replace the constant saving rate in (1.16). Net capital’s share is $rK/(Y-\\delta K)$. The elasticity in 1.11 refers to gross production $F$. For 1.12 the golden rule maximizes sustainable consumption $f(k)-(n+g+\\delta)k$ as in (1.20)."
+  ],
+  "mentions": [
+   "1.10"
+  ]
+ },
+ {
+  "key": "capital-gap",
+  "ids": [
+   "1.13",
+   "1-conv",
+   "solve-solow-golden"
+  ],
+  "label": [
+   "式 (1.29)–(1.32)",
+   "Eqs. (1.29)–(1.32)"
+  ],
+  "title": [
+   "资本在稳态附近的线性近似",
+   "Linearizing capital near the steady state"
+  ],
+  "source": "pp. 16, 25–27, 48",
+  "body": [
+   "式（1.19）采用固定储蓄率 $s$。$k=K/(AL)$ 是每单位有效劳动的资本，$y=f(k)$ 是同一口径的产出。正稳态满足 $\\dot k(k^*)=0$。式（1.29）、（1.30）把资本运动方程在此处作一阶展开。\n\n$$\\begin{gathered}\\dot k(k)=sf(k)-(n+g+\\delta)k,\\\\ \\dot k(k)\\simeq\\left.\\frac{\\partial \\dot k}{\\partial k}\\right|_{k^*}(k-k^*),\\\\ \\lambda=-\\left.\\frac{\\partial\\dot k(k)}{\\partial k}\\right|_{k=k^*},\\\\ \\dot k(t)\\simeq-\\lambda[k(t)-k^*].\\end{gathered}$$\n\n式（1.31）给出近似路径，式（1.32）用资本的产出弹性 $\\alpha_K(k)=kf'(k)/f(k)$ 表示每单位时间的收敛速度。\n\n$$\\begin{gathered}k(t)-k^*\\simeq e^{-\\lambda t}[k(0)-k^*],\\\\ \\lambda=(n+g+\\delta)-sf'(k^*)\\\\ =[1-\\alpha_K(k^*)](n+g+\\delta).\\end{gathered}$$\n\n本题要对 $y-y^*$ 作相应分析，$y^*=f(k^*)$。提示中的 $g(y)=f^{-1}(y)$ 是逆函数，单独的 $g$ 表示技术进步率。",
+   "Equation (1.19) fixes the saving rate $s$. Capital $k=K/(AL)$ and output $y=f(k)$ are per unit of effective labor. At the positive steady state $\\dot k(k^*)=0$. Equations (1.29) and (1.30) expand the law of motion around this point.\n\n$$\\begin{gathered}\\dot k(k)=sf(k)-(n+g+\\delta)k,\\\\ \\dot k(k)\\simeq\\left.\\frac{\\partial \\dot k}{\\partial k}\\right|_{k^*}(k-k^*),\\\\ \\lambda=-\\left.\\frac{\\partial\\dot k(k)}{\\partial k}\\right|_{k=k^*},\\\\ \\dot k(t)\\simeq-\\lambda[k(t)-k^*].\\end{gathered}$$\n\nEquation (1.31) gives the approximate path. Equation (1.32) expresses the speed per unit of time using the output elasticity of capital $\\alpha_K(k)=kf'(k)/f(k)$.\n\n$$\\begin{gathered}k(t)-k^*\\simeq e^{-\\lambda t}[k(0)-k^*],\\\\ \\lambda=(n+g+\\delta)-sf'(k^*)\\\\ =[1-\\alpha_K(k^*)](n+g+\\delta).\\end{gathered}$$\n\nRepeat the local analysis for $y-y^*$, where $y^*=f(k^*)$. In the hint, $g(y)=f^{-1}(y)$ denotes the inverse function. The scalar $g$ measures technological progress."
+  ],
+  "mentions": [
+   "（1.29）",
+   "（1.32）",
+   "(1.29)",
+   "(1.32)"
+  ]
+ },
+ {
+  "key": "initial",
+  "ids": [
+   "1.16",
+   "solve-convergence-regression"
+  ],
+  "label": [
+   "式 (1.39)–(1.40)",
+   "Eqs. (1.39)–(1.40)"
+  ],
+  "title": [
+   "初期收入的观测值与真实值",
+   "Measured and true initial income"
+  ],
+  "source": "pp. 36, 49",
+  "body": [
+   "教材用 $i$ 标国家，$Y/N$ 表示人均实际收入，星号标记真实值。题面采用下列简记。\n\n$$\\begin{gathered}x_i^*=\\ln[(Y/N)_{i,1870}]^*,\\\\ x_i=\\ln[(Y/N)_{i,1870}],\\\\ v_i=\\ln[(Y/N)_{i,1979}].\\end{gathered}$$\n\n式（1.39）描述真实增长，式（1.40）规定初期测量误差。两式的基准情形中，1979 年收入测量准确。\n\n$$\\begin{gathered}v_i-x_i^*=a+bx_i^*+\\varepsilon_i,\\\\ x_i=x_i^*+u_i.\\end{gathered}$$\n\n$x_i^*,u_i,\\varepsilon_i$ 两两不相关。实际回归用观测的期末对数收入减去观测的初期对数收入，解释变量含常数和观测初值。增长按整个时段的对数差计。第 (b) 问把测量误差移到期末，初值测量准确。",
+   "The index $i$ identifies a country, $Y/N$ is real income per capita and a star indicates a true value. The question uses the following abbreviations.\n\n$$\\begin{gathered}x_i^*=\\ln[(Y/N)_{i,1870}]^*,\\\\ x_i=\\ln[(Y/N)_{i,1870}],\\\\ v_i=\\ln[(Y/N)_{i,1979}].\\end{gathered}$$\n\nEquation (1.39) models true growth. Equation (1.40) specifies measurement error in initial income. Both take 1979 income to be measured accurately.\n\n$$\\begin{gathered}v_i-x_i^*=a+bx_i^*+\\varepsilon_i,\\\\ x_i=x_i^*+u_i.\\end{gathered}$$\n\nThe variables $x_i^*,u_i,\\varepsilon_i$ are pairwise uncorrelated. Regress the measured change in log income over the full period on a constant and measured initial log income. In (b) only the final observation has measurement error."
+  ],
+  "mentions": [
+   "（1.39）",
+   "（1.40）",
+   "(1.39)",
+   "(1.40)"
+  ]
+ },
+ {
+  "key": "land",
+  "ids": [
+   "1.17",
+   "1-resources",
+   "solve-growth-resources"
+  ],
+  "label": [
+   "式 (1.47)、(1.48)、(1.50)",
+   "Eqs. (1.47), (1.48), (1.50)"
+  ],
+  "title": [
+   "资源和土地的两种增长假设",
+   "Two growth assumptions for resources and land"
+  ],
+  "source": "pp. 38–41, 49",
+  "body": [
+   "式（1.41）中的 $R$ 是用于生产的资源流量，$T$ 是土地投入。记 $g_X=\\dot X/X$。式（1.44）给出 $g_K=sY/K-\\delta$，所以在正的平衡增长路径上 $g_K=g_Y$。式（1.46）保留了各项投入的增长率。\n\n$$\\begin{aligned}g_Y={}&\\alpha g_K+\\beta g_R+\\gamma g_T\\\\ &+(1-\\alpha-\\beta-\\gamma)(g+n).\\end{aligned}$$\n\n基准经济取 $g_R=-b<0$、$g_T=0$。式（1.47）、（1.48）依次给出总产出增长率及其平衡增长值。\n\n$$\\begin{gathered}\\begin{aligned}g_Y={}&\\alpha g_K-\\beta b\\\\ &+(1-\\alpha-\\beta-\\gamma)(n+g),\\end{aligned}\\\\ g_Y^{\\mathrm{bgp}}=\\frac{(1-\\alpha-\\beta-\\gamma)(n+g)-\\beta b}{1-\\alpha}.\\end{gathered}$$\n\n本题从式（1.46）改用 $g_R=g_T=n$。波浪号表示这一比较经济。式（1.50）是要推出的每工人产出增长率。\n\n$$\\widetilde g_{Y/L}^{\\mathrm{bgp}}=\\frac{1-\\alpha-\\beta-\\gamma}{1-\\alpha}\\,g.$$",
+   "In (1.41), $R$ is the flow of resources used and $T$ is land input. Write $g_X=\\dot X/X$. By (1.44), $g_K=sY/K-\\delta$, so $g_K=g_Y$ on a positive balanced growth path. Equation (1.46) keeps the input growth rates explicit.\n\n$$\\begin{aligned}g_Y={}&\\alpha g_K+\\beta g_R+\\gamma g_T\\\\ &+(1-\\alpha-\\beta-\\gamma)(g+n).\\end{aligned}$$\n\nIn the baseline, $g_R=-b<0$ and $g_T=0$. Equations (1.47) and (1.48) give aggregate output growth and its balanced growth value.\n\n$$\\begin{gathered}\\begin{aligned}g_Y={}&\\alpha g_K-\\beta b\\\\ &+(1-\\alpha-\\beta-\\gamma)(n+g),\\end{aligned}\\\\ g_Y^{\\mathrm{bgp}}=\\frac{(1-\\alpha-\\beta-\\gamma)(n+g)-\\beta b}{1-\\alpha}.\\end{gathered}$$\n\nReturn to (1.46) and set $g_R=g_T=n$. The tilde labels this comparison economy. The target in (1.50) is growth of output per worker.\n\n$$\\widetilde g_{Y/L}^{\\mathrm{bgp}}=\\frac{1-\\alpha-\\beta-\\gamma}{1-\\alpha}\\,g.$$"
+  ],
+  "mentions": [
+   "（1.47）",
+   "（1.48）",
+   "（1.50）",
+   "(1.47)",
+   "(1.48)",
+   "(1.50)"
+  ]
+ },
+ {
+  "key": "roots",
+  "ids": [
+   "2.8",
+   "solve-ramsey-root"
+  ],
+  "label": [
+   "式 (2.40)",
+   "Eq. (2.40)"
+  ],
+  "title": [
+   "无折旧时的线性化与稳定根",
+   "Linearization and the stable root without depreciation"
+  ],
+  "source": "pp. 59–60, 69–72, 93",
+  "body": [
+   "$k=K/(AL)$ 和 $c=C/A$ 分别是每单位有效劳动的资本和消费，$C$ 是人均消费。无折旧时，式（2.25）、（2.26）及其正稳态条件为\n\n$$\\begin{gathered}\\dot c/c=[f'(k)-\\rho-\\theta g]/\\theta,\\\\ \\dot k=f(k)-c-(n+g)k,\\\\ f'(k^*)=\\rho+\\theta g,\\\\ c^*=f(k^*)-(n+g)k^*.\\end{gathered}$$\n\n令 $\\tilde c=c-c^*$、$\\tilde k=k-k^*$，并记 $\\beta=\\rho-n-(1-\\theta)g$。式（2.31）、（2.32）给出一阶近似，式（2.37）给出特征方程。\n\n$$\\begin{gathered}\\dot{\\tilde c}\\simeq \\frac{f''(k^*)c^*}{\\theta}\\tilde k,\\\\ \\dot{\\tilde k}\\simeq\\beta\\tilde k-\\tilde c,\\\\ \\mu^2-\\beta\\mu+\\frac{f''(k^*)c^*}{\\theta}=0.\\end{gathered}$$\n\n当 $f(k)=k^\\alpha$ 时，式（2.40）的无折旧结果如下。这里用 $D_0$ 缩写根号内的量。\n\n$$\\begin{gathered}\\begin{aligned}D_0={}&\\beta^2+\\frac{4(1-\\alpha)}{\\theta\\alpha}(\\rho+\\theta g)\\\\ &\\quad{}\\times[\\rho+\\theta g-\\alpha(n+g)],\\end{aligned}\\\\ \\mu_1=\\frac{\\beta-\\sqrt{D_0}}{2}.\\end{gathered}$$\n\n$\\mu_1<0$ 是偏差项的指数系数，正的收敛速度为 $-\\mu_1$，单位为时间的倒数。本题要先重写正折旧时的动态方程和稳态条件，再求只含原参数的稳定根。",
+   "Capital $k=K/(AL)$ and consumption $c=C/A$ are per unit of effective labor, with $C$ consumption per person. With zero depreciation, (2.25) and (2.26) and their positive steady state give\n\n$$\\begin{gathered}\\dot c/c=[f'(k)-\\rho-\\theta g]/\\theta,\\\\ \\dot k=f(k)-c-(n+g)k,\\\\ f'(k^*)=\\rho+\\theta g,\\\\ c^*=f(k^*)-(n+g)k^*.\\end{gathered}$$\n\nLet $\\tilde c=c-c^*$, $\\tilde k=k-k^*$ and $\\beta=\\rho-n-(1-\\theta)g$. Equations (2.31) and (2.32) give the linear approximation. Equation (2.37) gives its characteristic equation.\n\n$$\\begin{gathered}\\dot{\\tilde c}\\simeq \\frac{f''(k^*)c^*}{\\theta}\\tilde k,\\\\ \\dot{\\tilde k}\\simeq\\beta\\tilde k-\\tilde c,\\\\ \\mu^2-\\beta\\mu+\\frac{f''(k^*)c^*}{\\theta}=0.\\end{gathered}$$\n\nFor $f(k)=k^\\alpha$, (2.40) gives the following zero-depreciation result. Here $D_0$ abbreviates the radicand.\n\n$$\\begin{gathered}\\begin{aligned}D_0={}&\\beta^2+\\frac{4(1-\\alpha)}{\\theta\\alpha}(\\rho+\\theta g)\\\\ &\\quad{}\\times[\\rho+\\theta g-\\alpha(n+g)],\\end{aligned}\\\\ \\mu_1=\\frac{\\beta-\\sqrt{D_0}}{2}.\\end{gathered}$$\n\nThe exponent $\\mu_1<0$ governs deviations. The positive convergence speed is $-\\mu_1$ per unit of time. For positive depreciation, start by revising the dynamics and steady state, then express the stable root in primitive parameters."
+  ]
+ },
+ {
+  "key": "ramsey",
+  "ids": [
+   "2.10",
+   "2.11",
+   "2.12",
+   "2.13",
+   "solve-ramsey-tax",
+   "solve-ramsey-public-goods"
+  ],
+  "label": [
+   "Ramsey 基准",
+   "Ramsey baseline"
+  ],
+  "title": [
+   "Ramsey 模型的消费和资本动态",
+   "Consumption and capital in the Ramsey model"
+  ],
+  "source": "pp. 51–52, 57–60, 62–64, 73, 93–95",
+  "body": [
+   "在无折旧的连续时间模型中，$C$ 表示人均消费。相图横轴 $k=K/(AL)$ 是每单位有效劳动的资本，纵轴 $c=C/A$ 是每单位有效劳动的消费。$\\rho$ 是效用贴现率，$1/\\theta$ 为跨期替代弹性。式（2.21）使用家庭实际面对的回报率 $r$。\n\n$$\\frac{\\dot c}{c}=\\frac{r-\\rho-\\theta g}{\\theta}.$$\n\n无税时 $r=f'(k)$。若同时没有政府购买，式（2.25）、（2.26）给出基准系统。\n\n$$\\begin{gathered}\\dot c/c=[f'(k)-\\rho-\\theta g]/\\theta,\\\\ \\dot k=f(k)-c-(n+g)k.\\end{gathered}$$\n\n正稳态有 $f'(k^*)=\\rho+\\theta g$，黄金律有 $f'(k_{\\mathrm{GR}})=n+g$。初始资本给定，消费路径须满足家庭跨期预算约束。政府每单位时间、每单位有效劳动购买 $G(t)$ 的产品时，式（2.41）为\n\n$$\\dot k=f(k)-c-G(t)-(n+g)k.$$\n\n画图前按时间段分别列出家庭的边际回报和政府实际购买量。题 2.10 至 2.12 区分公告日、征税日和撤税日。题 2.13 给定黄金律初值和购买量。",
+   "In continuous time with no depreciation, $C$ is consumption per person. The diagram plots capital $k=K/(AL)$ horizontally and consumption $c=C/A$ vertically, both per unit of effective labor. Utility is discounted at rate $\\rho$ and intertemporal substitution has elasticity $1/\\theta$. Equation (2.21) uses the return $r$ available to households.\n\n$$\\frac{\\dot c}{c}=\\frac{r-\\rho-\\theta g}{\\theta}.$$\n\nWithout taxes, $r=f'(k)$. With no government purchases either, (2.25) and (2.26) give the benchmark system.\n\n$$\\begin{gathered}\\dot c/c=[f'(k)-\\rho-\\theta g]/\\theta,\\\\ \\dot k=f(k)-c-(n+g)k.\\end{gathered}$$\n\nThe interior steady state has $f'(k^*)=\\rho+\\theta g$, while the golden rule has $f'(k_{\\mathrm{GR}})=n+g$. Initial capital is given and consumption must satisfy the household lifetime budget constraint. With purchases $G(t)$ per unit of effective labor per unit of time, (2.41) reads\n\n$$\\dot k=f(k)-c-G(t)-(n+g)k.$$\n\nFor each interval, identify the marginal return to households and actual public purchases before plotting. In 2.10–2.12 distinguish announcement, implementation and expiration dates. Problem 2.13 specifies initial golden-rule capital and the level of purchases."
+  ]
+ },
+ {
+  "key": "diamond",
+  "ids": [
+   "2.14",
+   "solve-diamond-capital"
+  ],
+  "label": [
+   "式 (2.58)–(2.61)",
+   "Eqs. (2.58)–(2.61)"
+  ],
+  "title": [
+   "Diamond 模型的代际资本转移",
+   "Capital across generations in the Diamond model"
+  ],
+  "source": "pp. 77–78, 80–81, 95",
+  "body": [
+   "$L_t$ 是第 $t$ 期的年轻劳动者人数。$k_t=K_t/(A_tL_t)$ 是每单位有效劳动的资本。无折旧时，$r_t=f'(k_t)$，每单位有效劳动的工资为 $w_t=f(k_t)-k_tf'(k_t)$，每名年轻人挣得 $A_tw_t$。\n\n式（2.43）取对数效用时，第二期权重为 $1/(1+\\rho)$，$\\rho>-1$。按式（2.56），年轻人储蓄工资的比例为 $s(r)=1/(2+\\rho)$。式（2.58）、（2.59）把这笔储蓄换算为下一期资本。\n\n$$\\begin{gathered}K_{t+1}=s(r_{t+1})A_tw_tL_t,\\\\ k_{t+1}=\\frac{s(r_{t+1})w_t}{(1+n)(1+g)}.\\end{gathered}$$\n\n分母是一期内有效劳动的毛增长因子。教材式（2.61）取 $f(k)=k^\\alpha$，即 $B=1$。\n\n$$k_{t+1}=\\frac{(1-\\alpha)k_t^\\alpha}{(1+n)(1+g)(2+\\rho)}.$$\n\n题面允许 $f(k)=Bk^\\alpha$。从工资公式出发，在给定同一个 $k_t$ 的条件下比较各条曲线的高度。",
+   "The cohort $L_t$ consists of young workers in period $t$. Capital per unit of effective labor is $k_t=K_t/(A_tL_t)$. With no depreciation, $r_t=f'(k_t)$. The wage per unit of effective labor is $w_t=f(k_t)-k_tf'(k_t)$, so each young worker earns $A_tw_t$.\n\nWith log utility in (2.43), the second period has weight $1/(1+\\rho)$ with $\\rho>-1$. Equation (2.56) gives the share of wages saved by the young, $s(r)=1/(2+\\rho)$. Equations (2.58) and (2.59) convert saving into next period’s capital.\n\n$$\\begin{gathered}K_{t+1}=s(r_{t+1})A_tw_tL_t,\\\\ k_{t+1}=\\frac{s(r_{t+1})w_t}{(1+n)(1+g)}.\\end{gathered}$$\n\nThe denominator is the gross growth factor of effective labor over one period. Equation (2.61) takes $f(k)=k^\\alpha$, setting $B=1$.\n\n$$k_{t+1}=\\frac{(1-\\alpha)k_t^\\alpha}{(1+n)(1+g)(2+\\rho)}.$$\n\nThe question allows $f(k)=Bk^\\alpha$. Start with the wage formula and compare the heights of the transition curves at a common $k_t$."
+  ]
+ },
+ {
+  "key": "peaks",
+  "ids": [
+   "5.1",
+   "5.2",
+   "solve-cycle-data"
+  ],
+  "label": [
+   "表 5.1",
+   "Table 5.1"
+  ],
+  "title": [
+   "美国战后衰退的长度与深度",
+   "Duration and depth of postwar US recessions"
+  ],
+  "source": "pp. 188–189",
+  "intro": [
+   "每行是一次衰退。原表给出实际 GDP 的峰季、到谷底的季数和累计变动。这里加了一列谷季，方便直接查数。",
+   "Each row is one recession. The book gives the real GDP peak, time to the trough and cumulative change. The trough date is added here for lookup."
+  ],
+  "table": {
+   "layout": "dates",
+   "head": [
+    [
+     "峰季",
+     "Peak"
+    ],
+    [
+     "谷季",
+     "Trough"
+    ],
+    [
+     "季数",
+     "Quarters"
+    ],
+    [
+     "实际 GDP 变化",
+     "Real GDP change"
+    ]
+   ],
+   "rows": [
+    [
+     "$1948\\mathrm{Q}4$",
+     "$1949\\mathrm{Q}2$",
+     "$2$",
+     "$-1.7\\%$"
+    ],
+    [
+     "$1953\\mathrm{Q}2$",
+     "$1954\\mathrm{Q}1$",
+     "$3$",
+     "$-2.5\\%$"
+    ],
+    [
+     "$1957\\mathrm{Q}3$",
+     "$1958\\mathrm{Q}1$",
+     "$2$",
+     "$-3.6\\%$"
+    ],
+    [
+     "$1960\\mathrm{Q}1$",
+     "$1960\\mathrm{Q}4$",
+     "$3$",
+     "$-1.3\\%$"
+    ],
+    [
+     "$1970\\mathrm{Q}3$",
+     "$1970\\mathrm{Q}4$",
+     "$1$",
+     "$-1.0\\%$"
+    ],
+    [
+     "$1973\\mathrm{Q}4$",
+     "$1975\\mathrm{Q}1$",
+     "$5$",
+     "$-3.1\\%$"
+    ],
+    [
+     "$1980\\mathrm{Q}1$",
+     "$1980\\mathrm{Q}3$",
+     "$2$",
+     "$-2.2\\%$"
+    ],
+    [
+     "$1981\\mathrm{Q}3$",
+     "$1982\\mathrm{Q}1$",
+     "$2$",
+     "$-2.8\\%$"
+    ],
+    [
+     "$1990\\mathrm{Q}3$",
+     "$1991\\mathrm{Q}1$",
+     "$2$",
+     "$-1.3\\%$"
+    ],
+    [
+     "$2000\\mathrm{Q}4$",
+     "$2001\\mathrm{Q}1$",
+     "$1$",
+     "$-0.3\\%$"
+    ],
+    [
+     "$2007\\mathrm{Q}4$",
+     "$2009\\mathrm{Q}2$",
+     "$6$",
+     "$-4.2\\%$"
+    ]
+   ]
+  },
+  "body": [
+   "把第 $q$ 季编码为 $4\\times\\text{year}+q$。用 $p,v$ 表示峰季和谷季的编号，$Y$ 是同口径的实际 GDP。\n\n$$D=v-p,\\qquad d_Y=100\\left(\\frac{Y_v}{Y_p}-1\\right).$$\n\n看末行。从 2007Q4 到 2009Q2，跨了 $4(2009-2007)+2-4=6$ 季。若峰季取 $100$，谷季就是 $95.8$。所以 $-4.2\\%$ 是整段跌幅，不能再乘以季数。\n\n教材按实际 GDP 转折点列日期。NBER 综合多项指标定年，两套日期可能不同。换国家时先说明日期来源，再用同一组日期读取所有变量。",
+   "Index quarter $q$ by $4\\times\\text{year}+q$. Let $p$ and $v$ index the peak and trough, with comparable real GDP levels $Y$.\n\n$$D=v-p,\\qquad d_Y=100\\left(\\frac{Y_v}{Y_p}-1\\right).$$\n\nRead the last row. From 2007Q4 to 2009Q2, $4(2009-2007)+2-4=6$ quarters elapse. A peak index of $100$ falls to $95.8$. The $-4.2\\%$ already covers all six quarters.\n\nThe book dates turns in real GDP. NBER dates can differ because they use multiple indicators. For another country, specify a dating rule and use those same dates for all variables."
+  ],
+  "mentions": [
+   "表 5.1",
+   "Table 5.1"
+  ]
+ },
+ {
+  "key": "shares",
+  "ids": [
+   "5.1",
+   "solve-cycle-data"
+  ],
+  "label": [
+   "表 5.2",
+   "Table 5.2"
+  ],
+  "title": [
+   "哪些支出分项拉低了 GDP？",
+   "Which components account for the GDP shortfall?"
+  ],
+  "source": "p. 190",
+  "intro": [
+   "第二列是各分项平时占 GDP 的比重。第三列把衰退中 GDP 低于正常增长路径的部分当作 $100\\%$，看各分项分别解释多少。两列均为美国平均值。",
+   "The second column measures average size in US GDP. For the third, take the recession gap below the normal GDP path as $100\\%$ and ask how much each component explains on average."
+  ],
+  "table": {
+   "layout": "shares",
+   "head": [
+    [
+     "支出分项",
+     "Component"
+    ],
+    [
+     "GDP 占比",
+     "GDP share"
+    ],
+    [
+     "缺口贡献",
+     "Gap share"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "耐用品消费",
+      "Durable goods"
+     ],
+     "$8.5\\%$",
+     "$15.0\\%$"
+    ],
+    [
+     [
+      "非耐用品消费",
+      "Nondurable goods"
+     ],
+     "$19.5\\%$",
+     "$9.5\\%$"
+    ],
+    [
+     [
+      "服务消费",
+      "Services"
+     ],
+     "$35.3\\%$",
+     "$11.1\\%$"
+    ],
+    [
+     [
+      "住宅投资",
+      "Residential investment"
+     ],
+     "$4.7\\%$",
+     "$11.0\\%$"
+    ],
+    [
+     [
+      "非住宅固定投资",
+      "Nonresidential fixed investment"
+     ],
+     "$12.0\\%$",
+     "$22.0\\%$"
+    ],
+    [
+     [
+      "存货投资",
+      "Inventory investment"
+     ],
+     "$0.5\\%$",
+     "$45.7\\%$"
+    ],
+    [
+     [
+      "政府购买",
+      "Government purchases"
+     ],
+     "$20.7\\%$",
+     "$-0.8\\%$"
+    ],
+    [
+     [
+      "净出口",
+      "Net exports"
+     ],
+     "$-1.2\\%$",
+     "$-13.5\\%$"
+    ]
+   ]
+  },
+  "body": [
+   "存货投资平均只占 GDP 的 $0.5\\%$，却解释了增长缺口的 $45.7\\%$。存货投资是存货的增量。企业从补库存转为去库存，即使平时存货投资很小，前后差额也可能很大。负贡献表示缓冲了总缺口，净出口平时占比为负则表示进口超过出口。\n\n换国家时可以这样复算。教材给出了统计口径，下面是一种明确的趋势设定。用可加的实际分项 $X_j$，按全样本各季的 $X_{jt}/Y_t$ 求平均，乘 $100$ 得第二列。按各分项对季度增长的平均贡献估计正常值 $\\bar c_j$。\n\n$$\\bar c_j=\\frac1T\\sum_{t=1}^T\\frac{X_{jt}-X_{j,t-1}}{Y_{t-1}}.$$\n\n每次衰退从峰季实际 GDP 出发，按正常贡献推算谷季水平。令 $\\bar g=\\sum_j\\bar c_j$，$D=v-p$。\n\n$$\\begin{aligned}X^N_{jv}&=X_{jp}+\\bar c_jY_p\\sum_{h=0}^{D-1}(1+\\bar g)^h,\\\\ S_j&=X^N_{jv}-X_{jv},\\qquad S=\\sum_j S_j.\\end{aligned}$$\n\n若 $S>0$，先算每次的 $100S_j/S$，再跨衰退取平均。例如总缺口为 $10$，存货缺口为 $4$，贡献就是 $40\\%$。分项高于正常值时 $S_j<0$。链式实际金额若不可加，改用官方增长贡献序列。",
+   "Inventory investment averages just $0.5\\%$ of GDP but accounts for $45.7\\%$ of the shortfall. The flow into inventories can swing sharply as firms shift from building stocks to running them down. A negative contribution cushions the shortfall. A negative average net export share means imports exceed exports.\n\nHere is one reproducible choice of trend for another country. The book states the comparison but does not prescribe this estimator. With additive real components $X_j$, average $100X_{jt}/Y_t$ over all quarters for column two. Estimate the normal contribution to quarterly growth as\n\n$$\\bar c_j=\\frac1T\\sum_{t=1}^T\\frac{X_{jt}-X_{j,t-1}}{Y_{t-1}}.$$\n\nFor each recession, project from actual peak GDP using normal contributions. Set $\\bar g=\\sum_j\\bar c_j$ and $D=v-p$.\n\n$$\\begin{aligned}X^N_{jv}&=X_{jp}+\\bar c_jY_p\\sum_{h=0}^{D-1}(1+\\bar g)^h,\\\\ S_j&=X^N_{jv}-X_{jv},\\qquad S=\\sum_j S_j.\\end{aligned}$$\n\nWhen $S>0$, average $100S_j/S$ across episodes. For example, an inventory gap of $4$ in a total gap of $10$ contributes $40\\%$. Above-normal components have $S_j<0$. For nonadditive chain-volume series, use official growth contributions."
+  ],
+  "mentions": [
+   "表 5.2",
+   "Table 5.2"
+  ]
+ },
+ {
+  "key": "indicators",
+  "ids": [
+   "5.1",
+   "5.2",
+   "solve-cycle-data"
+  ],
+  "label": [
+   "表 5.3",
+   "Table 5.3"
+  ],
+  "title": [
+   "美国衰退期间的指标变化",
+   "US indicators during recessions"
+  ],
+  "source": "p. 191",
+  "intro": [
+   "先算每次衰退的变化，再逐行求平均和下降次数。星号表示扣除正常增长。最后一列的分母是该指标有数据的衰退次数。",
+   "Compute one change per recession, then average and count decreases. A star marks a trend adjustment. The denominator counts episodes with observations for that series."
+  ],
+  "table": {
+   "layout": "series",
+   "head": [
+    [
+     "指标",
+     "Indicator"
+    ],
+    [
+     "平均变化",
+     "Mean change"
+    ],
+    [
+     "下降次数",
+     "Declines"
+    ]
+   ],
+   "rows": [
+    [
+     [
+      "实际 GDP$^{*}$",
+      "Real GDP$^{*}$"
+     ],
+     "$-4.2\\%$",
+     "$11/11$"
+    ],
+    [
+     [
+      "就业人数$^{*}$",
+      "Employment$^{*}$"
+     ],
+     "$-2.5\\%$",
+     "$11/11$"
+    ],
+    [
+     [
+      "失业率",
+      "Unemployment rate"
+     ],
+     [
+      "$+1.9$ 个百分点",
+      "$+1.9$ pp"
+     ],
+     "$0/11$"
+    ],
+    [
+     [
+      "制造业生产工人周均工时",
+      "Weekly hours of manufacturing production workers"
+     ],
+     "$-2.8\\%$",
+     "$11/11$"
+    ],
+    [
+     [
+      "非农企业每小时产出$^{*}$",
+      "Nonfarm business output per hour$^{*}$"
+     ],
+     "$-1.6\\%$",
+     "$10/11$"
+    ],
+    [
+     [
+      "通胀率（GDP 平减指数）",
+      "Inflation (GDP deflator)"
+     ],
+     [
+      "$-0.2$ 个百分点",
+      "$-0.2$ pp"
+     ],
+     "$4/11$"
+    ],
+    [
+     [
+      "非农企业实际小时报酬$^{*}$",
+      "Real hourly compensation in nonfarm business$^{*}$"
+     ],
+     "$-0.4\\%$",
+     "$7/11$"
+    ],
+    [
+     [
+      "三个月国库券名义利率",
+      "Three-month Treasury bill rate"
+     ],
+     [
+      "$-1.8$ 个百分点",
+      "$-1.8$ pp"
+     ],
+     "$10/11$"
+    ],
+    [
+     [
+      "三个月国库券事后实际利率",
+      "Ex post real three-month Treasury bill rate"
+     ],
+     [
+      "$-1.5$ 个百分点",
+      "$-1.5$ pp"
+     ],
+     "$10/11$"
+    ],
+    [
+     [
+      "实际货币存量（M2 除以 GDP 平减指数）$^{*}$",
+      "Real money (M2 divided by the GDP deflator)$^{*}$"
+     ],
+     "$-0.1\\%$",
+     "$3/8$"
+    ]
+   ]
+  },
+  "body": [
+   "标星的指标要扣除正常增长，基准期为 1947Q1 至 2016Q4。实际货币序列从 1959 年才有数据，所以只用了 $8$ 次衰退。其余行直接看峰谷变化。利率、失业率和通胀率用百分点。\n\n同样写着 $-4.2\\%$，表 5.1 末行是一次衰退的实际跌幅，这里的 GDP 是 $11$ 次衰退扣除正常增长后的平均变化。\n\n按以下口径做新指标。设第 $i$ 次衰退的峰、谷为 $p_i,v_i$。比率已按百分数记录时，直接做差。例如失业率从 $5\\%$ 升到 $7\\%$，变化为 $+2$ 个百分点。\n\n$$D_i=x_{v_i}-x_{p_i}.$$\n\n未调整的正值水平量用 $100(X_{v_i}/X_{p_i}-1)$。要扣除趋势时，讲义采用对数近似。以百分数计的平均季度对数增速为 $\\bar g_X$，则\n\n$$D_i=100\\ln\\frac{X_{v_i}}{X_{p_i}}-(v_i-p_i)\\bar g_X.$$\n\n只保留两端都有值的 $m$ 次衰退。先求平均，再数严格小于零的次数。零变化不算下降。\n\n$$\\bar D=\\frac1m\\sum_{i=1}^m D_i,\\qquad N_-=\\sum_{i=1}^m\\mathbf1\\{D_i<0\\}.$$\n\n最后一列写作 $N_-/m$。若 $m=0$，填“无可用样本”。",
+   "Starred series use average growth over 1947Q1–2016Q4 as the benchmark. Real money is available only from 1959, leaving $8$ recessions. Other rows use unadjusted changes. Interest, unemployment and inflation rates use percentage points (pp).\n\nBoth tables show $-4.2\\%$. The last row of Table 5.1 measures one observed contraction. Here real GDP is averaged over $11$ recessions after adjusting for normal growth.\n\nFor a new series let $p_i,v_i$ be the peak and trough of episode $i$. For a rate already in percent, take the difference. A rise in unemployment from $5\\%$ to $7\\%$ is $+2$ percentage points.\n\n$$D_i=x_{v_i}-x_{p_i}.$$\n\nUse $100(X_{v_i}/X_{p_i}-1)$ for an unadjusted positive level. To remove trend this guide uses a log approximation. With mean quarterly log growth $\\bar g_X$ measured in percent, use\n\n$$D_i=100\\ln\\frac{X_{v_i}}{X_{p_i}}-(v_i-p_i)\\bar g_X.$$\n\nKeep the $m$ recessions with both endpoints. Average the changes and count strictly negative values. A zero is not a decline.\n\n$$\\bar D=\\frac1m\\sum_{i=1}^m D_i,\\qquad N_-=\\sum_{i=1}^m\\mathbf1\\{D_i<0\\}.$$\n\nReport $N_-/m$. If $m=0$, report no usable sample."
+  ],
+  "mentions": [
+   "表 5.3",
+   "Table 5.3"
+  ]
+ },
+ {
+  "key": "stlouis",
+  "ids": [
+   "5.16",
+   "solve-cycle-data"
+  ],
+  "label": [
+   "式 (5.55)",
+   "Eq. (5.55)"
+  ],
+  "title": [
+   "圣路易斯方程的原估计",
+   "Original St. Louis regression"
+  ],
+  "source": "pp. 221–222",
+  "intro": [
+   "样本为美国 1960Q2 至 2007Q4。令 $Y_t$ 为实际 GDP，$m_t$ 为 M2 存量，$\\Delta\\ln X_t=\\ln X_t-\\ln X_{t-1}$。把原式的估计值和标准误按变量竖排。常数、时间趋势、当期和四个滞后项都要保留。\n\n$$\\Delta\\ln Y_t=a+bt+\\sum_{j=0}^{4}\\beta_j\\Delta\\ln m_{t-j}+u_t.$$",
+   "US quarterly sample, 1960Q2–2007Q4. Let $Y_t$ denote real GDP, $m_t$ the M2 stock and $\\Delta\\ln X_t=\\ln X_t-\\ln X_{t-1}$. The table separates estimates from standard errors. Include a constant, trend, current growth and four lags.\n\n$$\\Delta\\ln Y_t=a+bt+\\sum_{j=0}^{4}\\beta_j\\Delta\\ln m_{t-j}+u_t.$$"
+  ],
+  "table": {
+   "layout": "reg",
+   "head": [
+    [
+     "解释变量",
+     "Regressor"
+    ],
+    [
+     "估计值",
+     "Estimate"
+    ],
+    [
+     "标准误",
+     "Std. error"
+    ]
+   ],
+   "rows": [
+    [
+     "$1$",
+     "$0.0044$",
+     "$0.0028$"
+    ],
+    [
+     "$t$",
+     "$-0.000004$",
+     "$0.000012$"
+    ],
+    [
+     "$\\Delta\\ln m_t$",
+     "$-0.05$",
+     "$0.10$"
+    ],
+    [
+     "$\\Delta\\ln m_{t-1}$",
+     "$+0.17$",
+     "$0.12$"
+    ],
+    [
+     "$\\Delta\\ln m_{t-2}$",
+     "$+0.16$",
+     "$0.12$"
+    ],
+    [
+     "$\\Delta\\ln m_{t-3}$",
+     "$+0.01$",
+     "$0.12$"
+    ],
+    [
+     "$\\Delta\\ln m_{t-4}$",
+     "$-0.02$",
+     "$0.10$"
+    ]
+   ]
+  },
+  "body": [
+   "原书报告 $R^2=0.048$，$\\mathrm{DW}=1.49$，回归标准误为 $0.008$。当期至四阶的累计系数和标准误为\n\n$$\\widehat B=\\sum_{j=0}^{4}\\widehat\\beta_j=0.26,\\qquad \\mathrm{SE}(\\widehat B)=0.10.$$\n\n表内五个系数直接相加为 $0.27$。每项只印到小数点后两位，舍入就可能造成这一差异。比较时用原书报告的 $0.26$。解析里的 $0.267$ 是用修订数据对同一时期重新估计的结果。累计标准误还需要系数间的协方差。",
+   "The book reports $R^2=0.048$, $\\mathrm{DW}=1.49$ and a regression standard error of $0.008$. The reported sum and its standard error are\n\n$$\\widehat B=\\sum_{j=0}^{4}\\widehat\\beta_j=0.26,\\qquad \\mathrm{SE}(\\widehat B)=0.10.$$\n\nAdding the five displayed entries gives $0.27$. Rounding to two decimals can account for this difference. Use the reported $0.26$ for comparison. The solution’s $0.267$ is a separate re-estimate using revised data for the same period. The standard error of a sum also depends on covariances."
+  ],
+  "mentions": [
+   "(5.55)"
+  ]
+ },
+ {
+  "key": "speed",
+  "ids": [
+   "1.8"
+  ],
+  "label": [
+   "收敛速度",
+   "Convergence"
+  ],
+  "title": [
+   "从资本份额到年收敛速度",
+   "From the capital share to annual convergence"
+  ],
+  "source": "pp. 25–27",
+  "body": [
+   "令 $\\alpha_K(k^*)=k^*f'(k^*)/f(k^*)$ 为资本总收入份额。下面依次是长期弹性与局部收敛速度。\n\n$$\\frac{\\partial\\ln y^*}{\\partial\\ln s}=\\frac{\\alpha_K(k^*)}{1-\\alpha_K(k^*)},$$\n\n$$\\lambda=[1-\\alpha_K(k^*)](n+g+\\delta).$$\n\n按书中的年度校准举例，$n+g+\\delta\\simeq0.06$，资本份额约为 $1/3$，所以 $\\lambda\\simeq0.04$。经过 $T$ 年还剩约 $e^{-0.04T}$ 的初始差距。题目只给份额，报告具体年数时要说明采用了这一额外假设。",
+   "Let $\\alpha_K(k^*)=k^*f'(k^*)/f(k^*)$ be the gross capital share. The two expressions give the long-run elasticity and the local speed of convergence.\n\n$$\\frac{\\partial\\ln y^*}{\\partial\\ln s}=\\frac{\\alpha_K(k^*)}{1-\\alpha_K(k^*)},$$\n\n$$\\lambda=[1-\\alpha_K(k^*)](n+g+\\delta).$$\n\nFor illustration the book uses annual $n+g+\\delta\\simeq0.06$ and a capital share near $1/3$, giving $\\lambda\\simeq0.04$. About $e^{-0.04T}$ of the initial gap remains after $T$ years. State this extra calibration when reporting a numerical time."
+  ]
+ },
+ {
+  "key": "discrete",
+  "ids": [
+   "2.16",
+   "solve-diamond-capital"
+  ],
+  "label": [
+   "第 2.15 题",
+   "Problem 2.15"
+  ],
+  "title": [
+   "离散时间 Solow 的资本映射",
+   "Capital in the discrete Solow model"
+  ],
+  "source": "p. 95",
+  "body": [
+   "2.15 把 $s$ 视为总产出的外生储蓄率。用总量式除以下一期有效劳动，分母里人口和技术两个增长因子相乘。\n\n$$K_{t+1}=(1-\\delta)K_t+sY_t,$$\n\n$$k_{t+1}=\\frac{(1-\\delta)k_t+sf(k_t)}{(1+g)(1+n)}.$$\n\n在 2.16(b) 中取 $\\delta=1$ 和 $f(k)=k^\\alpha$。比较两条映射中 $k_t^\\alpha$ 的系数，要先把年轻人储蓄占工资的比例换成占总产出的比例。",
+   "In 2.15 saving is an exogenous fraction $s$ of total output. Divide the aggregate law by next period’s effective labor. Both gross growth factors enter the denominator.\n\n$$K_{t+1}=(1-\\delta)K_t+sY_t,$$\n\n$$k_{t+1}=\\frac{(1-\\delta)k_t+sf(k_t)}{(1+g)(1+n)}.$$\n\nFor 2.16(b) use $\\delta=1$ and $f(k)=k^\\alpha$. Compare the coefficients on $k_t^\\alpha$. First convert young households’ saving as a share of wages to saving as a share of total output."
+  ],
+  "mentions": [
+   "2.15"
+  ]
+ },
+ {
+  "key": "planner",
+  "ids": [
+   "3.10",
+   "solve-rd-planner"
+  ],
+  "label": [
+   "式 (3.47)–(3.49)",
+   "Eqs. (3.47)–(3.49)"
+  ],
+  "title": [
+   "规划者的目标与待证结论",
+   "Planner’s objective and targets to derive"
+  ],
+  "source": "p. 130",
+  "body": [
+   "研发人数 $L_A$ 固定时，$A(t)=A(0)e^{BL_At}$。式 (3.47) 把人均消费代入对数效用。先拆开被积函数。\n\n$$\\begin{aligned}\\ln C(t)={}&\\ln\\frac{L-L_A}{L}+\\frac{1-\\phi}{\\phi}\\ln A(0)\\\\ &+\\frac{1-\\phi}{\\phi}BL_At.\\end{aligned}$$\n\n$$U=\\int_0^\\infty e^{-\\rho t}\\ln C(t)\\,dt.$$\n\n(a) 要得到式 (3.48)。前两项与时间无关，第三项要对 $te^{-\\rho t}$ 积分。\n\n$$\\begin{aligned}U=\\frac1{\\rho}\\bigg[&\\ln\\frac{L-L_A}{L}+\\frac{1-\\phi}{\\phi}\\ln A(0)\\\\ &+\\frac{1-\\phi}{\\phi}\\frac{BL_A}{\\rho}\\bigg].\\end{aligned}$$\n\n(b) 式 (3.49) 的目标包含零研发的角点。\n\n$$L_A^{\\mathrm{OPT}}=\\max\\!\\left\\{L-\\frac{\\phi}{1-\\phi}\\frac{\\rho}{B},0\\right\\}.$$",
+   "For constant research employment $L_A$, knowledge is $A(t)=A(0)e^{BL_At}$. Equation (3.47) substitutes consumption per person into log utility. Separate the integrand into parts.\n\n$$\\begin{aligned}\\ln C(t)={}&\\ln\\frac{L-L_A}{L}+\\frac{1-\\phi}{\\phi}\\ln A(0)\\\\ &+\\frac{1-\\phi}{\\phi}BL_At.\\end{aligned}$$\n\n$$U=\\int_0^\\infty e^{-\\rho t}\\ln C(t)\\,dt.$$\n\nPart (a) targets (3.48). The first two terms are constant in time. The last requires integrating $te^{-\\rho t}$.\n\n$$\\begin{aligned}U=\\frac1{\\rho}\\bigg[&\\ln\\frac{L-L_A}{L}+\\frac{1-\\phi}{\\phi}\\ln A(0)\\\\ &+\\frac{1-\\phi}{\\phi}\\frac{BL_A}{\\rho}\\bigg].\\end{aligned}$$\n\nFor part (b), the target in (3.49) includes the zero-research corner.\n\n$$L_A^{\\mathrm{OPT}}=\\max\\!\\left\\{L-\\frac{\\phi}{1-\\phi}\\frac{\\rho}{B},0\\right\\}.$$"
+  ],
+  "mentions": [
+   "(3.48)",
+   "(3.49)"
+  ]
+ },
+ {
+  "key": "patent",
+  "ids": [
+   "3.8",
+   "3.9",
+   "3.11",
+   "solve-rd-patent"
+  ],
+  "label": [
+   "式 (3.44)",
+   "Eq. (3.44)"
+  ],
+  "title": [
+   "固定人口下的市场研发用工",
+   "Market R&D employment with fixed population"
+  ],
+  "source": "pp. 127–128",
+  "body": [
+   "在对数效用、人口固定、$\\dot A=BL_AA$ 和垄断定价 $p=w/\\phi$ 下，式 (3.44) 给出市场均衡。\n\n$$L_A^{\\mathrm{EQ}}=\\max\\!\\left\\{(1-\\phi)L-\\frac{\\phi\\rho}{B},0\\right\\}.$$\n\n新设定若求的是劳动占比，要先把基准人数除以 $L$。比较参数反应时先看内点，再检查零研发约束。",
+   "With log utility, a fixed population, $\\dot A=BL_AA$ and monopoly pricing $p=w/\\phi$, equation (3.44) gives market employment in research.\n\n$$L_A^{\\mathrm{EQ}}=\\max\\!\\left\\{(1-\\phi)L-\\frac{\\phi\\rho}{B},0\\right\\}.$$\n\nFor comparisons in shares divide baseline employment by $L$. Check interior responses first, then the zero-research bound."
+  ]
+ },
+ {
+  "key": "learning",
+  "ids": [
+   "3.7",
+   "3.12",
+   "3-learning",
+   "solve-rd-learning"
+  ],
+  "label": [
+   "式 (3.22)–(3.25)",
+   "Eqs. (3.22)–(3.25)"
+  ],
+  "title": [
+   "干中学的一般设定与特例",
+   "Learning by doing and its special case"
+  ],
+  "source": "pp. 119–120",
+  "body": [
+   "书中式 (3.22) 和 (3.23) 分别是生产与知识水平的关系。$\\phi>0$ 衡量总资本对知识的弹性。\n\n$$Y=K^\\alpha(AL)^{1-\\alpha},\\qquad A=BK^\\phi.$$\n\n把第二式代入第一式，合并 $K$ 的幂。再用无折旧时的资本积累式，得到 (3.24) 和 (3.25)。\n\n$$\\begin{gathered}Y=B^{1-\\alpha}K^{\\alpha+\\phi(1-\\alpha)}L^{1-\\alpha},\\\\ \\dot K=sB^{1-\\alpha}K^{\\alpha+\\phi(1-\\alpha)}L^{1-\\alpha}.\\end{gathered}$$\n\n3.12 另取 $\\phi=1$，指数才化为 $1$。3.7 改用流量关系 $\\dot A=BY$，要从这条新方程出发。",
+   "Equations (3.22) and (3.23) give production and the level of knowledge. The elasticity of knowledge with respect to aggregate capital is $\\phi>0$.\n\n$$Y=K^\\alpha(AL)^{1-\\alpha},\\qquad A=BK^\\phi.$$\n\nSubstitute the second relation into the first, collect powers of $K$, and apply capital accumulation with no depreciation. This gives (3.24) and (3.25).\n\n$$\\begin{gathered}Y=B^{1-\\alpha}K^{\\alpha+\\phi(1-\\alpha)}L^{1-\\alpha},\\\\ \\dot K=sB^{1-\\alpha}K^{\\alpha+\\phi(1-\\alpha)}L^{1-\\alpha}.\\end{gathered}$$\n\nProblem 3.12 sets $\\phi=1$, giving a unit exponent. Problem 3.7 instead specifies the flow $\\dot A=BY$. Use that new law there."
+  ]
+ },
+ {
+  "key": "education",
+  "ids": [
+   "4.1",
+   "4.7",
+   "solve-school-life"
+  ],
+  "label": [
+   "第 4.1 节",
+   "Section 4.1"
+  ],
+  "title": [
+   "每名工人的技能与总人口",
+   "Skills per worker and population"
+  ],
+  "source": "pp. 151–152",
+  "body": [
+   "式 (4.1)–(4.4) 把人力资本 $H$ 写成工人数 $L$ 乘每人的技能 $G(E)$。$E$ 是受教育年数。\n\n$$\\begin{gathered}Y=K^\\alpha(AH)^{1-\\alpha},\\qquad H=L G(E),\\\\ \\dot K=sY-\\delta K,\\qquad \\dot A=gA.\\end{gathered}$$\n\n式 (4.5)–(4.6) 给出 $\\dot L=nL$ 和 $G(E)=e^{\\phi E}$。固定学制时，劳动者与人口可按同一速率增长，但学生不计入劳动者。若 $N$ 是包括学生和退休者的总人口，则\n\n$$\\frac YN=\\frac YL\\frac LN.$$\n\n先认清分母。延长学制会影响每人技能，也会改变正在工作的人口占比。",
+   "Equations (4.1)–(4.4) write human capital $H$ as the number of workers $L$ times skills per worker $G(E)$. Schooling lasts $E$ years.\n\n$$\\begin{gathered}Y=K^\\alpha(AH)^{1-\\alpha},\\qquad H=L G(E),\\\\ \\dot K=sY-\\delta K,\\qquad \\dot A=gA.\\end{gathered}$$\n\nEquations (4.5)–(4.6) give $\\dot L=nL$ and $G(E)=e^{\\phi E}$. With fixed schooling, workers and population can grow at the same rate while students remain outside the workforce. If $N$ includes students and retirees,\n\n$$\\frac YN=\\frac YL\\frac LN.$$\n\nCheck the denominator. More schooling changes skills and the fraction of the population at work."
+  ]
+ },
+ {
+  "key": "two-inputs",
+  "ids": [
+   "4.6",
+   "solve-two-capitals"
+  ],
+  "label": [
+   "第 4.5 题",
+   "Problem 4.5"
+  ],
+  "title": [
+   "两种资本的共同稳态条件",
+   "Steady state with two capital stocks"
+  ],
+  "source": "pp. 184–185",
+  "body": [
+   "4.5 中两种资本共用产出 $Y$、折旧率 $\\delta$ 和有效劳动 $AL$。取 $k=K/(AL)$、$h=H/(AL)$，$y=k^\\alpha h^\\beta$。把两条积累式除以 $AL$，再扣除分母增长。\n\n$$\\begin{gathered}\\dot k=s_k y-(n+g+\\delta)k,\\\\ \\dot h=s_h y-(n+g+\\delta)h.\\end{gathered}$$\n\n平衡增长要求 $\\dot k=\\dot h=0$。比较国家时，$Y/L=Ay$、$H/L=Ah$。技术水平相同时，取比值会约去 $A$。",
+   "In 4.5 both stocks share output $Y$, depreciation $\\delta$ and effective labor $AL$. Set $k=K/(AL)$, $h=H/(AL)$ and $y=k^\\alpha h^\\beta$. Divide each accumulation law by $AL$ and subtract dilution.\n\n$$\\begin{gathered}\\dot k=s_k y-(n+g+\\delta)k,\\\\ \\dot h=s_h y-(n+g+\\delta)h.\\end{gathered}$$\n\nBalanced growth requires $\\dot k=\\dot h=0$. Across countries use $Y/L=Ay$ and $H/L=Ah$. A common technology level cancels from both ratios."
+  ]
+ },
+ {
+  "key": "technology",
+  "ids": [
+   "5.3",
+   "rbc-trend"
+  ],
+  "label": [
+   "式 (5.8)–(5.9)",
+   "Eqs. (5.8)–(5.9)"
+  ],
+  "title": [
+   "技术趋势和冲击的初值",
+   "Trend and initial technology gap"
+  ],
+  "source": "p. 197",
+  "body": [
+   "技术的对数水平等于确定趋势与随机偏离之和。只有偏离服从一阶自回归。\n\n$$\\begin{gathered}\\ln A_t=\\bar A+gt+\\widetilde A_t,\\\\ \\widetilde A_t=\\rho_A\\widetilde A_{t-1}+\\varepsilon_{A,t}.\\end{gathered}$$\n\n当 $t=0$，趋势为 $\\bar A$，所以递推从 $\\widetilde A_0=\\ln A_0-\\bar A$ 开始。对 $j>0$，预测时使用 $E_0[\\varepsilon_{A,j}]=0$，已经观察到的初值保留。",
+   "Log technology is a deterministic trend plus a stochastic deviation. The AR(1) law governs the deviation.\n\n$$\\begin{gathered}\\ln A_t=\\bar A+gt+\\widetilde A_t,\\\\ \\widetilde A_t=\\rho_A\\widetilde A_{t-1}+\\varepsilon_{A,t}.\\end{gathered}$$\n\nAt $t=0$ the trend is $\\bar A$, so start from $\\widetilde A_0=\\ln A_0-\\bar A$. Use $E_0[\\varepsilon_{A,j}]=0$ for $j>0$, keeping the observed initial gap."
+  ]
+ },
+ {
+  "key": "euler",
+  "ids": [
+   "5.5",
+   "5.7",
+   "5.10",
+   "5.11",
+   "5.12",
+   "5.13",
+   "solve-work",
+   "solve-rbc-general",
+   "solve-rbc-exact",
+   "rbc-base"
+  ],
+  "label": [
+   "式 (5.23)、(5.26)",
+   "Eqs. (5.23), (5.26)"
+  ],
+  "title": [
+   "消费 Euler 方程与当期劳动选择",
+   "Consumption Euler equation and labor choice"
+  ],
+  "source": "pp. 200–201",
+  "body": [
+   "基准效用是 $\\ln c_t+b\\ln(1-\\ell_t)$。$c_t$ 为人均消费，$\\ell_t$ 为工作时间占比，$w_t$ 为实际工资。式 (5.23) 比较今天少消费一单位的成本与下期收益。\n\n$$\\frac{1}{c_t}=e^{-\\rho}E_t\\!\\left[\\frac{1+r_{t+1}}{c_{t+1}}\\right].$$\n\n$1+r_{t+1}$ 是从 $t$ 到 $t+1$ 的总回报。有风险时整个比值留在期望内。两期确定情形下写作 $1/c_1=e^{-\\rho}(1+r)/c_2$。\n\n式 (5.26) 比较当期多工作一点损失的闲暇效用与工资换来的消费效用。\n\n$$\\frac b{1-\\ell_t}=\\frac{w_t}{c_t}\\quad\\Longleftrightarrow\\quad \\frac{c_t}{1-\\ell_t}=\\frac{w_t}{b}.$$\n\n改题时先看变动影响预算的截距、边际回报，还是闲暇的边际效用。上式要求内点，且闲暇为对数效用。",
+   "Baseline utility is $\\ln c_t+b\\ln(1-\\ell_t)$. Here $c_t$ denotes consumption per person, $\\ell_t$ the share of time at work and $w_t$ the real wage. Equation (5.23) compares the cost of giving up consumption today with the gain next period.\n\n$$\\frac{1}{c_t}=e^{-\\rho}E_t\\!\\left[\\frac{1+r_{t+1}}{c_{t+1}}\\right].$$\n\nThe gross return from $t$ to $t+1$ is $1+r_{t+1}$. Keep the whole ratio inside the expectation under risk. In the two-period certainty case this reads $1/c_1=e^{-\\rho}(1+r)/c_2$.\n\nEquation (5.26) trades off the utility cost of less leisure against the utility from wage income.\n\n$$\\frac b{1-\\ell_t}=\\frac{w_t}{c_t}\\quad\\Longleftrightarrow\\quad \\frac{c_t}{1-\\ell_t}=\\frac{w_t}{b}.$$\n\nCheck whether the change affects the budget intercept, the marginal return or marginal utility of leisure. The last equality assumes interior choices and log leisure."
+  ],
+  "mentions": [
+   "(5.23)"
+  ]
+ },
+ {
+  "key": "full-depreciation",
+  "ids": [
+   "5.11",
+   "5.12",
+   "5.13",
+   "5.14",
+   "solve-rbc-exact"
+  ],
+  "label": [
+   "第 5.5 节",
+   "Section 5.5"
+  ],
+  "title": [
+   "完全折旧下的普通方法基准",
+   "Direct-method benchmark with full depreciation"
+  ],
+  "source": "pp. 201–204",
+  "body": [
+   "在 $\\delta=1$、$G_t=0$ 下，旧资本完全折旧。$Y_t$ 可用于当期消费与下期资本。定义 $s_t=K_{t+1}/Y_t$、$\\ell_t=L_t/N_t$ 和 $c_t=C_t/N_t$。\n\n$$\\begin{gathered}C_t=(1-s_t)Y_t,\\quad K_{t+1}=s_tY_t,\\\\1+r_{t+1}=\\alpha Y_{t+1}/K_{t+1}.\\end{gathered}$$\n\n普通方法从式 (5.23) 的消费 Euler 条件和式 (5.26) 的期内条件出发。人口每期乘 $e^n$，效用为 $\\ln c_t+b\\ln(1-\\ell_t)$，贴现因子为 $e^{-\\rho}$。式 (5.33) 与 (5.37) 给出要核对的常数策略。\n\n$$\\widehat s=\\alpha e^{n-\\rho},\\qquad \\widehat\\ell=\\frac{1-\\alpha}{1-\\alpha+b(1-\\widehat s)}.$$\n\n5.11 取 $n=0$、$N_t=1$，用 Bellman 法算出政策后再比较。5.12 和 5.13 各自改变一项假设，须把候选政策代回新条件检验。",
+   "With $\\delta=1$ and $G_t=0$ all old capital depreciates. Output funds consumption and next period’s capital. Define $s_t=K_{t+1}/Y_t$, $\\ell_t=L_t/N_t$ and $c_t=C_t/N_t$.\n\n$$\\begin{gathered}C_t=(1-s_t)Y_t,\\quad K_{t+1}=s_tY_t,\\\\1+r_{t+1}=\\alpha Y_{t+1}/K_{t+1}.\\end{gathered}$$\n\nThe direct method uses the consumption Euler condition (5.23) and the within-period condition (5.26). With population growth factor $e^n$, utility $\\ln c_t+b\\ln(1-\\ell_t)$ and discount factor $e^{-\\rho}$, equations (5.33) and (5.37) give the benchmark policies.\n\n$$\\widehat s=\\alpha e^{n-\\rho},\\qquad \\widehat\\ell=\\frac{1-\\alpha}{1-\\alpha+b(1-\\widehat s)}.$$\n\nFor 5.11 set $n=0$ and $N_t=1$ before comparing the Bellman policies. In 5.12 and 5.13 one assumption changes. Test the candidate rules in the modified conditions."
+  ],
+  "mentions": [
+   "第 5.5 节",
+   "Section 5.5"
+  ]
+ },
+ {
+  "key": "detrend",
+  "ids": [
+   "5.14",
+   "rbc-trend"
+  ],
+  "label": [
+   "式 (5.39)–(5.40)",
+   "Eqs. (5.39)–(5.40)"
+  ],
+  "title": [
+   "先写带趋势的产出，再作差",
+   "Output before and after removing the trend"
+  ],
+  "source": "p. 205",
+  "body": [
+   "式 (5.38) 是生产函数取对数。代入 $K_t=\\widehat sY_{t-1}$ 和 $L_t=\\widehat\\ell N_t$ 得到式 (5.39)。\n\n$$\\begin{aligned}\\ln Y_t={}&\\alpha(\\ln\\widehat s+\\ln Y_{t-1})\\\\&+(1-\\alpha)(\\bar A+gt+\\widetilde A_t)\\\\&+(1-\\alpha)(\\ln\\widehat\\ell+\\bar N+nt).\\end{aligned}$$\n\n用 $Y_t^*$ 表示 (a) 中无冲击的趋势水平。定义 $\\widetilde Y_t=\\ln Y_t-\\ln Y_t^*$。式 (5.40) 是 (b) 要证明的关系。\n\n$$\\widetilde Y_t=\\alpha\\widetilde Y_{t-1}+(1-\\alpha)\\widetilde A_t.$$\n\n滞后项要减 $\\ln Y_{t-1}^*$。这里的等号成立是因为原式在对数中已经线性。",
+   "Equation (5.38) is the production function in logs. Substitute $K_t=\\widehat sY_{t-1}$ and $L_t=\\widehat\\ell N_t$ to obtain (5.39).\n\n$$\\begin{aligned}\\ln Y_t={}&\\alpha(\\ln\\widehat s+\\ln Y_{t-1})\\\\&+(1-\\alpha)(\\bar A+gt+\\widetilde A_t)\\\\&+(1-\\alpha)(\\ln\\widehat\\ell+\\bar N+nt).\\end{aligned}$$\n\nWrite $Y_t^*$ for the shock-free trend level in (a). Define $\\widetilde Y_t=\\ln Y_t-\\ln Y_t^*$. The target for (b) is (5.40).\n\n$$\\widetilde Y_t=\\alpha\\widetilde Y_{t-1}+(1-\\alpha)\\widetilde A_t.$$\n\nSubtract $\\ln Y_{t-1}^*$ from the lagged term. The equality is exact because the original relation is linear in logs."
+  ],
+  "mentions": [
+   "(5.40)"
+  ]
+ },
+ {
+  "key": "prices",
+  "ids": [
+   "5.10",
+   "5.15",
+   "rbc-base",
+   "rbc-labor",
+   "rbc-capital"
+  ],
+  "label": [
+   "式 (5.1)–(5.4)",
+   "Eqs. (5.1)–(5.4)"
+  ],
+  "title": [
+   "资本回报的时点与折旧",
+   "Timing of returns and depreciation"
+  ],
+  "source": "pp. 196, 237",
+  "body": [
+   "式 (5.1) 和 (5.2) 用进入当期的资本生产，再把未折旧部分和投资带入下一期。\n\n$$\\begin{gathered}Y_t=K_t^\\alpha(A_tL_t)^{1-\\alpha},\\\\K_{t+1}=(1-\\delta)K_t+Y_t-C_t-G_t.\\end{gathered}$$\n\n竞争定价给出式 (5.3) 和 (5.4)。工资按一单位劳动计，净利率扣除折旧。\n\n$$w_t=(1-\\alpha)\\frac{Y_t}{L_t},\\qquad r_t=\\alpha\\frac{Y_t}{K_t}-\\delta.$$\n\n留意 5.15(a) 的下标。书中题面印成 $1+r_{t+1}$，但按式 (5.4) 对当期 $K_t$ 求偏导得到 $1+r_t$。Euler 式中的下一期回报才对应 $K_{t+1}$。在无冲击平衡增长路径上二者都为 $1+r^*$。",
+   "In (5.1) and (5.2), beginning-of-period capital produces output. Surviving capital and investment carry over.\n\n$$\\begin{gathered}Y_t=K_t^\\alpha(A_tL_t)^{1-\\alpha},\\\\K_{t+1}=(1-\\delta)K_t+Y_t-C_t-G_t.\\end{gathered}$$\n\nCompetitive factor prices give (5.3) and (5.4). The wage is per unit of labor, and the net interest rate deducts depreciation.\n\n$$w_t=(1-\\alpha)\\frac{Y_t}{L_t},\\qquad r_t=\\alpha\\frac{Y_t}{K_t}-\\delta.$$\n\nWatch the index in 5.15(a). The printed exercise uses $1+r_{t+1}$, but differentiating with respect to current $K_t$ gives $1+r_t$ by (5.4). The next-period return in the Euler equation applies to $K_{t+1}$. Both equal $1+r^*$ along the shock-free balanced path."
+  ],
+  "mentions": [
+   "(5.4)"
+  ]
+ },
+ {
+  "key": "policies",
+  "ids": [
+   "5.15",
+   "rbc-capital",
+   "rbc-euler",
+   "rbc-irf",
+   "solve-rbc-general"
+  ],
+  "label": [
+   "式 (5.43)、(5.44)、(5.53)",
+   "Eqs. (5.43), (5.44), (5.53)"
+  ],
+  "title": [
+   "把决策规则代入资本转移式",
+   "From policy rules to capital dynamics"
+  ],
+  "source": "pp. 207–210",
+  "body": [
+   "波浪号表示变量的对数减去同一期无冲击路径的对数。按资本、技术、政府购买排列三列。式 (5.43) 和 (5.44) 用当期状态表示总消费与总劳动。\n\n$$\\begin{aligned}\\widetilde C_t&\\simeq a_{CK}\\widetilde K_t+a_{CA}\\widetilde A_t+a_{CG}\\widetilde G_t,\\\\\\widetilde L_t&\\simeq a_{LK}\\widetilde K_t+a_{LA}\\widetilde A_t+a_{LG}\\widetilde G_t.\\end{aligned}$$\n\n把这两行代入资本积累的一阶式，再按同样的列次序合并。式 (5.53) 定义了要找的三个系数。\n\n$$\\widetilde K_{t+1}\\simeq b_{KK}\\widetilde K_t+b_{KA}\\widetilde A_t+b_{KG}\\widetilde G_t.$$\n\n例如 $b_{KA}$ 是当期技术偏离对下期资本偏离的总影响，其中也包含消费与劳动的反应。",
+   "A tilde subtracts the same period’s shock-free log level. Keep the column order capital, technology, purchases. Equations (5.43) and (5.44) describe aggregate consumption and labor.\n\n$$\\begin{aligned}\\widetilde C_t&\\simeq a_{CK}\\widetilde K_t+a_{CA}\\widetilde A_t+a_{CG}\\widetilde G_t,\\\\\\widetilde L_t&\\simeq a_{LK}\\widetilde K_t+a_{LA}\\widetilde A_t+a_{LG}\\widetilde G_t.\\end{aligned}$$\n\nSubstitute both rows into the first-order accumulation law. Collect terms in the same order. Equation (5.53) defines the three target coefficients.\n\n$$\\widetilde K_{t+1}\\simeq b_{KK}\\widetilde K_t+b_{KA}\\widetilde A_t+b_{KG}\\widetilde G_t.$$\n\nFor instance, $b_{KA}$ captures the total effect of a current technology gap on next period’s capital gap, including consumption and labor responses."
+  ]
+ }
+]

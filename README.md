@@ -9,6 +9,14 @@
 | **期末** | [3 内生增长](https://hanajd.github.io/advanced-macroeconomics/#ch3)、[4 跨国收入差异](https://hanajd.github.io/advanced-macroeconomics/#ch4)、[5 实际经济周期](https://hanajd.github.io/advanced-macroeconomics/#ch5) | 43 | 28 | 58 |
 | **期中** | [1 Solow 增长](https://hanajd.github.io/advanced-macroeconomics/#ch1)、[2 Ramsey 与世代交叠](https://hanajd.github.io/advanced-macroeconomics/#ch2) | 38 | 22 | 89 |
 
+## 教材补充
+
+题面中带下划线的表号、式号可以直接打开相应内容。也可在题面下方点「教材补充」旁的编号切换。正文按 Romer 第五版的印刷页码标出处。公式由本地 KaTeX 排版，数据表可以选中复制。组卷导出的试题与解析均保留对应资料。
+
+- [5.1 衰退的长度与深度](https://hanajd.github.io/advanced-macroeconomics/#5.1) 可切换美国峰谷、支出分项和宏观指标三张表。表 5.1 的谷季由峰季和季数推算。加拿大例题另用当地的定年。
+- [5.2 衰退中的七组指标](https://hanajd.github.io/advanced-macroeconomics/#5.2) 配有原样本日期、趋势调整、百分点与下降次数的口径。
+- [5.16 圣路易斯方程](https://hanajd.github.io/advanced-macroeconomics/#5.16) 并列提供原书回归和修订数据的重估结果。部分题的教材目标式可在自己推导之后打开核对。
+
 ## how to solve
 
 [期末 19 道综合题](https://hanajd.github.io/advanced-macroeconomics/#how-to-solve) · [期中 16 道综合题](https://hanajd.github.io/advanced-macroeconomics/#mid-how-to-solve)
@@ -90,6 +98,8 @@ RBC 每道综合题使用同一份题设，在标题下切换解法。
 - 数学排版使用 KaTeX，许可见 [KaTeX-LICENSE.txt](KaTeX-LICENSE.txt)。
 
 可选浏览器测试使用 Playwright 与 Chromium。开发环境准备好后，运行 `node tests/navigation.cjs`。如使用本机 Chrome，运行 `CHROME_CHANNEL=chrome node tests/navigation.cjs`。测试直接读取已构建的单文件，覆盖中英文、22 种屏宽、目录开合、键盘翻页、学习计划、返回原题、组卷与无记录的离线导出。
+
+教材补充收录在 `content/references.json`，每条通过 `ids` 关联到相关页面。运行 `node tests/references.cjs` 检查引用打开、表格切换、离线组卷和中英文排版。
 
 运行 `node tests/methods.cjs` 可检查分节阅读、目录跳转、回看题面与正文位置。运行 `node tests/solve.cjs` 可检查两种语言的全部综合题、RBC 方法切换、系数填空、冲击图、草稿隔离和期中期末切换。
 
